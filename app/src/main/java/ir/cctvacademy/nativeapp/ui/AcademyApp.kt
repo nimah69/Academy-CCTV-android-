@@ -44,6 +44,7 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
     val nav = rememberNavController()
     val scope = rememberCoroutineScope()
     val rootTag = if (LocalLayoutDirection.current == LayoutDirection.Rtl) "academy-root-rtl" else "academy-root-ltr"
+    CompositionLocalProvider(LocalRippleConfiguration provides null) {
     Scaffold(
         modifier = Modifier.testTag(rootTag),
         topBar = {
@@ -78,6 +79,7 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
                 AppendixScreen(it.arguments?.getString("id") ?: "apA")
             }
         }
+    }
     }
 }
 
