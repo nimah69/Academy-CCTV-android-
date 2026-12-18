@@ -6,7 +6,7 @@ private fun ipv4ToLong(value: String): Long? {
  if (parts.size != 4) return null
  var result = 0L
  for (part in parts) {
-  if (part.isEmpty() || part.any { !it.isDigit() }) return null
+  if (part.length !in 1..3 || part.any { it !in '0'..'9' }) return null
   val octet = part.toIntOrNull() ?: return null
   if (octet !in 0..255) return null
   result = (result shl 8) or octet.toLong()
