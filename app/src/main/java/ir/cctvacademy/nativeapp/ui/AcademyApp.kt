@@ -22,10 +22,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.navigation.NavType
@@ -245,7 +246,8 @@ private fun SvgPanel(svg: String) {
                     scaleType = ImageView.ScaleType.FIT_CENTER
                     setLayerType(android.view.View.LAYER_TYPE_SOFTWARE, null)
                     val clean = svg.replace("viewbox=", "viewBox=")
-                    setImageDrawable(PictureDrawable(SVG.getFromString(clean).renderToPicture()))
+                    runCatching { PictureDrawable(SVG.getFromString(clean).renderToPicture()) }
+                        .onSuccess { setImageDrawable(it) }
                 }
             },
             modifier = Modifier.fillMaxWidth().height(150.dp)
@@ -352,8 +354,8 @@ private fun SubnetLabCard() {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("آزمایشگاه: ماشین‌حساب ساب‌نت", fontWeight = FontWeight.Bold)
             Text("آدرس IPv4 و طول پیشوند را وارد کن.")
-            OutlinedTextField(ip, { ip = it }, label = { Text("IP Address") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), modifier = Modifier.fillMaxWidth())
-            OutlinedTextField(prefix, { prefix = it }, label = { Text("Prefix (۰ تا ۳۲)") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), modifier = Modifier.fillMaxWidth())
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) { OutlinedTextField(ip, { ip = it }, label = { Text("IP Address") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), modifier = Modifier.fillMaxWidth()) }
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) { OutlinedTextField(prefix, { prefix = it }, label = { Text("Prefix (۰ تا ۳۲)") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), modifier = Modifier.fillMaxWidth()) }
             Button(onClick = { result = calculateSubnet(ip, prefix.toIntOrNull() ?: -1) }) { Text("محاسبه") }
             result?.let {
                 Text("Mask: " + it.mask + "
@@ -385,7 +387,7 @@ private fun PingSimulatorCard() {
     Card {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("IP مقصد", fontWeight = FontWeight.SemiBold)
-            OutlinedTextField(ip, { ip = it }, modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) { OutlinedTextField(ip, { ip = it }, modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal)) }
             Text("شرایط شبکه")
             val labels = listOf("همه چیز سالم", "ICMP در فایروال مسدود", "VLAN اشتباه", "دستگاه خاموش است")
             var expanded by remember { mutableStateOf(false) }
@@ -453,7 +455,7 @@ private fun MacSimulatorCard() {
             Text("مبدأ")
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(4.dp)) { names.forEachIndexed { i, label -> FilterChip(selected = source == i+1, onClick = { source=i+1 }, label = { Text(label.take(8)) }) } }
             Text("مقصد")
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) { names.forEachIndexed { i, label -> FilterChip(selected = destination == i+1, onClick = { destination=i+1 }, label = { Text(label.take(8)) }) } }
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(4.dp)) { names.forEachIndexed { i, label -> FilterChip(selected = destination == i+1, onClick = { destination=i+1 }, label = { Text(label.take(8)) }) } }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(onClick = { val step=sendMacFrame(state,source,destination); state=step.state; message=step.message }) { Text("ارسال فریم") }
                 OutlinedButton(onClick = { state=MacState(); message="جدول پاک شد." }) { Text("پاک‌کردن جدول") }
@@ -512,7 +514,9 @@ private fun PracticeCard(item: PracticeItem, repo: AcademyRepository) {
                         Text(item.options[index])
                     }
                 }
-                "numeric" -> OutlinedTextField(numeric, { if (!checked) numeric=it }, label = { Text("پاسخ عددی (" + item.unit + ")") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), modifier = Modifier.fillMaxWidth(), enabled = !checked)
+                "numeric" -> CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                    OutlinedTextField(numeric, { if (!checked) numeric=it }, label = { Text("پاسخ عددی (" + item.unit + ")") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), modifier = Modifier.fillMaxWidth(), enabled = !checked)
+                }
                 "order" -> {
                     Text("با دکمه‌ها ترتیب را اصلاح کن:")
                     order.forEachIndexed { position, originalIndex ->
