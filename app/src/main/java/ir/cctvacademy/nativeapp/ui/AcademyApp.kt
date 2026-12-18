@@ -32,7 +32,6 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import androidx.navigation.compose.*
-import coil.compose.SubcomposeAsyncImage
 import com.caverock.androidsvg.SVG
 import ir.cctvacademy.nativeapp.data.*
 import ir.cctvacademy.nativeapp.domain.*
@@ -165,9 +164,6 @@ private fun SimpleTopic(title: String, body: String) {
     }
 }
 
-private const val cameraPhoto1 = "https://upload.wikimedia.org/wikipedia/commons/3/36/Bullet_camera_and_Vandal_Dome_camera.jpg"
-private const val cameraPhoto2 = "https://upload.wikimedia.org/wikipedia/commons/8/8e/Security_Dome_Camera.jpg"
-private const val cameraPhoto3 = "https://upload.wikimedia.org/wikipedia/commons/8/89/Aggi_6.png"
 
 private const val cameraSvg = """<svg viewBox="0 0 460 140" xmlns="http://www.w3.org/2000/svg">
 <g><ellipse cx="60" cy="70" fill="#eef1ff" rx="30" ry="25" stroke="#4f6ef7" stroke-width="2"/><text fill="#4f6ef7" font-family="Tahoma" font-size="11" font-weight="800" text-anchor="middle" x="60" y="115">Dome</text></g>
@@ -184,7 +180,7 @@ private fun Topic109Screen(repo: AcademyRepository) {
         Text("فصل ۹ · موضوع ۱۲۴", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
         Text("انواع بدنه: Dome، Bullet، Turret، Box", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         Text(SeedData.topic109FullText, style = MaterialTheme.typography.bodyMedium)
-        SourceImage(cameraPhoto1, "دو دوربین مداربسته واقعی از نوع Bullet و Vandal Dome در یک نصب بیرونی", "مقایسه ظاهری دو فرم بدنه واقعی Bullet و Dome؛ این عکس نمونه دو نوع است و نماینده Turret یا Box نیست. پدیدآورنده: Myotus؛ مجوز: CC BY-SA 4.0. صفحه منبع و جزئیات مجوز.")
+        OfflineImagePanel("Bullet و Vandal Dome", "مقایسه دو فرم بدنه واقعی Bullet و Dome؛ این نمونه نماینده Turret یا Box نیست. نمایش تصویر خارجی در نسخه Native غیرفعال است.")
         CameraBodyTable()
         SvgPanel(cameraSvg)
         BodyTypeLab()
@@ -209,30 +205,22 @@ private fun Topic109Screen(repo: AcademyRepository) {
                 }
             }
         }
-        SourceImage(cameraPhoto2, "دو دوربین نظارتی با محفظه گنبدی و پایه نصب بیرونی؛ نمونه واقعی بدنه Dome", "نمونه واقعی دوربین Dome نصب‌شده روی نمای ساختمان؛ برای شناخت محفظه گنبدی و پایه نصب. پدیدآورنده: Artechvideo؛ مجوز CC BY-SA 4.0. صفحه منبع، مشخصات و مجوز · متن مجوز.")
-        SourceImage(cameraPhoto3, "دوربین مداربسته Turret نصب‌شده در گوشه سقف با لنز و آرایه LED مادون‌قرمز", "نمونه نصب واقعی دوربین Turret؛ زاویه تصویر و آرایه LED پیرامون لنز قابل مشاهده است. پدیدآورنده: ADIM GÜVENLİK | CCTV/ALARM*CEO HASAN KANDALLI؛ مجوز: CC BY-SA 4.0. صفحه منبع، مشخصات و مجوز · متن مجوز.")
+        OfflineImagePanel("نمونه بدنه Dome", "نمونه HTML: دوربین Dome نصب‌شده روی نمای ساختمان؛ نمایش تصویر خارجی در نسخه Native غیرفعال است.")
+        OfflineImagePanel("نمونه بدنه Turret", "نمونه HTML: دوربین Turret نصب‌شده در گوشه سقف؛ نمایش تصویر خارجی در نسخه Native غیرفعال است.")
     }
 }
 
 @Composable
-private fun SourceImage(url: String, alt: String, caption: String = alt) {
+private fun OfflineImagePanel(title: String, description: String) {
     Card(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(8.dp)) {
-            SubcomposeAsyncImage(
-                model = url, contentDescription = alt,
-                loading = { Box(Modifier.fillMaxWidth().height(150.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator() } },
-                error = { CameraPlaceholder() },
-                modifier = Modifier.fillMaxWidth().heightIn(min = 150.dp, max = 250.dp)
-            )
-            Text(caption, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(6.dp))
+        Column(
+            Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant).padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Text("جایگاه تصویر · نمایش آفلاین", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Text(description, style = MaterialTheme.typography.bodySmall)
         }
-    }
-}
-
-@Composable
-private fun CameraPlaceholder() {
-    Box(Modifier.fillMaxWidth().height(150.dp).background(MaterialTheme.colorScheme.surfaceVariant), contentAlignment = Alignment.Center) {
-        Text("نمای جایگزین دوربین · تصویر اصلی برای بارگذاری به اینترنت نیاز دارد", style = MaterialTheme.typography.bodySmall)
     }
 }
 
