@@ -52,7 +52,6 @@ jobs:
       disable-animations: true
       script: |
        adb shell svc wifi disable
-       adb shell svc data disable
        gradle --no-daemon :app:connectedDebugAndroidTest
    - uses: actions/upload-artifact@v4
      if: always() && steps.build-apk.outcome == 'success'
