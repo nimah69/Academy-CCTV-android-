@@ -114,7 +114,7 @@ private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: Academy
 @Composable
 private fun ChapterScreen(number: Int, nav: androidx.navigation.NavHostController) {
     val chapter = SeedData.chapters.firstOrNull { it.number == number }
-    val topics = SeedData.topics.filter { it.chapter == number }
+    val topics = SeedData.topics.filter { it.chapter == number }.sortedBy { it.learningNumber }
     LazyColumn(Modifier.fillMaxSize().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         item { Text(chapter?.title ?: "فصل " + number, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold) }
         item { Text("موضوع‌های نمونه این فصل", style = MaterialTheme.typography.titleMedium) }
