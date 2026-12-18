@@ -299,10 +299,10 @@ private fun BodyTypeLab() {
             }
             Button(onClick = {
                 val correct = expected.indices.count { values[it] == expected[it] }
-                result = if (correct == 3) "✓ همه درست
-ورودی داخل: Dome · محوطه بیرونی: Bullet · صندوق: Turret"
-                else "$correct از ۳ درست
-ورودی داخلی → Dome · محوطه بیرونی با IR → Bullet · صندوق/فروشگاه → Turret."
+                result = if (correct == 3) """✓ همه درست
+ورودی داخل: Dome · محوطه بیرونی: Bullet · صندوق: Turret"""
+                else """$correct از ۳ درست
+ورودی داخلی → Dome · محوطه بیرونی با IR → Bullet · صندوق/فروشگاه → Turret."""
             }) { Text("بررسی") }
             result?.let { Text(it) }
         }
@@ -356,16 +356,20 @@ private fun SubnetLabCard() {
             Text("آدرس IPv4 و طول پیشوند را وارد کن.")
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) { OutlinedTextField(ip, { ip = it }, label = { Text("IP Address") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), modifier = Modifier.fillMaxWidth()) }
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) { OutlinedTextField(prefix, { prefix = it }, label = { Text("Prefix (۰ تا ۳۲)") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), modifier = Modifier.fillMaxWidth()) }
-            Button(onClick = { result = calculateSubnet(ip, prefix.toIntOrNull() ?: -1) }) { Text("محاسبه") }
-            result?.let {
-                Text("Mask: " + it.mask + "
-Network: " + it.network + "
-Broadcast: " + it.broadcast +
-                    (if (it.firstHost != null) "
-Range: " + it.firstHost + " - " + it.lastHost else "") + "
-Usable hosts: " + it.usableHosts,
-                    modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(8.dp)).padding(10.dp))
-            } ?: Text("Invalid IP or prefix", color = MaterialTheme.colorScheme.error)
+            Button(onClick = { result = calculateSubnet(ip, prefix.trim().substringBefore(".").toIntOrNull() ?: -1) }) { Text("محاسبه") }
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                result?.let {
+                    val lines = buildList {
+                        add("Mask: " + it.mask)
+                        add("Network: " + it.network)
+                        add("Broadcast: " + it.broadcast)
+                        if (it.firstHost != null) add("Range: " + it.firstHost + " - " + it.lastHost)
+                        add("Usable hosts: " + it.usableHosts)
+                    }
+                    Text(lines.joinToString(System.lineSeparator()),
+                        modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(8.dp)).padding(10.dp))
+                } ?: Text("Invalid IP or prefix", color = MaterialTheme.colorScheme.error)
+            }
         }
     }
 }
