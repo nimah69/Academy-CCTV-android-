@@ -37,4 +37,5 @@ class LabEnginesTest {
   val p=PracticeItem("p",1,"spot","","",spotAnswer="D",explanation="",commonError="")
   assertTrue(validatePractice(p,spot="D"))
  }
+ @Test fun currentPingChecklistMatchesJsArraySize() { assertEquals(17, pingChecklistItems.size) }
 }
