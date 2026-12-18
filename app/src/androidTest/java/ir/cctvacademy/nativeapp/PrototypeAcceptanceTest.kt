@@ -21,7 +21,6 @@ import ir.cctvacademy.nativeapp.data.AcademyRepository
 import ir.cctvacademy.nativeapp.data.PracticeProgress
 import ir.cctvacademy.nativeapp.data.QuizProgress
 import ir.cctvacademy.nativeapp.data.SettingsRepository
-import ir.cctvacademy.nativeapp.ui.AcademyApp
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -37,7 +36,7 @@ class PrototypeAcceptanceTest {
     @Test
     fun opensHomeChapterRealLessonAndQuiz() {
         compose.onNodeWithText("آکادمی CCTV").assertIsDisplayed()
-        compose.onNodeWithText("فصل ۹ — انواع دوربین و PTZ").performScrollTo().performClick()
+        compose.onNodeWithText("فصل 9 — انواع دوربین و PTZ").performScrollTo().performClick()
         compose.onNodeWithText("انواع بدنه: Dome، Bullet، Turret، Box").performScrollTo().assertIsDisplayed()
         compose.onAllNodesWithText("جایگاه تصویر · نمایش آفلاین").onFirst().performScrollTo().assertExists()
         compose.onNodeWithText("Bullet و Vandal Dome").performScrollTo().assertExists()
@@ -87,6 +86,8 @@ class PrototypeAcceptanceTest {
         runBlocking { SettingsRepository(context).setDarkMode(false) }
         compose.onNodeWithContentDescription("تغییر پوسته").performClick()
         assertTrue(runBlocking { SettingsRepository(context).darkMode.first() })
+        compose.onNodeWithContentDescription("تغییر پوسته").performClick()
+        assertFalse(runBlocking { SettingsRepository(context).darkMode.first() })
     }
 
     @Test
