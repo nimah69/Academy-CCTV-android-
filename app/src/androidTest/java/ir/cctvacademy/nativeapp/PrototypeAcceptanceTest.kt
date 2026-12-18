@@ -1,0 +1,121 @@
+package ir.cctvacademy.nativeapp
+
+import android.Manifest
+import android.content.Context
+import android.content.pm.PackageManager
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.test.assertExists
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasRole
+import androidx.compose.ui.test.onAllNodes
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.test.core.app.ApplicationProvider
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.room.Room
+import ir.cctvacademy.nativeapp.data.AcademyDatabase
+import ir.cctvacademy.nativeapp.data.AcademyRepository
+import ir.cctvacademy.nativeapp.data.PracticeProgress
+import ir.cctvacademy.nativeapp.data.QuizProgress
+import ir.cctvacademy.nativeapp.data.SettingsRepository
+import ir.cctvacademy.nativeapp.ui.AcademyApp
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+
+class PrototypeAcceptanceTest {
+    @get:Rule
+    val compose = createAndroidComposeRule<MainActivity>()
+
+    @Test
+    fun opensHomeChapterRealLessonAndQuiz() {
+        compose.onNodeWithText("آکادمی CCTV").assertIsDisplayed()
+        compose.onNodeWithText("فصل ۹ — انواع دوربین و PTZ").performScrollTo().performClick()
+        compose.onNodeWithText("انواع بدنه: Dome، Bullet، Turret، Box").performScrollTo().assertIsDisplayed()
+        compose.onAllNodesWithText("جایگاه تصویر · نمایش آفلاین").onFirst().performScrollTo().assertExists()
+        compose.onNodeWithText("Bullet و Vandal Dome").performScrollTo().assertExists()
+        compose.onNodeWithText("ثبت پاسخ").performScrollTo()
+        compose.onAllNodes(hasRole(Role.RadioButton)).onFirst().performClick()
+        compose.onNodeWithText("ثبت پاسخ").performScrollTo().performClick()
+        compose.onNodeWithText("✓ پاسخ درست").performScrollTo().assertExists()
+    }
+
+    @Test
+    fun displaysAllFivePracticeTypes() {
+        compose.onNodeWithText("تمرین").performClick()
+        listOf(
+            "تشخیص IPv4 معتبر · single",
+            "تشخیص بازهٔ Private · multi",
+            "محاسبهٔ میزبان‌های Subnet · numeric",
+            "برنامه‌ریزی IP ثابت · order",
+            "شناخت اجزای کواکسیال · spot"
+        ).forEach { label ->
+            compose.onNodeWithText(label).performScrollTo().assertIsDisplayed()
+        }
+    }
+
+    @Test
+    fun subnetPingMacAndChecklistWorkOnDevice() {
+        compose.onNodeWithText("آزمایشگاه").performClick()
+        compose.onNodeWithText("محاسبه").performScrollTo().performClick()
+        compose.onNodeWithText("Network: 192.168.10.64", substring = true).assertExists()
+
+        compose.onNodeWithText("شبیه‌سازی Ping").performScrollTo().performClick()
+        compose.onNodeWithText("✓ Reply from 192.168.1.50", substring = true).assertExists()
+
+        compose.onNodeWithText("ارسال فریم").performScrollTo().performClick()
+        compose.onNodeWithText("Flooding", substring = true).assertExists()
+
+        compose.onAllNodes(hasRole(Role.Checkbox)).onFirst().performClick()
+        compose.onNodeWithText("1 از 17 بررسی شده").performScrollTo().assertExists()
+    }
+
+    @Test
+    fun themeTogglePersistsAndAppHasNoInternetPermission() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        assertEquals(
+            PackageManager.PERMISSION_DENIED,
+            context.packageManager.checkPermission(Manifest.permission.INTERNET, context.packageName)
+        )
+        runBlocking { SettingsRepository(context).setDarkMode(false) }
+        compose.onNodeWithContentDescription("تغییر پوسته").performClick()
+        assertTrue(runBlocking { SettingsRepository(context).darkMode.first() })
+    }
+
+    @Test
+    fun roomProgressSurvivesDatabaseReopen() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val name = "prototype-acceptance-test.db"
+        context.deleteDatabase(name)
+        val firstDb = Room.databaseBuilder(context, AcademyDatabase::class.java, name).build()
+        val firstRepo = AcademyRepository(firstDb.academyDao())
+        firstRepo.markVisited("t109")
+        firstRepo.recordQuiz("t109", true)
+        firstRepo.markPracticeAnswered("p3-1")
+        firstDb.close()
+
+        val secondDb = Room.databaseBuilder(context, AcademyDatabase::class.java, name).build()
+        val secondRepo = AcademyRepository(secondDb.academyDao())
+        assertEquals(1, secondRepo.visitedCount())
+        assertEquals(QuizProgress("t109", 1, 1), secondRepo.quizProgress("t109"))
+        assertEquals(PracticeProgress("p3-1", true), secondDb.academyDao().practice("p3-1"))
+        secondDb.close()
+        context.deleteDatabase(name)
+    }
+
+    @Test
+    fun smallPhoneLayoutAndPersianHomeAreVisible() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val widthDp = context.resources.displayMetrics.widthPixels / context.resources.displayMetrics.density
+        assertTrue("Expected a compact phone viewport, got $widthDp dp", widthDp <= 430f)
+        compose.onNodeWithText("آکادمی CCTV").assertIsDisplayed()
+        compose.onNodeWithText("فصل‌ها · ۲۷ فصل").assertIsDisplayed()
+    }
+}
