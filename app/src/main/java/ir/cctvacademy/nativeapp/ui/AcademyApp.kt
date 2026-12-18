@@ -217,6 +217,12 @@ private fun OfflineImagePanel(title: String, description: String) {
             Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant).padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
+            Box(
+                Modifier.fillMaxWidth().height(150.dp).background(MaterialTheme.colorScheme.surface),
+                contentAlignment = Alignment.Center
+            ) {
+                Text("فضای تصویر · در نسخه Native غیرفعال", style = MaterialTheme.typography.bodySmall)
+            }
             Text("جایگاه تصویر · نمایش آفلاین", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
             Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             Text(description, style = MaterialTheme.typography.bodySmall)
