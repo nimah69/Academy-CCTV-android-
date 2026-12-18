@@ -11,6 +11,7 @@ import androidx.compose.ui.test.onAllNodes
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
@@ -36,10 +37,12 @@ class PrototypeAcceptanceTest {
     @Test
     fun opensHomeChapterRealLessonAndQuiz() {
         compose.onNodeWithText("آکادمی CCTV").assertIsDisplayed()
+        compose.onNodeWithTag("academy-root-rtl").assertExists()
         compose.onNodeWithText("فصل 9 — انواع دوربین و PTZ").performScrollTo().performClick()
         compose.onNodeWithText("انواع بدنه: Dome، Bullet، Turret، Box").performScrollTo().assertIsDisplayed()
         compose.onAllNodesWithText("جایگاه تصویر · نمایش آفلاین").onFirst().performScrollTo().assertExists()
         compose.onNodeWithText("Bullet و Vandal Dome").performScrollTo().assertExists()
+        compose.onNodeWithTag("camera-svg").performScrollTo().assertExists()
         compose.onNodeWithText("ثبت پاسخ").performScrollTo()
         compose.onAllNodes(hasRole(Role.RadioButton)).onFirst().performClick()
         compose.onNodeWithText("ثبت پاسخ").performScrollTo().performClick()
