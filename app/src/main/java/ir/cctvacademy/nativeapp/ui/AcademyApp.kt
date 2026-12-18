@@ -184,7 +184,7 @@ private fun Topic109Screen(repo: AcademyRepository) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("فصل ۹ · موضوع ۱۲۴", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
         Text("انواع بدنه: Dome، Bullet، Turret، Box", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-        SourceImage(cameraPhoto1, "دو دوربین مداربسته واقعی از نوع Bullet و Vandal Dome در یک نصب بیرونی")
+        SourceImage(cameraPhoto1, "دو دوربین مداربسته واقعی از نوع Bullet و Vandal Dome در یک نصب بیرونی", "مقایسه ظاهری دو فرم بدنه واقعی Bullet و Dome؛ این عکس نمونه دو نوع است و نماینده Turret یا Box نیست. پدیدآورنده: Myotus؛ مجوز: CC BY-SA 4.0. صفحه منبع و جزئیات مجوز.")
         Text("متن کامل PDF — بخش دوم، سؤال ۵۳-۵۵ و تکمیلی", fontWeight = FontWeight.Bold)
         Text("Dome: دوربین گنبدی. مزایا: ظاهر مناسب، مناسب فضای داخلی، برخی مدل‌ها مقاوم در برابر تخریب، مناسب نصب سقفی.  Bullet: ظاهر استوانه‌ای/لوله‌ای. مزایا: مناسب فضای بیرونی، امکان استفاده از IR قوی، جهت دید مشخص.\n\nTurret: ساختار چرخشی برای تنظیم جهت لنز. نصب و تنظیم آسان.\n\nBox: بدنه اصلی دوربین جدا از لنز است. امکان انتخاب لنز مناسب.")
         Text("چرا مهم است", fontWeight = FontWeight.Bold)
@@ -223,14 +223,14 @@ private fun Topic109Screen(repo: AcademyRepository) {
         Text("Dome، Bullet، Turret و Box شکل بدنه و شیوه نصب دوربین را توصیف می‌کنند، نه کیفیت تصویر را. انتخاب را با محل نصب، احتمال دستکاری، انعکاس IR، دید موردنیاز و حفاظت محیطی انجام بده.")
         Text("کنترل گنبد دوربین در عیب‌یابی شب", fontWeight = FontWeight.Bold)
         Text("در Domeهای دارای IR داخلی، گنبد کثیف، خراشیده یا خیس می‌تواند نور را به لنز برگرداند. از گنبد اصلی و سازگار با همان مدل استفاده کن؛ افزودن طلق یا شیشه دیگر ممکن است بازتاب یا خطای فوکوس ایجاد کند. رینگ فومی اطراف لنز باید سالم و در تماس با گنبد باشد. برای نظافت، روش سازنده و پارچه نرم را به کار ببر؛ سطح را پولیش نکن و از حلال‌هایی مانند استون یا بنزین استفاده نکن. پس از تمیزکاری، تصویر روز و شب را دوباره کنترل کن.")
-        SourceImage(cameraPhoto2, "دو دوربین نظارتی با محفظه گنبدی و پایه نصب بیرونی؛ نمونه واقعی بدنه Dome")
-        SourceImage(cameraPhoto3, "دوربین مداربسته Turret نصب‌شده در گوشه سقف با لنز و آرایه LED مادون‌قرمز")
+        SourceImage(cameraPhoto2, "دو دوربین نظارتی با محفظه گنبدی و پایه نصب بیرونی؛ نمونه واقعی بدنه Dome", "نمونه واقعی دوربین Dome نصب‌شده روی نمای ساختمان؛ برای شناخت محفظه گنبدی و پایه نصب. پدیدآورنده: Artechvideo؛ مجوز CC BY-SA 4.0. صفحه منبع، مشخصات و مجوز · متن مجوز.")
+        SourceImage(cameraPhoto3, "دوربین مداربسته Turret نصب‌شده در گوشه سقف با لنز و آرایه LED مادون‌قرمز", "نمونه نصب واقعی دوربین Turret؛ زاویه تصویر و آرایه LED پیرامون لنز قابل مشاهده است. پدیدآورنده: ADIM GÜVENLİK | CCTV/ALARM*CEO HASAN KANDALLI؛ مجوز: CC BY-SA 4.0. صفحه منبع، مشخصات و مجوز · متن مجوز.")
         Text("اعتبار تصاویر: Myotus، Artechvideo و ADIM GÜVENLİK؛ مجوزهای درج‌شده در HTML مرجع: CC BY-SA 4.0. پیوند منبع در خود تصویر از طریق URL اصلی Wikimedia است.", style = MaterialTheme.typography.bodySmall)
     }
 }
 
 @Composable
-private fun SourceImage(url: String, alt: String) {
+private fun SourceImage(url: String, alt: String, caption: String = alt) {
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(8.dp)) {
             SubcomposeAsyncImage(
@@ -239,7 +239,7 @@ private fun SourceImage(url: String, alt: String) {
                 error = { CameraPlaceholder() },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 150.dp, max = 250.dp)
             )
-            Text(alt, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(6.dp))
+            Text(caption, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(6.dp))
         }
     }
 }
