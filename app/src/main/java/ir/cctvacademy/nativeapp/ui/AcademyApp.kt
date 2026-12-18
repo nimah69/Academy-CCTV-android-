@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -42,7 +43,9 @@ import kotlinx.coroutines.launch
 fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Boolean) {
     val nav = rememberNavController()
     val scope = rememberCoroutineScope()
+    val rootTag = if (LocalLayoutDirection.current == LayoutDirection.Rtl) "academy-root-rtl" else "academy-root-ltr"
     Scaffold(
+        modifier = Modifier.testTag(rootTag),
         topBar = {
             TopAppBar(
                 title = { Text("آکادمی CCTV", fontWeight = FontWeight.Bold) },
@@ -244,7 +247,7 @@ private fun SvgPanel(svg: String) {
                         .onSuccess { setImageDrawable(it) }
                 }
             },
-            modifier = Modifier.fillMaxWidth().height(150.dp)
+            modifier = Modifier.fillMaxWidth().height(150.dp).testTag("camera-svg")
         )
     }
 }
