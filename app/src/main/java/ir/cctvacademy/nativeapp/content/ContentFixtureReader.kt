@@ -114,7 +114,7 @@ object ContentFixtureReader {
             "diagram" -> {
                 val svg = Regex("<svg\\b[\\s\\S]*?</svg>", RegexOption.IGNORE_CASE).find(raw)?.value.orEmpty()
                 val safeStatic = svg.isNotBlank() &&
-                    !Regex("<(script|animate|animateTransform|set|foreignObject|image)\\b|\\bhref\\s*=|url\\s*\\(", RegexOption.IGNORE_CASE).containsMatchIn(svg)
+                    !o.optBoolean("is_animated") && !Regex("<(script|animate|animateTransform|set|foreignObject|image)\\b|\\bhref\\s*=|url\\s*\\(", RegexOption.IGNORE_CASE).containsMatchIn(svg)
                 if (safeStatic) DiagramBlock(id, order, path, source, svg, o.optString("accessibility_label").takeIf { it.isNotBlank() }, o.optString("caption").takeIf { it.isNotBlank() }, false)
                 else OmittedBlock(id, order, path, source, "SVG is not a self-contained static diagram")
             }
@@ -212,7 +212,7 @@ object ContentFixtureReader {
     }
 
     private fun stripTags(value: String): String = decodeEntities(
-        value.replace(Regex("<br\\s*/?>", RegexOption.IGNORE_CASE), "\\n")
+        value.replace(Regex("<br\\s*/?>", RegexOption.IGNORE_CASE), "\n")
             .replace(Regex("<[^>]+>"), "")
     ).replace(Regex("[\\t ]+"), " ").trim()
 
