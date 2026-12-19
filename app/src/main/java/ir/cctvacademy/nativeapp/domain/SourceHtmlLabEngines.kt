@@ -27,7 +27,7 @@ object SourceHtmlLabEngines {
     fun routerRoute(sourceIp: String, prefixText: String, destinationIp: String): SourceLabResult {
         val source = ipv4ToLong(sourceIp)
         val destination = ipv4ToLong(destinationIp)
-        val prefix = Regex("""^\\s*[+-]?[0-9]+""").find(prefixText)?.value?.trim()?.toIntOrNull()
+        val prefix = Regex("""^\s*[+-]?[0-9]+""").find(prefixText)?.value?.trim()?.toIntOrNull()
         if (source == null || destination == null || prefix == null || prefix !in 0..32) {
             return SourceLabResult(SourceLabTone.ERROR, "ورودی نامعتبر است.")
         }
