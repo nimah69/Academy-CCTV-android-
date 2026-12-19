@@ -165,7 +165,7 @@ private fun StaticSvg(block: DiagramBlock, modifier: Modifier) {
                 .replace("markerwidth=", "markerWidth=")
                 .replace("refx=", "refX=")
                 .replace("refy=", "refY=")
-                .replace(Regex("var\\(--[^,]+,([^)]+)\\)"), "\\$1")
+                .replace(Regex("var\\(--[^,]+,([^)]+)\\)")) { match -> match.groupValues[1] }
             PictureDrawable(SVG.getFromString(normalized).renderToPicture())
         }.getOrNull()
     }
