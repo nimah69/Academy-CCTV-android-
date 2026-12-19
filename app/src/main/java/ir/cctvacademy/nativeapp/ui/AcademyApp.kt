@@ -254,10 +254,7 @@ private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: Academy
             }
         }
         item {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("فصل‌های آموزشی", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-                Text("۲۷ فصل", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
+            Text("فصل‌ها · ۲۷ فصل", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         }
         items(SeedData.chapters, key = { it.number }) { chapter ->
             val chapterTopics = SeedData.topics.filter { it.chapter == chapter.number }
@@ -278,7 +275,7 @@ private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: Academy
                             }
                         }
                         Spacer(Modifier.width(12.dp))
-                        Text(chapter.title.substringAfter("—").trim(), modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                        Text(chapter.title, modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                         Icon(Icons.Default.ChevronLeft, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
