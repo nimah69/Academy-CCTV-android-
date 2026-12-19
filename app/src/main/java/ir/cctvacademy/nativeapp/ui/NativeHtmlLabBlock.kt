@@ -1,0 +1,126 @@
+package ir.cctvacademy.nativeapp.ui
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalLayoutDirection
+import ir.cctvacademy.nativeapp.content.AcademyLab
+import ir.cctvacademy.nativeapp.domain.*
+
+/** Exact Native counterparts for the three HTML-control labs included in the audited sample fixture. */
+@Composable
+fun NativeHtmlLabBlock(lab: AcademyLab) {
+    when (lab.source.sourceRef) {
+        "#t14 .lab[1]" -> PingHtmlLab(lab)
+        "#t109 .lab[1]" -> CameraBodyHtmlLab(lab)
+        "#t382 .lab[1]" -> RouterHtmlLab(lab)
+        else -> Text("Renderer بومی این آزمایشگاه HTML هنوز پیاده‌سازی نشده است: ${lab.source.sourceRef}")
+    }
+}
+
+@Composable
+private fun HtmlLabCard(lab: AcademyLab, content: @Composable ColumnScope.() -> Unit) {
+    Card(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(lab.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            content()
+            Text(lab.source.sourceRef, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+@Composable
+private fun PingHtmlLab(lab: AcademyLab) {
+    var ip by remember(lab.id) { mutableStateOf("192.168.1.50") }
+    var condition by remember(lab.id) { mutableStateOf(PingCondition.OK) }
+    var result by remember(lab.id) { mutableStateOf<SourceLabResult?>(null) }
+    val labels = mapOf(
+        PingCondition.OK to "همه چیز سالم",
+        PingCondition.ICMP_BLOCKED to "ICMP در فایروال مسدود",
+        PingCondition.VLAN_WRONG to "VLAN اشتباه",
+        PingCondition.OFFLINE to "دستگاه خاموش است",
+    )
+    HtmlLabCard(lab) {
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+            OutlinedTextField(ip, { ip = it; result = null }, label = { Text("IP مقصد") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+        }
+        var expanded by remember { mutableStateOf(false) }
+        Box {
+            OutlinedButton(onClick = { expanded = true }) { Text(labels.getValue(condition)) }
+            DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+                PingCondition.values().forEach { value ->
+                    DropdownMenuItem(text = { Text(labels.getValue(value)) }, onClick = { condition = value; result = null; expanded = false })
+                }
+            }
+        }
+        Button(onClick = { result = SourceHtmlLabEngines.ping(ip, condition) }) { Text("شبیه‌سازی Ping") }
+        result?.let { LabResultText(it) }
+    }
+}
+
+@Composable
+private fun CameraBodyHtmlLab(lab: AcademyLab) {
+    val labels = listOf("ورودی داخل ساختمان", "محوطه بیرونی با IR قوی", "صندوق فروشگاه")
+    val options = listOf("—" to "", "Dome" to "dome", "Bullet" to "bullet", "Turret" to "turret")
+    val values = remember(lab.id) { mutableStateListOf("", "", "") }
+    var result by remember(lab.id) { mutableStateOf<SourceLabResult?>(null) }
+    HtmlLabCard(lab) {
+        labels.forEachIndexed { index, label ->
+            var expanded by remember { mutableStateOf(false) }
+            Text(label, fontWeight = FontWeight.Medium)
+            Box {
+                OutlinedButton(onClick = { expanded = true }) {
+                    Text(options.firstOrNull { it.second == values[index] }?.first ?: "—")
+                }
+                DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+                    options.forEach { option ->
+                        DropdownMenuItem(text = { Text(option.first) }, onClick = {
+                            values[index] = option.second
+                            result = null
+                            expanded = false
+                        })
+                    }
+                }
+            }
+        }
+        Button(onClick = { result = SourceHtmlLabEngines.cameraBodyPicker(values[0], values[1], values[2]) }) { Text("بررسی") }
+        result?.let { LabResultText(it) }
+    }
+}
+
+@Composable
+private fun RouterHtmlLab(lab: AcademyLab) {
+    var source by remember(lab.id) { mutableStateOf("192.168.1.20") }
+    var prefix by remember(lab.id) { mutableStateOf("24") }
+    var destination by remember(lab.id) { mutableStateOf("192.168.2.10") }
+    var result by remember(lab.id) { mutableStateOf(SourceHtmlLabEngines.routerRoute(source, prefix, destination)) }
+    HtmlLabCard(lab) {
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+            OutlinedTextField(source, { source = it }, label = { Text("IP مبدأ") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+            OutlinedTextField(prefix, { prefix = it }, label = { Text("Prefix") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), modifier = Modifier.fillMaxWidth(), singleLine = true)
+            OutlinedTextField(destination, { destination = it }, label = { Text("IP مقصد") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+        }
+        Button(onClick = { result = SourceHtmlLabEngines.routerRoute(source, prefix, destination) }) { Text("بررسی") }
+        LabResultText(result)
+    }
+}
+
+@Composable
+private fun LabResultText(result: SourceLabResult) {
+    Text(
+        result.text,
+        color = when (result.tone) {
+            SourceLabTone.SUCCESS -> MaterialTheme.colorScheme.primary
+            SourceLabTone.WARNING -> MaterialTheme.colorScheme.tertiary
+            SourceLabTone.ERROR -> MaterialTheme.colorScheme.error
+        },
+        style = MaterialTheme.typography.bodyMedium,
+    )
+}
