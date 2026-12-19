@@ -71,7 +71,7 @@ fun NativeContentBlock(block: ContentBlock) {
             NativeContentBlocks(block.children)
         }
         is QuizBlock -> ReferencePending(block.id, block.source.sourceRef, "آزمون مرجع", "اتصال به موتور آزمون Native هنوز انجام نشده است.")
-        is LabBlock -> ReferencePending(block.id, block.source.sourceRef, "آزمایشگاه مرجع", "موتور بومی این آزمایشگاه هنوز به صفحه متصل نشده است.")
+        is LabBlock -> ir.cctvacademy.nativeapp.ui.GeneratedLabBlock(block.source.sourceRef)
         is OmittedBlock -> ReferencePending(block.id, block.source.sourceRef, "بخش اجرا نشده", block.reason)
         is UnknownHtmlBlock -> if (block.text.isNotBlank()) Text(block.text, modifier = sourceModifier, style = MaterialTheme.typography.bodyMedium)
     }
