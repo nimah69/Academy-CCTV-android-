@@ -38,13 +38,13 @@ class PrototypeAcceptanceTest {
         compose.onNodeWithTag("academy-root-rtl").assertIsDisplayed()
         compose.onNodeWithText("فصل 9 — انواع دوربین و PTZ").performScrollTo().performClick()
         compose.onNodeWithText("انواع بدنه: Dome، Bullet، Turret، Box").performScrollTo().assertIsDisplayed()
-        compose.onAllNodesWithText("جایگاه تصویر · نمایش آفلاین").onFirst().performScrollTo().assertExists()
-        compose.onNodeWithText("Bullet و Vandal Dome").performScrollTo().assertExists()
-        compose.onNodeWithTag("camera-svg").performScrollTo().assertExists()
+        compose.onAllNodesWithText("جایگاه تصویر · نمایش آفلاین").onFirst().performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Bullet و Vandal Dome").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("camera-svg").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("ثبت پاسخ").performScrollTo()
         compose.onNode(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton)).performClick()
         compose.onNodeWithText("ثبت پاسخ").performScrollTo().performClick()
-        compose.onNodeWithText("✓ پاسخ درست").performScrollTo().assertExists()
+        compose.onNodeWithText("✓ پاسخ درست").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -65,16 +65,16 @@ class PrototypeAcceptanceTest {
     fun subnetPingMacAndChecklistWorkOnDevice() {
         compose.onNodeWithText("آزمایشگاه").performClick()
         compose.onNodeWithText("محاسبه").performScrollTo().performClick()
-        compose.onNodeWithText("Network: 192.168.10.64", substring = true).assertExists()
+        compose.onNodeWithText("Network: 192.168.10.64", substring = true).assertIsDisplayed()
 
         compose.onNodeWithText("شبیه‌سازی Ping").performScrollTo().performClick()
-        compose.onNodeWithText("✓ Reply from 192.168.1.50", substring = true).assertExists()
+        compose.onNodeWithText("✓ Reply from 192.168.1.50", substring = true).assertIsDisplayed()
 
         compose.onNodeWithText("ارسال فریم").performScrollTo().performClick()
-        compose.onNodeWithText("Flooding", substring = true).assertExists()
+        compose.onNodeWithText("Flooding", substring = true).assertIsDisplayed()
 
         compose.onNode(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Checkbox)).performClick()
-        compose.onNodeWithText("1 از 17 بررسی شده").performScrollTo().assertExists()
+        compose.onNodeWithText("1 از 17 بررسی شده").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -108,8 +108,8 @@ class PrototypeAcceptanceTest {
         val secondRepo = AcademyRepository(secondDb.academyDao())
         assertEquals(1, secondRepo.visitedCount())
         assertEquals(QuizProgress("t109", 1, 1), secondRepo.quizProgress("t109"))
-        assertEquals(PracticeProgress("p3-1", true, true), secondDb.academyDao().practice("p3-1")
-        assertEquals(PracticeProgress("p5-2", true, false), secondDb.academyDao().practice("p5-2")))
+        assertEquals(PracticeProgress("p3-1", true, true), secondDb.academyDao().practice("p3-1"))
+        assertEquals(PracticeProgress("p5-2", true, false), secondDb.academyDao().practice("p5-2"))
         secondDb.close()
         context.deleteDatabase(name)
     }
