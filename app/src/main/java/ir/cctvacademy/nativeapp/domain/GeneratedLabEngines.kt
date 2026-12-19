@@ -8,6 +8,7 @@ data class ChecklistSpec(
     val threshold: Int = 100,
     val warningThreshold: Int = 0,
     val mode: ChecklistMode = ChecklistMode.THRESHOLDS,
+    val showInitialResult: Boolean = false,
     val completeMessage: String = "✓ همه موارد تکمیل شد.",
     val warningMessage: String = "موارد باقی‌مانده: %d",
     val dangerMessage: String = "موارد باقی‌مانده: %d",
@@ -65,7 +66,7 @@ object GeneratedLabEngines {
             "ارت مناسب همه تجهیزات", "SPD برای حفاظت Surge", "Fire Detection و Suppression",
             "Environmental Monitoring (دما، رطوبت، دود، نشت آب)", "IP/IK Rating مناسب محیط",
             "Tamper Detection در دوربین‌ها", "دوربین مکمل برای نقاط حساس", "Backup تنظیمات و داده‌ها"
-        ), warningThreshold = 70, completeMessage = "✓ امنیت فیزیکی کامل · همه ۱۵ مورد رعایت شده.",
+        ), warningThreshold = 70, completeMessage = "✓ امنیت فیزیکی کامل · همه ۱۵ مورد رعایت شده. سیستم در برابر تهدیدهای فیزیکی محافظت می‌شود.",
             warningMessage = "%d٪ — تقریباً کامل · %d مورد باقی مانده. حتماً تکمیل کن.",
             dangerMessage = "%d٪ — نیاز به تقویت جدی · %d مورد از ۱۵ مورد رعایت نشده."),
         ChecklistSpec("#t263 .lab[1]", listOf(
@@ -74,13 +75,13 @@ object GeneratedLabEngines {
             "غیرفعال کردن سرویس‌های غیرضروری مانند Telnet و FTP ناامن", "غیرفعال کردن UPnP",
             "IP Allowlist برای پنل مدیریت", "فعال کردن Log", "تنظیم NTP",
             "VLAN جدا و VPN برای دسترسی راه دور"
-        ), mode = ChecklistMode.COUNT_ONLY),
+        ), mode = ChecklistMode.COUNT_ONLY, showInitialResult = true),
         ChecklistSpec("#t294 .lab[1]", listOf(
             "برق دوربین را بررسی کن", "PoE را بررسی کن", "Link LED را بررسی کن", "کابل را تست کن",
             "IP را بررسی کن", "Ping را بررسی کن", "VLAN را بررسی کن", "IP Conflict را بررسی کن",
             "تنظیمات دوربین را بررسی کن", "NVR/VMS را بررسی کن", "Log را بررسی کن",
             "در صورت نیاز Recovery یا Reset را طبق روش سازنده انجام بده"
-        ), mode = ChecklistMode.COUNT_ONLY),
+        ), mode = ChecklistMode.COUNT_ONLY, showInitialResult = true),
         ChecklistSpec("#t294 .lab[2]", listOf(
             "هدف هر دوربین مشخص است", "محل نصب مناسب است", "نقاط کور مشخص شده‌اند", "لنز مناسب انتخاب شده",
             "نور روز بررسی شده", "نور شب بررسی شده", "IR بررسی شده", "WDR بررسی شده", "Focus بررسی شده",
@@ -90,7 +91,7 @@ object GeneratedLabEngines {
             "Remote Access امن شده", "Backup Configuration گرفته شده", "UPS بررسی شده",
             "رک و کابل‌ها مرتب و Label شده‌اند", "Log بررسی می‌شود", "Recording تست شده",
             "Playback تست شده", "Export تست شده", "سناریوی خرابی برق بررسی شده", "مستندات As-Built تحویل شده"
-        ), mode = ChecklistMode.COUNT_ONLY)
+        ), mode = ChecklistMode.COUNT_ONLY, showInitialResult = true)
     ).associateBy { it.sourceRef }
 
     val osiCards = listOf(
