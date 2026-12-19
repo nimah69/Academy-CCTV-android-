@@ -21,6 +21,8 @@ class SpotSvgGeometryTest {
         assertEquals("B", hitTestSpotSvg(geometry, 145f, 70f, 326f, 150f))
         assertEquals("C", hitTestSpotSvg(geometry, 215f, 70f, 326f, 150f))
         assertEquals("D", hitTestSpotSvg(geometry, 281f, 70f, 326f, 150f))
+        // SVG paint order makes the later D hotspot win in its 4px overlap with C.
+        assertEquals("D", hitTestSpotSvg(geometry, 250f, 70f, 326f, 150f))
         assertNull(hitTestSpotSvg(geometry, 320f, 70f, 326f, 150f))
     }
 
