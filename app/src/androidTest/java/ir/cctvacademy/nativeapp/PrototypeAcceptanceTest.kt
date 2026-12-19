@@ -4,11 +4,9 @@ import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.test.assertExists
+import androidx.compose.ui.semantics.SemanticsMatcher
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.hasRole
-import androidx.compose.ui.test.onAllNodes
-import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithTag
@@ -37,14 +35,14 @@ class PrototypeAcceptanceTest {
     @Test
     fun opensHomeChapterRealLessonAndQuiz() {
         compose.onNodeWithText("آکادمی CCTV").assertIsDisplayed()
-        compose.onNodeWithTag("academy-root-rtl").assertExists()
+        compose.onNodeWithTag("academy-root-rtl").assertIsDisplayed()
         compose.onNodeWithText("فصل 9 — انواع دوربین و PTZ").performScrollTo().performClick()
         compose.onNodeWithText("انواع بدنه: Dome، Bullet، Turret، Box").performScrollTo().assertIsDisplayed()
         compose.onAllNodesWithText("جایگاه تصویر · نمایش آفلاین").onFirst().performScrollTo().assertExists()
         compose.onNodeWithText("Bullet و Vandal Dome").performScrollTo().assertExists()
         compose.onNodeWithTag("camera-svg").performScrollTo().assertExists()
         compose.onNodeWithText("ثبت پاسخ").performScrollTo()
-        compose.onAllNodes(hasRole(Role.RadioButton)).onFirst().performClick()
+        compose.onNode(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton)).performClick()
         compose.onNodeWithText("ثبت پاسخ").performScrollTo().performClick()
         compose.onNodeWithText("✓ پاسخ درست").performScrollTo().assertExists()
     }
@@ -75,7 +73,7 @@ class PrototypeAcceptanceTest {
         compose.onNodeWithText("ارسال فریم").performScrollTo().performClick()
         compose.onNodeWithText("Flooding", substring = true).assertExists()
 
-        compose.onAllNodes(hasRole(Role.Checkbox)).onFirst().performClick()
+        compose.onNode(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Checkbox)).performClick()
         compose.onNodeWithText("1 از 17 بررسی شده").performScrollTo().assertExists()
     }
 
