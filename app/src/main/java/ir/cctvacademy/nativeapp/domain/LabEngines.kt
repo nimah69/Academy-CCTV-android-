@@ -53,7 +53,8 @@ data class PracticeItem(
  val id:String,val topicNumber:Int,val type:String,val title:String,val question:String,
  val options:List<String> = emptyList(),val answerIndices:List<Int> = emptyList(),
  val numericAnswer:Double? = null,val tolerance:Double = 0.0,val unit:String = "",
- val spotAnswer:String? = null,val explanation:String,val commonError:String
+ val spotAnswer:String? = null,val explanation:String,val commonError:String,
+ val spotSvg:String? = null
 )
 fun validatePractice(item:PracticeItem,selected:Set<Int> = emptySet(),numericInput:String = "",order:List<Int> = emptyList(),spot:String? = null):Boolean = when(item.type) {
  "single","multi" -> selected==item.answerIndices.toSet()

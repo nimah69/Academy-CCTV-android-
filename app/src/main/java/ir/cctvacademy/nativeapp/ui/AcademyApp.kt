@@ -852,7 +852,7 @@ private fun PracticeCard(item: PracticeItem, repo: AcademyRepository) {
                 }
                 "spot" -> {
                     Text("بخش موردنظر را روی مقطع کابل انتخاب کن:")
-                    CoaxDiagram(spot) { if (!checked) spot=it }
+                    CoaxDiagram(item.spotSvg, spot) { if (!checked) spot=it }
                     Text("انتخاب: " + (spot ?: "هیچ‌کدام"))
                 }
             }
@@ -878,25 +878,39 @@ private fun PracticeCard(item: PracticeItem, repo: AcademyRepository) {
 }
 
 @Composable
-private fun CoaxDiagram(selected: String?, onSelect: (String) -> Unit) {
-    Canvas(Modifier.fillMaxWidth().height(150.dp).pointerInput(Unit) {
-        detectTapGestures { point ->
-            val ratio=point.x/size.width
-            onSelect(when { ratio<0.34f -> "A"; ratio<0.55f -> "B"; ratio<0.77f -> "C"; else -> "D" })
+private fun CoaxDiagram(svg: String?, selected: String?, onSelect: (String) -> Unit) {
+    val geometry = remember(svg) { svg?.let { parseSpotSvgGeometry(it) } }
+    val picture = remember(svg) {
+        svg?.let { source ->
+            runCatching { SVG.getFromString(source).renderToPicture(326, 150) }.getOrNull()
         }
-    }) {
-        val sx=size.width/326f; val sy=size.height/150f
-        fun x(v:Float)=v*sx
-        fun y(v:Float)=v*sy
-        drawRoundRect(Color(0xFF374151), androidx.compose.ui.geometry.Offset(x(14f),y(30f)), androidx.compose.ui.geometry.Size(x(96f),y(80f)), cornerRadius=androidx.compose.ui.geometry.CornerRadius(6f*sx))
-        drawRect(Color(0xFFCBD5E1), androidx.compose.ui.geometry.Offset(x(110f),y(42f)), androidx.compose.ui.geometry.Size(x(70f),y(56f)))
-        drawRect(Color(0xFFF8FAFC), androidx.compose.ui.geometry.Offset(x(180f),y(52f)), androidx.compose.ui.geometry.Size(x(70f),y(36f)))
-        drawRect(Color(0xFFB45309), androidx.compose.ui.geometry.Offset(x(250f),y(64f)), androidx.compose.ui.geometry.Size(x(62f),y(12f)))
-        val paint=android.graphics.Paint().apply { color=android.graphics.Color.BLACK; textSize=14f*sy; textAlign=android.graphics.Paint.Align.CENTER }
-        listOf("A" to 62f,"B" to 145f,"C" to 215f,"D" to 281f).forEach { (label,pos) -> drawContext.canvas.nativeCanvas.drawText(label,x(pos),y(138f),paint) }
-        selected?.let { key ->
-            val pos=when(key) { "A" -> 62f; "B" -> 145f; "C" -> 215f; else -> 281f }
-            drawCircle(Color(0xFF1976D2),radius=10f*sx,center=androidx.compose.ui.geometry.Offset(x(pos),y(15f)))
+    }
+    if (svg == null || geometry == null || picture == null) {
+        Text("نقشهٔ ناحیه‌ها در دادهٔ این تمرین موجود نیست.")
+        return
+    }
+    Canvas(
+        Modifier.fillMaxWidth().height(150.dp).pointerInput(geometry) {
+            detectTapGestures { point ->
+                hitTestSpotSvg(geometry, point.x, point.y, size.width, size.height)?.let(onSelect)
+            }
+        }
+    ) {
+        drawContext.canvas.nativeCanvas.drawPicture(
+            picture,
+            android.graphics.RectF(0f, 0f, size.width, size.height)
+        )
+        val bounds = geometry.zones.firstOrNull { it.key == selected }?.bounds
+        if (bounds != null) {
+            val scale = minOf(size.width / geometry.viewBox.width, size.height / geometry.viewBox.height)
+            val offsetX = (size.width - geometry.viewBox.width * scale) / 2f
+            val offsetY = (size.height - geometry.viewBox.height * scale) / 2f
+            drawRect(
+                color = Color(0xFF1976D2),
+                topLeft = androidx.compose.ui.geometry.Offset(offsetX + bounds.x * scale, offsetY + bounds.y * scale),
+                size = androidx.compose.ui.geometry.Size(bounds.width * scale, bounds.height * scale),
+                style = androidx.compose.ui.graphics.drawscope.Stroke(width = 3.dp.toPx())
+            )
         }
     }
 }
