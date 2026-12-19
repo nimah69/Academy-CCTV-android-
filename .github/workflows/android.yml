@@ -37,7 +37,7 @@ jobs:
       - name: Verify native app has no external image loading
         shell: bash
         run: |
-          if grep -RniE 'upload\\.wikimedia\\.org|https?://[^" ]+\\.(png|jpe?g|webp|gif)|coil-kt|SubcomposeAsyncImage|AsyncImage|android\\.permission\\.INTERNET|ImageRequest' app/src/main app/build.gradle.kts; then
+          if grep -RniE 'upload[.]wikimedia[.]org|https?://[^" ]+[.](png|jpe?g|webp|gif)|coil-kt|SubcomposeAsyncImage|AsyncImage|android[.]permission[.]INTERNET|ImageRequest' app/src/main app/build.gradle.kts; then
             echo "External image networking reference found"
             exit 1
           fi
