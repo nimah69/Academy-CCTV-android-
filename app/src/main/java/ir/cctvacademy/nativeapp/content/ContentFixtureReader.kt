@@ -33,6 +33,57 @@ object ContentFixtureReader {
         }
     }
 
+    fun readLabs(json: String): Map<String, AcademyLab> {
+        val array = JSONObject(json).optJSONArray("labs") ?: JSONArray()
+        return buildMap {
+            for (i in 0 until array.length()) {
+                val item = array.optJSONObject(i) ?: continue
+                val sourceRef = item.optString("source_ref")
+                if (sourceRef.isBlank()) continue
+                val category = when (item.optString("category")) {
+                    "html_controls" -> LabCategory.HTML_CONTROLS
+                    "javascript_generated" -> LabCategory.JAVASCRIPT_GENERATED
+                    "workshop" -> LabCategory.WORKSHOP
+                    else -> continue
+                }
+                val controls = item.optJSONArray("controls") ?: JSONArray()
+                val parsedControls = (0 until controls.length()).mapNotNull { ci ->
+                    val control = controls.optJSONObject(ci) ?: return@mapNotNull null
+                    val options = control.optJSONArray("options") ?: JSONArray()
+                    LabControl(
+                        order = control.optInt("order"),
+                        tag = control.optString("tag"),
+                        htmlId = control.optString("html_id").takeIf { it.isNotBlank() },
+                        label = control.optString("label").takeIf { it.isNotBlank() },
+                        inputType = control.optString("input_type").takeIf { it.isNotBlank() },
+                        defaultValue = control.optString("default_value").takeIf { it.isNotBlank() },
+                        options = (0 until options.length()).mapNotNull { oi ->
+                            val option = options.optJSONObject(oi) ?: return@mapNotNull null
+                            LabOption(option.optString("value").takeIf { it.isNotBlank() }, option.optString("label"), option.optBoolean("selected"))
+                        },
+                    )
+                }
+                val refs = item.optJSONArray("script_refs") ?: JSONArray()
+                val scriptRefs = (0 until refs.length()).mapNotNull { ri ->
+                    val ref = refs.optJSONObject(ri) ?: return@mapNotNull null
+                    LabScriptRef(ref.optInt("script_ordinal"), ref.optString("script_html_id").takeIf { it.isNotBlank() }, ref.optString("source_sha256"), ref.optInt("source_bytes"))
+                }
+                put(sourceRef, AcademyLab(
+                    id = item.optString("native_id", sourceRef),
+                    source = SourceTrace(sourceRef, item.optString("source_html_id").takeIf { it.isNotBlank() }, item.optString("raw_html_sha256").takeIf { it.isNotBlank() }, item.optString("safe_raw_html")),
+                    topicId = item.optString("topic_html_id"),
+                    ordinalInTopic = item.optInt("ordinal_in_topic"),
+                    category = category,
+                    title = item.optString("title"),
+                    controls = parsedControls,
+                    dynamicMountIds = item.optJSONArray("dynamic_mount_ids")?.let { values -> (0 until values.length()).map { values.optString(it) } } ?: emptyList(),
+                    scriptRefs = scriptRefs,
+                    safeRawHtml = item.optString("safe_raw_html"),
+                ))
+            }
+        }
+    }
+
     private fun parseBlocks(array: JSONArray): List<ContentBlock> =
         (0 until array.length()).mapNotNull { array.optJSONObject(it)?.let(::parseBlock) }
 
