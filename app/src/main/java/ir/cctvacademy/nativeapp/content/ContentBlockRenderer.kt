@@ -81,6 +81,7 @@ fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = empt
             when (lab?.category) {
                 LabCategory.WORKSHOP -> ir.cctvacademy.nativeapp.ui.NativeWorkshopRenderer(lab)
                 LabCategory.JAVASCRIPT_GENERATED -> ir.cctvacademy.nativeapp.ui.GeneratedLabBlock(block.source.sourceRef)
+                LabCategory.HTML_CONTROLS -> ir.cctvacademy.nativeapp.ui.NativeHtmlLabBlock(lab)
                 else -> ReferencePending(block.id, block.source.sourceRef, "آزمایشگاه مرجع", "موتور Native این آزمایشگاه هنوز مهاجرت نشده است.")
             }
         }
