@@ -105,9 +105,9 @@ object ContentFixtureReader {
 
         return when (type) {
             "heading" -> HeadingBlock(id, order, path, source, o.optInt("level", 2), text, o.optString("role", ""))
-            "paragraph", "source_text" -> ParagraphBlock(id, order, path, source, text)
+            "paragraph", "source_text" -> parseRichText(id, order, path, source, raw) ?: ParagraphBlock(id, order, path, source, text)
             "source_metadata" -> SourceMetadataBlock(id, order, path, source, text)
-            "text_fragment" -> TextFragmentBlock(id, order, path, source, text)
+            "text_fragment" -> parseRichText(id, order, path, source, raw) ?: TextFragmentBlock(id, order, path, source, text)
             "table" -> TableBlock(id, order, path, source, parseTable(raw))
             "code" -> CodeBlock(id, order, path, source, o.optString("code", text), o.optString("language").takeIf { it.isNotBlank() })
             "formula" -> FormulaBlock(id, order, path, source, o.optString("expression", text), o.optString("notation").takeIf { it.isNotBlank() })
@@ -140,14 +140,34 @@ object ContentFixtureReader {
                 if (Regex("<script\\b", RegexOption.IGNORE_CASE).containsMatchIn(raw)) {
                     OmittedBlock(id, order, path, source, "Source JavaScript is recorded but never evaluated in the renderer")
                 } else {
-                    val code = Regex("<code\\b[^>]*>([\\s\\S]*?)</code>", RegexOption.IGNORE_CASE).find(raw)?.groupValues?.get(1)
-                    if (code != null && raw.trim().matches(Regex("(?is)(<[^>]+>\\s*)*<code\\b[^>]*>[\\s\\S]*?</code>(\\s*</[^>]+>)*"))) {
-                        InlineCodeBlock(id, order, path, source, stripTags(code))
-                    } else TextFragmentBlock(id, order, path, source, text.ifBlank { stripTags(raw) })
+                    parseRichText(id, order, path, source, raw)
+                        ?: TextFragmentBlock(id, order, path, source, text.ifBlank { stripTags(raw) })
                 }
             }
             else -> UnknownHtmlBlock(id, order, path, source, type, classes(o.optJSONArray("classes")), text.ifBlank { stripTags(raw) })
         }
+    }
+
+    private fun parseRichText(id: String, order: Int, path: String, source: SourceTrace, raw: String): ContentBlock? {
+        val codePattern = Regex("<code\\b[^>]*>([\\s\\S]*?)</code>", RegexOption.IGNORE_CASE)
+        val matches = codePattern.findAll(raw).toList()
+        if (matches.isEmpty()) return null
+        val segments = mutableListOf<RichTextSegment>()
+        var cursor = 0
+        matches.forEach { match ->
+            if (match.range.first > cursor) {
+                val before = stripTags(raw.substring(cursor, match.range.first))
+                if (before.isNotBlank()) segments += RichTextSegment(before, false)
+            }
+            val code = stripTags(match.groupValues[1])
+            if (code.isNotBlank()) segments += RichTextSegment(code, true)
+            cursor = match.range.last + 1
+        }
+        if (cursor < raw.length) {
+            val after = stripTags(raw.substring(cursor))
+            if (after.isNotBlank()) segments += RichTextSegment(after, false)
+        }
+        return RichTextBlock(id, order, path, source, segments)
     }
 
     private fun calloutStyle(classes: JSONArray?): CalloutStyle {
