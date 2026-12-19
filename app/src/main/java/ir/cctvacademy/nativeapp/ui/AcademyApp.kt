@@ -419,6 +419,7 @@ private fun AppendixScreen(id: String) {
 private fun TopicScreen(id: String, repo: AcademyRepository) {
     LaunchedEffect(id) { repo.markVisited(id) }
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val fixtureTopics = remember(context) {
         runCatching {
             context.assets.open("content-samples-v1.json").bufferedReader(Charsets.UTF_8).use {
@@ -430,6 +431,13 @@ private fun TopicScreen(id: String, repo: AcademyRepository) {
         runCatching {
             context.assets.open("content-samples-v1.json").bufferedReader(Charsets.UTF_8).use {
                 ir.cctvacademy.nativeapp.content.ContentFixtureReader.readLabs(it.readText())
+            }
+        }.getOrDefault(emptyMap())
+    }
+    val fixtureQuizzes = remember(context) {
+        runCatching {
+            context.assets.open("content-samples-v1.json").bufferedReader(Charsets.UTF_8).use {
+                ir.cctvacademy.nativeapp.content.ContentFixtureReader.readQuizzes(it.readText())
             }
         }.getOrDefault(emptyMap())
     }
@@ -471,7 +479,12 @@ private fun TopicScreen(id: String, repo: AcademyRepository) {
         Box(Modifier.weight(1f).fillMaxWidth()) {
             if (fixtureTopic != null && id in setOf("t1", "t14", "t109", "t382")) {
                 Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp)) {
-                    ir.cctvacademy.nativeapp.content.NativeContentBlocks(fixtureTopic.blocks, labs = fixtureLabs)
+                    ir.cctvacademy.nativeapp.content.NativeContentBlocks(
+                        fixtureTopic.blocks,
+                        labs = fixtureLabs,
+                        quizzes = fixtureQuizzes,
+                        onQuizAnswered = { quiz, correct -> scope.launch { repo.recordQuiz(quiz.topicId, correct) } }
+                    )
                 }
             } else when (id) {
                 "t381" -> SubnetTopicScreen(topic?.title)
