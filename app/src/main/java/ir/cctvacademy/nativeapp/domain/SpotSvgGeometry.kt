@@ -13,7 +13,8 @@ data class SpotSvgGeometry(val viewBox: SpotSvgViewBox, val zones: List<SpotSvgZ
  * Reads only explicit SVG hit rectangles nested inside groups carrying data-k.
  * Unsupported or malformed hotspot geometry is rejected; no coordinate guessing is used.
  */
-fun parseSpotSvgGeometry(svg: String): SpotSvgGeometry? = runCatching {
+fun parseSpotSvgGeometry(svg: String): SpotSvgGeometry? {
+    return runCatching {
     val factory = DocumentBuilderFactory.newInstance().apply {
         isNamespaceAware = false
         setFeature("http://apache.org/xml/features/disallow-doctype-decl", true)
@@ -50,7 +51,8 @@ fun parseSpotSvgGeometry(svg: String): SpotSvgGeometry? = runCatching {
     }
     if (zones.isEmpty() || zones.map { it.key }.distinct().size != zones.size) return null
     SpotSvgGeometry(SpotSvgViewBox(values[0], values[1], values[2], values[3]), zones)
-}.getOrNull()
+    }.getOrNull()
+}
 
 /** Maps a pointer from a centered, aspect-preserving SVG viewport to its declared hotspot. */
 fun hitTestSpotSvg(
