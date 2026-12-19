@@ -26,6 +26,7 @@ class SourceHtmlLabEnginesTest {
         assertTrue(SourceHtmlLabEngines.routerRoute("192.168.1.20", "24", "192.168.2.10").text.contains("شبکهٔ دیگر"))
         assertTrue(SourceHtmlLabEngines.routerRoute("10.0.0.1", "0", "192.168.1.1").text.contains("همان شبکه"))
         assertTrue(SourceHtmlLabEngines.routerRoute("10.0.0.1", "32", "10.0.0.1").text.contains("همان شبکه"))
+        assertTrue(SourceHtmlLabEngines.routerRoute("192.168.1.20", "24.5", "192.168.1.200").text.contains("همان شبکه"))
         assertEquals("ورودی نامعتبر است.", SourceHtmlLabEngines.routerRoute("10.0.0.1", "33", "10.0.0.2").text)
         assertEquals("ورودی نامعتبر است.", SourceHtmlLabEngines.routerRoute("10.0.0.256", "24", "10.0.0.2").text)
     }
