@@ -141,7 +141,7 @@ object ContentFixtureReader {
             "diagram" -> {
                 val svg = Regex("<svg\\b[\\s\\S]*?</svg>", RegexOption.IGNORE_CASE).find(raw)?.value.orEmpty()
                 val safeStatic = svg.isNotBlank() &&
-                    !o.optBoolean("is_animated") && !Regex("<(script|animate|animateTransform|set|foreignObject|image)\\b|\\bhref\\s*=|url\\s*\\(", RegexOption.IGNORE_CASE).containsMatchIn(svg)
+                    !o.optBoolean("is_animated") && !Regex("<(script|animate|animateTransform|set|foreignObject|image)\\b|\\bhref\\s*=|url\\s*\\(\\s*(?!#)", RegexOption.IGNORE_CASE).containsMatchIn(svg)
                 if (safeStatic) DiagramBlock(id, order, path, source, svg, o.optString("accessibility_label").takeIf { it.isNotBlank() }, o.optString("caption").takeIf { it.isNotBlank() }, false)
                 else OmittedBlock(id, order, path, source, "SVG is not a self-contained static diagram")
             }
