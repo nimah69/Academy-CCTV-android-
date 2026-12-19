@@ -19,6 +19,7 @@ interface AcademyDao {
  @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun putPractice(item: PracticeProgress)
  @Query("SELECT * FROM practice_progress WHERE practiceId = :id") suspend fun practice(id: String): PracticeProgress?
  @Query("SELECT COUNT(*) FROM topic_progress WHERE visited = 1") suspend fun visitedCount(): Int
+ @Query("SELECT * FROM topic_progress WHERE visited = 1 ORDER BY updatedAt DESC LIMIT 1") suspend fun latestVisitedTopic(): TopicProgress?
 }
 @Database(entities = [TopicProgress::class, QuizProgress::class, PracticeProgress::class], version = 2, exportSchema = false)
 abstract class AcademyDatabase : RoomDatabase() {
@@ -46,4 +47,6 @@ class AcademyRepository(private val dao: AcademyDao) {
  }
  suspend fun practiceProgress(id: String): PracticeProgress? = dao.practice(id)
  suspend fun visitedCount(): Int = dao.visitedCount()
+ suspend fun topicProgress(id: String): TopicProgress? = dao.topic(id)
+ suspend fun latestVisitedTopic(): TopicProgress? = dao.latestVisitedTopic()
 }

@@ -43,94 +43,354 @@ import kotlinx.coroutines.launch
 fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Boolean) {
     val nav = rememberNavController()
     val scope = rememberCoroutineScope()
+    val backStackEntry by nav.currentBackStackEntryAsState()
+    val currentRoute = backStackEntry?.destination?.route.orEmpty()
     val rootTag = if (LocalLayoutDirection.current == LayoutDirection.Rtl) "academy-root-rtl" else "academy-root-ltr"
+
     CompositionLocalProvider(LocalRippleConfiguration provides null) {
-    Scaffold(
-        modifier = Modifier.testTag(rootTag),
-        topBar = {
-            TopAppBar(
-                title = { Text("آکادمی CCTV", fontWeight = FontWeight.Bold) },
-                actions = {
-                    IconButton(onClick = { scope.launch { settings.setDarkMode(!dark) } }) {
-                        Icon(Icons.Default.SettingsBrightness, contentDescription = "تغییر پوسته")
-                    }
+        Scaffold(
+            modifier = Modifier.testTag(rootTag),
+            containerColor = MaterialTheme.colorScheme.background,
+            topBar = {
+                CenterAlignedTopAppBar(
+                    title = {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+                            Surface(
+                                shape = RoundedCornerShape(13.dp),
+                                color = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(34.dp)
+                            ) {
+                                Box(contentAlignment = Alignment.Center) {
+                                    Icon(Icons.Default.Shield, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(20.dp))
+                                }
+                            }
+                            Column(verticalArrangement = Arrangement.spacedBy(0.dp)) {
+                                Text("آکادمی CCTV", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                                Text("آموزش نظارت تصویری و امنیت", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                        }
+                    },
+                    actions = {
+                        IconButton(onClick = { scope.launch { settings.setDarkMode(!dark) } }) {
+                            Icon(Icons.Default.SettingsBrightness, contentDescription = "تغییر پوسته")
+                        }
+                    },
+                    colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.background,
+                        titleContentColor = MaterialTheme.colorScheme.onBackground
+                    )
+                )
+            },
+            bottomBar = {
+                NavigationBar(
+                    containerColor = MaterialTheme.colorScheme.surface,
+                    tonalElevation = 0.dp
+                ) {
+                    NavigationBarItem(
+                        selected = currentRoute == "home" || currentRoute.startsWith("chapter/") || currentRoute.startsWith("topic/") || currentRoute.startsWith("appendix/"),
+                        onClick = { nav.navigate("home") { popUpTo("home") { inclusive = true }; launchSingleTop = true } },
+                        icon = { Icon(Icons.Default.Home, contentDescription = null) },
+                        label = { Text("خانه") }
+                    )
+                    NavigationBarItem(
+                        selected = currentRoute == "practice",
+                        onClick = { nav.navigate("practice") { launchSingleTop = true } },
+                        icon = { Icon(Icons.Default.Book, contentDescription = null) },
+                        label = { Text("تمرین") }
+                    )
+                    NavigationBarItem(
+                        selected = currentRoute == "labs",
+                        onClick = { nav.navigate("labs") { launchSingleTop = true } },
+                        icon = { Icon(Icons.Default.Science, contentDescription = null) },
+                        label = { Text("آزمایشگاه") }
+                    )
                 }
-            )
-        },
-        bottomBar = {
-            NavigationBar {
-                NavigationBarItem(selected = nav.currentDestination?.route == "home", onClick = { nav.navigate("home") { popUpTo("home") { inclusive = true } } }, icon = { Icon(Icons.Default.Home, null) }, label = { Text("خانه") })
-                NavigationBarItem(selected = nav.currentDestination?.route == "practice", onClick = { nav.navigate("practice") }, icon = { Icon(Icons.Default.Book, null) }, label = { Text("تمرین") })
-                NavigationBarItem(selected = nav.currentDestination?.route == "labs", onClick = { nav.navigate("labs") }, icon = { Icon(Icons.Default.Science, null) }, label = { Text("آزمایشگاه") })
+            }
+        ) { padding ->
+            NavHost(navController = nav, startDestination = "home", modifier = Modifier.padding(padding)) {
+                composable("home") { HomeScreen(nav, repo) }
+                composable("practice") { PracticeScreen(repo) }
+                composable("labs") { LabsScreen() }
+                composable("chapter/{number}", arguments = listOf(navArgument("number") { type = NavType.IntType })) {
+                    ChapterScreen(it.arguments?.getInt("number") ?: 1, nav, repo)
+                }
+                composable("topic/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) {
+                    TopicScreen(it.arguments?.getString("id") ?: "t109", repo)
+                }
+                composable("appendix/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) {
+                    AppendixScreen(it.arguments?.getString("id") ?: "apA")
+                }
             }
         }
-    ) { padding ->
-        NavHost(navController = nav, startDestination = "home", modifier = Modifier.padding(padding)) {
-            composable("home") { HomeScreen(nav, repo) }
-            composable("practice") { PracticeScreen(repo) }
-            composable("labs") { LabsScreen() }
-            composable("chapter/{number}", arguments = listOf(navArgument("number") { type = NavType.IntType })) {
-                ChapterScreen(it.arguments?.getInt("number") ?: 1, nav)
-            }
-            composable("topic/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) {
-                TopicScreen(it.arguments?.getString("id") ?: "t109", repo)
-            }
-            composable("appendix/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) {
-                AppendixScreen(it.arguments?.getString("id") ?: "apA")
-            }
-        }
-    }
     }
 }
 
 @Composable
 private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: AcademyRepository) {
-    var visited by remember { mutableIntStateOf(0) }
-    LaunchedEffect(Unit) { visited = repo.visitedCount() }
-    LazyColumn(Modifier.fillMaxSize().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    var visitedIds by remember { mutableStateOf<Set<String>>(emptySet()) }
+    var recentTopicId by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(Unit) {
+        visitedIds = SeedData.topics.filter { repo.topicProgress(it.id)?.visited == true }.map { it.id }.toSet()
+        recentTopicId = repo.latestVisitedTopic()?.topicId?.takeIf { id -> SeedData.topics.any { it.id == id } }
+    }
+    val totalSampleTopics = SeedData.topics.size
+    val progress = if (totalSampleTopics == 0) 0f else visitedIds.size.toFloat() / totalSampleTopics
+
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 18.dp, bottom = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(18.dp)
+    ) {
         item {
-            Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
-                Column(Modifier.fillMaxWidth().padding(16.dp)) {
-                    Text("آکادمی آموزش نظارت تصویری و امنیت فیزیکی", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                    Text("نمونه اولیه Native · پیشرفت ثبت‌شده: " + visited + " موضوع", modifier = Modifier.padding(top = 8.dp))
-                    Text("این نسخه برای ارزیابی معماری و رفتار نمونه‌هاست؛ تمام محتوای آکادمی هنوز منتقل نشده است.", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp))
+            Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                Text("CCTV  /  NETWORK  /  SECURITY", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+                Text("دانش فنی، از نصب تا عیب‌یابی", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                Text(
+                    "مرجع یادگیری سامانه‌های نظارت تصویری و زیرساخت امنیت فیزیکی",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+        item {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.large,
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary)
+            ) {
+                Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(if (recentTopicId == null) "مسیر یادگیری را آغاز کن" else "به مطالعه ادامه بده", color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.78f), style = MaterialTheme.typography.labelLarge)
+                            Text(
+                                recentTopicId?.let { id -> SeedData.topics.firstOrNull { it.id == id }?.title } ?: "از مبانی شبکه و CCTV شروع کن",
+                                color = MaterialTheme.colorScheme.onPrimary,
+                                style = MaterialTheme.typography.titleLarge,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                        Icon(Icons.Default.MenuBook, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(34.dp))
+                    }
+                    Text(
+                        "پیشرفت موضوعات نمونه  ·  ${visitedIds.size} از ${totalSampleTopics}",
+                        color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.82f),
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                    LinearProgressIndicator(
+                        progress = { progress },
+                        modifier = Modifier.fillMaxWidth().height(5.dp),
+                        color = MaterialTheme.colorScheme.tertiary,
+                        trackColor = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.20f)
+                    )
+                    Button(
+                        onClick = { nav.navigate("topic/" + (recentTopicId ?: SeedData.topics.firstOrNull()?.id ?: "t109")) },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.onPrimary,
+                            contentColor = MaterialTheme.colorScheme.primary
+                        ),
+                        shape = MaterialTheme.shapes.small
+                    ) {
+                        Text(if (recentTopicId == null) "شروع مطالعه" else "ادامه مطالعه")
+                        Icon(Icons.Default.ChevronLeft, contentDescription = null)
+                    }
                 }
             }
         }
-        item { Text("فصل‌ها · ۲۷ فصل", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold) }
-        items(SeedData.chapters) { chapter ->
-            Card(Modifier.fillMaxWidth().clickable { nav.navigate("chapter/" + chapter.number) }) {
-                Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(chapter.title, modifier = Modifier.weight(1f))
-                    Text("›", style = MaterialTheme.typography.titleLarge)
+        item {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                AcademyMetric(
+                    modifier = Modifier.weight(1f),
+                    value = "۲۷",
+                    label = "فصل آموزشی",
+                    icon = { Icon(Icons.Default.MenuBook, contentDescription = null) }
+                )
+                AcademyMetric(
+                    modifier = Modifier.weight(1f),
+                    value = SeedData.topics.size.toString(),
+                    label = "موضوع نمونه",
+                    icon = { Icon(Icons.Default.Article, contentDescription = null) }
+                )
+                AcademyMetric(
+                    modifier = Modifier.weight(1f),
+                    value = visitedIds.size.toString(),
+                    label = "مطالعه‌شده",
+                    icon = { Icon(Icons.Default.CheckCircle, contentDescription = null) }
+                )
+            }
+        }
+        item {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Text("مسیرهای اصلی", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                    Text("تمرین دانش و کار با ابزارهای شبکه", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
-        item { Text("پیوست‌ها · ۹ مورد", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 12.dp)) }
-        items(SeedData.appendices) { appendix ->
-            OutlinedCard(Modifier.fillMaxWidth().clickable { nav.navigate("appendix/" + appendix.id) }) {
-                Text(appendix.id + " · " + appendix.title, Modifier.padding(14.dp))
+        item {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                AcademyQuickAction(
+                    modifier = Modifier.weight(1f),
+                    title = "تمرین‌ها",
+                    subtitle = "۵ نوع تمرین",
+                    icon = { Icon(Icons.Default.FactCheck, contentDescription = null) },
+                    onClick = { nav.navigate("practice") }
+                )
+                AcademyQuickAction(
+                    modifier = Modifier.weight(1f),
+                    title = "آزمایشگاه",
+                    subtitle = "۳ شبیه‌ساز",
+                    icon = { Icon(Icons.Default.Terminal, contentDescription = null) },
+                    onClick = { nav.navigate("labs") }
+                )
+            }
+        }
+        item {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("فصل‌های آموزشی", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                Text("۲۷ فصل", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+        items(SeedData.chapters, key = { it.number }) { chapter ->
+            val chapterTopics = SeedData.topics.filter { it.chapter == chapter.number }
+            val completed = chapterTopics.count { it.id in visitedIds }
+            val chapterProgress = if (chapterTopics.isEmpty()) 0f else completed.toFloat() / chapterTopics.size
+            Surface(
+                modifier = Modifier.fillMaxWidth().clickable { nav.navigate("chapter/" + chapter.number) },
+                shape = MaterialTheme.shapes.medium,
+                color = MaterialTheme.colorScheme.surface,
+                tonalElevation = 1.dp,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f))
+            ) {
+                Column(Modifier.fillMaxWidth().padding(horizontal = 15.dp, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Surface(shape = RoundedCornerShape(11.dp), color = MaterialTheme.colorScheme.secondaryContainer, modifier = Modifier.size(38.dp)) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Text(chapter.number.toString().padStart(2, '0'), color = MaterialTheme.colorScheme.onSecondaryContainer, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                            }
+                        }
+                        Spacer(Modifier.width(12.dp))
+                        Text(chapter.title.substringAfter("—").trim(), modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                        Icon(Icons.Default.ChevronLeft, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            if (chapterTopics.isEmpty()) "محتوای نمونه هنوز منتقل نشده" else "$completed از ${chapterTopics.size} موضوع نمونه مطالعه شده",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.weight(1f)
+                        )
+                        if (chapterTopics.isNotEmpty()) Text("${(chapterProgress * 100).toInt()}٪", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+                    }
+                    if (chapterTopics.isNotEmpty()) {
+                        LinearProgressIndicator(
+                            progress = { chapterProgress },
+                            modifier = Modifier.fillMaxWidth().height(4.dp),
+                            color = MaterialTheme.colorScheme.tertiary,
+                            trackColor = MaterialTheme.colorScheme.surfaceVariant
+                        )
+                    }
+                }
+            }
+        }
+        item {
+            Text("پیوست‌های مرجع", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 4.dp))
+        }
+        items(SeedData.appendices, key = { it.id }) { appendix ->
+            Surface(
+                modifier = Modifier.fillMaxWidth().clickable { nav.navigate("appendix/" + appendix.id) },
+                shape = MaterialTheme.shapes.medium,
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f))
+            ) {
+                Row(Modifier.padding(15.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Default.Description, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                    Spacer(Modifier.width(12.dp))
+                    Text(appendix.title, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                    Icon(Icons.Default.ChevronLeft, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
             }
         }
     }
 }
 
 @Composable
-private fun ChapterScreen(number: Int, nav: androidx.navigation.NavHostController) {
+private fun ChapterScreen(number: Int, nav: androidx.navigation.NavHostController, repo: AcademyRepository) {
     val chapter = SeedData.chapters.firstOrNull { it.number == number }
     val topics = SeedData.topics.filter { it.chapter == number }.sortedBy { it.learningNumber }
-    LazyColumn(Modifier.fillMaxSize().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        item { Text(chapter?.title ?: "فصل " + number, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold) }
-        item { Text("موضوع‌های نمونه این فصل", style = MaterialTheme.typography.titleMedium) }
-        if (topics.isEmpty()) item {
-            Text("فهرست عنوان فصل از HTML مرجع استخراج شده است؛ محتوای این فصل هنوز وارد نمونه نشده و در این مرحله چیزی حذف یا بازنویسی نشده است.")
+    var visitedIds by remember(number) { mutableStateOf<Set<String>>(emptySet()) }
+    LaunchedEffect(number) {
+        visitedIds = topics.filter { repo.topicProgress(it.id)?.visited == true }.map { it.id }.toSet()
+    }
+    LazyColumn(
+        Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(horizontal = 18.dp, vertical = 18.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        item {
+            Text("آکادمی  /  فصل‌ها", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+            Spacer(Modifier.height(8.dp))
+            Text(chapter?.title ?: "فصل $number", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text(
+                if (topics.isEmpty()) "این فصل در فهرست مرجع وجود دارد؛ محتوای آن هنوز به نمونه Native منتقل نشده است."
+                else "${visitedIds.size} از ${topics.size} موضوع نمونه مطالعه شده",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 7.dp)
+            )
         }
-        items(topics) { topic ->
-            Card(Modifier.fillMaxWidth().clickable { nav.navigate("topic/" + topic.id) }) {
-                Column(Modifier.padding(14.dp)) {
-                    Text("موضوع " + topic.learningNumber, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium)
-                    Text(topic.title, fontWeight = FontWeight.SemiBold)
-                    Text("شناسه HTML: " + topic.id, style = MaterialTheme.typography.bodySmall)
+        if (topics.isNotEmpty()) {
+            item {
+                LinearProgressIndicator(
+                    progress = { visitedIds.size.toFloat() / topics.size },
+                    modifier = Modifier.fillMaxWidth().height(5.dp),
+                    color = MaterialTheme.colorScheme.tertiary
+                )
+            }
+        }
+        if (topics.isEmpty()) {
+            item {
+                Surface(
+                    shape = MaterialTheme.shapes.medium,
+                    color = MaterialTheme.colorScheme.surfaceVariant,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        "فهرست عنوان فصل از HTML مرجع استخراج شده است؛ محتوای این فصل هنوز وارد نمونه نشده و در این مرحله چیزی حذف یا بازنویسی نشده است.",
+                        modifier = Modifier.padding(16.dp),
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                }
+            }
+        }
+        items(topics, key = { it.id }) { topic ->
+            val isVisited = topic.id in visitedIds
+            Surface(
+                modifier = Modifier.fillMaxWidth().clickable { nav.navigate("topic/" + topic.id) },
+                shape = MaterialTheme.shapes.medium,
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f))
+            ) {
+                Row(
+                    Modifier.padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = if (isVisited) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.secondaryContainer,
+                        modifier = Modifier.size(42.dp)
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            if (isVisited) Icon(Icons.Default.Check, contentDescription = "مطالعه شده", tint = MaterialTheme.colorScheme.onTertiaryContainer)
+                            else Text(topic.learningNumber.toString(), color = MaterialTheme.colorScheme.onSecondaryContainer, fontWeight = FontWeight.Bold)
+                        }
+                    }
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text("موضوع ${topic.learningNumber}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                        Text(topic.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                        Text(if (isVisited) "مطالعه شده" else "برای مطالعه باز کن", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Icon(Icons.Default.ChevronLeft, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
@@ -150,20 +410,58 @@ private fun AppendixScreen(id: String) {
 @Composable
 private fun TopicScreen(id: String, repo: AcademyRepository) {
     LaunchedEffect(id) { repo.markVisited(id) }
-    when (id) {
-        "t109" -> Topic109Screen(repo)
-        "t381" -> SubnetTopicScreen()
-        "t14" -> PingTopicScreen()
-        "t15" -> ChecklistTopicScreen()
-        "t383" -> MacTopicScreen()
-        "t382" -> SimpleTopic("Router و مسیریابی: چگونه بسته از شبکهٔ دوربین به شبکهٔ دیگر می‌رسد", "Gateway در واقع یک Router است. وقتی NVR در یک شبکه و دوربین در شبکهٔ دیگر باشد، یا بخواهی از بیرون به دستگاه برسی، بسته باید از Router عبور کند.")
-        else -> SimpleTopic("موضوع " + id, "این موضوع در فهرست نمونه موجود نیست.")
+    val topic = SeedData.topics.firstOrNull { it.id == id }
+    val chapter = topic?.let { item -> SeedData.chapters.firstOrNull { it.number == item.chapter } }
+    Column(Modifier.fillMaxSize()) {
+        Column(
+            Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(7.dp)
+        ) {
+            Text(
+                "آکادمی  /  ${chapter?.title?.substringBefore("—")?.trim() ?: "مطالعه"}  /  موضوع",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.primary,
+                maxLines = 1
+            )
+            Text(
+                topic?.title ?: when (id) {
+                    "t109" -> "انواع بدنه: Dome، Bullet، Turret، Box"
+                    "t381" -> "CIDR و ساب‌نت‌بندی"
+                    "t14" -> "Ping"
+                    "t15" -> "عیب‌یابی Ping و NVR"
+                    "t383" -> "سوئیچ و جدول MAC"
+                    "t382" -> "Router و مسیریابی"
+                    else -> "موضوع $id"
+                },
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold
+            )
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Icon(Icons.Default.CheckCircle, contentDescription = null, tint = MaterialTheme.colorScheme.tertiary, modifier = Modifier.size(15.dp))
+                Text("وضعیت مطالعه در این بازدید ثبت می‌شود", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        Box(Modifier.weight(1f).fillMaxWidth()) {
+            when (id) {
+                "t109" -> Topic109Screen(repo)
+                "t381" -> SubnetTopicScreen()
+                "t14" -> PingTopicScreen()
+                "t15" -> ChecklistTopicScreen()
+                "t383" -> MacTopicScreen()
+                "t382" -> SimpleTopic("Router و مسیریابی: چگونه بسته از شبکهٔ دوربین به شبکهٔ دیگر می‌رسد", "Gateway در واقع یک Router است. وقتی NVR در یک شبکه و دوربین در شبکهٔ دیگر باشد، یا بخواهی از بیرون به دستگاه برسی، بسته باید از Router عبور کند.")
+                else -> SimpleTopic("موضوع " + id, "این موضوع در فهرست نمونه موجود نیست.")
+            }
+        }
     }
 }
 
 @Composable
 private fun SimpleTopic(title: String, body: String) {
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
         Text(title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         Text(body, style = MaterialTheme.typography.bodyLarge)
     }
@@ -182,9 +480,7 @@ private fun Topic109Screen(repo: AcademyRepository) {
     var quizChoice by remember { mutableIntStateOf(-1) }
     var quizDone by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("فصل ۹ · موضوع ۱۲۴", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
-        Text("انواع بدنه: Dome، Bullet، Turret، Box", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-        Text(SeedData.topic109FullText, style = MaterialTheme.typography.bodyMedium)
+        Text(SeedData.topic109FullText, style = MaterialTheme.typography.bodyLarge, lineHeight = 29.sp)
         OfflineImagePanel("Bullet و Vandal Dome", "مقایسه دو فرم بدنه واقعی Bullet و Dome؛ این نمونه نماینده Turret یا Box نیست. نمایش تصویر خارجی در نسخه Native غیرفعال است.")
         CameraBodyTable()
         SvgPanel(cameraSvg)
@@ -310,7 +606,7 @@ private fun BodyTypeLab() {
 
 @Composable
 private fun SubnetTopicScreen() {
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text("CIDR و ساب‌نت‌بندی: محاسبه شبکه، Broadcast و تعداد میزبان", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         Text("در پروژه‌های بزرگ، یک شبکهٔ /24 با ۲۵۴ آدرس کافی نیست یا لازم است دوربین‌ها، NVR و مدیریت در بخش‌های جدا باشند. هر زیرشبکه یک مرز اعتماد است که می‌توان برایش ACL نوشت. اگر ماسک را اشتباه بنویسی، دو دستگاه کنار هم همدیگر را «شبکهٔ دیگر» می‌بینند.")
         Text("تعداد میزبان قابل‌استفاده = 2^(32−n) − 2 (آدرس شبکه و Broadcast کم می‌شوند). اندازه بلوک = 256 − mask.")
@@ -375,7 +671,7 @@ private fun SubnetLabCard() {
 
 @Composable
 private fun PingTopicScreen() {
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text("آزمایشگاه: شبیه‌سازی Ping و تشخیص علت خطا", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         Text("Ping از ICMP استفاده می‌کند. پاسخ‌ندادن همیشه به معنی خرابی دستگاه نیست؛ ممکن است ICMP در Firewall مسدود شده باشد. پاسخ موفق نیز فقط دسترسی IP را نشان می‌دهد و سلامت RTSP، HTTP یا ضبط NVR را ثابت نمی‌کند.")
         PingSimulatorCard()
@@ -410,7 +706,7 @@ private fun PingSimulatorCard() {
 
 @Composable
 private fun ChecklistTopicScreen() {
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text("عیب‌یابی: Ping موفق، ولی تصویر در NVR نیست — ۱۲ مورد", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         Text("Ping فقط نشان می‌دهد مسیر شبکه تا IP برقرار است؛ پورت، احراز هویت و تنظیمات Stream جداگانه بررسی می‌شوند.")
         Text("موارد PDF: نام کاربری و رمز عبور، پورت سرویس، پروتکل ارتباطی، ONVIF، سازگاری دوربین و NVR، تنظیمات Stream، پهنای باند، Firewall، ACL، Firmware، تنظیمات Codec و وضعیت سرویس‌های دوربین.")
@@ -438,7 +734,7 @@ private fun PingChecklistCard() {
 
 @Composable
 private fun MacTopicScreen() {
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text("سوئیچ مدیریتی و غیرمدیریتی و جدول MAC", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         Text("Switch در جدول MAC می‌نویسد هر آدرس MAC پشت کدام پورت است. با دیدن MAC مبدأ هر فریم، آن را به پورت ورودی نسبت می‌دهد؛ مقصد ناشناخته یا Broadcast به همه پورت‌ها (جز ورودی) Flood می‌شود.")
         MacSimulatorCard()
@@ -472,7 +768,7 @@ private fun MacSimulatorCard() {
 
 @Composable
 private fun LabsScreen() {
-    LazyColumn(Modifier.fillMaxSize().padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item { Text("آزمایشگاه‌های نمونه", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold) }
         item { SubnetLabCard() }
         item { PingSimulatorCard() }
@@ -484,8 +780,11 @@ private fun LabsScreen() {
 
 @Composable
 private fun PracticeScreen(repo: AcademyRepository) {
-    LazyColumn(Modifier.fillMaxSize().padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        item { Text("تمرین‌های نمونه · پنج نوع واقعی", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold) }
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        item {
+            Text("تمرین‌های نمونه", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text("پنج قالب تعاملی برای سنجش مهارت‌های شبکه و CCTV", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
         items(SeedData.practices) { item -> PracticeCard(item, repo) }
     }
 }
