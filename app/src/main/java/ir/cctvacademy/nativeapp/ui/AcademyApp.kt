@@ -426,6 +426,13 @@ private fun TopicScreen(id: String, repo: AcademyRepository) {
             }
         }.getOrDefault(emptyMap())
     }
+    val fixtureLabs = remember(context) {
+        runCatching {
+            context.assets.open("content-samples-v1.json").bufferedReader(Charsets.UTF_8).use {
+                ir.cctvacademy.nativeapp.content.ContentFixtureReader.readLabs(it.readText())
+            }
+        }.getOrDefault(emptyMap())
+    }
     val fixtureTopic = fixtureTopics[id]
     val topic = SeedData.topics.firstOrNull { it.id == id }
     val chapter = topic?.let { item -> SeedData.chapters.firstOrNull { it.number == item.chapter } }
@@ -464,7 +471,7 @@ private fun TopicScreen(id: String, repo: AcademyRepository) {
         Box(Modifier.weight(1f).fillMaxWidth()) {
             if (fixtureTopic != null && id in setOf("t1", "t14", "t109", "t382")) {
                 Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp)) {
-                    ir.cctvacademy.nativeapp.content.NativeContentBlocks(fixtureTopic.blocks)
+                    ir.cctvacademy.nativeapp.content.NativeContentBlocks(fixtureTopic.blocks, labs = fixtureLabs)
                 }
             } else when (id) {
                 "t381" -> SubnetTopicScreen(topic?.title)
