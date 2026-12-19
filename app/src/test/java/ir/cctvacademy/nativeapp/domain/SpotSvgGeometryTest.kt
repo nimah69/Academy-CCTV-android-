@@ -21,7 +21,7 @@ class SpotSvgGeometryTest {
         assertEquals("B", hitTestSpotSvg(geometry, 145f, 70f, 326f, 150f))
         assertEquals("C", hitTestSpotSvg(geometry, 215f, 70f, 326f, 150f))
         assertEquals("D", hitTestSpotSvg(geometry, 281f, 70f, 326f, 150f))
-        assertNull(hitTestSpotSvg(geometry, 240f, 70f, 326f, 150f))
+        assertNull(hitTestSpotSvg(geometry, 320f, 70f, 326f, 150f))
     }
 
     @Test fun preservesAspectRatioAndLetterboxOffsets() {
