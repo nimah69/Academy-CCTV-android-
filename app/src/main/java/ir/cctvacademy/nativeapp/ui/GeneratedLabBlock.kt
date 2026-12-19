@@ -13,15 +13,17 @@ import ir.cctvacademy.nativeapp.domain.*
 
 /** Compose presentation for the 12 source-identified JS-generated labs. No timers or motion are used. */
 @Composable
-fun GeneratedLabBlock(sourceRef: String) {
+fun GeneratedLabBlock(lab: ir.cctvacademy.nativeapp.content.AcademyLab) {
+    val sourceRef = lab.source.sourceRef
+    val title = lab.title
     val spec = GeneratedLabEngines.checklists[sourceRef]
     when {
-        spec != null -> ChecklistLab(sourceRef, spec)
-        sourceRef == "#t16 .lab[1]" -> CardLab(sourceRef, "آزمایشگاه: هر مفهوم در کدام لایه است؟", 7)
-        sourceRef == "#t23 .lab[1]" -> CardLab(sourceRef, "آزمایشگاه: TCP یا UDP برای کدام کاربرد؟", 6)
-        sourceRef == "#t315 .lab[1]" -> EolLab(sourceRef)
-        sourceRef == "#t316 .lab[1]" -> CableTesterLab(sourceRef)
-        sourceRef == "#t324 .lab[1]" -> TroubleshootingWizardLab(sourceRef)
+        spec != null -> ChecklistLab(sourceRef, spec, title)
+        sourceRef == "#t16 .lab[1]" -> CardLab(sourceRef, title, 7)
+        sourceRef == "#t23 .lab[1]" -> CardLab(sourceRef, title, 6)
+        sourceRef == "#t315 .lab[1]" -> EolLab(sourceRef, title)
+        sourceRef == "#t316 .lab[1]" -> CableTesterLab(sourceRef, title)
+        sourceRef == "#t324 .lab[1]" -> TroubleshootingWizardLab(sourceRef, title)
         else -> Text("Renderer بومی این آزمایشگاه هنوز پیاده‌سازی نشده است: $sourceRef")
     }
 }
@@ -38,10 +40,10 @@ private fun LabSurface(title: String, sourceRef: String, content: @Composable Co
 }
 
 @Composable
-private fun ChecklistLab(sourceRef: String, spec: ChecklistSpec) {
+private fun ChecklistLab(sourceRef: String, spec: ChecklistSpec, title: String) {
     val checked = remember(sourceRef) { mutableStateListOf<Int>() }
     val result = GeneratedLabEngines.evaluateChecklist(sourceRef, checked.toSet())
-    LabSurface("چک‌لیست · ${spec.items.size} مورد", sourceRef) {
+    LabSurface(title, sourceRef) {
         spec.items.forEachIndexed { index, item ->
             Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                 Checkbox(checked = index in checked, onCheckedChange = { on ->
@@ -76,9 +78,9 @@ private fun CardLab(sourceRef: String, title: String, count: Int) {
 }
 
 @Composable
-private fun EolLab(sourceRef: String) {
+private fun EolLab(sourceRef: String, title: String) {
     var selected by remember(sourceRef) { mutableStateOf<String?>(null) }
-    LabSurface("آزمایشگاه: مقاومت انتهای خط (EOL)", sourceRef) {
+    LabSurface(title, sourceRef) {
         GeneratedLabEngines.eolCases.forEach { item ->
             OutlinedButton(onClick = { selected = item.key }, modifier = Modifier.fillMaxWidth()) { Text(item.label) }
         }
@@ -87,10 +89,10 @@ private fun EolLab(sourceRef: String) {
 }
 
 @Composable
-private fun CableTesterLab(sourceRef: String) {
+private fun CableTesterLab(sourceRef: String, title: String) {
     var selected by remember(sourceRef) { mutableStateOf("ok") }
     val item = GeneratedLabEngines.cableTesterCase(selected)
-    LabSurface("آزمایشگاه: کابل‌تستر مجازی", sourceRef) {
+    LabSurface(title, sourceRef) {
         GeneratedLabEngines.cableTesterCases.forEach { test ->
             OutlinedButton(onClick = { selected = test.key }, modifier = Modifier.fillMaxWidth()) { Text(test.label) }
         }
@@ -109,9 +111,9 @@ private fun CableTesterLab(sourceRef: String) {
 }
 
 @Composable
-private fun TroubleshootingWizardLab(sourceRef: String) {
+private fun TroubleshootingWizardLab(sourceRef: String, title: String) {
     var node by remember(sourceRef) { mutableStateOf(GeneratedLabEngines.wizardNode("s")) }
-    LabSurface("راهنمای عیب‌یابی گام‌به‌گام", sourceRef) {
+    LabSurface(title, sourceRef) {
         when (val current = node) {
             is WizardNode.Question -> {
                 Text(current.value.prompt, fontWeight = FontWeight.Bold)
