@@ -151,7 +151,7 @@ private fun CalloutSurface(block: CalloutBlock, modifier: Modifier, labs: Map<St
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             block.label?.let { Text(it, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold) }
             if (block.text.isNotBlank()) Text(block.text, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Start)
-            if (block.children.isNotEmpty()) NativeContentBlocks(block.children)
+            if (block.children.isNotEmpty()) NativeContentBlocks(block.children, labs = labs, quizzes = quizzes, onQuizAnswered = onQuizAnswered)
         }
     }
 }
