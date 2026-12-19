@@ -1,0 +1,31 @@
+package ir.cctvacademy.nativeapp.domain
+
+import org.junit.Assert.*
+import org.junit.Test
+
+class SourceHtmlLabEnginesTest {
+    @Test fun pingSimulatorValidatesIpAndDistinguishesFourRealConditions() {
+        assertEquals(SourceLabTone.SUCCESS, SourceHtmlLabEngines.ping("192.168.1.50", PingCondition.OK).tone)
+        assertTrue(SourceHtmlLabEngines.ping("192.168.1.50", PingCondition.OK).text.contains("تصویر ممکن است هنوز کار نکند"))
+        assertEquals(SourceLabTone.WARNING, SourceHtmlLabEngines.ping("192.168.1.50", PingCondition.ICMP_BLOCKED).tone)
+        assertTrue(SourceHtmlLabEngines.ping("192.168.1.50", PingCondition.ICMP_BLOCKED).text.contains("پورت ۵۵۴"))
+        assertEquals(SourceLabTone.ERROR, SourceHtmlLabEngines.ping("192.168.1.50", PingCondition.VLAN_WRONG).tone)
+        assertEquals(SourceLabTone.ERROR, SourceHtmlLabEngines.ping("192.168.1.50", PingCondition.OFFLINE).tone)
+        assertEquals("✗ IP نامعتبر", SourceHtmlLabEngines.ping("192.168.1.256", PingCondition.OK).text)
+    }
+
+    @Test fun cameraBodyPickerRequiresTheThreeSourceMappings() {
+        assertEquals(SourceLabTone.SUCCESS, SourceHtmlLabEngines.cameraBodyPicker("dome", "bullet", "turret").tone)
+        assertTrue(SourceHtmlLabEngines.cameraBodyPicker("dome", "dome", "turret").text.startsWith("2 از ۳ درست"))
+        assertTrue(SourceHtmlLabEngines.cameraBodyPicker("", "", "").text.startsWith("0 از ۳ درست"))
+    }
+
+    @Test fun routerLabUsesPrefixMaskAndHandlesBoundaryPrefixes() {
+        assertTrue(SourceHtmlLabEngines.routerRoute("192.168.1.20", "24", "192.168.1.200").text.contains("همان شبکه"))
+        assertTrue(SourceHtmlLabEngines.routerRoute("192.168.1.20", "24", "192.168.2.10").text.contains("شبکهٔ دیگر"))
+        assertTrue(SourceHtmlLabEngines.routerRoute("10.0.0.1", "0", "192.168.1.1").text.contains("همان شبکه"))
+        assertTrue(SourceHtmlLabEngines.routerRoute("10.0.0.1", "32", "10.0.0.1").text.contains("همان شبکه"))
+        assertEquals("ورودی نامعتبر است.", SourceHtmlLabEngines.routerRoute("10.0.0.1", "33", "10.0.0.2").text)
+        assertEquals("ورودی نامعتبر است.", SourceHtmlLabEngines.routerRoute("10.0.0.256", "24", "10.0.0.2").text)
+    }
+}
