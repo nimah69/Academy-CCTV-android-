@@ -500,6 +500,16 @@ private fun PracticeCard(item: PracticeItem, repo: AcademyRepository) {
     var spot by remember(item.id) { mutableStateOf<String?>(null) }
     var checked by remember(item.id) { mutableStateOf(false) }
     var correct by remember(item.id) { mutableStateOf(false) }
+    var progressLoaded by remember(item.id) { mutableStateOf(false) }
+    var savedProgress by remember(item.id) { mutableStateOf<PracticeProgress?>(null) }
+    LaunchedEffect(item.id) {
+        savedProgress = repo.practiceProgress(item.id)
+        if (savedProgress != null) {
+            checked = true
+            correct = savedProgress?.correct == true
+        }
+        progressLoaded = true
+    }
     Card {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(item.title + " · " + item.type, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
@@ -542,13 +552,18 @@ private fun PracticeCard(item: PracticeItem, repo: AcademyRepository) {
                 if (!checked) {
                     correct=validatePractice(item,selected,numeric,order,spot)
                     checked=true
-                    scope.launch { repo.markPracticeAnswered(item.id) }
+                    savedProgress=PracticeProgress(item.id,true,correct)
+                    scope.launch { repo.markPracticeAnswered(item.id,correct) }
                 }
-            }, enabled = !checked && when(item.type) { "single" -> selected.isNotEmpty(); "multi" -> selected.isNotEmpty(); "numeric" -> numeric.isNotBlank(); "order" -> true; "spot" -> spot!=null; else -> false }) { Text("بررسی پاسخ") }
+            }, enabled = progressLoaded && !checked && when(item.type) { "single" -> selected.isNotEmpty(); "multi" -> selected.isNotEmpty(); "numeric" -> numeric.isNotBlank(); "order" -> true; "spot" -> spot!=null; else -> false }) { Text("بررسی پاسخ") }
             if (checked) {
-                Text(if(correct) "✓ پاسخ درست" else "✗ پاسخ نادرست", fontWeight = FontWeight.Bold, color = if(correct) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)
-                Text(item.explanation)
-                Text("خطای رایج: " + item.commonError, style = MaterialTheme.typography.bodySmall)
+                if (savedProgress?.correct == null) {
+                    Text("پاسخ قبلاً ثبت شده؛ نتیجه آن در نسخه قبلی ذخیره نشده است.", fontWeight = FontWeight.SemiBold)
+                } else {
+                    Text(if(correct) "✓ پاسخ درست" else "✗ پاسخ نادرست", fontWeight = FontWeight.Bold, color = if(correct) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)
+                    Text(item.explanation)
+                    Text("خطای رایج: " + item.commonError, style = MaterialTheme.typography.bodySmall)
+                }
             }
         }
     }
