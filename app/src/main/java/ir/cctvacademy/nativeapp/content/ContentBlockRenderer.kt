@@ -159,7 +159,14 @@ private fun CalloutSurface(block: CalloutBlock, modifier: Modifier, labs: Map<St
 private fun StaticSvg(block: DiagramBlock, modifier: Modifier) {
     val drawable = remember(block.svgMarkup) {
         runCatching {
-            PictureDrawable(SVG.getFromString(block.svgMarkup).renderToPicture())
+            val normalized = block.svgMarkup
+                .replace("viewbox=", "viewBox=")
+                .replace("markerheight=", "markerHeight=")
+                .replace("markerwidth=", "markerWidth=")
+                .replace("refx=", "refX=")
+                .replace("refy=", "refY=")
+                .replace(Regex("var\\(--[^,]+,([^)]+)\\)"), "$1")
+            PictureDrawable(SVG.getFromString(normalized).renderToPicture())
         }.getOrNull()
     }
     Card(modifier = modifier, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
