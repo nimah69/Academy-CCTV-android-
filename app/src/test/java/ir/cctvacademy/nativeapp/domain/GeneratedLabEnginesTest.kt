@@ -44,11 +44,11 @@ class GeneratedLabEnginesTest {
     }
 
     @Test fun cableTesterMapsEachWireToItsActualReceiverPins() {
-        assertEquals((1..8).associateWith { listOf(it) }, GeneratedLabEngines.cableTesterCase("ok")!!.receiverToTransmit)
-        assertEquals(emptyList<Int>(), GeneratedLabEngines.cableTesterCase("o4")!!.receiverToTransmit[4])
-        assertEquals(listOf(3, 4), GeneratedLabEngines.cableTesterCase("sh")!!.receiverToTransmit[3])
-        assertEquals(listOf(2), GeneratedLabEngines.cableTesterCase("rv")!!.receiverToTransmit[1])
-        assertEquals(listOf(3), GeneratedLabEngines.cableTesterCase("cx")!!.receiverToTransmit[1])
+        assertEquals((1..8).associateWith { listOf(it) }, GeneratedLabEngines.cableTesterCase("ok")!!.transmitToReceiver)
+        assertEquals(emptyList<Int>(), GeneratedLabEngines.cableTesterCase("o4")!!.transmitToReceiver[4])
+        assertEquals(listOf(3, 4), GeneratedLabEngines.cableTesterCase("sh")!!.transmitToReceiver[3])
+        assertEquals(listOf(2), GeneratedLabEngines.cableTesterCase("rv")!!.transmitToReceiver[1])
+        assertEquals(listOf(3), GeneratedLabEngines.cableTesterCase("cx")!!.transmitToReceiver[1])
     }
 
     @Test fun troubleshootingWizardFollowsBothBranchesAndCanRestart() {
