@@ -25,14 +25,14 @@ import com.caverock.androidsvg.SVG
 
 /** Native Compose renderer for source-derived content blocks. The input list is rendered in source order. */
 @Composable
-fun NativeContentBlocks(blocks: List<ContentBlock>, modifier: Modifier = Modifier) {
+fun NativeContentBlocks(blocks: List<ContentBlock>, modifier: Modifier = Modifier, labs: Map<String, AcademyLab> = emptyMap()) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        blocks.forEach { block -> NativeContentBlock(block) }
+        blocks.forEach { block -> NativeContentBlock(block, labs) }
     }
 }
 
 @Composable
-fun NativeContentBlock(block: ContentBlock) {
+fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = emptyMap()) {
     val sourceModifier = Modifier
         .fillMaxWidth()
         .testTag("content-${block.id}")
@@ -60,7 +60,7 @@ fun NativeContentBlock(block: ContentBlock) {
                 block.caption?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
             }
         }
-        is CalloutBlock -> CalloutSurface(block, sourceModifier)
+        is CalloutBlock -> CalloutSurface(block, sourceModifier, labs)
         is ListBlock -> Column(sourceModifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
             block.items.forEachIndexed { index, item ->
                 Text(if (block.ordered) "${index + 1}. $item" else "• $item", style = MaterialTheme.typography.bodyMedium)
@@ -68,10 +68,17 @@ fun NativeContentBlock(block: ContentBlock) {
         }
         is ContainerBlock -> Column(sourceModifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (block.text.isNotBlank()) Text(block.text, fontWeight = FontWeight.SemiBold)
-            NativeContentBlocks(block.children)
+            NativeContentBlocks(block.children, labs = labs)
         }
         is QuizBlock -> ReferencePending(block.id, block.source.sourceRef, "آزمون مرجع", "اتصال به موتور آزمون Native هنوز انجام نشده است.")
-        is LabBlock -> ir.cctvacademy.nativeapp.ui.GeneratedLabBlock(block.source.sourceRef)
+        is LabBlock -> {
+            val lab = labs[block.source.sourceRef]
+            when (lab?.category) {
+                LabCategory.WORKSHOP -> ir.cctvacademy.nativeapp.ui.NativeWorkshopRenderer(lab)
+                LabCategory.JAVASCRIPT_GENERATED -> ir.cctvacademy.nativeapp.ui.GeneratedLabBlock(block.source.sourceRef)
+                else -> ReferencePending(block.id, block.source.sourceRef, "آزمایشگاه مرجع", "موتور Native این آزمایشگاه هنوز مهاجرت نشده است.")
+            }
+        }
         is OmittedBlock -> ReferencePending(block.id, block.source.sourceRef, "بخش اجرا نشده", block.reason)
         is UnknownHtmlBlock -> if (block.text.isNotBlank()) Text(block.text, modifier = sourceModifier, style = MaterialTheme.typography.bodyMedium)
     }
@@ -111,7 +118,7 @@ private fun NativeTable(block: TableBlock, modifier: Modifier) {
 }
 
 @Composable
-private fun CalloutSurface(block: CalloutBlock, modifier: Modifier) {
+private fun CalloutSurface(block: CalloutBlock, modifier: Modifier, labs: Map<String, AcademyLab>) {
     val background = when (block.style) {
         CalloutStyle.ALERT, CalloutStyle.TRAP -> MaterialTheme.colorScheme.errorContainer
         CalloutStyle.TIP -> MaterialTheme.colorScheme.tertiaryContainer
