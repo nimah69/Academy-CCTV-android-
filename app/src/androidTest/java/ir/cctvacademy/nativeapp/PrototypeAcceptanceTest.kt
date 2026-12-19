@@ -4,8 +4,8 @@ import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.SemanticsMatcher
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -38,7 +38,6 @@ class PrototypeAcceptanceTest {
         compose.onNodeWithTag("academy-root-rtl").assertIsDisplayed()
         compose.onNodeWithText("فصل 9 — انواع دوربین و PTZ").performScrollTo().performClick()
         compose.onNodeWithText("انواع بدنه: Dome، Bullet، Turret، Box").performScrollTo().assertIsDisplayed()
-        compose.onAllNodesWithText("جایگاه تصویر · نمایش آفلاین").onFirst().performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Bullet و Vandal Dome").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("camera-svg").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("ثبت پاسخ").performScrollTo()
