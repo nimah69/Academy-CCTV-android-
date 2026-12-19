@@ -99,7 +99,7 @@ private fun CableTesterLab(sourceRef: String) {
             (1..8).forEach { pin ->
                 Column {
                     Text(pin.toString(), fontWeight = FontWeight.Bold)
-                    Text(item?.receiverToTransmit?.get(pin)?.joinToString("/") ?: "—")
+                    Text(item?.transmitToReceiver?.get(pin)?.joinToString("/") ?: "—")
                 }
             }
         }
