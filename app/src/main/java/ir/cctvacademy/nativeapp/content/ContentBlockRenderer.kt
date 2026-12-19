@@ -28,14 +28,14 @@ import com.caverock.androidsvg.SVG
 
 /** Native Compose renderer for source-derived content blocks. The input list is rendered in source order. */
 @Composable
-fun NativeContentBlocks(blocks: List<ContentBlock>, modifier: Modifier = Modifier, labs: Map<String, AcademyLab> = emptyMap()) {
+fun NativeContentBlocks(blocks: List<ContentBlock>, modifier: Modifier = Modifier, labs: Map<String, AcademyLab> = emptyMap(), quizzes: Map<String, AcademyQuiz> = emptyMap(), onQuizAnswered: (AcademyQuiz, Boolean) -> Unit = { _, _ -> }) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        blocks.forEach { block -> NativeContentBlock(block, labs) }
+        blocks.forEach { block -> NativeContentBlock(block, labs, quizzes, onQuizAnswered) }
     }
 }
 
 @Composable
-fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = emptyMap()) {
+fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = emptyMap(), quizzes: Map<String, AcademyQuiz> = emptyMap(), onQuizAnswered: (AcademyQuiz, Boolean) -> Unit = { _, _ -> }) {
     val sourceModifier = Modifier
         .fillMaxWidth()
         .testTag("content-${block.id}")
@@ -64,7 +64,7 @@ fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = empt
                 block.caption?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
             }
         }
-        is CalloutBlock -> CalloutSurface(block, sourceModifier, labs)
+        is CalloutBlock -> CalloutSurface(block, sourceModifier, labs, quizzes, onQuizAnswered)
         is ListBlock -> Column(sourceModifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
             block.items.forEachIndexed { index, item ->
                 Text(if (block.ordered) "${index + 1}. $item" else "• $item", style = MaterialTheme.typography.bodyMedium)
@@ -72,9 +72,10 @@ fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = empt
         }
         is ContainerBlock -> Column(sourceModifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (block.text.isNotBlank()) Text(block.text, fontWeight = FontWeight.SemiBold)
-            NativeContentBlocks(block.children, labs = labs)
+            NativeContentBlocks(block.children, labs = labs, quizzes = quizzes, onQuizAnswered = onQuizAnswered)
         }
-        is QuizBlock -> ReferencePending(block.id, block.source.sourceRef, "آزمون مرجع", "اتصال به موتور آزمون Native هنوز انجام نشده است.")
+        is QuizBlock -> quizzes[block.quizId]?.let { ir.cctvacademy.nativeapp.ui.NativeQuizBlock(it, onQuizAnswered) }
+            ?: ReferencePending(block.id, block.source.sourceRef, "آزمون مرجع", "داده این آزمون در Fixture موجود نیست.")
         is LabBlock -> {
             val lab = labs[block.source.sourceRef]
             when (lab?.category) {
@@ -139,7 +140,7 @@ private fun NativeTable(block: TableBlock, modifier: Modifier) {
 }
 
 @Composable
-private fun CalloutSurface(block: CalloutBlock, modifier: Modifier, labs: Map<String, AcademyLab>) {
+private fun CalloutSurface(block: CalloutBlock, modifier: Modifier, labs: Map<String, AcademyLab>, quizzes: Map<String, AcademyQuiz>, onQuizAnswered: (AcademyQuiz, Boolean) -> Unit) {
     val background = when (block.style) {
         CalloutStyle.ALERT, CalloutStyle.TRAP -> MaterialTheme.colorScheme.errorContainer
         CalloutStyle.TIP -> MaterialTheme.colorScheme.tertiaryContainer
