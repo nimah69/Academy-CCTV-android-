@@ -31,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -417,6 +418,15 @@ private fun AppendixScreen(id: String) {
 @Composable
 private fun TopicScreen(id: String, repo: AcademyRepository) {
     LaunchedEffect(id) { repo.markVisited(id) }
+    val context = LocalContext.current
+    val fixtureTopics = remember(context) {
+        runCatching {
+            context.assets.open("content-samples-v1.json").bufferedReader(Charsets.UTF_8).use {
+                ir.cctvacademy.nativeapp.content.ContentFixtureReader.readTopics(it.readText())
+            }
+        }.getOrDefault(emptyMap())
+    }
+    val fixtureTopic = fixtureTopics[id]
     val topic = SeedData.topics.firstOrNull { it.id == id }
     val chapter = topic?.let { item -> SeedData.chapters.firstOrNull { it.number == item.chapter } }
     Column(Modifier.fillMaxSize()) {
@@ -431,7 +441,7 @@ private fun TopicScreen(id: String, repo: AcademyRepository) {
                 maxLines = 1
             )
             Text(
-                topic?.title ?: when (id) {
+                topic?.title ?: fixtureTopic?.title ?: when (id) {
                     "t109" -> "انواع بدنه: Dome، Bullet، Turret، Box"
                     "t381" -> "CIDR و ساب‌نت‌بندی"
                     "t14" -> "Ping"
@@ -452,13 +462,14 @@ private fun TopicScreen(id: String, repo: AcademyRepository) {
         }
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Box(Modifier.weight(1f).fillMaxWidth()) {
-            when (id) {
-                "t109" -> Topic109Screen(repo, topic?.title)
+            if (fixtureTopic != null && id in setOf("t1", "t14", "t109", "t382")) {
+                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp)) {
+                    ir.cctvacademy.nativeapp.content.NativeContentBlocks(fixtureTopic.blocks)
+                }
+            } else when (id) {
                 "t381" -> SubnetTopicScreen(topic?.title)
-                "t14" -> PingTopicScreen()
                 "t15" -> ChecklistTopicScreen()
                 "t383" -> MacTopicScreen(topic?.title)
-                "t382" -> SimpleTopic("Router و مسیریابی: چگونه بسته از شبکهٔ دوربین به شبکهٔ دیگر می‌رسد", "Gateway در واقع یک Router است. وقتی NVR در یک شبکه و دوربین در شبکهٔ دیگر باشد، یا بخواهی از بیرون به دستگاه برسی، بسته باید از Router عبور کند.", topic?.title)
                 else -> SimpleTopic("موضوع " + id, "این موضوع در فهرست نمونه موجود نیست.")
             }
         }
