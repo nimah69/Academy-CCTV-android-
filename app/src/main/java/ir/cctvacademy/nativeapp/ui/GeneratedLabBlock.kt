@@ -51,7 +51,7 @@ private fun ChecklistLab(sourceRef: String, spec: ChecklistSpec) {
             }
         }
         if (result != null && (checked.isNotEmpty() || result.tone == LabResultTone.SUCCESS)) {
-            LinearProgressIndicator(progress = { result.percent / 100f }, modifier = Modifier.fillMaxWidth())
+            Text("پیشرفت: ${result.percent}٪", style = MaterialTheme.typography.labelMedium)
             Text(result.message, color = when (result.tone) {
                 LabResultTone.SUCCESS -> MaterialTheme.colorScheme.primary
                 LabResultTone.WARNING -> MaterialTheme.colorScheme.tertiary
