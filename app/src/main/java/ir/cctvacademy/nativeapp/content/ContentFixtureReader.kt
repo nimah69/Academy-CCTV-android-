@@ -33,6 +33,33 @@ object ContentFixtureReader {
         }
     }
 
+    fun readQuizzes(json: String): Map<String, AcademyQuiz> {
+        val array = JSONObject(json).optJSONArray("quizzes") ?: JSONArray()
+        return buildMap {
+            for (i in 0 until array.length()) {
+                val item = array.optJSONObject(i) ?: continue
+                val id = item.optString("native_id")
+                if (id.isBlank()) continue
+                val options = item.optJSONArray("options") ?: JSONArray()
+                val answers = item.optJSONArray("correct_option_indexes") ?: JSONArray()
+                put(id, AcademyQuiz(
+                    id = id,
+                    source = SourceTrace(
+                        sourceRef = item.optString("source_ref"),
+                        sourceHtmlId = item.optString("source_html_id").takeIf { it.isNotBlank() },
+                        rawHtmlSha256 = item.optString("source_content_html_sha256").takeIf { it.isNotBlank() },
+                    ),
+                    topicId = item.optString("topic_html_id"),
+                    ordinalInTopic = item.optInt("ordinal_in_topic"),
+                    question = item.optString("question"),
+                    options = (0 until options.length()).map { options.optString(it) },
+                    correctOptionIndexes = (0 until answers.length()).map { answers.optInt(it) },
+                    explanation = item.optString("explanation"),
+                ))
+            }
+        }
+    }
+
     fun readLabs(json: String): Map<String, AcademyLab> {
         val array = JSONObject(json).optJSONArray("labs") ?: JSONArray()
         return buildMap {
