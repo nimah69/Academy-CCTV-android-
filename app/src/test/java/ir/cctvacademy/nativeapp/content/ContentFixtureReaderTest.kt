@@ -47,6 +47,30 @@ class ContentFixtureReaderTest {
         assertTrue(flatten(topics.getValue("t109").blocks).filterIsInstance<OmittedBlock>().isNotEmpty())
     }
 
+    @Test fun parsesRealWorkshopAsOrderedStepsAndAcceptanceCriteria() {
+        val fixture = File("src/main/assets/content-samples-v1.json").readText(Charsets.UTF_8)
+        val lab = ContentFixtureReader.readLabs(fixture).getValue("#t34 .lab[1]")
+        assertEquals(LabCategory.WORKSHOP, lab.category)
+        val workshop = WorkshopContentParser.parse(lab)
+        assertTrue(workshop.title.contains("Packet Loss"))
+        assertEquals(4, workshop.steps.size)
+        assertTrue(workshop.steps.first().contains("ping -n 300 IP"))
+        assertTrue(workshop.steps.first().contains("ping -c 300 IP"))
+        assertTrue(workshop.acceptanceCriteria.single().contains("دو شاهد"))
+    }
+
+    @Test fun extractsRealHtmlControlAndScriptDependenciesWithoutExecutingThem() {
+        val fixture = File("src/main/assets/content-samples-v1.json").readText(Charsets.UTF_8)
+        val labs = ContentFixtureReader.readLabs(fixture)
+        val ping = labs.getValue("#t14 .lab[1]")
+        assertEquals(LabCategory.HTML_CONTROLS, ping.category)
+        assertEquals(3, ping.controls.size)
+        val generated = labs.getValue("#t15 .lab[1]")
+        assertEquals(LabCategory.JAVASCRIPT_GENERATED, generated.category)
+        assertEquals(listOf("ping-list", "ping-res"), generated.dynamicMountIds)
+        assertEquals(323239, generated.scriptRefs.single().sourceBytes)
+    }
+
     @Test fun keepsSourceReferencesOnCalloutsAndNestedBlocks() {
         val callouts = flatten(topics.getValue("t382").blocks).filterIsInstance<CalloutBlock>()
         assertTrue(callouts.isNotEmpty())
