@@ -148,8 +148,8 @@ private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: Academy
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 14.dp, bottom = 28.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
+        contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 10.dp, bottom = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
             Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
@@ -168,7 +168,7 @@ private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: Academy
                 shape = MaterialTheme.shapes.large,
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary)
             ) {
-                Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(if (recentTopicId == null) "مسیر یادگیری را آغاز کن" else "به مطالعه ادامه بده", color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.78f), style = MaterialTheme.typography.labelLarge)
@@ -268,14 +268,14 @@ private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: Academy
                 tonalElevation = 1.dp,
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f))
             ) {
-                Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Surface(shape = RoundedCornerShape(11.dp), color = MaterialTheme.colorScheme.secondaryContainer, modifier = Modifier.size(34.dp)) {
+                        Surface(shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.secondaryContainer, modifier = Modifier.size(30.dp)) {
                             Box(contentAlignment = Alignment.Center) {
                                 Text(chapter.number.toString().padStart(2, '0'), color = MaterialTheme.colorScheme.onSecondaryContainer, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
                             }
                         }
-                        Spacer(Modifier.width(12.dp))
+                        Spacer(Modifier.width(9.dp))
                         Text(chapter.title, modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, maxLines = 3, overflow = TextOverflow.Ellipsis)
                         Icon(Icons.Default.ChevronLeft, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
@@ -291,7 +291,7 @@ private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: Academy
                     if (chapterTopics.isNotEmpty()) {
                         LinearProgressIndicator(
                             progress = { chapterProgress },
-                            modifier = Modifier.fillMaxWidth().height(4.dp),
+                            modifier = Modifier.fillMaxWidth().height(3.dp),
                             color = MaterialTheme.colorScheme.tertiary,
                             trackColor = MaterialTheme.colorScheme.surfaceVariant
                         )
@@ -421,8 +421,8 @@ private fun TopicScreen(id: String, repo: AcademyRepository) {
     val chapter = topic?.let { item -> SeedData.chapters.firstOrNull { it.number == item.chapter } }
     Column(Modifier.fillMaxSize()) {
         Column(
-            Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(5.dp)
+            Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 6.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             Text(
                 "آکادمی  /  ${chapter?.title?.substringBefore("—")?.trim() ?: "مطالعه"}  /  موضوع",
@@ -486,10 +486,11 @@ private fun Topic109Screen(repo: AcademyRepository, pageTitle: String?) {
     var quizChoice by remember { mutableIntStateOf(-1) }
     var quizDone by remember { mutableStateOf(false) }
     val articleText = remember(pageTitle) {
-        val lines = SeedData.topic109FullText.lines()
-        if (lines.size > 1 && lines[1].trim() == pageTitle?.trim()) {
-            (listOf(lines.first()) + lines.drop(2)).joinToString("\n")
-        } else SeedData.topic109FullText
+        val normalizedTitle = pageTitle?.trim()?.replace(Regex("\\s+"), " ")
+        if (normalizedTitle.isNullOrEmpty()) SeedData.topic109FullText
+        else SeedData.topic109FullText.lines()
+            .filterNot { it.trim().replace(Regex("\\s+"), " ") == normalizedTitle }
+            .joinToString("\n")
     }
     AcademyArticleColumn {
         AcademyArticleBody(articleText)
@@ -497,7 +498,7 @@ private fun Topic109Screen(repo: AcademyRepository, pageTitle: String?) {
         CameraBodyTable()
         SvgPanel(cameraSvg)
         BodyTypeLab()
-        Card {
+        AcademyArticleSurface {
             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(SeedData.quizQuestion, fontWeight = FontWeight.Bold)
                 SeedData.quizOptions.forEachIndexed { index, option ->
@@ -525,7 +526,7 @@ private fun Topic109Screen(repo: AcademyRepository, pageTitle: String?) {
 
 @Composable
 private fun OfflineImagePanel(title: String, description: String) {
-    Card(Modifier.fillMaxWidth()) {
+    AcademyArticleSurface(Modifier.fillMaxWidth()) {
         Column(
             Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant).padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -545,7 +546,7 @@ private fun OfflineImagePanel(title: String, description: String) {
 
 @Composable
 private fun SvgPanel(svg: String) {
-    Card(Modifier.fillMaxWidth()) {
+    AcademyArticleSurface(Modifier.fillMaxWidth()) {
         AndroidView(
             factory = { context ->
                 ImageView(context).apply {
@@ -575,9 +576,7 @@ private fun CameraBodyTable() {
         rows.forEachIndexed { i, row ->
             Row {
                 row.forEach { cell ->
-                    Box(Modifier.width(116.dp).border(1.dp, MaterialTheme.colorScheme.outline).padding(8.dp)) {
-                        Text(cell, fontWeight = if (i == 0) FontWeight.Bold else FontWeight.Normal, fontSize = 13.sp)
-                    }
+                    AcademyArticleTableCell(cell, isHeader = i == 0, width = 116.dp)
                 }
             }
         }
@@ -645,9 +644,7 @@ private fun SubnetReferenceTable() {
     )
     Column(Modifier.horizontalScroll(rememberScrollState())) {
         rows.forEachIndexed { i, row -> Row { row.forEach { cell ->
-            Box(Modifier.width(124.dp).border(1.dp, MaterialTheme.colorScheme.outline).padding(7.dp)) {
-                Text(cell, fontWeight = if (i == 0) FontWeight.Bold else FontWeight.Normal, fontSize = 12.sp)
-            }
+            AcademyArticleTableCell(cell, isHeader = i == 0, width = 124.dp)
         } } }
     }
 }
@@ -730,13 +727,13 @@ private fun ChecklistTopicScreen() {
 private fun PingChecklistCard() {
     val checked = remember { mutableStateListOf<Boolean>().apply { repeat(pingChecklistItems.size) { add(false) } } }
     val count = checked.count { it }
-    Card {
+    AcademyArticleSurface {
         Column(Modifier.padding(14.dp)) {
             Text("چک‌لیست تعاملی · " + pingChecklistItems.size + " مورد در JavaScript فعلی HTML", fontWeight = FontWeight.Bold)
             pingChecklistItems.forEachIndexed { index, item ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Checkbox(checked[index], { checked[index] = it })
-                    Text((index + 1).toString() + ". " + item, modifier = Modifier.weight(1f), fontSize = 13.sp)
+                    AcademyChecklistRow(label = (index + 1).toString() + ". " + item, checked = checked[index], onCheckedChange = { checked[index] = it })
                 }
             }
             Text(if (count == checked.size) "✓ چک‌لیست کامل" else "$count از " + checked.size + " بررسی شده", fontWeight = FontWeight.Bold)
