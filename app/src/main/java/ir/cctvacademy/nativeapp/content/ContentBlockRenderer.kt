@@ -18,6 +18,9 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -47,6 +50,7 @@ fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = empt
         }
         is ParagraphBlock -> Text(block.text, modifier = sourceModifier, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Start)
         is TextFragmentBlock -> if (block.text.isNotBlank()) Text(block.text, modifier = sourceModifier, style = MaterialTheme.typography.bodyMedium)
+        is RichTextBlock -> RichTextContent(block, sourceModifier)
         is SourceMetadataBlock -> Text(block.text, modifier = sourceModifier, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         is InlineCodeBlock -> CodeSurface(block.code, sourceModifier, block.id)
         is CodeBlock -> CodeSurface(block.code, sourceModifier, block.id)
@@ -82,6 +86,23 @@ fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = empt
         is OmittedBlock -> ReferencePending(block.id, block.source.sourceRef, "بخش اجرا نشده", block.reason)
         is UnknownHtmlBlock -> if (block.text.isNotBlank()) Text(block.text, modifier = sourceModifier, style = MaterialTheme.typography.bodyMedium)
     }
+}
+
+
+@Composable
+private fun RichTextContent(block: RichTextBlock, modifier: Modifier) {
+    val annotated = remember(block.segments) {
+        buildAnnotatedString {
+            block.segments.forEach { segment ->
+                if (segment.isCode) {
+                    withStyle(SpanStyle(fontFamily = FontFamily.Monospace, background = Color(0x1F808080))) {
+                        append(segment.text)
+                    }
+                } else append(segment.text)
+            }
+        }
+    }
+    Text(annotated, modifier = modifier, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Start)
 }
 
 @Composable
