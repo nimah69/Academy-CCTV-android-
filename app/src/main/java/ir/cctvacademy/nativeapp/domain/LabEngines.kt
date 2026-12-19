@@ -23,14 +23,14 @@ fun calculateSubnet(ip: String, prefix: Int): SubnetResult? {
  val hosts = when(prefix) { 32 -> "1 (host route)"; 31 -> "2 (point-to-point, RFC 3021)"; else -> ((1L shl (32-prefix))-2L).toString() }
  return SubnetResult(longToIpv4(mask),longToIpv4(network),longToIpv4(broadcast),if(prefix<31) longToIpv4(network+1) else null,if(prefix<31) longToIpv4(broadcast-1) else null,hosts)
 }
-enum class PingCondition { OK, ICMP_BLOCKED, WRONG_VLAN, OFFLINE }
+enum class PingCondition { OK, ICMP_BLOCKED, VLAN_WRONG, OFFLINE }
 data class PingResult(val kind: String,val headline: String,val detail: String)
 fun simulatePing(ip: String, condition: PingCondition): PingResult {
  if(ipv4ToLong(ip)==null) return PingResult("error","✗ IP نامعتبر","")
  return when(condition) {
   PingCondition.OK -> PingResult("ok","✓ Reply from $ip","Ping موفق. دستگاه در سطح IP قابل دسترسی است. ولی تصویر ممکن است هنوز کار نکند.")
   PingCondition.ICMP_BLOCKED -> PingResult("warning","⚠ Request timed out — ولی دوربین سالم است!","ICMP در فایروال مسدود شده. از ARP Table یا بررسی سرویس (پورت ۵۵۴) استفاده کن.")
-  PingCondition.WRONG_VLAN -> PingResult("error","✗ Request timed out — VLAN اشتباه","دوربین در VLAN دیگری است. Packet شما به آن نمی‌رسد.")
+  PingCondition.VLAN_WRONG -> PingResult("error","✗ Request timed out — VLAN اشتباه","دوربین در VLAN دیگری است. Packet شما به آن نمی‌رسد.")
   PingCondition.OFFLINE -> PingResult("error","✗ Request timed out — دستگاه خاموش است","برق دوربین را بررسی کن.")
  }
 }
