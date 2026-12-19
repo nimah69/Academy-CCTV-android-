@@ -706,7 +706,7 @@ private fun PingSimulatorCard() {
                 }
             }
             Button(onClick = { result = simulatePing(ip, condition) }) { Text("شبیه‌سازی Ping") }
-            result?.let { Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+            result?.let { AcademyArticleSurface(containerColor = MaterialTheme.colorScheme.surfaceVariant) {
                 Column(Modifier.padding(10.dp)) { Text(it.headline, fontWeight = FontWeight.Bold); Text(it.detail) }
             } }
         }
