@@ -93,7 +93,7 @@ private fun NativeTable(block: TableBlock, modifier: Modifier) {
             Row(horizontalArrangement = Arrangement.spacedBy(1.dp)) {
                 row.forEach { cell ->
                     Surface(
-                        modifier = Modifier.width(128.dp * cell.columnSpan.coerceAtLeast(1)),
+                        modifier = Modifier.width(128.dp * cell.columnSpan.coerceAtLeast(1).toFloat()),
                         color = if (cell.header) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceVariant,
                     ) {
                         Text(
