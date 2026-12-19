@@ -73,6 +73,14 @@ Commit مبنا در شروع این مرحله: `0a9da63512dd540989b461989827c7
 
 ## 5) چهار کلید LocalStorage و تطبیق Native
 
+### محل دقیق اسکریپت‌های مبدأ
+
+شماره اسکریپت بر اساس ترتیب تگ‌های `<script>` در HTML مرجع است:
+- `cctvAcademyProgress.v1`: اسکریپت #9 (بدون id، 4,693 بایت، SHA-256 `33f8a6726ac788c071cb94cbcf6b9fb773186ec880360bd15407e471739ba7da`) خواندن/نوشتن اصلی؛ اسکریپت #1 با id=`ux-boot-js` فقط `t` را برای تم اولیه می‌خواند؛ اسکریپت #12 فقط برای داشبورد خانه پیشرفت را می‌خواند.
+- `cctvAcademyQuizProgress.v1`: اسکریپت #8 (بدون id، 218,207 بایت، SHA-256 `8a18a317ffe27f39a6999b6739ddb32b0a9f01eeb858760bd310952e530450ad`).
+- `cctvAcademyUX.v1`: اسکریپت #28 با id=`ux2js` (10,171 بایت، SHA-256 `c08d3f804f500b824eaf6333cb662934b1ec1ec91e4e992ae20261ecea22b0a8`).
+- `cctvAcademyPractice.v1`: اسکریپت‌های #17 تا #24، هشت بانک تمرین مستقل که همگی از همان کلید استفاده می‌کنند.
+
 ### `cctvAcademyProgress.v1`
 
 ساختار واقعی: `{ v: string[], l: string, t: 'dark' | 'light' }`.
