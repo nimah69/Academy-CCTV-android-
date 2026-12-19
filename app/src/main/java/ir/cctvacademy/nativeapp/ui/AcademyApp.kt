@@ -882,7 +882,7 @@ private fun CoaxDiagram(svg: String?, selected: String?, onSelect: (String) -> U
     val geometry = remember(svg) { svg?.let { parseSpotSvgGeometry(it) } }
     val picture = remember(svg) {
         svg?.let { source ->
-            runCatching { SVG.getFromString(source).renderToPicture(326, 150) }.getOrNull()
+            runCatching { SVG.getFromString(source).renderToPicture(326f, 150f) }.getOrNull()
         }
     }
     if (svg == null || geometry == null || picture == null) {
