@@ -913,7 +913,7 @@ private fun CoaxDiagram(svg: String?, selected: String?, onSelect: (String) -> U
     val geometry = remember(svg) { svg?.let { parseSpotSvgGeometry(it) } }
     val picture = remember(svg) {
         svg?.let { source ->
-            runCatching { SVG.getFromString(source).renderToPicture(326f, 150f) }.getOrNull()
+            runCatching { SVG.getFromString(source).renderToPicture(326, 150) }.getOrNull()
         }
     }
     if (svg == null || geometry == null || picture == null) {
@@ -923,7 +923,7 @@ private fun CoaxDiagram(svg: String?, selected: String?, onSelect: (String) -> U
     Canvas(
         Modifier.fillMaxWidth().height(150.dp).pointerInput(geometry) {
             detectTapGestures { point ->
-                hitTestSpotSvg(geometry, point.x, point.y, size.width, size.height)?.let(onSelect)
+                hitTestSpotSvg(geometry, point.x, point.y, size.width.toFloat(), size.height.toFloat())?.let(onSelect)
             }
         }
     ) {
