@@ -15,7 +15,7 @@ data class ChecklistSpec(
 enum class ChecklistMode { THRESHOLDS, COUNT_ONLY }
 data class ChecklistResult(val completed: Int, val total: Int, val percent: Int, val tone: LabResultTone, val message: String)
 data class LabCard(val label: String, val answer: String)
-data class CableTesterCase(val key: String, val label: String, val receiverToTransmit: Map<Int, List<Int>>, val explanation: String)
+data class CableTesterCase(val key: String, val label: String, val transmitToReceiver: Map<Int, List<Int>>, val explanation: String)
 data class EolCase(val key: String, val label: String, val explanation: String)
 data class WizardQuestion(val key: String, val prompt: String, val yesKey: String, val noKey: String)
 data class WizardTerminal(val key: String, val explanation: String)
