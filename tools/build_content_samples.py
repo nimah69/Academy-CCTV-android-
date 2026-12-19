@@ -140,11 +140,38 @@ def make_block(node, topic_id: str, order_path: str, topic_title: str, labs_by_r
         child_idx=0
         for child in node.children:
             child_idx += 1
-            sub = make_block(child, topic_id, f"{order_path}.{child_idx}", topic_title, labs_by_ref, quizzes_by_ref, ordinals)
-            if sub is not None: result["children"].append(sub)
+            result["children"].extend(make_blocks(child, topic_id, f"{order_path}.{child_idx}", topic_title, labs_by_ref, quizzes_by_ref, ordinals))
     else:
         result["text"] = node.get_text(" ",strip=True)
     return result
+
+
+def motion_captions(node: Tag, topic_id: str, order_path: str, topic_title: str, labs_by_ref: dict, quizzes_by_ref: dict, ordinals: dict):
+    """Educational prose inside an omitted motion block (e.g. <p class="cap">) is content, not animation.
+
+    Only the animation itself (title label, SVG, controls) is dropped. Every direct <p> child of the
+    motion container becomes a normal native paragraph block, with its real node path preserved.
+    """
+    out = []
+    idx = 0
+    for child in node.children:
+        idx += 1
+        if isinstance(child, Tag) and child.name == "p" and child.get_text("", strip=True):
+            blk = make_block(child, topic_id, f"{order_path}.{idx}", topic_title, labs_by_ref, quizzes_by_ref, ordinals)
+            if blk is not None:
+                blk["origin"] = "motion_caption_preserved"
+                out.append(blk)
+    return out
+
+
+def make_blocks(child, topic_id, order_path, topic_title, labs_by_ref, quizzes_by_ref, ordinals):
+    blk = make_block(child, topic_id, order_path, topic_title, labs_by_ref, quizzes_by_ref, ordinals)
+    if blk is None:
+        return []
+    res = [blk]
+    if blk["type"] == "motion_omitted":
+        res += motion_captions(child, topic_id, order_path, topic_title, labs_by_ref, quizzes_by_ref, ordinals)
+    return res
 
 
 def main():
@@ -213,8 +240,7 @@ def main():
         blocks=[]; idx=0; ordinals={"exercise":0,"lab":0}
         for child in soup.contents:
             idx+=1
-            block=make_block(child,tid,str(idx),t["title"],labs_by_ref,quizzes_by_ref,ordinals)
-            if block is not None: blocks.append(block)
+            blocks.extend(make_blocks(child,tid,str(idx),t["title"],labs_by_ref,quizzes_by_ref,ordinals))
         chapter=next((c for c in d["chapters"] if tid in c["topic_ids"]),None)
         sample_topics.append({"native_id":tid,"source_html_id":t["html_id"],"source_ref":"#"+tid,
           "chapter_group_title":t["chapter_group"],"display_label":t["display_label"],"learning_number":t["learning_number"],
@@ -232,7 +258,7 @@ def main():
       "fixture_scope":{"topic_ids":TOPIC_IDS,"practice_ids":PRACTICE_IDS,"extra_lab_source_refs":sorted(EXTRA_LAB_REFS),"note":"Samples only; not a course import."},
       "chapter_groups":chapter_rows,"topics":sample_topics,"appendices":[],"quizzes":selected_quizzes,"practices":sample_practices,"labs":selected_labs,
       "scenarios":[],"internal_references":[],
-      "omission_policy":{"motion":"omitted from Native fixture; original raw block hash retained","images":"external src/href removed; caption and alt retained as local placeholder metadata"}}
+      "omission_policy":{"motion":"animation/SVG/title omitted from Native fixture; educational <p> captions inside it are preserved as paragraph blocks; original raw block hash retained","images":"external src/href removed; caption and alt retained as local placeholder metadata"}}
     Path(args.output).parent.mkdir(parents=True,exist_ok=True)
     Path(args.output).write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({"output":args.output,"topics":len(sample_topics),"blocks":sum(len(t['blocks']) for t in sample_topics),

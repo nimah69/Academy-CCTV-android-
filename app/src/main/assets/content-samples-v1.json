@@ -944,6 +944,21 @@
           "omitted_reason": "animation_and_motion_are_excluded_by_project_policy"
         },
         {
+          "id": "block:t14:5968bec8f4e8c98c",
+          "type": "paragraph",
+          "order": 3,
+          "source_path": "11.3",
+          "source_ref": "#t14::node[11.3]",
+          "source_html_id": null,
+          "classes": [
+            "cap"
+          ],
+          "raw_sha256": "821a2f8fa83b00d9008148c64234e65cba7e047b31f2cae4596d4273dadd624a",
+          "safe_raw_html": "<p class=\"cap\">Ping موفق فقط یعنی IP پاسخ می‌دهد؛ سلامت سرویس ویدئو (RTSP/HTTP) را باید جداگانه آزمایش کرد.</p>",
+          "text": "Ping موفق فقط یعنی IP پاسخ می‌دهد؛ سلامت سرویس ویدئو (RTSP/HTTP) را باید جداگانه آزمایش کرد.",
+          "origin": "motion_caption_preserved"
+        },
+        {
           "id": "block:t14:52f55d8e3414e689",
           "type": "lab_ref",
           "order": 13,
@@ -3288,7 +3303,7 @@
   "scenarios": [],
   "internal_references": [],
   "omission_policy": {
-    "motion": "omitted from Native fixture; original raw block hash retained",
+    "motion": "animation/SVG/title omitted from Native fixture; educational <p> captions inside it are preserved as paragraph blocks; original raw block hash retained",
     "images": "external src/href removed; caption and alt retained as local placeholder metadata"
   }
 }

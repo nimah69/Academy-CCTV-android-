@@ -37,8 +37,10 @@ def main():
         assert t["title"] == original["title"]
         assert t["source_content_html_sha256"] == sha(original["content_html"])
         source_dom=BeautifulSoup(original["content_html"], "html.parser")
-        orders=[b["order"] for b in t["blocks"]]
-        assert orders == sorted(orders), (t["native_id"],orders)
+        # Sibling order is judged by the full source node path (11 < 11.3 < 13), because an educational
+        # caption preserved from inside an omitted motion block keeps its real nested path.
+        path_keys=[tuple(int(x) for x in b["source_path"].split(".")) for b in t["blocks"]]
+        assert path_keys == sorted(path_keys), (t["native_id"],path_keys)
         paths=[b["source_path"] for b in walk(t["blocks"])]
         assert len(paths)==len(set(paths)), (t["native_id"],"duplicate source path")
         for b in walk(t["blocks"]):

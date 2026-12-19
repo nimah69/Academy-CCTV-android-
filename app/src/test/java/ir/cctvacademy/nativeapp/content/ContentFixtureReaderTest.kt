@@ -17,7 +17,13 @@ class ContentFixtureReaderTest {
             assertNotNull("Missing real source topic $id", topic)
             assertEquals(id, topic!!.sourceHtmlId)
             assertTrue(topic.source.sourceRef.isNotBlank())
-            assertEquals(topic.blocks.map { it.order }.sorted(), topic.blocks.map { it.order })
+            // Sibling order follows the full source node path (11 < 11.3 < 13): a caption preserved from
+            // inside an omitted motion block keeps its real nested path.
+            val keys = topic.blocks.map { b -> b.sourcePath.split(".").map { it.toInt() } }
+            val sortedKeys = keys.sortedWith { a, b ->
+                a.zip(b).firstOrNull { (x, y) -> x != y }?.let { (x, y) -> x.compareTo(y) } ?: a.size.compareTo(b.size)
+            }
+            assertEquals(sortedKeys, keys)
         }
         assertEquals(1, topics.getValue("t1").learningNumber)
         assertEquals(17, topics.getValue("t14").learningNumber)
@@ -101,6 +107,19 @@ class ContentFixtureReaderTest {
             )
         }
     }
+    @Test fun preservesEducationalCaptionFromInsideOmittedMotion() {
+        val blocks = topics.getValue("t14").blocks
+        val motionIndex = blocks.indexOfFirst { it is OmittedBlock }
+        assertTrue("t14 must still omit the animation", motionIndex >= 0)
+        val caption = blocks[motionIndex + 1]
+        assertEquals("#t14::node[11.3]", caption.source.sourceRef)
+        // data-class toString carries paragraph text or rich-text segment text.
+        val text = caption.toString()
+        assertTrue("caption text must be kept", text.contains("سلامت سرویس"))
+        // Animation title is presentation only and must not leak back as content.
+        assertFalse(flatten(blocks).any { it !is OmittedBlock && it.source.sourceRef.endsWith("node[11.1]") })
+    }
+
     @Test fun keepsSourceReferencesOnCalloutsAndNestedBlocks() {
         val callouts = flatten(topics.getValue("t382").blocks).filterIsInstance<CalloutBlock>()
         assertTrue(callouts.isNotEmpty())
