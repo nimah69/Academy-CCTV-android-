@@ -34,6 +34,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.LayoutDirection
@@ -116,7 +117,7 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
                 }
             }
         ) { padding ->
-            NavHost(navController = nav, startDestination = "home", modifier = Modifier.padding(padding)) {
+            NavHost(navController = nav, startDestination = "home", modifier = Modifier.padding(padding).imePadding()) {
                 composable("home") { HomeScreen(nav, repo) }
                 composable("practice") { PracticeScreen(repo) }
                 composable("labs") { LabsScreen() }
@@ -147,8 +148,8 @@ private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: Academy
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 18.dp, bottom = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(18.dp)
+        contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 14.dp, bottom = 28.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         item {
             Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
@@ -167,7 +168,7 @@ private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: Academy
                 shape = MaterialTheme.shapes.large,
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary)
             ) {
-                Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(if (recentTopicId == null) "مسیر یادگیری را آغاز کن" else "به مطالعه ادامه بده", color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.78f), style = MaterialTheme.typography.labelLarge)
@@ -267,15 +268,15 @@ private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: Academy
                 tonalElevation = 1.dp,
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f))
             ) {
-                Column(Modifier.fillMaxWidth().padding(horizontal = 15.dp, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Surface(shape = RoundedCornerShape(11.dp), color = MaterialTheme.colorScheme.secondaryContainer, modifier = Modifier.size(38.dp)) {
+                        Surface(shape = RoundedCornerShape(11.dp), color = MaterialTheme.colorScheme.secondaryContainer, modifier = Modifier.size(34.dp)) {
                             Box(contentAlignment = Alignment.Center) {
                                 Text(chapter.number.toString().padStart(2, '0'), color = MaterialTheme.colorScheme.onSecondaryContainer, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
                             }
                         }
                         Spacer(Modifier.width(12.dp))
-                        Text(chapter.title, modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                        Text(chapter.title, modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, maxLines = 3, overflow = TextOverflow.Ellipsis)
                         Icon(Icons.Default.ChevronLeft, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -329,7 +330,7 @@ private fun ChapterScreen(number: Int, nav: androidx.navigation.NavHostControlle
     }
     LazyColumn(
         Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = 18.dp, vertical = 18.dp),
+        contentPadding = PaddingValues(start = 14.dp, end = 14.dp, top = 14.dp, bottom = 28.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
@@ -377,14 +378,14 @@ private fun ChapterScreen(number: Int, nav: androidx.navigation.NavHostControlle
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f))
             ) {
                 Row(
-                    Modifier.padding(16.dp),
+                    Modifier.padding(horizontal = 13.dp, vertical = 11.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Surface(
                         shape = RoundedCornerShape(12.dp),
                         color = if (isVisited) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.secondaryContainer,
-                        modifier = Modifier.size(42.dp)
+                        modifier = Modifier.size(36.dp)
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             if (isVisited) Icon(Icons.Default.Check, contentDescription = "مطالعه شده", tint = MaterialTheme.colorScheme.onTertiaryContainer)
@@ -393,7 +394,7 @@ private fun ChapterScreen(number: Int, nav: androidx.navigation.NavHostControlle
                     }
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text("موضوع ${topic.learningNumber}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
-                        Text(topic.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                        Text(topic.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, maxLines = 3, overflow = TextOverflow.Ellipsis)
                         Text(if (isVisited) "مطالعه شده" else "برای مطالعه باز کن", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Icon(Icons.Default.ChevronLeft, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -420,8 +421,8 @@ private fun TopicScreen(id: String, repo: AcademyRepository) {
     val chapter = topic?.let { item -> SeedData.chapters.firstOrNull { it.number == item.chapter } }
     Column(Modifier.fillMaxSize()) {
         Column(
-            Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(7.dp)
+            Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(5.dp)
         ) {
             Text(
                 "آکادمی  /  ${chapter?.title?.substringBefore("—")?.trim() ?: "مطالعه"}  /  موضوع",
@@ -440,7 +441,9 @@ private fun TopicScreen(id: String, repo: AcademyRepository) {
                     else -> "موضوع $id"
                 },
                 style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis
             )
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Icon(Icons.Default.CheckCircle, contentDescription = null, tint = MaterialTheme.colorScheme.tertiary, modifier = Modifier.size(15.dp))
@@ -450,12 +453,12 @@ private fun TopicScreen(id: String, repo: AcademyRepository) {
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Box(Modifier.weight(1f).fillMaxWidth()) {
             when (id) {
-                "t109" -> Topic109Screen(repo)
-                "t381" -> SubnetTopicScreen()
+                "t109" -> Topic109Screen(repo, topic?.title)
+                "t381" -> SubnetTopicScreen(topic?.title)
                 "t14" -> PingTopicScreen()
                 "t15" -> ChecklistTopicScreen()
-                "t383" -> MacTopicScreen()
-                "t382" -> SimpleTopic("Router و مسیریابی: چگونه بسته از شبکهٔ دوربین به شبکهٔ دیگر می‌رسد", "Gateway در واقع یک Router است. وقتی NVR در یک شبکه و دوربین در شبکهٔ دیگر باشد، یا بخواهی از بیرون به دستگاه برسی، بسته باید از Router عبور کند.")
+                "t383" -> MacTopicScreen(topic?.title)
+                "t382" -> SimpleTopic("Router و مسیریابی: چگونه بسته از شبکهٔ دوربین به شبکهٔ دیگر می‌رسد", "Gateway در واقع یک Router است. وقتی NVR در یک شبکه و دوربین در شبکهٔ دیگر باشد، یا بخواهی از بیرون به دستگاه برسی، بسته باید از Router عبور کند.", topic?.title)
                 else -> SimpleTopic("موضوع " + id, "این موضوع در فهرست نمونه موجود نیست.")
             }
         }
@@ -463,13 +466,10 @@ private fun TopicScreen(id: String, repo: AcademyRepository) {
 }
 
 @Composable
-private fun SimpleTopic(title: String, body: String) {
-    Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        Text(title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-        Text(body, style = MaterialTheme.typography.bodyLarge)
+private fun SimpleTopic(title: String, body: String, pageTitle: String? = null) {
+    AcademyArticleColumn {
+        AcademyArticleHeading(title, pageTitle)
+        AcademyArticleBody(body)
     }
 }
 
@@ -481,12 +481,18 @@ private const val cameraSvg = """<svg viewBox="0 0 460 140" xmlns="http://www.w3
 <g><rect fill="#fef2f2" height="30" rx="4" stroke="#dc2626" stroke-width="2" width="60" x="380" y="55"/><rect fill="#dc2626" height="20" rx="2" width="15" x="385" y="60"/><text fill="#dc2626" font-family="Tahoma" font-size="11" font-weight="800" text-anchor="middle" x="410" y="115">Box</text></g></svg>"""
 
 @Composable
-private fun Topic109Screen(repo: AcademyRepository) {
+private fun Topic109Screen(repo: AcademyRepository, pageTitle: String?) {
     val scope = rememberCoroutineScope()
     var quizChoice by remember { mutableIntStateOf(-1) }
     var quizDone by remember { mutableStateOf(false) }
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(SeedData.topic109FullText, style = MaterialTheme.typography.bodyLarge, lineHeight = 29.sp)
+    val articleText = remember(pageTitle) {
+        val lines = SeedData.topic109FullText.lines()
+        if (lines.size > 1 && lines[1].trim() == pageTitle?.trim()) {
+            (listOf(lines.first()) + lines.drop(2)).joinToString("\n")
+        } else SeedData.topic109FullText
+    }
+    AcademyArticleColumn {
+        AcademyArticleBody(articleText)
         OfflineImagePanel("Bullet و Vandal Dome", "مقایسه دو فرم بدنه واقعی Bullet و Dome؛ این نمونه نماینده Turret یا Box نیست. نمایش تصویر خارجی در نسخه Native غیرفعال است.")
         CameraBodyTable()
         SvgPanel(cameraSvg)
@@ -611,11 +617,11 @@ private fun BodyTypeLab() {
 }
 
 @Composable
-private fun SubnetTopicScreen() {
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Text("CIDR و ساب‌نت‌بندی: محاسبه شبکه، Broadcast و تعداد میزبان", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-        Text("در پروژه‌های بزرگ، یک شبکهٔ /24 با ۲۵۴ آدرس کافی نیست یا لازم است دوربین‌ها، NVR و مدیریت در بخش‌های جدا باشند. هر زیرشبکه یک مرز اعتماد است که می‌توان برایش ACL نوشت. اگر ماسک را اشتباه بنویسی، دو دستگاه کنار هم همدیگر را «شبکهٔ دیگر» می‌بینند.")
-        Text("تعداد میزبان قابل‌استفاده = 2^(32−n) − 2 (آدرس شبکه و Broadcast کم می‌شوند). اندازه بلوک = 256 − mask.")
+private fun SubnetTopicScreen(pageTitle: String?) {
+    AcademyArticleColumn {
+        AcademyArticleHeading("CIDR و ساب‌نت‌بندی: محاسبه شبکه، Broadcast و تعداد میزبان", pageTitle)
+        AcademyArticleBody("در پروژه‌های بزرگ، یک شبکهٔ /24 با ۲۵۴ آدرس کافی نیست یا لازم است دوربین‌ها، NVR و مدیریت در بخش‌های جدا باشند. هر زیرشبکه یک مرز اعتماد است که می‌توان برایش ACL نوشت. اگر ماسک را اشتباه بنویسی، دو دستگاه کنار هم همدیگر را «شبکهٔ دیگر» می‌بینند.")
+        AcademyArticleBody("تعداد میزبان قابل‌استفاده = 2^(32−n) − 2 (آدرس شبکه و Broadcast کم می‌شوند). اندازه بلوک = 256 − mask.")
         SubnetReferenceTable()
         SubnetLabCard()
     }
@@ -677,9 +683,9 @@ private fun SubnetLabCard() {
 
 @Composable
 private fun PingTopicScreen() {
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Text("آزمایشگاه: شبیه‌سازی Ping و تشخیص علت خطا", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-        Text("Ping از ICMP استفاده می‌کند. پاسخ‌ندادن همیشه به معنی خرابی دستگاه نیست؛ ممکن است ICMP در Firewall مسدود شده باشد. پاسخ موفق نیز فقط دسترسی IP را نشان می‌دهد و سلامت RTSP، HTTP یا ضبط NVR را ثابت نمی‌کند.")
+    AcademyArticleColumn {
+        AcademyArticleHeading("آزمایشگاه: شبیه‌سازی Ping و تشخیص علت خطا")
+        AcademyArticleBody("Ping از ICMP استفاده می‌کند. پاسخ‌ندادن همیشه به معنی خرابی دستگاه نیست؛ ممکن است ICMP در Firewall مسدود شده باشد. پاسخ موفق نیز فقط دسترسی IP را نشان می‌دهد و سلامت RTSP، HTTP یا ضبط NVR را ثابت نمی‌کند.")
         PingSimulatorCard()
     }
 }
@@ -712,10 +718,10 @@ private fun PingSimulatorCard() {
 
 @Composable
 private fun ChecklistTopicScreen() {
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Text("عیب‌یابی: Ping موفق، ولی تصویر در NVR نیست — ۱۲ مورد", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-        Text("Ping فقط نشان می‌دهد مسیر شبکه تا IP برقرار است؛ پورت، احراز هویت و تنظیمات Stream جداگانه بررسی می‌شوند.")
-        Text("موارد PDF: نام کاربری و رمز عبور، پورت سرویس، پروتکل ارتباطی، ONVIF، سازگاری دوربین و NVR، تنظیمات Stream، پهنای باند، Firewall، ACL، Firmware، تنظیمات Codec و وضعیت سرویس‌های دوربین.")
+    AcademyArticleColumn {
+        AcademyArticleHeading("عیب‌یابی: Ping موفق، ولی تصویر در NVR نیست — ۱۲ مورد")
+        AcademyArticleBody("Ping فقط نشان می‌دهد مسیر شبکه تا IP برقرار است؛ پورت، احراز هویت و تنظیمات Stream جداگانه بررسی می‌شوند.")
+        AcademyArticleBody("موارد PDF: نام کاربری و رمز عبور، پورت سرویس، پروتکل ارتباطی، ONVIF، سازگاری دوربین و NVR، تنظیمات Stream، پهنای باند، Firewall، ACL، Firmware، تنظیمات Codec و وضعیت سرویس‌های دوربین.")
         PingChecklistCard()
     }
 }
@@ -739,10 +745,10 @@ private fun PingChecklistCard() {
 }
 
 @Composable
-private fun MacTopicScreen() {
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Text("سوئیچ مدیریتی و غیرمدیریتی و جدول MAC", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-        Text("Switch در جدول MAC می‌نویسد هر آدرس MAC پشت کدام پورت است. با دیدن MAC مبدأ هر فریم، آن را به پورت ورودی نسبت می‌دهد؛ مقصد ناشناخته یا Broadcast به همه پورت‌ها (جز ورودی) Flood می‌شود.")
+private fun MacTopicScreen(pageTitle: String?) {
+    AcademyArticleColumn {
+        AcademyArticleHeading("سوئیچ مدیریتی و غیرمدیریتی و جدول MAC", pageTitle)
+        AcademyArticleBody("Switch در جدول MAC می‌نویسد هر آدرس MAC پشت کدام پورت است. با دیدن MAC مبدأ هر فریم، آن را به پورت ورودی نسبت می‌دهد؛ مقصد ناشناخته یا Broadcast به همه پورت‌ها (جز ورودی) Flood می‌شود.")
         MacSimulatorCard()
     }
 }
