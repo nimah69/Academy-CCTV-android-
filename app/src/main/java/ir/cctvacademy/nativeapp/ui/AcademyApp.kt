@@ -590,7 +590,7 @@ private fun BodyTypeLab() {
     val choices = listOf("—", "Dome", "Bullet", "Turret")
     val values = remember { mutableStateListOf("—", "—", "—") }
     var result by remember { mutableStateOf<String?>(null) }
-    Card {
+    AcademyArticleSurface {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("آزمایشگاه: برای هر نقطه کدام بدنه؟", fontWeight = FontWeight.Bold)
             labels.forEachIndexed { index, label ->
@@ -654,7 +654,7 @@ private fun SubnetLabCard() {
     var ip by remember { mutableStateOf("192.168.10.77") }
     var prefix by remember { mutableStateOf("26") }
     var result by remember { mutableStateOf(calculateSubnet(ip, 26)) }
-    Card {
+    AcademyArticleSurface {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("آزمایشگاه: ماشین‌حساب ساب‌نت", fontWeight = FontWeight.Bold)
             Text("آدرس IPv4 و طول پیشوند را وارد کن.")
@@ -692,7 +692,7 @@ private fun PingSimulatorCard() {
     var ip by remember { mutableStateOf("192.168.1.50") }
     var condition by remember { mutableStateOf(PingCondition.OK) }
     var result by remember { mutableStateOf<PingResult?>(null) }
-    Card {
+    AcademyArticleSurface {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("IP مقصد", fontWeight = FontWeight.SemiBold)
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) { OutlinedTextField(ip, { ip = it }, modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal)) }
@@ -757,7 +757,7 @@ private fun MacSimulatorCard() {
     var state by remember { mutableStateOf(MacState()) }
     var message by remember { mutableStateOf("آماده.") }
     val names = listOf("دوربین ۱ (پورت ۱)", "دوربین ۲ (پورت ۲)", "NVR (پورت ۳)", "لپ‌تاپ (پورت ۴)")
-    Card {
+    AcademyArticleSurface {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("شبیه‌ساز جدول MAC", fontWeight = FontWeight.Bold)
             Text("مبدأ")
@@ -818,7 +818,7 @@ private fun PracticeCard(item: PracticeItem, repo: AcademyRepository) {
         }
         progressLoaded = true
     }
-    Card {
+    AcademyArticleSurface {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(item.title + " · " + item.type, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
             Text(item.question, fontWeight = FontWeight.Bold)
