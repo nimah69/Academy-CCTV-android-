@@ -31,7 +31,7 @@ import com.caverock.androidsvg.SVG
 @Composable
 fun NativeContentBlocks(blocks: List<ContentBlock>, modifier: Modifier = Modifier, labs: Map<String, AcademyLab> = emptyMap(), quizzes: Map<String, AcademyQuiz> = emptyMap(), onQuizAnswered: (AcademyQuiz, Boolean) -> Unit = { _, _ -> }) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        blocks.forEach { block -> NativeContentBlock(block, labs, quizzes, onQuizAnswered) }
+        blocks.filterNot { it is OmittedBlock }.forEach { block -> NativeContentBlock(block, labs, quizzes, onQuizAnswered) }
     }
 }
 
@@ -120,12 +120,20 @@ private fun CodeSurface(value: String, modifier: Modifier, id: String) {
 
 @Composable
 private fun NativeTable(block: TableBlock, modifier: Modifier) {
-    Column(modifier.horizontalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+    val columns = block.rows.maxOfOrNull { row -> row.sumOf { it.columnSpan.coerceAtLeast(1) } } ?: 1
+    // Narrow tables share the available width; wide tables keep fixed columns and scroll horizontally.
+    val fitsScreen = columns <= 4
+    val scrollState = rememberScrollState()
+    Column(if (fitsScreen) modifier else modifier.horizontalScroll(scrollState), verticalArrangement = Arrangement.spacedBy(1.dp)) {
         block.rows.forEachIndexed { rowIndex, row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(1.dp)) {
+            Row(
+                (if (fitsScreen) Modifier.fillMaxWidth() else Modifier).height(IntrinsicSize.Min),
+                horizontalArrangement = Arrangement.spacedBy(1.dp),
+            ) {
                 row.forEach { cell ->
+                    val span = cell.columnSpan.coerceAtLeast(1)
                     Surface(
-                        modifier = Modifier.width(128.dp * cell.columnSpan.coerceAtLeast(1).toFloat()),
+                        modifier = (if (fitsScreen) Modifier.weight(span.toFloat()) else Modifier.width(128.dp * span.toFloat())).fillMaxHeight(),
                         color = if (cell.header) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceVariant,
                     ) {
                         Text(
@@ -137,6 +145,8 @@ private fun NativeTable(block: TableBlock, modifier: Modifier) {
                         )
                     }
                 }
+                val used = row.sumOf { it.columnSpan.coerceAtLeast(1) }
+                if (fitsScreen && used < columns) Spacer(Modifier.weight((columns - used).toFloat()))
             }
         }
     }
@@ -156,10 +166,59 @@ private fun CalloutSurface(block: CalloutBlock, modifier: Modifier, labs: Map<St
             if (block.children.isEmpty()) {
                 if (block.text.isNotBlank()) Text(block.text, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Start)
             } else {
-                NativeContentBlocks(block.children, labs = labs, quizzes = quizzes, onQuizAnswered = onQuizAnswered)
+                CalloutChildren(block.children, labs, quizzes, onQuizAnswered)
             }
         }
     }
+}
+
+private fun isInlineFragment(block: ContentBlock): Boolean = block is TextFragmentBlock || block is RichTextBlock
+
+private fun groupInlineRuns(blocks: List<ContentBlock>): List<List<ContentBlock>> {
+    val groups = mutableListOf<MutableList<ContentBlock>>()
+    blocks.forEach { block ->
+        val last = groups.lastOrNull()
+        if (last != null && isInlineFragment(block) && isInlineFragment(last.last())) last.add(block) else groups.add(mutableListOf(block))
+    }
+    return groups
+}
+
+/** Consecutive inline pieces of one source paragraph (text, links, code) are shown as a single wrapped paragraph. */
+@Composable
+private fun CalloutChildren(children: List<ContentBlock>, labs: Map<String, AcademyLab>, quizzes: Map<String, AcademyQuiz>, onQuizAnswered: (AcademyQuiz, Boolean) -> Unit) {
+    val groups = remember(children) { groupInlineRuns(children.filterNot { it is OmittedBlock }) }
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        groups.forEach { group ->
+            if (group.size > 1) InlineRun(group)
+            else NativeContentBlock(group.first(), labs, quizzes, onQuizAnswered)
+        }
+    }
+}
+
+@Composable
+private fun InlineRun(parts: List<ContentBlock>) {
+    val first = parts.first()
+    val annotated = remember(parts) {
+        buildAnnotatedString {
+            parts.forEach { part ->
+                if (part is TextFragmentBlock) {
+                    append(part.text)
+                } else if (part is RichTextBlock) {
+                    part.segments.forEach { segment ->
+                        if (segment.isCode) {
+                            withStyle(SpanStyle(fontFamily = FontFamily.Monospace, background = Color(0x1F808080))) { append(segment.text) }
+                        } else append(segment.text)
+                    }
+                }
+            }
+        }
+    }
+    Text(
+        annotated,
+        modifier = Modifier.fillMaxWidth().testTag("content-${first.id}").semantics { contentDescription = first.source.sourceRef },
+        style = MaterialTheme.typography.bodyMedium,
+        textAlign = TextAlign.Start,
+    )
 }
 
 @Composable
@@ -209,7 +268,6 @@ private fun ReferencePending(id: String, sourceRef: String, title: String, detai
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(title, fontWeight = FontWeight.Bold)
             Text(detail, style = MaterialTheme.typography.bodySmall)
-            Text(sourceRef, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

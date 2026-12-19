@@ -11,6 +11,8 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import ir.cctvacademy.nativeapp.content.AcademyLab
 import ir.cctvacademy.nativeapp.domain.*
 
@@ -27,13 +29,21 @@ fun NativeHtmlLabBlock(lab: AcademyLab) {
 
 @Composable
 private fun HtmlLabCard(lab: AcademyLab, content: @Composable ColumnScope.() -> Unit) {
-    Card(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+    Card(Modifier.fillMaxWidth().padding(vertical = 4.dp).semantics { contentDescription = lab.source.sourceRef }) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(lab.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text(labHeading(lab.title, lab.controls.isNotEmpty()), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             content()
-            Text(lab.source.sourceRef, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
+}
+
+/** The audited lab title is the flattened text of the whole lab; keep only the instruction sentence(s), not the appended control labels. */
+internal fun labHeading(title: String, hasControls: Boolean): String {
+    val trimmed = title.trim()
+    if (!hasControls) return trimmed
+    val cut = trimmed.indexOfLast { it == '.' || it == '؟' || it == '?' || it == '!' }
+    if (cut < 0 || trimmed.substring(cut + 1).isBlank()) return trimmed
+    return trimmed.substring(0, cut + 1).trim()
 }
 
 @Composable

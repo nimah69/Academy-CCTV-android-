@@ -90,6 +90,17 @@ class ContentFixtureReaderTest {
         assertEquals(323239, generated.scriptRefs.single().sourceBytes)
     }
 
+    @Test fun calloutLabelIsNotRepeatedAsFirstChild() {
+        val labelled = listOf("t1", "t382").flatMap { id -> flatten(topics.getValue(id).blocks) }
+            .filterIsInstance<CalloutBlock>().filter { it.label != null }
+        assertTrue(labelled.isNotEmpty())
+        labelled.forEach { callout ->
+            assertTrue(
+                "label child still present in ${callout.source.sourceRef}",
+                callout.children.none { it is TextFragmentBlock && it.source.sourceRef.endsWith(".1]") && it.source.safeRawHtml?.contains("class=\"lbl\"") == true },
+            )
+        }
+    }
     @Test fun keepsSourceReferencesOnCalloutsAndNestedBlocks() {
         val callouts = flatten(topics.getValue("t382").blocks).filterIsInstance<CalloutBlock>()
         assertTrue(callouts.isNotEmpty())

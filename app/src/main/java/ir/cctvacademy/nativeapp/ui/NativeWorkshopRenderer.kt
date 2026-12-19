@@ -4,6 +4,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import ir.cctvacademy.nativeapp.content.AcademyLab
@@ -13,7 +15,7 @@ import ir.cctvacademy.nativeapp.content.WorkshopContentParser
 @Composable
 fun NativeWorkshopRenderer(lab: AcademyLab) {
     val workshop = WorkshopContentParser.parse(lab)
-    Card(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+    Card(Modifier.fillMaxWidth().padding(vertical = 4.dp).semantics { contentDescription = lab.source.sourceRef }) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(workshop.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             if (workshop.description.isNotBlank()) Text(workshop.description, style = MaterialTheme.typography.bodyMedium)
@@ -28,7 +30,6 @@ fun NativeWorkshopRenderer(lab: AcademyLab) {
                     Text(criterion, Modifier.padding(10.dp), style = MaterialTheme.typography.bodySmall)
                 }
             }
-            Text(lab.source.sourceRef, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
