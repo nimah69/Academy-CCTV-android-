@@ -50,7 +50,7 @@ private fun ChecklistLab(sourceRef: String, spec: ChecklistSpec) {
                 Text("${index + 1}. $item", style = MaterialTheme.typography.bodyMedium)
             }
         }
-        if (result != null && (checked.isNotEmpty() || result.tone == LabResultTone.SUCCESS)) {
+        if (result != null && (checked.isNotEmpty() || spec.showInitialResult || result.tone == LabResultTone.SUCCESS)) {
             Text("پیشرفت: ${result.percent}٪", style = MaterialTheme.typography.labelMedium)
             Text(result.message, color = when (result.tone) {
                 LabResultTone.SUCCESS -> MaterialTheme.colorScheme.primary
@@ -77,12 +77,12 @@ private fun CardLab(sourceRef: String, title: String, count: Int) {
 
 @Composable
 private fun EolLab(sourceRef: String) {
-    var selected by remember(sourceRef) { mutableStateOf("n") }
+    var selected by remember(sourceRef) { mutableStateOf<String?>(null) }
     LabSurface("آزمایشگاه: مقاومت انتهای خط (EOL)", sourceRef) {
         GeneratedLabEngines.eolCases.forEach { item ->
             OutlinedButton(onClick = { selected = item.key }, modifier = Modifier.fillMaxWidth()) { Text(item.label) }
         }
-        GeneratedLabEngines.eolCase(selected)?.let { Text(it.explanation, style = MaterialTheme.typography.bodyMedium) }
+        selected?.let { key -> GeneratedLabEngines.eolCase(key)?.let { Text(it.explanation, style = MaterialTheme.typography.bodyMedium) } }
     }
 }
 
