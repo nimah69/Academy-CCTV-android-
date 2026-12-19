@@ -3,6 +3,13 @@ package ir.cctvacademy.nativeapp.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -85,4 +92,41 @@ fun AcademyQuickAction(
             }
         }
     }
+}
+
+
+/** Shared long-form reading layout for native lesson content. */
+@Composable
+fun AcademyArticleColumn(content: @Composable ColumnScope.() -> Unit) {
+    Column(
+        Modifier.fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+        content = content
+    )
+}
+
+/** Suppresses a body heading only when it duplicates the page-level lesson title. */
+@Composable
+fun AcademyArticleHeading(text: String, pageTitle: String? = null) {
+    if (text.trim() != pageTitle?.trim()) {
+        Text(
+            text,
+            style = MaterialTheme.typography.headlineSmall.copy(lineHeight = 29.sp),
+            fontWeight = FontWeight.Bold,
+            maxLines = 3,
+            overflow = TextOverflow.Ellipsis
+        )
+    }
+}
+
+/** Standard paragraph style for readable, long-form Persian and mixed RTL/LTR text. */
+@Composable
+fun AcademyArticleBody(text: String, modifier: Modifier = Modifier) {
+    Text(
+        text,
+        modifier = modifier,
+        style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 28.sp)
+    )
 }
