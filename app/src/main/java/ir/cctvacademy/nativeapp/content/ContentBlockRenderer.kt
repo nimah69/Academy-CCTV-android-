@@ -1,0 +1,173 @@
+package ir.cctvacademy.nativeapp.content
+
+import android.graphics.drawable.PictureDrawable
+import android.widget.ImageView
+import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
+import com.caverock.androidsvg.SVG
+
+/** Native Compose renderer for source-derived content blocks. The input list is rendered in source order. */
+@Composable
+fun NativeContentBlocks(blocks: List<ContentBlock>, modifier: Modifier = Modifier) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        blocks.forEach { block -> NativeContentBlock(block) }
+    }
+}
+
+@Composable
+fun NativeContentBlock(block: ContentBlock) {
+    val sourceModifier = Modifier
+        .fillMaxWidth()
+        .testTag("content-${block.id}")
+        .semantics { contentDescription = block.source.sourceRef }
+    when (block) {
+        is HeadingBlock -> if (block.role != "topic_title") {
+            Text(block.text, modifier = sourceModifier, style = when (block.level) {
+                1 -> MaterialTheme.typography.headlineSmall
+                2 -> MaterialTheme.typography.titleLarge
+                else -> MaterialTheme.typography.titleMedium
+            }, fontWeight = FontWeight.Bold)
+        }
+        is ParagraphBlock -> Text(block.text, modifier = sourceModifier, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Start)
+        is TextFragmentBlock -> if (block.text.isNotBlank()) Text(block.text, modifier = sourceModifier, style = MaterialTheme.typography.bodyMedium)
+        is SourceMetadataBlock -> Text(block.text, modifier = sourceModifier, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        is InlineCodeBlock -> CodeSurface(block.code, sourceModifier, block.id)
+        is CodeBlock -> CodeSurface(block.code, sourceModifier, block.id)
+        is FormulaBlock -> CodeSurface(block.expression, sourceModifier, block.id)
+        is TableBlock -> NativeTable(block, sourceModifier)
+        is DiagramBlock -> StaticSvg(block, sourceModifier)
+        is ImagePlaceholderBlock -> Card(modifier = sourceModifier, shape = RoundedCornerShape(12.dp)) {
+            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text("تصویر مبدأ در نسخه Native بارگذاری نمی‌شود", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium)
+                block.altText?.let { Text(it, fontWeight = FontWeight.SemiBold) }
+                block.caption?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+            }
+        }
+        is CalloutBlock -> CalloutSurface(block, sourceModifier)
+        is ListBlock -> Column(sourceModifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            block.items.forEachIndexed { index, item ->
+                Text(if (block.ordered) "${index + 1}. $item" else "• $item", style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+        is ContainerBlock -> Column(sourceModifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (block.text.isNotBlank()) Text(block.text, fontWeight = FontWeight.SemiBold)
+            NativeContentBlocks(block.children)
+        }
+        is QuizBlock -> ReferencePending(block.id, block.source.sourceRef, "آزمون مرجع", "اتصال به موتور آزمون Native هنوز انجام نشده است.")
+        is LabBlock -> ReferencePending(block.id, block.source.sourceRef, "آزمایشگاه مرجع", "موتور بومی این آزمایشگاه هنوز به صفحه متصل نشده است.")
+        is OmittedBlock -> ReferencePending(block.id, block.source.sourceRef, "بخش اجرا نشده", block.reason)
+        is UnknownHtmlBlock -> if (block.text.isNotBlank()) Text(block.text, modifier = sourceModifier, style = MaterialTheme.typography.bodyMedium)
+    }
+}
+
+@Composable
+private fun CodeSurface(value: String, modifier: Modifier, id: String) {
+    CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
+        Surface(modifier = modifier, color = MaterialTheme.colorScheme.surfaceVariant, shape = RoundedCornerShape(10.dp)) {
+            Text(value, Modifier.padding(12.dp).testTag("code-$id"), fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Start)
+        }
+    }
+}
+
+@Composable
+private fun NativeTable(block: TableBlock, modifier: Modifier) {
+    Column(modifier.horizontalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+        block.rows.forEachIndexed { rowIndex, row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(1.dp)) {
+                row.forEach { cell ->
+                    Surface(
+                        modifier = Modifier.width(128.dp * cell.columnSpan.coerceAtLeast(1)),
+                        color = if (cell.header) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceVariant,
+                    ) {
+                        Text(
+                            cell.text,
+                            Modifier.padding(horizontal = 9.dp, vertical = 10.dp),
+                            fontWeight = if (cell.header || rowIndex == 0) FontWeight.Bold else FontWeight.Normal,
+                            style = MaterialTheme.typography.bodySmall,
+                            textAlign = TextAlign.Start,
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CalloutSurface(block: CalloutBlock, modifier: Modifier) {
+    val background = when (block.style) {
+        CalloutStyle.ALERT, CalloutStyle.TRAP -> MaterialTheme.colorScheme.errorContainer
+        CalloutStyle.TIP -> MaterialTheme.colorScheme.tertiaryContainer
+        CalloutStyle.EXAMPLE -> MaterialTheme.colorScheme.secondaryContainer
+        else -> MaterialTheme.colorScheme.surfaceVariant
+    }
+    Card(modifier = modifier, colors = CardDefaults.cardColors(containerColor = background)) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            block.label?.let { Text(it, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold) }
+            if (block.text.isNotBlank()) Text(block.text, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Start)
+            if (block.children.isNotEmpty()) NativeContentBlocks(block.children)
+        }
+    }
+}
+
+@Composable
+private fun StaticSvg(block: DiagramBlock, modifier: Modifier) {
+    val drawable = remember(block.svgMarkup) {
+        runCatching {
+            PictureDrawable(SVG.getFromString(block.svgMarkup).renderToPicture())
+        }.getOrNull()
+    }
+    Card(modifier = modifier, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+        Column(Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            if (drawable != null) {
+                AndroidView(
+                    factory = { context ->
+                        ImageView(context).apply {
+                            adjustViewBounds = true
+                            scaleType = ImageView.ScaleType.FIT_CENTER
+                            setLayerType(android.view.View.LAYER_TYPE_SOFTWARE, null)
+                            setImageDrawable(drawable)
+                        }
+                    },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 120.dp, max = 260.dp).testTag("svg-${block.id}")
+                )
+            } else {
+                Text("نمایش SVG ثابت ممکن نشد.", color = MaterialTheme.colorScheme.error)
+            }
+            block.accessibilityLabel?.let { Text(it, style = MaterialTheme.typography.labelSmall) }
+            block.caption?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+        }
+    }
+}
+
+@Composable
+private fun ReferencePending(id: String, sourceRef: String, title: String, detail: String) {
+    Surface(
+        modifier = Modifier.fillMaxWidth().testTag("content-$id").semantics { contentDescription = sourceRef },
+        color = MaterialTheme.colorScheme.surfaceVariant,
+        shape = RoundedCornerShape(10.dp),
+    ) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(title, fontWeight = FontWeight.Bold)
+            Text(detail, style = MaterialTheme.typography.bodySmall)
+            Text(sourceRef, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
