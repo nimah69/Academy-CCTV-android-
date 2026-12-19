@@ -161,7 +161,7 @@ object ContentFixtureReader {
                     else -> calloutStyle(o.optJSONArray("classes"))
                 }
                 val body = if (label != null && text.startsWith(label)) text.removePrefix(label).trim() else text
-                CalloutBlock(id, order, path, source, style, label, body, children.filterNot { it is TextFragmentBlock && it.source.sourceRef.endsWith(".1") && it.source.safeRawHtml?.contains("class=\\"lbl\\"") == true })
+                CalloutBlock(id, order, path, source, style, label, body, children.filterNot { it is TextFragmentBlock && it.source.sourceRef.endsWith(".1") && it.source.safeRawHtml?.contains("class=\"lbl\"") == true })
             }
             "container" -> ContainerBlock(id, order, path, source, o.optString("kind", "container"), text, children)
             "html_fragment" -> {
