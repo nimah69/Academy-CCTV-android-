@@ -69,7 +69,7 @@ fun hitTestSpotSvg(
     val offsetY = (canvasHeight - box.height * scale) / 2f
     val svgX = (pointerX - offsetX) / scale + box.minX
     val svgY = (pointerY - offsetY) / scale + box.minY
-    return geometry.zones.firstOrNull { zone ->
+    return geometry.zones.asReversed().firstOrNull { zone ->
         val r = zone.bounds
         svgX >= r.x && svgX <= r.x + r.width && svgY >= r.y && svgY <= r.y + r.height
     }?.key
