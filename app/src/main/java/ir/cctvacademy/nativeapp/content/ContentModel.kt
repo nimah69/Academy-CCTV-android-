@@ -72,6 +72,13 @@ data class TextFragmentBlock(
     override val source: SourceTrace, val text: String,
 ) : ContentBlock
 
+data class RichTextSegment(val text: String, val isCode: Boolean)
+data class RichTextBlock(
+    override val id: String, override val order: Int, override val sourcePath: String,
+    override val source: SourceTrace, val segments: List<RichTextSegment>,
+) : ContentBlock
+
+
 data class SourceMetadataBlock(
     override val id: String, override val order: Int, override val sourcePath: String,
     override val source: SourceTrace, val text: String,
