@@ -1,0 +1,130 @@
+package ir.cctvacademy.nativeapp.ui
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import ir.cctvacademy.nativeapp.domain.*
+
+/** Compose presentation for the 12 source-identified JS-generated labs. No timers or motion are used. */
+@Composable
+fun GeneratedLabBlock(sourceRef: String) {
+    val spec = GeneratedLabEngines.checklists[sourceRef]
+    when {
+        spec != null -> ChecklistLab(sourceRef, spec)
+        sourceRef == "#t16 .lab[1]" -> CardLab(sourceRef, "آزمایشگاه: هر مفهوم در کدام لایه است؟", 7)
+        sourceRef == "#t23 .lab[1]" -> CardLab(sourceRef, "آزمایشگاه: TCP یا UDP برای کدام کاربرد؟", 6)
+        sourceRef == "#t315 .lab[1]" -> EolLab(sourceRef)
+        sourceRef == "#t316 .lab[1]" -> CableTesterLab(sourceRef)
+        sourceRef == "#t324 .lab[1]" -> TroubleshootingWizardLab(sourceRef)
+        else -> Text("Renderer بومی این آزمایشگاه هنوز پیاده‌سازی نشده است: $sourceRef")
+    }
+}
+
+@Composable
+private fun LabSurface(title: String, sourceRef: String, content: @Composable ColumnScope.() -> Unit) {
+    Card(Modifier.fillMaxWidth().padding(vertical = 4.dp), shape = RoundedCornerShape(14.dp)) {
+        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            content()
+            Text(sourceRef, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+@Composable
+private fun ChecklistLab(sourceRef: String, spec: ChecklistSpec) {
+    val checked = remember(sourceRef) { mutableStateListOf<Int>() }
+    val result = GeneratedLabEngines.evaluateChecklist(sourceRef, checked.toSet())
+    LabSurface("چک‌لیست · ${spec.items.size} مورد", sourceRef) {
+        spec.items.forEachIndexed { index, item ->
+            Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                Checkbox(checked = index in checked, onCheckedChange = { on ->
+                    if (on) checked.add(index) else checked.remove(index)
+                })
+                Text("${index + 1}. $item", style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+        if (result != null && (checked.isNotEmpty() || result.tone == LabResultTone.SUCCESS)) {
+            LinearProgressIndicator(progress = { result.percent / 100f }, modifier = Modifier.fillMaxWidth())
+            Text(result.message, color = when (result.tone) {
+                LabResultTone.SUCCESS -> MaterialTheme.colorScheme.primary
+                LabResultTone.WARNING -> MaterialTheme.colorScheme.tertiary
+                LabResultTone.DANGER -> MaterialTheme.colorScheme.error
+            }, style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}
+
+@Composable
+private fun CardLab(sourceRef: String, title: String, count: Int) {
+    var selected by remember(sourceRef) { mutableIntStateOf(-1) }
+    val cards = (0 until count).mapNotNull { GeneratedLabEngines.cardAnswer(sourceRef, it) }
+    LabSurface(title, sourceRef) {
+        cards.forEachIndexed { index, card ->
+            OutlinedButton(onClick = { selected = index }, modifier = Modifier.fillMaxWidth()) {
+                Text(card.label)
+            }
+        }
+        cards.getOrNull(selected)?.let { Text(it.answer, style = MaterialTheme.typography.bodyMedium) }
+    }
+}
+
+@Composable
+private fun EolLab(sourceRef: String) {
+    var selected by remember(sourceRef) { mutableStateOf("n") }
+    LabSurface("آزمایشگاه: مقاومت انتهای خط (EOL)", sourceRef) {
+        GeneratedLabEngines.eolCases.forEach { item ->
+            OutlinedButton(onClick = { selected = item.key }, modifier = Modifier.fillMaxWidth()) { Text(item.label) }
+        }
+        GeneratedLabEngines.eolCase(selected)?.let { Text(it.explanation, style = MaterialTheme.typography.bodyMedium) }
+    }
+}
+
+@Composable
+private fun CableTesterLab(sourceRef: String) {
+    var selected by remember(sourceRef) { mutableStateOf("ok") }
+    val item = GeneratedLabEngines.cableTesterCase(selected)
+    LabSurface("آزمایشگاه: کابل‌تستر مجازی", sourceRef) {
+        GeneratedLabEngines.cableTesterCases.forEach { test ->
+            OutlinedButton(onClick = { selected = test.key }, modifier = Modifier.fillMaxWidth()) { Text(test.label) }
+        }
+        Text("فرستنده → گیرنده", fontWeight = FontWeight.SemiBold)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+            (1..8).forEach { pin ->
+                Column {
+                    Text(pin.toString(), fontWeight = FontWeight.Bold)
+                    Text(item?.receiverToTransmit?.get(pin)?.joinToString("/") ?: "—")
+                }
+            }
+        }
+        item?.let { Text(it.explanation, style = MaterialTheme.typography.bodyMedium) }
+        Text("نمایش ثابت؛ توالی چراغ‌ها و انیمیشن HTML عمداً اجرا نمی‌شود.", style = MaterialTheme.typography.labelSmall)
+    }
+}
+
+@Composable
+private fun TroubleshootingWizardLab(sourceRef: String) {
+    var node by remember(sourceRef) { mutableStateOf(GeneratedLabEngines.wizardNode("s")) }
+    LabSurface("راهنمای عیب‌یابی گام‌به‌گام", sourceRef) {
+        when (val current = node) {
+            is WizardNode.Question -> {
+                Text(current.value.prompt, fontWeight = FontWeight.Bold)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(onClick = { node = GeneratedLabEngines.wizardAnswer(current.value.key, true) }) { Text("بله") }
+                    OutlinedButton(onClick = { node = GeneratedLabEngines.wizardAnswer(current.value.key, false) }) { Text("خیر") }
+                }
+            }
+            is WizardNode.Terminal -> {
+                Text(current.value.explanation, fontWeight = FontWeight.SemiBold)
+                OutlinedButton(onClick = { node = GeneratedLabEngines.wizardNode("s") }) { Text("شروع دوباره") }
+            }
+            null -> Text("وضعیت این مرحله در دسترس نیست.")
+        }
+    }
+}
