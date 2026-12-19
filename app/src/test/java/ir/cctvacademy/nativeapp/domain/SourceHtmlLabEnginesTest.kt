@@ -12,6 +12,7 @@ class SourceHtmlLabEnginesTest {
         assertEquals(SourceLabTone.ERROR, SourceHtmlLabEngines.ping("192.168.1.50", PingCondition.VLAN_WRONG).tone)
         assertEquals(SourceLabTone.ERROR, SourceHtmlLabEngines.ping("192.168.1.50", PingCondition.OFFLINE).tone)
         assertEquals("✗ IP نامعتبر", SourceHtmlLabEngines.ping("192.168.1.256", PingCondition.OK).text)
+        assertEquals("✗ IP نامعتبر", SourceHtmlLabEngines.ping("۱۹۲.۱۶۸.۱.۵۰", PingCondition.OK).text)
     }
 
     @Test fun cameraBodyPickerRequiresTheThreeSourceMappings() {
