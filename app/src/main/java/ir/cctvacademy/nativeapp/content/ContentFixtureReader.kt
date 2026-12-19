@@ -147,6 +147,7 @@ object ContentFixtureReader {
             }
             "image_placeholder" -> ImagePlaceholderBlock(id, order, path, source, o.optString("alt_text").takeIf { it.isNotBlank() }, o.optString("caption").takeIf { it.isNotBlank() }, o.optString("placeholder_state", "external_source_removed"))
             "quiz_ref" -> QuizBlock(id, order, path, source, o.optString("native_ref_id", ""))
+            "practice_ref" -> PracticeBlock(id, order, path, source, o.optString("native_ref_id", ""))
             "lab_ref" -> LabBlock(id, order, path, source, o.optString("native_ref_id", ""))
             "motion_omitted" -> OmittedBlock(id, order, path, source, o.optString("omitted_reason", "Motion is disabled by native policy"))
             "list" -> ListBlock(id, order, path, source, o.optBoolean("ordered"), parseListItems(raw, text))
@@ -167,8 +168,14 @@ object ContentFixtureReader {
                 if (Regex("<script\\b", RegexOption.IGNORE_CASE).containsMatchIn(raw)) {
                     OmittedBlock(id, order, path, source, "Source JavaScript is recorded but never evaluated in the renderer")
                 } else {
-                    parseRichText(id, order, path, source, raw)
-                        ?: TextFragmentBlock(id, order, path, source, text.ifBlank { stripTags(raw) })
+                    val pre = Regex("<pre\\b[^>]*>([\\s\\S]*?)</pre>", RegexOption.IGNORE_CASE).find(raw)
+                    val formula = Regex("<math\\b[^>]*>([\\s\\S]*?)</math>", RegexOption.IGNORE_CASE).find(raw)
+                    when {
+                        pre != null -> CodeBlock(id, order, path, source, stripTags(pre.groupValues[1]), o.optString("language").takeIf { it.isNotBlank() })
+                        formula != null -> FormulaBlock(id, order, path, source, stripTags(formula.groupValues[1]), o.optString("notation").takeIf { it.isNotBlank() })
+                        else -> parseRichText(id, order, path, source, raw)
+                            ?: TextFragmentBlock(id, order, path, source, text.ifBlank { stripTags(raw) })
+                    }
                 }
             }
             else -> UnknownHtmlBlock(id, order, path, source, type, classes(o.optJSONArray("classes")), text.ifBlank { stripTags(raw) })
