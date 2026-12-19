@@ -11,7 +11,7 @@ import ir.cctvacademy.nativeapp.ui.*
 class MainActivity:ComponentActivity() {
  override fun onCreate(savedInstanceState:Bundle?) {
   super.onCreate(savedInstanceState)
-  val db=Room.databaseBuilder(applicationContext,AcademyDatabase::class.java,"cctv-academy.db").build()
+  val db=Room.databaseBuilder(applicationContext,AcademyDatabase::class.java,"cctv-academy.db").addMigrations(AcademyDatabase.MIGRATION_1_2).build()
   val repo=AcademyRepository(db.academyDao())
   val settings=SettingsRepository(applicationContext)
   setContent {
