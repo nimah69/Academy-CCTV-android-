@@ -56,6 +56,17 @@ class ContentFixtureReaderTest {
         assertTrue(flatten(topics.getValue("t109").blocks).filterIsInstance<OmittedBlock>().isNotEmpty())
     }
 
+    @Test fun parsesRealQuizQuestionsAndCorrectIndexes() {
+        val fixture = File("src/main/assets/content-samples-v1.json").readText(Charsets.UTF_8)
+        val quizzes = ContentFixtureReader.readQuizzes(fixture)
+        assertEquals(7, quizzes.size)
+        val router = quizzes.getValue("quiz:1f51f3638b7ae504")
+        assertEquals("t1", router.topicId)
+        assertEquals(listOf(1), router.correctOptionIndexes)
+        assertEquals(4, router.options.size)
+        assertTrue(router.explanation.isNotBlank())
+    }
+
     @Test fun parsesRealWorkshopAsOrderedStepsAndAcceptanceCriteria() {
         val fixture = File("src/main/assets/content-samples-v1.json").readText(Charsets.UTF_8)
         val lab = ContentFixtureReader.readLabs(fixture).getValue("#t34 .lab[1]")
