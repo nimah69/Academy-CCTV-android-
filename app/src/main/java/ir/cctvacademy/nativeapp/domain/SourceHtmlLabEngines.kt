@@ -3,7 +3,6 @@ package ir.cctvacademy.nativeapp.domain
 enum class SourceLabTone { SUCCESS, WARNING, ERROR }
 data class SourceLabResult(val tone: SourceLabTone, val text: String)
 
-enum class PingCondition { OK, ICMP_BLOCKED, VLAN_WRONG, OFFLINE }
 
 object SourceHtmlLabEngines {
     fun ping(ip: String, condition: PingCondition): SourceLabResult {
