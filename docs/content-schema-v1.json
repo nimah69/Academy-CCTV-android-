@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cctv-academy.invalid/schema/content-bundle-v1.json",
+  "title": "CCTV Academy Native Content Bundle v1",
+  "type": "object",
+  "required": ["schema_version", "source", "chapter_groups", "topics", "appendices", "quizzes", "practices", "labs", "scenarios", "internal_references"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "source": {
+      "type": "object", "required": ["filename", "sha256", "bytes"],
+      "properties": {"filename": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "bytes": {"type": "integer", "minimum": 0}},
+      "additionalProperties": false
+    },
+    "fixture_scope": {"type": "object"},
+    "chapter_groups": {"type": "array", "items": {"$ref": "#/$defs/chapterGroup"}},
+    "topics": {"type": "array", "items": {"$ref": "#/$defs/topic"}},
+    "appendices": {"type": "array", "items": {"$ref": "#/$defs/appendix"}},
+    "quizzes": {"type": "array", "items": {"$ref": "#/$defs/quiz"}},
+    "practices": {"type": "array", "items": {"$ref": "#/$defs/practice"}},
+    "labs": {"type": "array", "items": {"$ref": "#/$defs/lab"}},
+    "scenarios": {"type": "array", "items": {"$ref": "#/$defs/scenario"}},
+    "internal_references": {"type": "array", "items": {"$ref": "#/$defs/internalReference"}},
+    "omission_policy": {"type": "object"}
+  },
+  "$defs": {
+    "sourceTrace": {
+      "type": "object", "required": ["source_ref", "source_html_id", "raw_html_sha256"],
+      "properties": {
+        "source_ref": {"type": "string", "minLength": 1},
+        "source_html_id": {"type": ["string", "null"]},
+        "raw_html_sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+        "safe_raw_html": {"type": "string"}
+      }, "additionalProperties": true
+    },
+    "chapterGroup": {
+      "type": "object", "required": ["native_id", "source_html_id", "source_ref", "title", "display_order", "kind", "topic_ids"],
+      "properties": {
+        "native_id": {"type": "string"}, "source_html_id": {"type": ["string", "null"]}, "source_ref": {"type": "string"},
+        "title": {"type": "string"}, "display_order": {"type": "integer", "minimum": 1},
+        "kind": {"enum": ["chapter", "appendix_navigation"]},
+        "topic_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+      }, "additionalProperties": true
+    },
+    "topic": {
+      "type": "object", "required": ["native_id", "source_html_id", "source_ref", "chapter_group_title", "display_label", "learning_number", "title", "display_order_in_chapter", "source_content_html_sha256", "blocks"],
+      "properties": {
+        "native_id": {"type": "string"}, "source_html_id": {"type": "string"},
+        "source_ref": {"type": "string"}, "chapter_group_title": {"type": "string"},
+        "display_label": {"type": "string"}, "learning_number": {"type": ["integer", "null"]},
+        "title": {"type": "string"}, "display_order_in_chapter": {"type": ["integer", "null"]},
+        "source_order_in_index": {"type": "integer"}, "source_content_html_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "element_counts": {"type": "object"}, "blocks": {"type": "array", "items": {"$ref": "#/$defs/block"}}
+      }, "additionalProperties": true
+    },
+    "appendix": {
+      "type": "object", "required": ["native_id", "source_html_id", "title", "blocks"],
+      "properties": {"native_id": {"type": "string"}, "source_html_id": {"type": "string"}, "title": {"type": "string"}, "blocks": {"type": "array", "items": {"$ref": "#/$defs/block"}}, "source_ref": {"type": "string"}},
+      "additionalProperties": true
+    },
+    "block": {
+      "type": "object", "required": ["id", "type", "order", "source_path", "source_ref", "source_html_id", "raw_sha256"],
+      "properties": {
+        "id": {"type": "string"}, "type": {"enum": ["source_metadata", "heading", "paragraph", "text_fragment", "table", "code", "inline_code", "formula", "callout", "source_text", "example", "tip", "trap", "section", "note", "list", "diagram", "image_placeholder", "quiz_ref", "practice_ref", "lab_ref", "motion_omitted", "disclosure", "figure", "html_fragment"]},
+        "order": {"type": "integer", "minimum": 1}, "source_path": {"type": "string"}, "source_ref": {"type": "string"},
+        "source_html_id": {"type": ["string", "null"]}, "raw_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "safe_raw_html": {"type": "string"}, "text": {"type": "string"}, "children": {"type": "array", "items": {"$ref": "#/$defs/block"}},
+        "rows": {"type": "array"}, "svg_markup": {"type": ["string", "null"]}, "accessibility_label": {"type": ["string", "null"]},
+        "caption": {"type": "string"}, "alt_text": {"type": "string"}, "placeholder_state": {"type": "string"},
+        "native_ref_id": {"type": ["string", "null"]}, "ordinal_in_topic": {"type": "integer"},
+        "omitted_reason": {"type": "string"}
+      }, "additionalProperties": true
+    },
+    "quiz": {
+      "type": "object", "required": ["native_id", "source_html_id", "source_ref", "topic_html_id", "ordinal_in_topic", "question", "options", "correct_option_indexes", "explanation"],
+      "properties": {
+        "native_id": {"type": "string"}, "source_html_id": {"type": ["string", "null"]}, "source_ref": {"type": "string"},
+        "topic_html_id": {"type": "string"}, "ordinal_in_topic": {"type": "integer", "minimum": 1}, "question": {"type": "string"},
+        "options": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "string"}},
+        "correct_option_indexes": {"type": "array", "minItems": 1, "maxItems": 1, "items": {"type": "integer", "minimum": 0, "maximum": 3}},
+        "explanation": {"type": "string"}, "source_content_html_sha256": {"type": "string"}
+      }, "additionalProperties": true
+    },
+    "practice": {
+      "type": "object", "required": ["native_id", "source_html_id", "source_ref", "source_practice_id", "source_topic_learning_number", "bank_number", "level", "type", "title", "prompt", "options", "answer", "explanation", "common_error", "safety_note"],
+      "properties": {
+        "native_id": {"type": "string"}, "source_html_id": {"type": ["string", "null"]}, "source_ref": {"type": "string"},
+        "source_practice_id": {"type": "string"}, "source_topic_learning_number": {"type": "integer"}, "source_topic_html_id": {"type": ["string", "null"]},
+        "bank_number": {"type": "integer", "minimum": 1}, "level": {"type": "integer", "minimum": 1},
+        "type": {"enum": ["single", "multi", "numeric", "order", "spot"]}, "title": {"type": "string"}, "prompt": {"type": "string"},
+        "options": {"type": ["array", "null"]}, "answer": {"type": ["integer", "number", "string", "array"]},
+        "explanation": {"type": "string"}, "common_error": {"type": "string"}, "safety_note": {"type": "string"},
+        "numeric_rule": {"type": ["array", "number", "integer", "null"]}, "spot_svg": {"type": ["string", "null"]}, "spot_zones": {"type": "array"},
+        "uninterpreted_source_fields": {"type": "object"}
+      }, "additionalProperties": true
+    },
+    "lab": {
+      "type": "object", "required": ["native_id", "source_html_id", "source_ref", "topic_html_id", "ordinal_in_topic", "category", "title", "control_count", "control_ids", "controls", "raw_html_sha256", "safe_raw_html"],
+      "properties": {
+        "native_id": {"type": "string"}, "source_html_id": {"type": ["string", "null"]}, "source_ref": {"type": "string"},
+        "topic_html_id": {"type": "string"}, "ordinal_in_topic": {"type": "integer"},
+        "category": {"enum": ["html_controls", "javascript_generated", "workshop"]}, "title": {"type": "string"},
+        "control_count": {"type": "integer", "minimum": 0}, "control_ids": {"type": "array", "items": {"type": "string"}},
+        "controls": {"type": "array"}, "raw_html_sha256": {"type": "string"}, "safe_raw_html": {"type": "string"}
+      }, "additionalProperties": true
+    },
+    "scenario": {"type": "object", "required": ["html_id", "appendix_html_id", "title", "full_text", "content_html"], "properties": {"html_id": {"type": "string"}, "appendix_html_id": {"type": "string"}, "title": {"type": "string"}, "full_text": {"type": "string"}, "content_html": {"type": "string"}}, "additionalProperties": false},
+    "internalReference": {"type": "object", "required": ["source_section_id", "href", "target_id", "label", "target_exists"], "properties": {"source_section_id": {"type": ["string", "null"]}, "href": {"type": "string"}, "target_id": {"type": "string"}, "label": {"type": "string"}, "target_exists": {"type": "boolean"}}, "additionalProperties": false}
+  },
+  "additionalProperties": true
+}

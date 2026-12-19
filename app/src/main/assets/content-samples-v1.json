@@ -1,0 +1,3294 @@
+{
+  "schema_version": 1,
+  "source": {
+    "filename": "index.html",
+    "sha256": "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039",
+    "bytes": 3817112
+  },
+  "fixture_scope": {
+    "topic_ids": [
+      "t1",
+      "t14",
+      "t109",
+      "t382"
+    ],
+    "practice_ids": [
+      "p7-3",
+      "p331-702"
+    ],
+    "extra_lab_source_refs": [
+      "#t15 .lab[1]",
+      "#t34 .lab[1]"
+    ],
+    "note": "Samples only; not a course import."
+  },
+  "chapter_groups": [
+    {
+      "native_id": "group:nav-01",
+      "source_html_id": null,
+      "source_ref": "source-index:chapters[1]",
+      "title": "فصل ۱ — مبانی شبکه و آدرس‌دهی",
+      "display_order": 1,
+      "kind": "chapter",
+      "topic_ids": [
+        "t1",
+        "t382",
+        "t14"
+      ]
+    },
+    {
+      "native_id": "group:nav-09",
+      "source_html_id": null,
+      "source_ref": "source-index:chapters[9]",
+      "title": "فصل ۹ — انواع دوربین و PTZ",
+      "display_order": 9,
+      "kind": "chapter",
+      "topic_ids": [
+        "t109"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "native_id": "t1",
+      "source_html_id": "t1",
+      "source_ref": "#t1",
+      "chapter_group_title": "فصل ۱ — مبانی شبکه و آدرس‌دهی",
+      "display_label": "فصل ۱ · موضوع ۱",
+      "learning_number": 1,
+      "title": "شبکه چیست + چرا کارشناس CCTV باید شبکه بداند",
+      "source_order_in_index": 1,
+      "display_order_in_chapter": 1,
+      "source_content_html_sha256": "43a34671d1efa011801282262770c98f0a473b06ae30686aa805320666c8b0dd",
+      "element_counts": {
+        "tables": 0,
+        "svg": 1,
+        "images": 0,
+        "exercises": 2,
+        "labs": 0,
+        "links": 0
+      },
+      "blocks": [
+        {
+          "id": "block:t1:e53e2ec5e9080fc5",
+          "type": "source_metadata",
+          "order": 2,
+          "source_path": "2",
+          "source_ref": "#t1::node[2]",
+          "source_html_id": null,
+          "classes": [
+            "tnum"
+          ],
+          "raw_sha256": "1509c31c733b97996e7ed41c15bd9153aa7b24502fda14c09d1f54475fc0dc15",
+          "safe_raw_html": "<span class=\"tnum\">فصل ۱ · موضوع ۱</span>",
+          "text": "فصل ۱ · موضوع ۱"
+        },
+        {
+          "id": "block:t1:58dd1ac1d5a82fad",
+          "type": "heading",
+          "order": 4,
+          "source_path": "4",
+          "source_ref": "#t1::node[4]",
+          "source_html_id": null,
+          "classes": [],
+          "raw_sha256": "28a7523271a27828d55b23a7b4eae131ae4fdb9eed371ef47ac39fa0b49b0a8e",
+          "safe_raw_html": "<h2>شبکه چیست + چرا کارشناس CCTV باید شبکه بداند</h2>",
+          "level": 2,
+          "text": "شبکه چیست + چرا کارشناس CCTV باید شبکه بداند",
+          "role": "topic_title"
+        },
+        {
+          "id": "block:t1:2c03092fe2afb623",
+          "type": "diagram",
+          "order": 5,
+          "source_path": "5",
+          "source_ref": "#t1::node[5]",
+          "source_html_id": null,
+          "classes": [
+            "topic-diagram"
+          ],
+          "raw_sha256": "2ebeeba96eb2a3fa9cffa8bdfd6d2800768aeadf0ca9c3cd483523c238b8b10f",
+          "safe_raw_html": "<figure class=\"topic-diagram\" style=\"max-width:680px;margin:1rem auto;padding:.75rem;border:1px solid var(--bd,#e2e8f0);border-radius:12px;background:var(--cr,#fff);text-align:center\"><svg aria-label=\"نمای کلی شبکهٔ دوربین\" role=\"img\" style=\"width:100%;height:auto;font-family:Vazirmatn,Tahoma,sans-serif;font-size:14px;direction:rtl\" viewbox=\"0 0 640 250\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"ar-t1\" markerheight=\"8\" markerwidth=\"8\" orient=\"auto\" refx=\"7\" refy=\"4\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"var(--mt,#566277)\"></path></marker></defs><rect fill=\"rgba(79,110,247,.18)\" height=\"44\" rx=\"9\" stroke=\"var(--pr,#4f6ef7)\" stroke-width=\"1.5\" width=\"80\" x=\"20\" y=\"20\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"60.0\" y=\"47.0\">دوربین 1</text><rect fill=\"rgba(79,110,247,.18)\" height=\"44\" rx=\"9\" stroke=\"var(--pr,#4f6ef7)\" stroke-width=\"1.5\" width=\"80\" x=\"120\" y=\"20\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"160.0\" y=\"47.0\">دوربین 2</text><rect fill=\"rgba(79,110,247,.18)\" height=\"44\" rx=\"9\" stroke=\"var(--pr,#4f6ef7)\" stroke-width=\"1.5\" width=\"80\" x=\"220\" y=\"20\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"260.0\" y=\"47.0\">دوربین 3</text><line marker-end=\"url(#ar-t1)\" stroke=\"var(--mt,#566277)\" stroke-width=\"2\" x1=\"60\" x2=\"320\" y1=\"64\" y2=\"118\"></line><line marker-end=\"url(#ar-t1)\" stroke=\"var(--mt,#566277)\" stroke-width=\"2\" x1=\"160\" x2=\"320\" y1=\"64\" y2=\"118\"></line><line marker-end=\"url(#ar-t1)\" stroke=\"var(--mt,#566277)\" stroke-width=\"2\" x1=\"260\" x2=\"320\" y1=\"64\" y2=\"118\"></line><rect fill=\"rgba(217,119,6,.2)\" height=\"48\" rx=\"9\" stroke=\"var(--wr,#d97706)\" stroke-width=\"1.5\" width=\"140\" x=\"250\" y=\"118\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"320.0\" y=\"138.0\">سوئیچ</text><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"320.0\" y=\"156.0\">(PoE)</text><line marker-end=\"url(#ar-t1)\" stroke=\"var(--mt,#566277)\" stroke-width=\"2\" x1=\"390\" x2=\"470\" y1=\"142\" y2=\"142\"></line><rect fill=\"rgba(5,150,105,.2)\" height=\"48\" rx=\"9\" stroke=\"var(--ok,#059669)\" stroke-width=\"1.5\" width=\"150\" x=\"470\" y=\"118\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"545.0\" y=\"138.0\">NVR / سرور</text><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"545.0\" y=\"156.0\">ضبط تصویر</text><line marker-end=\"url(#ar-t1)\" stroke=\"var(--mt,#566277)\" stroke-width=\"2\" x1=\"320\" x2=\"320\" y1=\"166\" y2=\"206\"></line><rect fill=\"var(--cd,#eef1f5)\" height=\"36\" rx=\"9\" stroke=\"var(--bd,#cbd5e1)\" stroke-width=\"1.5\" width=\"160\" x=\"240\" y=\"206\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"320.0\" y=\"229.0\">ایستگاه مانیتورینگ</text><line marker-end=\"url(#ar-t1)\" stroke=\"var(--mt,#566277)\" stroke-width=\"2\" x1=\"250\" x2=\"150\" y1=\"142\" y2=\"142\"></line><rect fill=\"var(--cd,#eef1f5)\" height=\"48\" rx=\"9\" stroke=\"var(--bd,#cbd5e1)\" stroke-width=\"1.5\" width=\"120\" x=\"30\" y=\"118\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"90.0\" y=\"138.0\">روتر</text><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"90.0\" y=\"156.0\">اینترنت</text><text fill=\"var(--mt,#566277)\" font-size=\"13\" text-anchor=\"middle\" x=\"95\" y=\"190\">LAN</text></svg><figcaption style=\"margin-top:.6rem;font-size:.9rem;line-height:1.8\">نمای کلی شبکهٔ دوربین: دوربین‌ها از طریق سوئیچ به NVR، مانیتورینگ و روتر وصل می‌شوند<br/><small>همهٔ اجزا از طریق شبکه با هم ارتباط دارند؛ قطعی یا ضعف شبکه یعنی قطعی تصویر.</small></figcaption></figure>",
+          "svg_markup": "<svg aria-label=\"نمای کلی شبکهٔ دوربین\" role=\"img\" style=\"width:100%;height:auto;font-family:Vazirmatn,Tahoma,sans-serif;font-size:14px;direction:rtl\" viewbox=\"0 0 640 250\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"ar-t1\" markerheight=\"8\" markerwidth=\"8\" orient=\"auto\" refx=\"7\" refy=\"4\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"var(--mt,#566277)\"></path></marker></defs><rect fill=\"rgba(79,110,247,.18)\" height=\"44\" rx=\"9\" stroke=\"var(--pr,#4f6ef7)\" stroke-width=\"1.5\" width=\"80\" x=\"20\" y=\"20\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"60.0\" y=\"47.0\">دوربین 1</text><rect fill=\"rgba(79,110,247,.18)\" height=\"44\" rx=\"9\" stroke=\"var(--pr,#4f6ef7)\" stroke-width=\"1.5\" width=\"80\" x=\"120\" y=\"20\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"160.0\" y=\"47.0\">دوربین 2</text><rect fill=\"rgba(79,110,247,.18)\" height=\"44\" rx=\"9\" stroke=\"var(--pr,#4f6ef7)\" stroke-width=\"1.5\" width=\"80\" x=\"220\" y=\"20\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"260.0\" y=\"47.0\">دوربین 3</text><line marker-end=\"url(#ar-t1)\" stroke=\"var(--mt,#566277)\" stroke-width=\"2\" x1=\"60\" x2=\"320\" y1=\"64\" y2=\"118\"></line><line marker-end=\"url(#ar-t1)\" stroke=\"var(--mt,#566277)\" stroke-width=\"2\" x1=\"160\" x2=\"320\" y1=\"64\" y2=\"118\"></line><line marker-end=\"url(#ar-t1)\" stroke=\"var(--mt,#566277)\" stroke-width=\"2\" x1=\"260\" x2=\"320\" y1=\"64\" y2=\"118\"></line><rect fill=\"rgba(217,119,6,.2)\" height=\"48\" rx=\"9\" stroke=\"var(--wr,#d97706)\" stroke-width=\"1.5\" width=\"140\" x=\"250\" y=\"118\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"320.0\" y=\"138.0\">سوئیچ</text><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"320.0\" y=\"156.0\">(PoE)</text><line marker-end=\"url(#ar-t1)\" stroke=\"var(--mt,#566277)\" stroke-width=\"2\" x1=\"390\" x2=\"470\" y1=\"142\" y2=\"142\"></line><rect fill=\"rgba(5,150,105,.2)\" height=\"48\" rx=\"9\" stroke=\"var(--ok,#059669)\" stroke-width=\"1.5\" width=\"150\" x=\"470\" y=\"118\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"545.0\" y=\"138.0\">NVR / سرور</text><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"545.0\" y=\"156.0\">ضبط تصویر</text><line marker-end=\"url(#ar-t1)\" stroke=\"var(--mt,#566277)\" stroke-width=\"2\" x1=\"320\" x2=\"320\" y1=\"166\" y2=\"206\"></line><rect fill=\"var(--cd,#eef1f5)\" height=\"36\" rx=\"9\" stroke=\"var(--bd,#cbd5e1)\" stroke-width=\"1.5\" width=\"160\" x=\"240\" y=\"206\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"320.0\" y=\"229.0\">ایستگاه مانیتورینگ</text><line marker-end=\"url(#ar-t1)\" stroke=\"var(--mt,#566277)\" stroke-width=\"2\" x1=\"250\" x2=\"150\" y1=\"142\" y2=\"142\"></line><rect fill=\"var(--cd,#eef1f5)\" height=\"48\" rx=\"9\" stroke=\"var(--bd,#cbd5e1)\" stroke-width=\"1.5\" width=\"120\" x=\"30\" y=\"118\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"90.0\" y=\"138.0\">روتر</text><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"90.0\" y=\"156.0\">اینترنت</text><text fill=\"var(--mt,#566277)\" font-size=\"13\" text-anchor=\"middle\" x=\"95\" y=\"190\">LAN</text></svg>",
+          "accessibility_label": "نمای کلی شبکهٔ دوربین",
+          "caption": "نمای کلی شبکهٔ دوربین: دوربین‌ها از طریق سوئیچ به NVR، مانیتورینگ و روتر وصل می‌شوند همهٔ اجزا از طریق شبکه با هم ارتباط دارند؛ قطعی یا ضعف شبکه یعنی قطعی تصویر.",
+          "is_animated": false
+        },
+        {
+          "id": "block:t1:77d58088a1f8e55d",
+          "type": "source_text",
+          "order": 7,
+          "source_path": "7",
+          "source_ref": "#t1::node[7]",
+          "source_html_id": null,
+          "classes": [
+            "pdf"
+          ],
+          "raw_sha256": "3aeacddcf4623ffbe29ad846f9c2d01bd04886a078be5294ee997c12cf85eda0",
+          "safe_raw_html": "<div class=\"pdf\"><span class=\"lbl\">متن کامل PDF — بخش اول، سؤال ۱ و ۲</span>شبکه مجموعه‌ای از تجهیزات متصل به یکدیگر است که برای تبادل اطلاعات و استفاده از منابع مشترک به کار می‌رود.\n\nدر سیستم نظارت تصویری تحت شبکه، دوربین‌ها، سوئیچ‌ها، NVR سرورها و سیستم‌های مانیتورینگ از طریق شبکه با یکدیگر ارتباط برقرار می‌کنند.\n\nچرا کارشناس نظارت تصویری باید شبکه را بداند؟\nزیرا دوربین IP یک تجهیز شبکه‌ای است. کارشناس باید بتواند IP دوربین را تنظیم کند، ارتباط دوربین با NVR را بررسی کند، مشکلات شبکه را تشخیص دهد، پهنای باند را محاسبه کند، سوئیچ مناسب انتخاب کند، VLAN ایجاد کند و امنیت شبکه دوربین‌ها را برقرار کند.</div>",
+          "label": "متن کامل PDF — بخش اول، سؤال ۱ و ۲",
+          "text": "متن کامل PDF — بخش اول، سؤال ۱ و ۲ شبکه مجموعه‌ای از تجهیزات متصل به یکدیگر است که برای تبادل اطلاعات و استفاده از منابع مشترک به کار می‌رود.\n\nدر سیستم نظارت تصویری تحت شبکه، دوربین‌ها، سوئیچ‌ها، NVR سرورها و سیستم‌های مانیتورینگ از طریق شبکه با یکدیگر ارتباط برقرار می‌کنند.\n\nچرا کارشناس نظارت تصویری باید شبکه را بداند؟\nزیرا دوربین IP یک تجهیز شبکه‌ای است. کارشناس باید بتواند IP دوربین را تنظیم کند، ارتباط دوربین با NVR را بررسی کند، مشکلات شبکه را تشخیص دهد، پهنای باند را محاسبه کند، سوئیچ مناسب انتخاب کند، VLAN ایجاد کند و امنیت شبکه دوربین‌ها را برقرار کند.",
+          "children": [
+            {
+              "id": "block:t1:ff6e2b108742fdb0",
+              "type": "html_fragment",
+              "order": 1,
+              "source_path": "7.1",
+              "source_ref": "#t1::node[7.1]",
+              "source_html_id": null,
+              "classes": [
+                "lbl"
+              ],
+              "raw_sha256": "6498aa089400f466489b77faefcd0c050a63d2d65c978b0f5404dccc0e478786",
+              "safe_raw_html": "<span class=\"lbl\">متن کامل PDF — بخش اول، سؤال ۱ و ۲</span>",
+              "label": null,
+              "text": "متن کامل PDF — بخش اول، سؤال ۱ و ۲",
+              "children": [
+                {
+                  "id": "block:t1:5db3c99fb7698a3e",
+                  "type": "text_fragment",
+                  "order": 1,
+                  "source_path": "7.1.1",
+                  "source_ref": "#t1::node[7.1.1]",
+                  "source_html_id": null,
+                  "text": "متن کامل PDF — بخش اول، سؤال ۱ و ۲",
+                  "raw_sha256": "aaccd1de35b2a858d23c80e9056562093d12852159a9b365d110fd5cad70178e",
+                  "safe_raw_html": "متن کامل PDF — بخش اول، سؤال ۱ و ۲"
+                }
+              ]
+            },
+            {
+              "id": "block:t1:15c0e54e18437703",
+              "type": "text_fragment",
+              "order": 2,
+              "source_path": "7.2",
+              "source_ref": "#t1::node[7.2]",
+              "source_html_id": null,
+              "text": "شبکه مجموعه‌ای از تجهیزات متصل به یکدیگر است که برای تبادل اطلاعات و استفاده از منابع مشترک به کار می‌رود.\n\nدر سیستم نظارت تصویری تحت شبکه، دوربین‌ها، سوئیچ‌ها، NVR سرورها و سیستم‌های مانیتورینگ از طریق شبکه با یکدیگر ارتباط برقرار می‌کنند.\n\nچرا کارشناس نظارت تصویری باید شبکه را بداند؟\nزیرا دوربین IP یک تجهیز شبکه‌ای است. کارشناس باید بتواند IP دوربین را تنظیم کند، ارتباط دوربین با NVR را بررسی کند، مشکلات شبکه را تشخیص دهد، پهنای باند را محاسبه کند، سوئیچ مناسب انتخاب کند، VLAN ایجاد کند و امنیت شبکه دوربین‌ها را برقرار کند.",
+              "raw_sha256": "e8f455fed480bb03b97b202e68cfc022bad0f9f862fe4cda38699917045d9ce9",
+              "safe_raw_html": "شبکه مجموعه‌ای از تجهیزات متصل به یکدیگر است که برای تبادل اطلاعات و استفاده از منابع مشترک به کار می‌رود.\n\nدر سیستم نظارت تصویری تحت شبکه، دوربین‌ها، سوئیچ‌ها، NVR سرورها و سیستم‌های مانیتورینگ از طریق شبکه با یکدیگر ارتباط برقرار می‌کنند.\n\nچرا کارشناس نظارت تصویری باید شبکه را بداند؟\nزیرا دوربین IP یک تجهیز شبکه‌ای است. کارشناس باید بتواند IP دوربین را تنظیم کند، ارتباط دوربین با NVR را بررسی کند، مشکلات شبکه را تشخیص دهد، پهنای باند را محاسبه کند، سوئیچ مناسب انتخاب کند، VLAN ایجاد کند و امنیت شبکه دوربین‌ها را برقرار کند."
+            }
+          ]
+        },
+        {
+          "id": "block:t1:aedd9d25246d60e3",
+          "type": "callout",
+          "order": 9,
+          "source_path": "9",
+          "source_ref": "#t1::node[9]",
+          "source_html_id": null,
+          "classes": [
+            "why"
+          ],
+          "raw_sha256": "4dcd8cd01532fe8f950ea4cda52839e56d5ad535e165d5c6bc823b71b9f84d4d",
+          "safe_raw_html": "<div class=\"why\"><span class=\"lbl\">چرا مهم است</span>در CCTV آنالوگ کارشناس بیشتر با کابل کواکسیال و DVR کار می‌کرد؛ اما دوربین IP یک تجهیز نهفته و شبکه‌ای است. برای نصب و عیب‌یابی آن باید آدرس‌دهی، سوئیچ، مسیر ارتباط و امنیت شبکه را بشناسی. هر ضعف شبکه (پورت آزاد، شبکهٔ مشترک با کاربران، رمز پیش‌فرض) هم‌زمان یک ضعف امنیتی است؛ بنابراین در این آکادمی شبکه و امنیت را با هم یاد می‌گیری.</div>",
+          "label": "چرا مهم است",
+          "text": "چرا مهم است در CCTV آنالوگ کارشناس بیشتر با کابل کواکسیال و DVR کار می‌کرد؛ اما دوربین IP یک تجهیز نهفته و شبکه‌ای است. برای نصب و عیب‌یابی آن باید آدرس‌دهی، سوئیچ، مسیر ارتباط و امنیت شبکه را بشناسی. هر ضعف شبکه (پورت آزاد، شبکهٔ مشترک با کاربران، رمز پیش‌فرض) هم‌زمان یک ضعف امنیتی است؛ بنابراین در این آکادمی شبکه و امنیت را با هم یاد می‌گیری.",
+          "children": [
+            {
+              "id": "block:t1:299974801202eac3",
+              "type": "html_fragment",
+              "order": 1,
+              "source_path": "9.1",
+              "source_ref": "#t1::node[9.1]",
+              "source_html_id": null,
+              "classes": [
+                "lbl"
+              ],
+              "raw_sha256": "23c8bb4b16891f329fae73c8219686ca8da527ff093ac569ebf3f0b14904cf1e",
+              "safe_raw_html": "<span class=\"lbl\">چرا مهم است</span>",
+              "label": null,
+              "text": "چرا مهم است",
+              "children": [
+                {
+                  "id": "block:t1:728b7a5c5989f5ef",
+                  "type": "text_fragment",
+                  "order": 1,
+                  "source_path": "9.1.1",
+                  "source_ref": "#t1::node[9.1.1]",
+                  "source_html_id": null,
+                  "text": "چرا مهم است",
+                  "raw_sha256": "88ac9a636a41138f48bc642c4d4cf069af163706d7c1da95836f6db60b0fa78d",
+                  "safe_raw_html": "چرا مهم است"
+                }
+              ]
+            },
+            {
+              "id": "block:t1:c7004222acaceab3",
+              "type": "text_fragment",
+              "order": 2,
+              "source_path": "9.2",
+              "source_ref": "#t1::node[9.2]",
+              "source_html_id": null,
+              "text": "در CCTV آنالوگ کارشناس بیشتر با کابل کواکسیال و DVR کار می‌کرد؛ اما دوربین IP یک تجهیز نهفته و شبکه‌ای است. برای نصب و عیب‌یابی آن باید آدرس‌دهی، سوئیچ، مسیر ارتباط و امنیت شبکه را بشناسی. هر ضعف شبکه (پورت آزاد، شبکهٔ مشترک با کاربران، رمز پیش‌فرض) هم‌زمان یک ضعف امنیتی است؛ بنابراین در این آکادمی شبکه و امنیت را با هم یاد می‌گیری.",
+              "raw_sha256": "7b34a7459f3b5f315f5d5fb63d9ccebde834f6835514a8281571773027aeeb56",
+              "safe_raw_html": "در CCTV آنالوگ کارشناس بیشتر با کابل کواکسیال و DVR کار می‌کرد؛ اما دوربین IP یک تجهیز نهفته و شبکه‌ای است. برای نصب و عیب‌یابی آن باید آدرس‌دهی، سوئیچ، مسیر ارتباط و امنیت شبکه را بشناسی. هر ضعف شبکه (پورت آزاد، شبکهٔ مشترک با کاربران، رمز پیش‌فرض) هم‌زمان یک ضعف امنیتی است؛ بنابراین در این آکادمی شبکه و امنیت را با هم یاد می‌گیری."
+            }
+          ]
+        },
+        {
+          "id": "block:t1:9f498c8818cfbaf1",
+          "type": "callout",
+          "order": 11,
+          "source_path": "11",
+          "source_ref": "#t1::node[11]",
+          "source_html_id": null,
+          "classes": [
+            "why",
+            "up-more"
+          ],
+          "raw_sha256": "66926529847f770e361336f7dc67a8b0c4a83e1d089c7ef4cb10dc35818f1989",
+          "safe_raw_html": "<div class=\"why up-more\"><span class=\"lbl\">تکمیلی — اجزای ارتباط</span>در یک ارتباط شبکه‌ای، فقط کابل و IP کافی نیستند: رابط شبکه، سوئیچ یا نقطه دسترسی، آدرس‌دهی، مسیر و سرویس مقصد هم باید درست کار کنند. خرابی هر کدام می‌تواند ارتباط دوربین با NVR را مختل کند؛ بنابراین «شبکه وصل است» را با «سرویس تصویر سالم است» یکی ندان.</div>",
+          "label": "تکمیلی — اجزای ارتباط",
+          "text": "تکمیلی — اجزای ارتباط در یک ارتباط شبکه‌ای، فقط کابل و IP کافی نیستند: رابط شبکه، سوئیچ یا نقطه دسترسی، آدرس‌دهی، مسیر و سرویس مقصد هم باید درست کار کنند. خرابی هر کدام می‌تواند ارتباط دوربین با NVR را مختل کند؛ بنابراین «شبکه وصل است» را با «سرویس تصویر سالم است» یکی ندان.",
+          "children": [
+            {
+              "id": "block:t1:1324b9df2a329d06",
+              "type": "html_fragment",
+              "order": 1,
+              "source_path": "11.1",
+              "source_ref": "#t1::node[11.1]",
+              "source_html_id": null,
+              "classes": [
+                "lbl"
+              ],
+              "raw_sha256": "01126ad02deaabe863f6a5daf74443b1436ab5a324fff755ab6423c492380e33",
+              "safe_raw_html": "<span class=\"lbl\">تکمیلی — اجزای ارتباط</span>",
+              "label": null,
+              "text": "تکمیلی — اجزای ارتباط",
+              "children": [
+                {
+                  "id": "block:t1:b810436b809a9d2a",
+                  "type": "text_fragment",
+                  "order": 1,
+                  "source_path": "11.1.1",
+                  "source_ref": "#t1::node[11.1.1]",
+                  "source_html_id": null,
+                  "text": "تکمیلی — اجزای ارتباط",
+                  "raw_sha256": "a7d81e010a2ff491668d02fa81db386775c600359ce711f443dfe88992235384",
+                  "safe_raw_html": "تکمیلی — اجزای ارتباط"
+                }
+              ]
+            },
+            {
+              "id": "block:t1:243ab454e74c2e9d",
+              "type": "text_fragment",
+              "order": 2,
+              "source_path": "11.2",
+              "source_ref": "#t1::node[11.2]",
+              "source_html_id": null,
+              "text": "در یک ارتباط شبکه‌ای، فقط کابل و IP کافی نیستند: رابط شبکه، سوئیچ یا نقطه دسترسی، آدرس‌دهی، مسیر و سرویس مقصد هم باید درست کار کنند. خرابی هر کدام می‌تواند ارتباط دوربین با NVR را مختل کند؛ بنابراین «شبکه وصل است» را با «سرویس تصویر سالم است» یکی ندان.",
+              "raw_sha256": "ef0cfe8f7b8092fa122382bc3f98f3dd881987d19410676d40014a6112b68493",
+              "safe_raw_html": "در یک ارتباط شبکه‌ای، فقط کابل و IP کافی نیستند: رابط شبکه، سوئیچ یا نقطه دسترسی، آدرس‌دهی، مسیر و سرویس مقصد هم باید درست کار کنند. خرابی هر کدام می‌تواند ارتباط دوربین با NVR را مختل کند؛ بنابراین «شبکه وصل است» را با «سرویس تصویر سالم است» یکی ندان."
+            }
+          ]
+        },
+        {
+          "id": "block:t1:fbb03ccbcb1142c9",
+          "type": "section",
+          "order": 13,
+          "source_path": "13",
+          "source_ref": "#t1::node[13]",
+          "source_html_id": null,
+          "classes": [
+            "sec"
+          ],
+          "raw_sha256": "eea5a07257c2bc89e496ec3bd883e312b55857e3aa8778e7964bf1fc423238c6",
+          "safe_raw_html": "<div class=\"sec\" data-sec=\"v1\"><span class=\"lbl\">چارچوب تحلیل امنیتی — فصل ۱ تا ۳</span><h3>واژگان کاربردی با نمونهٔ CCTV</h3><ul>\n<li><b>Asset (دارایی):</b> هر چیز ارزشمند؛ مثل تصویر ضبط‌شده، NVR، رمز مدیر.</li>\n<li><b>Threat (تهدید):</b> رخدادی که می‌تواند به دارایی آسیب بزند؛ مثل سرقت دوربین.</li>\n<li><b>Vulnerability (آسیب‌پذیری):</b> ضعفی که تهدید از آن استفاده می‌کند؛ مثل نصب دوربین در ارتفاع کم.</li>\n<li><b>Impact و Likelihood (پیامد و احتمال):</b> ریسک را از ترکیب این دو برآورد کن؛ در سطح مبتدی از مقیاس کیفی «کم/متوسط/زیاد» استفاده کن.</li>\n<li><b>Risk و Residual Risk:</b> ریسک پیش از کنترل و ریسک باقی‌مانده پس از اجرای کنترل؛ باقی‌مانده باید به‌صورت آگاهانه پذیرفته شود.</li>\n<li><b>Attack Surface، Trust Boundary، Defense in Depth:</b> مجموع راه‌های ورود؛ مرز میان بخش‌های با سطح اعتماد متفاوت؛ چند لایه کنترل مستقل.</li>\n<li><b>Baseline، Hardening، Gap Analysis:</b> پیکربندی پایه‌ای مورد انتظار؛ بستن راه‌های غیرضروری؛ مقایسهٔ وضع موجود با پایه.</li></ul>\n<p><b>نمونه:</b> دوربین محوطه در ارتفاع کم نصب شده → تهدید: دست‌کاری یا سرقت → آسیب‌پذیری: دسترسی آسان → پیامد: نقطهٔ کور → کنترل: ارتفاع مناسب، محفظه مقاوم، حفاظت کابل، هشدار قطع تصویر → آزمون: شبیه‌سازی کنترل‌شدهٔ قطع تصویر → شواهد: نقشه نصب، عکس بازدید، گزارش آزمون و ثبت هشدار.</p>\n<p><b>قاعدهٔ این آکادمی:</b> برای هر موضوع، دارایی، تهدید، آسیب‌پذیری، پیامد، کنترل، آزمون و مدرک را بنویس. اگر موضوعی تهدید مستقیم ندارد (مثل MTU)، وابستگی امنیتی آن را بیان کن، نه تهدید ساختگی.</p></div>",
+          "label": "چارچوب تحلیل امنیتی — فصل ۱ تا ۳",
+          "text": "چارچوب تحلیل امنیتی — فصل ۱ تا ۳ واژگان کاربردی با نمونهٔ CCTV Asset (دارایی): هر چیز ارزشمند؛ مثل تصویر ضبط‌شده، NVR، رمز مدیر. Threat (تهدید): رخدادی که می‌تواند به دارایی آسیب بزند؛ مثل سرقت دوربین. Vulnerability (آسیب‌پذیری): ضعفی که تهدید از آن استفاده می‌کند؛ مثل نصب دوربین در ارتفاع کم. Impact و Likelihood (پیامد و احتمال): ریسک را از ترکیب این دو برآورد کن؛ در سطح مبتدی از مقیاس کیفی «کم/متوسط/زیاد» استفاده کن. Risk و Residual Risk: ریسک پیش از کنترل و ریسک باقی‌مانده پس از اجرای کنترل؛ باقی‌مانده باید به‌صورت آگاهانه پذیرفته شود. Attack Surface، Trust Boundary، Defense in Depth: مجموع راه‌های ورود؛ مرز میان بخش‌های با سطح اعتماد متفاوت؛ چند لایه کنترل مستقل. Baseline، Hardening، Gap Analysis: پیکربندی پایه‌ای مورد انتظار؛ بستن راه‌های غیرضروری؛ مقایسهٔ وضع موجود با پایه. نمونه: دوربین محوطه در ارتفاع کم نصب شده → تهدید: دست‌کاری یا سرقت → آسیب‌پذیری: دسترسی آسان → پیامد: نقطهٔ کور → کنترل: ارتفاع مناسب، محفظه مقاوم، حفاظت کابل، هشدار قطع تصویر → آزمون: شبیه‌سازی کنترل‌شدهٔ قطع تصویر → شواهد: نقشه نصب، عکس بازدید، گزارش آزمون و ثبت هشدار. قاعدهٔ این آکادمی: برای هر موضوع، دارایی، تهدید، آسیب‌پذیری، پیامد، کنترل، آزمون و مدرک را بنویس. اگر موضوعی تهدید مستقیم ندارد (مثل MTU)، وابستگی امنیتی آن را بیان کن، نه تهدید ساختگی.",
+          "children": [
+            {
+              "id": "block:t1:2e1bb63d8fa6b411",
+              "type": "html_fragment",
+              "order": 1,
+              "source_path": "13.1",
+              "source_ref": "#t1::node[13.1]",
+              "source_html_id": null,
+              "classes": [
+                "lbl"
+              ],
+              "raw_sha256": "4b0f8850140250dd52fc79b3ce76f179f6eb9b4a4b2da7ee68bc9d7909059f09",
+              "safe_raw_html": "<span class=\"lbl\">چارچوب تحلیل امنیتی — فصل ۱ تا ۳</span>",
+              "label": null,
+              "text": "چارچوب تحلیل امنیتی — فصل ۱ تا ۳",
+              "children": [
+                {
+                  "id": "block:t1:ced09071948eb675",
+                  "type": "text_fragment",
+                  "order": 1,
+                  "source_path": "13.1.1",
+                  "source_ref": "#t1::node[13.1.1]",
+                  "source_html_id": null,
+                  "text": "چارچوب تحلیل امنیتی — فصل ۱ تا ۳",
+                  "raw_sha256": "6a3f6ff5654f0487df22a6e685961c7d385d596118fec978b55bdc6f916c0eca",
+                  "safe_raw_html": "چارچوب تحلیل امنیتی — فصل ۱ تا ۳"
+                }
+              ]
+            },
+            {
+              "id": "block:t1:2c75014927f0ded3",
+              "type": "heading",
+              "order": 2,
+              "source_path": "13.2",
+              "source_ref": "#t1::node[13.2]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "1b65fbb5c5d79ccc83888962f852fa633eeb29347a929a30e178bf1d4be1aa27",
+              "safe_raw_html": "<h3>واژگان کاربردی با نمونهٔ CCTV</h3>",
+              "level": 3,
+              "text": "واژگان کاربردی با نمونهٔ CCTV",
+              "role": "section_heading"
+            },
+            {
+              "id": "block:t1:e9f77e39ab7e81fa",
+              "type": "list",
+              "order": 3,
+              "source_path": "13.3",
+              "source_ref": "#t1::node[13.3]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "488e2063ae281b4cedb95296d82078a127da07029858eda45312ddbe8b2e6986",
+              "safe_raw_html": "<ul>\n<li><b>Asset (دارایی):</b> هر چیز ارزشمند؛ مثل تصویر ضبط‌شده، NVR، رمز مدیر.</li>\n<li><b>Threat (تهدید):</b> رخدادی که می‌تواند به دارایی آسیب بزند؛ مثل سرقت دوربین.</li>\n<li><b>Vulnerability (آسیب‌پذیری):</b> ضعفی که تهدید از آن استفاده می‌کند؛ مثل نصب دوربین در ارتفاع کم.</li>\n<li><b>Impact و Likelihood (پیامد و احتمال):</b> ریسک را از ترکیب این دو برآورد کن؛ در سطح مبتدی از مقیاس کیفی «کم/متوسط/زیاد» استفاده کن.</li>\n<li><b>Risk و Residual Risk:</b> ریسک پیش از کنترل و ریسک باقی‌مانده پس از اجرای کنترل؛ باقی‌مانده باید به‌صورت آگاهانه پذیرفته شود.</li>\n<li><b>Attack Surface، Trust Boundary، Defense in Depth:</b> مجموع راه‌های ورود؛ مرز میان بخش‌های با سطح اعتماد متفاوت؛ چند لایه کنترل مستقل.</li>\n<li><b>Baseline، Hardening، Gap Analysis:</b> پیکربندی پایه‌ای مورد انتظار؛ بستن راه‌های غیرضروری؛ مقایسهٔ وضع موجود با پایه.</li></ul>",
+              "ordered": false,
+              "items": [
+                "Asset (دارایی): هر چیز ارزشمند؛ مثل تصویر ضبط‌شده، NVR، رمز مدیر.",
+                "Threat (تهدید): رخدادی که می‌تواند به دارایی آسیب بزند؛ مثل سرقت دوربین.",
+                "Vulnerability (آسیب‌پذیری): ضعفی که تهدید از آن استفاده می‌کند؛ مثل نصب دوربین در ارتفاع کم.",
+                "Impact و Likelihood (پیامد و احتمال): ریسک را از ترکیب این دو برآورد کن؛ در سطح مبتدی از مقیاس کیفی «کم/متوسط/زیاد» استفاده کن.",
+                "Risk و Residual Risk: ریسک پیش از کنترل و ریسک باقی‌مانده پس از اجرای کنترل؛ باقی‌مانده باید به‌صورت آگاهانه پذیرفته شود.",
+                "Attack Surface، Trust Boundary، Defense in Depth: مجموع راه‌های ورود؛ مرز میان بخش‌های با سطح اعتماد متفاوت؛ چند لایه کنترل مستقل.",
+                "Baseline، Hardening، Gap Analysis: پیکربندی پایه‌ای مورد انتظار؛ بستن راه‌های غیرضروری؛ مقایسهٔ وضع موجود با پایه."
+              ]
+            },
+            {
+              "id": "block:t1:79dbb89a909d54a4",
+              "type": "paragraph",
+              "order": 5,
+              "source_path": "13.5",
+              "source_ref": "#t1::node[13.5]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "5230a4629d09c760930ecc9eb231c23c253acb61c97945a985c9af19248819f7",
+              "safe_raw_html": "<p><b>نمونه:</b> دوربین محوطه در ارتفاع کم نصب شده → تهدید: دست‌کاری یا سرقت → آسیب‌پذیری: دسترسی آسان → پیامد: نقطهٔ کور → کنترل: ارتفاع مناسب، محفظه مقاوم، حفاظت کابل، هشدار قطع تصویر → آزمون: شبیه‌سازی کنترل‌شدهٔ قطع تصویر → شواهد: نقشه نصب، عکس بازدید، گزارش آزمون و ثبت هشدار.</p>",
+              "text": "نمونه: دوربین محوطه در ارتفاع کم نصب شده → تهدید: دست‌کاری یا سرقت → آسیب‌پذیری: دسترسی آسان → پیامد: نقطهٔ کور → کنترل: ارتفاع مناسب، محفظه مقاوم، حفاظت کابل، هشدار قطع تصویر → آزمون: شبیه‌سازی کنترل‌شدهٔ قطع تصویر → شواهد: نقشه نصب، عکس بازدید، گزارش آزمون و ثبت هشدار."
+            },
+            {
+              "id": "block:t1:67c7f9aea67d869e",
+              "type": "paragraph",
+              "order": 7,
+              "source_path": "13.7",
+              "source_ref": "#t1::node[13.7]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "c2fd6b574eb7fe371eeaa16add7d1cfb982eb2eb66c560e8933d48e1edea645a",
+              "safe_raw_html": "<p><b>قاعدهٔ این آکادمی:</b> برای هر موضوع، دارایی، تهدید، آسیب‌پذیری، پیامد، کنترل، آزمون و مدرک را بنویس. اگر موضوعی تهدید مستقیم ندارد (مثل MTU)، وابستگی امنیتی آن را بیان کن، نه تهدید ساختگی.</p>",
+              "text": "قاعدهٔ این آکادمی: برای هر موضوع، دارایی، تهدید، آسیب‌پذیری، پیامد، کنترل، آزمون و مدرک را بنویس. اگر موضوعی تهدید مستقیم ندارد (مثل MTU)، وابستگی امنیتی آن را بیان کن، نه تهدید ساختگی."
+            }
+          ]
+        },
+        {
+          "id": "block:t1:d74f7dfc227d8106",
+          "type": "section",
+          "order": 14,
+          "source_path": "14",
+          "source_ref": "#t1::node[14]",
+          "source_html_id": null,
+          "classes": [
+            "sec"
+          ],
+          "raw_sha256": "4e3fa63c6bc84a6c871d3870fd8699249963d6484ce596379ee06b753189b241",
+          "safe_raw_html": "<div class=\"sec\" data-sec=\"v1\"><span class=\"lbl\">تحلیل امنیتی اختصاصی این موضوع</span><ul><li><b>دارایی:</b> تصاویر ضبط‌شده و زنده، NVR/VMS، حساب‌ها، مسیر شبکه و ایستگاه‌های اپراتوری.</li><li><b>تهدید و عامل:</b> اتصال لپ‌تاپ یا دستگاه آلوده به پورت آزاد؛ کاربر داخلی بدون مجوز؛ مهاجم از شبکهٔ اداری یا مهمان.</li><li><b>آسیب‌پذیری:</b> CCTV روی همان شبکهٔ مشترک اداری؛ پورت‌های آزاد و فعال؛ نبود فهرست دارایی.</li><li><b>پیامد:</b> مشاهده، حذف یا توقف ضبط؛ استفاده از دوربین‌ها به‌عنوان پایگاه حمله علیه سایر سامانه‌ها.</li><li><b>کنترل و روش پیاده‌سازی:</b> شبکه/VLAN اختصاصی CCTV؛ غیرفعال‌سازی پورت‌های بلااستفاده؛ فهرست دارایی (مدل، IP، MAC، Firmware، محل نصب).</li><li><b>آزمون اثربخشی:</b> در بازهٔ مجاز، یک لپ‌تاپ آزمون را به پورت آزاد وصل کن و تأیید کن به دوربین‌ها و NVR دسترسی ندارد.</li><li><b>مدارک و شواهد:</b> نقشهٔ شبکه، فهرست دارایی، خروجی پیکربندی پورت‌ها، گزارش آزمون.</li></ul></div>",
+          "label": "تحلیل امنیتی اختصاصی این موضوع",
+          "text": "تحلیل امنیتی اختصاصی این موضوع دارایی: تصاویر ضبط‌شده و زنده، NVR/VMS، حساب‌ها، مسیر شبکه و ایستگاه‌های اپراتوری. تهدید و عامل: اتصال لپ‌تاپ یا دستگاه آلوده به پورت آزاد؛ کاربر داخلی بدون مجوز؛ مهاجم از شبکهٔ اداری یا مهمان. آسیب‌پذیری: CCTV روی همان شبکهٔ مشترک اداری؛ پورت‌های آزاد و فعال؛ نبود فهرست دارایی. پیامد: مشاهده، حذف یا توقف ضبط؛ استفاده از دوربین‌ها به‌عنوان پایگاه حمله علیه سایر سامانه‌ها. کنترل و روش پیاده‌سازی: شبکه/VLAN اختصاصی CCTV؛ غیرفعال‌سازی پورت‌های بلااستفاده؛ فهرست دارایی (مدل، IP، MAC، Firmware، محل نصب). آزمون اثربخشی: در بازهٔ مجاز، یک لپ‌تاپ آزمون را به پورت آزاد وصل کن و تأیید کن به دوربین‌ها و NVR دسترسی ندارد. مدارک و شواهد: نقشهٔ شبکه، فهرست دارایی، خروجی پیکربندی پورت‌ها، گزارش آزمون.",
+          "children": [
+            {
+              "id": "block:t1:235cbafaaef2e0da",
+              "type": "html_fragment",
+              "order": 1,
+              "source_path": "14.1",
+              "source_ref": "#t1::node[14.1]",
+              "source_html_id": null,
+              "classes": [
+                "lbl"
+              ],
+              "raw_sha256": "103779f5d57e737df7b4774c7bb53bf7b178089eb27c679a08a24580417eae01",
+              "safe_raw_html": "<span class=\"lbl\">تحلیل امنیتی اختصاصی این موضوع</span>",
+              "label": null,
+              "text": "تحلیل امنیتی اختصاصی این موضوع",
+              "children": [
+                {
+                  "id": "block:t1:279500ce06e12d7d",
+                  "type": "text_fragment",
+                  "order": 1,
+                  "source_path": "14.1.1",
+                  "source_ref": "#t1::node[14.1.1]",
+                  "source_html_id": null,
+                  "text": "تحلیل امنیتی اختصاصی این موضوع",
+                  "raw_sha256": "b4fed676bb134e6f66a384bd5e825bd06cb7096d2af1011c2e829ced8a941ff5",
+                  "safe_raw_html": "تحلیل امنیتی اختصاصی این موضوع"
+                }
+              ]
+            },
+            {
+              "id": "block:t1:8d6361edd983850a",
+              "type": "list",
+              "order": 2,
+              "source_path": "14.2",
+              "source_ref": "#t1::node[14.2]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "09fa99ba60558288ecd1da60d523a6548bf7754815d70260f5c26af2ab45e0b8",
+              "safe_raw_html": "<ul><li><b>دارایی:</b> تصاویر ضبط‌شده و زنده، NVR/VMS، حساب‌ها، مسیر شبکه و ایستگاه‌های اپراتوری.</li><li><b>تهدید و عامل:</b> اتصال لپ‌تاپ یا دستگاه آلوده به پورت آزاد؛ کاربر داخلی بدون مجوز؛ مهاجم از شبکهٔ اداری یا مهمان.</li><li><b>آسیب‌پذیری:</b> CCTV روی همان شبکهٔ مشترک اداری؛ پورت‌های آزاد و فعال؛ نبود فهرست دارایی.</li><li><b>پیامد:</b> مشاهده، حذف یا توقف ضبط؛ استفاده از دوربین‌ها به‌عنوان پایگاه حمله علیه سایر سامانه‌ها.</li><li><b>کنترل و روش پیاده‌سازی:</b> شبکه/VLAN اختصاصی CCTV؛ غیرفعال‌سازی پورت‌های بلااستفاده؛ فهرست دارایی (مدل، IP، MAC، Firmware، محل نصب).</li><li><b>آزمون اثربخشی:</b> در بازهٔ مجاز، یک لپ‌تاپ آزمون را به پورت آزاد وصل کن و تأیید کن به دوربین‌ها و NVR دسترسی ندارد.</li><li><b>مدارک و شواهد:</b> نقشهٔ شبکه، فهرست دارایی، خروجی پیکربندی پورت‌ها، گزارش آزمون.</li></ul>",
+              "ordered": false,
+              "items": [
+                "دارایی: تصاویر ضبط‌شده و زنده، NVR/VMS، حساب‌ها، مسیر شبکه و ایستگاه‌های اپراتوری.",
+                "تهدید و عامل: اتصال لپ‌تاپ یا دستگاه آلوده به پورت آزاد؛ کاربر داخلی بدون مجوز؛ مهاجم از شبکهٔ اداری یا مهمان.",
+                "آسیب‌پذیری: CCTV روی همان شبکهٔ مشترک اداری؛ پورت‌های آزاد و فعال؛ نبود فهرست دارایی.",
+                "پیامد: مشاهده، حذف یا توقف ضبط؛ استفاده از دوربین‌ها به‌عنوان پایگاه حمله علیه سایر سامانه‌ها.",
+                "کنترل و روش پیاده‌سازی: شبکه/VLAN اختصاصی CCTV؛ غیرفعال‌سازی پورت‌های بلااستفاده؛ فهرست دارایی (مدل، IP، MAC، Firmware، محل نصب).",
+                "آزمون اثربخشی: در بازهٔ مجاز، یک لپ‌تاپ آزمون را به پورت آزاد وصل کن و تأیید کن به دوربین‌ها و NVR دسترسی ندارد.",
+                "مدارک و شواهد: نقشهٔ شبکه، فهرست دارایی، خروجی پیکربندی پورت‌ها، گزارش آزمون."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "block:t1:bf81b453c6fad4b0",
+          "type": "section",
+          "order": 15,
+          "source_path": "15",
+          "source_ref": "#t1::node[15]",
+          "source_html_id": null,
+          "classes": [
+            "sec"
+          ],
+          "raw_sha256": "c186ff3d8c5c771f98793b5c285f4579272a0b618f36e0e418a2a4ab8f19edd3",
+          "safe_raw_html": "<div class=\"sec\" data-sec=\"v1\"><span class=\"lbl\">سناریوی تخصصی</span><h3>شبکهٔ مشترک اداری</h3><p>CCTV روی همان شبکهٔ کارکنان است و سوئیچ پورت آزاد در راهرو دارد.</p><details><summary>پاسخ تشریحی</summary><p>شبکه یا VLAN اختصاصی ایجاد کن، پورت‌های آزاد را غیرفعال کن، ACL بین کاربران و دوربین‌ها بنویس و فهرست دارایی تهیه کن. دلیل: هر کاربر یا دستگاه آلوده می‌تواند به دوربین برسد.</p><p><b>روش ارزیابی:</b> لپ‌تاپ آزمون به پورت وصل شود و دوربین‌ها دیده نشوند.</p></details></div>",
+          "label": "سناریوی تخصصی",
+          "text": "سناریوی تخصصی شبکهٔ مشترک اداری CCTV روی همان شبکهٔ کارکنان است و سوئیچ پورت آزاد در راهرو دارد. پاسخ تشریحی شبکه یا VLAN اختصاصی ایجاد کن، پورت‌های آزاد را غیرفعال کن، ACL بین کاربران و دوربین‌ها بنویس و فهرست دارایی تهیه کن. دلیل: هر کاربر یا دستگاه آلوده می‌تواند به دوربین برسد. روش ارزیابی: لپ‌تاپ آزمون به پورت وصل شود و دوربین‌ها دیده نشوند.",
+          "children": [
+            {
+              "id": "block:t1:c3f94f4ef7983305",
+              "type": "html_fragment",
+              "order": 1,
+              "source_path": "15.1",
+              "source_ref": "#t1::node[15.1]",
+              "source_html_id": null,
+              "classes": [
+                "lbl"
+              ],
+              "raw_sha256": "4eaf1c8f94482f22480e3efa8ef006bfe19446b036c8b6005a7b2fd0a0358566",
+              "safe_raw_html": "<span class=\"lbl\">سناریوی تخصصی</span>",
+              "label": null,
+              "text": "سناریوی تخصصی",
+              "children": [
+                {
+                  "id": "block:t1:01bf406f8028238f",
+                  "type": "text_fragment",
+                  "order": 1,
+                  "source_path": "15.1.1",
+                  "source_ref": "#t1::node[15.1.1]",
+                  "source_html_id": null,
+                  "text": "سناریوی تخصصی",
+                  "raw_sha256": "a7be6db9b3296cc02c37b3e8c1dfde5ec5dc53ae030c4f37f004b8aa8704ad42",
+                  "safe_raw_html": "سناریوی تخصصی"
+                }
+              ]
+            },
+            {
+              "id": "block:t1:72ac785ade7363c6",
+              "type": "heading",
+              "order": 2,
+              "source_path": "15.2",
+              "source_ref": "#t1::node[15.2]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "225204be4ebe4c0f851ee97302a2e5887822529e67b433260becfc8e68ff964d",
+              "safe_raw_html": "<h3>شبکهٔ مشترک اداری</h3>",
+              "level": 3,
+              "text": "شبکهٔ مشترک اداری",
+              "role": "section_heading"
+            },
+            {
+              "id": "block:t1:623d854cce571ba4",
+              "type": "paragraph",
+              "order": 3,
+              "source_path": "15.3",
+              "source_ref": "#t1::node[15.3]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "20c4a9e7a81d69e61781b47761dce47cc744a788f3bf6fb27f5911b950807c3b",
+              "safe_raw_html": "<p>CCTV روی همان شبکهٔ کارکنان است و سوئیچ پورت آزاد در راهرو دارد.</p>",
+              "text": "CCTV روی همان شبکهٔ کارکنان است و سوئیچ پورت آزاد در راهرو دارد."
+            },
+            {
+              "id": "block:t1:df0f8f6383bba778",
+              "type": "disclosure",
+              "order": 4,
+              "source_path": "15.4",
+              "source_ref": "#t1::node[15.4]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "eb621ba9a793d28b926a165b8912c8cc88b9c59f8bf3b1cf2aad5602e80de414",
+              "safe_raw_html": "<details><summary>پاسخ تشریحی</summary><p>شبکه یا VLAN اختصاصی ایجاد کن، پورت‌های آزاد را غیرفعال کن، ACL بین کاربران و دوربین‌ها بنویس و فهرست دارایی تهیه کن. دلیل: هر کاربر یا دستگاه آلوده می‌تواند به دوربین برسد.</p><p><b>روش ارزیابی:</b> لپ‌تاپ آزمون به پورت وصل شود و دوربین‌ها دیده نشوند.</p></details>",
+              "label": null,
+              "text": "پاسخ تشریحی شبکه یا VLAN اختصاصی ایجاد کن، پورت‌های آزاد را غیرفعال کن، ACL بین کاربران و دوربین‌ها بنویس و فهرست دارایی تهیه کن. دلیل: هر کاربر یا دستگاه آلوده می‌تواند به دوربین برسد. روش ارزیابی: لپ‌تاپ آزمون به پورت وصل شود و دوربین‌ها دیده نشوند.",
+              "children": [
+                {
+                  "id": "block:t1:3b3b733409f7df3d",
+                  "type": "html_fragment",
+                  "order": 1,
+                  "source_path": "15.4.1",
+                  "source_ref": "#t1::node[15.4.1]",
+                  "source_html_id": null,
+                  "classes": [],
+                  "raw_sha256": "5e24255a636f1c4d7ae68a4e9416e9d5a49b42f5c2432768c30d1c037a27a7d9",
+                  "safe_raw_html": "<summary>پاسخ تشریحی</summary>",
+                  "label": null,
+                  "text": "پاسخ تشریحی",
+                  "children": [
+                    {
+                      "id": "block:t1:73b1f7a579058474",
+                      "type": "text_fragment",
+                      "order": 1,
+                      "source_path": "15.4.1.1",
+                      "source_ref": "#t1::node[15.4.1.1]",
+                      "source_html_id": null,
+                      "text": "پاسخ تشریحی",
+                      "raw_sha256": "68d25336ed88377289086e1f2f0c4a28ce09fe4e2bf32b5fd4334eb8f48138e1",
+                      "safe_raw_html": "پاسخ تشریحی"
+                    }
+                  ]
+                },
+                {
+                  "id": "block:t1:e173d4c6d7788470",
+                  "type": "paragraph",
+                  "order": 2,
+                  "source_path": "15.4.2",
+                  "source_ref": "#t1::node[15.4.2]",
+                  "source_html_id": null,
+                  "classes": [],
+                  "raw_sha256": "4d2917edb051d078351570c8ab81cdbc00577c6d0f87c111a8c2e01fd782fefc",
+                  "safe_raw_html": "<p>شبکه یا VLAN اختصاصی ایجاد کن، پورت‌های آزاد را غیرفعال کن، ACL بین کاربران و دوربین‌ها بنویس و فهرست دارایی تهیه کن. دلیل: هر کاربر یا دستگاه آلوده می‌تواند به دوربین برسد.</p>",
+                  "text": "شبکه یا VLAN اختصاصی ایجاد کن، پورت‌های آزاد را غیرفعال کن، ACL بین کاربران و دوربین‌ها بنویس و فهرست دارایی تهیه کن. دلیل: هر کاربر یا دستگاه آلوده می‌تواند به دوربین برسد."
+                },
+                {
+                  "id": "block:t1:2fb39f0801415612",
+                  "type": "paragraph",
+                  "order": 3,
+                  "source_path": "15.4.3",
+                  "source_ref": "#t1::node[15.4.3]",
+                  "source_html_id": null,
+                  "classes": [],
+                  "raw_sha256": "8180cc2919142b95c021fc6bc8fc1d9eabcba035c1bc27e0ed95b6498396c75f",
+                  "safe_raw_html": "<p><b>روش ارزیابی:</b> لپ‌تاپ آزمون به پورت وصل شود و دوربین‌ها دیده نشوند.</p>",
+                  "text": "روش ارزیابی: لپ‌تاپ آزمون به پورت وصل شود و دوربین‌ها دیده نشوند."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "block:t1:2ad070146567991c",
+          "type": "quiz_ref",
+          "order": 16,
+          "source_path": "16",
+          "source_ref": "#t1 .exercise[1]",
+          "source_html_id": null,
+          "classes": [
+            "exercise"
+          ],
+          "raw_sha256": "62e5584caa1b52af34c6bc7887804405bd3589fa13c76c29fe5968f0d8c1e629",
+          "safe_raw_html": "<div aria-label=\"۱. کدام‌یک جزء وظایف کارشناس CCTV طبق PDF نیست؟\" class=\"exercise\" data-why=\"طراحی مدار الکترونیکی سنسور، وظیفه طراحی سخت‌افزار دوربین است؛ این موضوع وظایف شبکه‌ای کارشناس CCTV مانند تنظیم IP، محاسبه پهنای باند و VLAN را فهرست می‌کند.\" role=\"radiogroup\"><div class=\"q\">۱. کدام‌یک جزء وظایف کارشناس CCTV طبق PDF نیست؟</div>\n<button aria-checked=\"false\" class=\"opt\" data-ok=\"0\" role=\"radio\" type=\"button\">تنظیم IP، Subnet و Gateway دوربین‌ها در شبکه</button>\n<button aria-checked=\"false\" class=\"opt\" data-ok=\"1\" role=\"radio\" type=\"button\">طراحی مدار الکترونیکی سنسور دوربین</button>\n<button aria-checked=\"false\" class=\"opt\" data-ok=\"0\" role=\"radio\" type=\"button\">محاسبه پهنای باند</button>\n<button aria-checked=\"false\" class=\"opt\" data-ok=\"0\" role=\"radio\" type=\"button\">ایجاد VLAN</button>\n<div aria-live=\"polite\" class=\"fb\"></div>\n</div>",
+          "native_ref_id": "quiz:1f51f3638b7ae504",
+          "ordinal_in_topic": 1,
+          "render_as": "QuizBlock"
+        },
+        {
+          "id": "block:t1:7cacb2e99b5a114f",
+          "type": "quiz_ref",
+          "order": 18,
+          "source_path": "18",
+          "source_ref": "#t1 .exercise[2]",
+          "source_html_id": null,
+          "classes": [
+            "exercise"
+          ],
+          "raw_sha256": "ca1b819ee894dacadb0f38d1c275304819d436608f73f81c33058d42fa829ed9",
+          "safe_raw_html": "<div aria-label=\"۲. چرا کارشناس CCTV باید شبکه بداند؟ (طبق PDF)\" class=\"exercise\" data-why=\"دوربین IP یک عضو شبکه است؛ بنابراین کارشناس باید آدرس آن را تنظیم و ارتباطش با NVR را عیب‌یابی کند. گزینه‌های مربوط به مدار یا کابل کواکسیال این نیاز شبکه‌ای را پوشش نمی‌دهند.\" role=\"radiogroup\"><div class=\"q\">۲. چرا کارشناس CCTV باید شبکه بداند؟ (طبق PDF)</div>\n<button aria-checked=\"false\" class=\"opt\" data-ok=\"0\" role=\"radio\" type=\"button\">چون دوربین آنالوگ هم IP مستقل دارد</button>\n<button aria-checked=\"false\" class=\"opt\" data-ok=\"0\" role=\"radio\" type=\"button\">چون فقط نصب کابل کواکسیال مهم است</button>\n<button aria-checked=\"false\" class=\"opt\" data-ok=\"1\" role=\"radio\" type=\"button\">دوربین IP یک تجهیز شبکه‌ای است</button>\n<button aria-checked=\"false\" class=\"opt\" data-ok=\"0\" role=\"radio\" type=\"button\">چون طراحی مدار دوربین وظیفهٔ او است</button>\n<div aria-live=\"polite\" class=\"fb\"></div>\n</div>",
+          "native_ref_id": "quiz:c8740fc4a7b24ea5",
+          "ordinal_in_topic": 2,
+          "render_as": "QuizBlock"
+        },
+        {
+          "id": "block:t1:470d84f96d4c2392",
+          "type": "example",
+          "order": 20,
+          "source_path": "20",
+          "source_ref": "#t1::node[20]",
+          "source_html_id": null,
+          "classes": [
+            "example"
+          ],
+          "raw_sha256": "3a56eb50087aa0ccd355132d4f7458b28da57f07fb9cc1ed0300705d1300ad2a",
+          "safe_raw_html": "<div class=\"example\"><span class=\"lbl\">سناریوی آموزشی</span>تصویر یک دوربین قطع شده است. به‌ترتیب مسیر را بررسی کن: برق یا PoE دوربین، کابل و چراغ لینک پورت، سوئیچ، سپس پینگ از NVR یا لپ‌تاپ به IP دوربین. هر مرحله یک بخش از زنجیرهٔ شبکه را جدا می‌کند و از حدس‌زدن جلوگیری می‌کند.</div>",
+          "label": "سناریوی آموزشی",
+          "text": "سناریوی آموزشی تصویر یک دوربین قطع شده است. به‌ترتیب مسیر را بررسی کن: برق یا PoE دوربین، کابل و چراغ لینک پورت، سوئیچ، سپس پینگ از NVR یا لپ‌تاپ به IP دوربین. هر مرحله یک بخش از زنجیرهٔ شبکه را جدا می‌کند و از حدس‌زدن جلوگیری می‌کند.",
+          "children": [
+            {
+              "id": "block:t1:dc946601ef4dd48e",
+              "type": "html_fragment",
+              "order": 1,
+              "source_path": "20.1",
+              "source_ref": "#t1::node[20.1]",
+              "source_html_id": null,
+              "classes": [
+                "lbl"
+              ],
+              "raw_sha256": "ba1aaf15fa229dc2e27a8f98eed37e0cb589f21e8bfc50d2dd0dc228727fe10c",
+              "safe_raw_html": "<span class=\"lbl\">سناریوی آموزشی</span>",
+              "label": null,
+              "text": "سناریوی آموزشی",
+              "children": [
+                {
+                  "id": "block:t1:d4da743493410713",
+                  "type": "text_fragment",
+                  "order": 1,
+                  "source_path": "20.1.1",
+                  "source_ref": "#t1::node[20.1.1]",
+                  "source_html_id": null,
+                  "text": "سناریوی آموزشی",
+                  "raw_sha256": "07fa0c67f07b8ffa8fa05761703cb558d344f6b8ee9b555d3a67f2e76f2ee166",
+                  "safe_raw_html": "سناریوی آموزشی"
+                }
+              ]
+            },
+            {
+              "id": "block:t1:a45f0953b71a1994",
+              "type": "text_fragment",
+              "order": 2,
+              "source_path": "20.2",
+              "source_ref": "#t1::node[20.2]",
+              "source_html_id": null,
+              "text": "تصویر یک دوربین قطع شده است. به‌ترتیب مسیر را بررسی کن: برق یا PoE دوربین، کابل و چراغ لینک پورت، سوئیچ، سپس پینگ از NVR یا لپ‌تاپ به IP دوربین. هر مرحله یک بخش از زنجیرهٔ شبکه را جدا می‌کند و از حدس‌زدن جلوگیری می‌کند.",
+              "raw_sha256": "597491aab193ea0364633e5908b1dd797a61fcbc7df6995a4b3b4fc42ed04b3a",
+              "safe_raw_html": "تصویر یک دوربین قطع شده است. به‌ترتیب مسیر را بررسی کن: برق یا PoE دوربین، کابل و چراغ لینک پورت، سوئیچ، سپس پینگ از NVR یا لپ‌تاپ به IP دوربین. هر مرحله یک بخش از زنجیرهٔ شبکه را جدا می‌کند و از حدس‌زدن جلوگیری می‌کند."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "native_id": "t14",
+      "source_html_id": "t14",
+      "source_ref": "#t14",
+      "chapter_group_title": "فصل ۱ — مبانی شبکه و آدرس‌دهی",
+      "display_label": "فصل ۱ · موضوع ۱۷",
+      "learning_number": 17,
+      "title": "Ping",
+      "source_order_in_index": 14,
+      "display_order_in_chapter": 17,
+      "source_content_html_sha256": "1ffcd911a7363501922e8d6971517f54fa7fc624eb658ce1be529db6a351abac",
+      "element_counts": {
+        "tables": 0,
+        "svg": 1,
+        "images": 0,
+        "exercises": 1,
+        "labs": 1,
+        "links": 6
+      },
+      "blocks": [
+        {
+          "id": "block:t14:f5b263e476cb954e",
+          "type": "source_metadata",
+          "order": 2,
+          "source_path": "2",
+          "source_ref": "#t14::node[2]",
+          "source_html_id": null,
+          "classes": [
+            "tnum"
+          ],
+          "raw_sha256": "7bdd4ab259bb175df154b452f7bdd811d65967bdcbe118dc6fe4ee860bbd77b4",
+          "safe_raw_html": "<span class=\"tnum\">فصل ۱ · موضوع ۱۷</span>",
+          "text": "فصل ۱ · موضوع ۱۷"
+        },
+        {
+          "id": "block:t14:48543d90b7400938",
+          "type": "heading",
+          "order": 4,
+          "source_path": "4",
+          "source_ref": "#t14::node[4]",
+          "source_html_id": null,
+          "classes": [],
+          "raw_sha256": "281022f1ba165ae3e1176c65aad60a94f02692534860eb89fd7e2cfbf4ea651b",
+          "safe_raw_html": "<h2>Ping</h2>",
+          "level": 2,
+          "text": "Ping",
+          "role": "topic_title"
+        },
+        {
+          "id": "block:t14:a33fd4bd5eff9f3e",
+          "type": "callout",
+          "order": 5,
+          "source_path": "5",
+          "source_ref": "#t14::node[5]",
+          "source_html_id": null,
+          "classes": [
+            "why",
+            "up-more"
+          ],
+          "raw_sha256": "f92cd723df85e9bada46eb6d389b527a08481ca3605edfbfacc7634267157933",
+          "safe_raw_html": "<div class=\"why up-more\"><span class=\"lbl\">پیش‌نیاز</span>این موضوع به مفهوم‌هایی تکیه دارد که در جای دیگر توضیح داده شده‌اند: RTSP (<a href=\"#t374\">موضوع ۳۷۰</a>). اگر برایت تازه‌اند، اول آن‌ها را بخوان.</div>",
+          "label": "پیش‌نیاز",
+          "text": "پیش‌نیاز این موضوع به مفهوم‌هایی تکیه دارد که در جای دیگر توضیح داده شده‌اند: RTSP ( موضوع ۳۷۰ ). اگر برایت تازه‌اند، اول آن‌ها را بخوان.",
+          "children": [
+            {
+              "id": "block:t14:bf9caf81a8ef7013",
+              "type": "html_fragment",
+              "order": 1,
+              "source_path": "5.1",
+              "source_ref": "#t14::node[5.1]",
+              "source_html_id": null,
+              "classes": [
+                "lbl"
+              ],
+              "raw_sha256": "991cb1e4ec840d0a3d92eef9f077c37370f568e04d49ff502518ac0a1f465060",
+              "safe_raw_html": "<span class=\"lbl\">پیش‌نیاز</span>",
+              "label": null,
+              "text": "پیش‌نیاز",
+              "children": [
+                {
+                  "id": "block:t14:3c65bcda24f58e2a",
+                  "type": "text_fragment",
+                  "order": 1,
+                  "source_path": "5.1.1",
+                  "source_ref": "#t14::node[5.1.1]",
+                  "source_html_id": null,
+                  "text": "پیش‌نیاز",
+                  "raw_sha256": "a18b007b2a8249c4f9a4a9c1c44f332e84aa5da0676eae6f7657fb0a47d60de8",
+                  "safe_raw_html": "پیش‌نیاز"
+                }
+              ]
+            },
+            {
+              "id": "block:t14:58ebc55a8dd48db8",
+              "type": "text_fragment",
+              "order": 2,
+              "source_path": "5.2",
+              "source_ref": "#t14::node[5.2]",
+              "source_html_id": null,
+              "text": "این موضوع به مفهوم‌هایی تکیه دارد که در جای دیگر توضیح داده شده‌اند: RTSP (",
+              "raw_sha256": "b8eae2ddc09f95270ac4610de9a664fadd4aacd0ade9fac965980398be855728",
+              "safe_raw_html": "این موضوع به مفهوم‌هایی تکیه دارد که در جای دیگر توضیح داده شده‌اند: RTSP ("
+            },
+            {
+              "id": "block:t14:59d703adde445adc",
+              "type": "html_fragment",
+              "order": 3,
+              "source_path": "5.3",
+              "source_ref": "#t14::node[5.3]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "032564a108a6550ad7d260f1450d10ab0fbcb05d349e5c69b9b2e9daf83a59de",
+              "safe_raw_html": "<a href=\"#t374\">موضوع ۳۷۰</a>",
+              "label": null,
+              "text": "موضوع ۳۷۰",
+              "children": [
+                {
+                  "id": "block:t14:2f8ddbf401dc476c",
+                  "type": "text_fragment",
+                  "order": 1,
+                  "source_path": "5.3.1",
+                  "source_ref": "#t14::node[5.3.1]",
+                  "source_html_id": null,
+                  "text": "موضوع ۳۷۰",
+                  "raw_sha256": "776530c07b4e72e40693bf05c47d13782df4d95ee6900e91edd5a1700f629191",
+                  "safe_raw_html": "موضوع ۳۷۰"
+                }
+              ]
+            },
+            {
+              "id": "block:t14:466383cc2d4faa4d",
+              "type": "text_fragment",
+              "order": 4,
+              "source_path": "5.4",
+              "source_ref": "#t14::node[5.4]",
+              "source_html_id": null,
+              "text": "). اگر برایت تازه‌اند، اول آن‌ها را بخوان.",
+              "raw_sha256": "52b567fb177ddffd11a5b44fff8422ef1b01dd146a836a0bf7f8d4be30d5c7bc",
+              "safe_raw_html": "). اگر برایت تازه‌اند، اول آن‌ها را بخوان."
+            }
+          ]
+        },
+        {
+          "id": "block:t14:7a799046d7ca174b",
+          "type": "source_text",
+          "order": 7,
+          "source_path": "7",
+          "source_ref": "#t14::node[7]",
+          "source_html_id": null,
+          "classes": [
+            "pdf"
+          ],
+          "raw_sha256": "5aa3dca9b924487dd8133a63fb2da67389f8dad593b6e07f25f7d0f87ca9c2f8",
+          "safe_raw_html": "<div class=\"pdf\"><span class=\"lbl\">متن کامل PDF — بخش اول، سؤال ۱۶</span>Ping ابزاری برای بررسی دسترسی یک مقصد در شبکه است.\n\nمثال:\nping 192.168.1.100\n\nموفق بودن Ping فقط نشان می‌دهد مقصد در سطح IP قابل دسترسی است و به معنی سالم بودن کامل سرویس ویدیویی نیست.</div>",
+          "label": "متن کامل PDF — بخش اول، سؤال ۱۶",
+          "text": "متن کامل PDF — بخش اول، سؤال ۱۶ Ping ابزاری برای بررسی دسترسی یک مقصد در شبکه است.\n\nمثال:\nping 192.168.1.100\n\nموفق بودن Ping فقط نشان می‌دهد مقصد در سطح IP قابل دسترسی است و به معنی سالم بودن کامل سرویس ویدیویی نیست.",
+          "children": [
+            {
+              "id": "block:t14:288dfd504ae71ee2",
+              "type": "html_fragment",
+              "order": 1,
+              "source_path": "7.1",
+              "source_ref": "#t14::node[7.1]",
+              "source_html_id": null,
+              "classes": [
+                "lbl"
+              ],
+              "raw_sha256": "e41adcb405752e8796f3500dfd57ff358db8b600805b63d7c8530cd995de3744",
+              "safe_raw_html": "<span class=\"lbl\">متن کامل PDF — بخش اول، سؤال ۱۶</span>",
+              "label": null,
+              "text": "متن کامل PDF — بخش اول، سؤال ۱۶",
+              "children": [
+                {
+                  "id": "block:t14:5a0937115b497420",
+                  "type": "text_fragment",
+                  "order": 1,
+                  "source_path": "7.1.1",
+                  "source_ref": "#t14::node[7.1.1]",
+                  "source_html_id": null,
+                  "text": "متن کامل PDF — بخش اول، سؤال ۱۶",
+                  "raw_sha256": "6cc021e24b283faec8eb8d9238124ae5d06341399055b9b870db3c261331b120",
+                  "safe_raw_html": "متن کامل PDF — بخش اول، سؤال ۱۶"
+                }
+              ]
+            },
+            {
+              "id": "block:t14:9f42949a4420348a",
+              "type": "text_fragment",
+              "order": 2,
+              "source_path": "7.2",
+              "source_ref": "#t14::node[7.2]",
+              "source_html_id": null,
+              "text": "Ping ابزاری برای بررسی دسترسی یک مقصد در شبکه است.\n\nمثال:\nping 192.168.1.100\n\nموفق بودن Ping فقط نشان می‌دهد مقصد در سطح IP قابل دسترسی است و به معنی سالم بودن کامل سرویس ویدیویی نیست.",
+              "raw_sha256": "3645d648b9aac2012cf9e1d2c32813d773ee396367e2a7eba6a80ee10c84642d",
+              "safe_raw_html": "Ping ابزاری برای بررسی دسترسی یک مقصد در شبکه است.\n\nمثال:\nping 192.168.1.100\n\nموفق بودن Ping فقط نشان می‌دهد مقصد در سطح IP قابل دسترسی است و به معنی سالم بودن کامل سرویس ویدیویی نیست."
+            }
+          ]
+        },
+        {
+          "id": "block:t14:2cb6d354d22d91b9",
+          "type": "callout",
+          "order": 9,
+          "source_path": "9",
+          "source_ref": "#t14::node[9]",
+          "source_html_id": null,
+          "classes": [
+            "why"
+          ],
+          "raw_sha256": "c27a681dc4e4ea313bace075379ac2c5be9e307c387d329d52e65d89278481c7",
+          "safe_raw_html": "<div class=\"why\"><span class=\"lbl\">چرا مهم است</span>Ping آزمون سریع پاسخ‌گویی ICMP و تخمین RTT است؛ پاسخ موفق فقط همان مسیر و زمان آزمون را نشان می‌دهد، نه سلامت سرویس‌های دستگاه یا کیفیت پیوستهٔ Stream. ICMP را نه کاملاً باز بگذار و نه کاملاً ببند: آن را به بازهٔ مدیریت و عیب‌یابی محدود کن، ولی پیام‌های لازم برای کشف MTU را مسدود نکن.</div>",
+          "label": "چرا مهم است",
+          "text": "چرا مهم است Ping آزمون سریع پاسخ‌گویی ICMP و تخمین RTT است؛ پاسخ موفق فقط همان مسیر و زمان آزمون را نشان می‌دهد، نه سلامت سرویس‌های دستگاه یا کیفیت پیوستهٔ Stream. ICMP را نه کاملاً باز بگذار و نه کاملاً ببند: آن را به بازهٔ مدیریت و عیب‌یابی محدود کن، ولی پیام‌های لازم برای کشف MTU را مسدود نکن.",
+          "children": [
+            {
+              "id": "block:t14:299974801202eac3",
+              "type": "html_fragment",
+              "order": 1,
+              "source_path": "9.1",
+              "source_ref": "#t14::node[9.1]",
+              "source_html_id": null,
+              "classes": [
+                "lbl"
+              ],
+              "raw_sha256": "23c8bb4b16891f329fae73c8219686ca8da527ff093ac569ebf3f0b14904cf1e",
+              "safe_raw_html": "<span class=\"lbl\">چرا مهم است</span>",
+              "label": null,
+              "text": "چرا مهم است",
+              "children": [
+                {
+                  "id": "block:t14:728b7a5c5989f5ef",
+                  "type": "text_fragment",
+                  "order": 1,
+                  "source_path": "9.1.1",
+                  "source_ref": "#t14::node[9.1.1]",
+                  "source_html_id": null,
+                  "text": "چرا مهم است",
+                  "raw_sha256": "88ac9a636a41138f48bc642c4d4cf069af163706d7c1da95836f6db60b0fa78d",
+                  "safe_raw_html": "چرا مهم است"
+                }
+              ]
+            },
+            {
+              "id": "block:t14:9cbc1239b6b3fd9b",
+              "type": "text_fragment",
+              "order": 2,
+              "source_path": "9.2",
+              "source_ref": "#t14::node[9.2]",
+              "source_html_id": null,
+              "text": "Ping آزمون سریع پاسخ‌گویی ICMP و تخمین RTT است؛ پاسخ موفق فقط همان مسیر و زمان آزمون را نشان می‌دهد، نه سلامت سرویس‌های دستگاه یا کیفیت پیوستهٔ Stream. ICMP را نه کاملاً باز بگذار و نه کاملاً ببند: آن را به بازهٔ مدیریت و عیب‌یابی محدود کن، ولی پیام‌های لازم برای کشف MTU را مسدود نکن.",
+              "raw_sha256": "9569ab5072245a6cdb85d38c84e4d383ab22e46a2a3d2069bae23c7489ad5a7c",
+              "safe_raw_html": "Ping آزمون سریع پاسخ‌گویی ICMP و تخمین RTT است؛ پاسخ موفق فقط همان مسیر و زمان آزمون را نشان می‌دهد، نه سلامت سرویس‌های دستگاه یا کیفیت پیوستهٔ Stream. ICMP را نه کاملاً باز بگذار و نه کاملاً ببند: آن را به بازهٔ مدیریت و عیب‌یابی محدود کن، ولی پیام‌های لازم برای کشف MTU را مسدود نکن."
+            }
+          ]
+        },
+        {
+          "id": "block:t14:691b58e6ef72371e",
+          "type": "motion_omitted",
+          "order": 11,
+          "source_path": "11",
+          "source_ref": "#t14::node[11]",
+          "source_html_id": null,
+          "raw_sha256": "86a05dba6f7debbe2464732dd52c685c611a2ddb352bd6786920046684048af2",
+          "omitted_reason": "animation_and_motion_are_excluded_by_project_policy"
+        },
+        {
+          "id": "block:t14:52f55d8e3414e689",
+          "type": "lab_ref",
+          "order": 13,
+          "source_path": "13",
+          "source_ref": "#t14 .lab[1]",
+          "source_html_id": null,
+          "classes": [
+            "lab"
+          ],
+          "raw_sha256": "c648837bfbe6f8bd909c962eab8551c9da8215515388c30a6d5712b5992e4974",
+          "safe_raw_html": "<div class=\"lab\">\n<div class=\"title\">آزمایشگاه: شبیه‌سازی Ping و تشخیص علت خطا</div>\n<div class=\"desc\">IP مقصد و شرایط را انتخاب کن.</div>\n<div class=\"lf\"><label>IP مقصد</label><input dir=\"ltr\" id=\"pg-ip\" type=\"text\" value=\"192.168.1.50\"/></div>\n<div class=\"lf\"><label>شرایط شبکه</label>\n<select id=\"pg-cond\">\n<option value=\"ok\">همه چیز سالم</option>\n<option value=\"icmp-blocked\">ICMP در فایروال مسدود</option>\n<option value=\"vlan-wrong\">VLAN اشتباه</option>\n<option value=\"offline\">دستگاه خاموش است</option>\n</select>\n</div>\n<button class=\"btn\" id=\"pg-btn\" type=\"button\">شبیه‌سازی Ping</button>\n<div class=\"res\" id=\"pg-res\"></div>\n</div>",
+          "native_ref_id": "lab:f576678c9e67f754",
+          "ordinal_in_topic": 1,
+          "render_as": "LabBlock"
+        },
+        {
+          "id": "block:t14:89baa2cb3de270d8",
+          "type": "callout",
+          "order": 15,
+          "source_path": "15",
+          "source_ref": "#t14::node[15]",
+          "source_html_id": null,
+          "classes": [
+            "why",
+            "up-more"
+          ],
+          "raw_sha256": "47531afebf90143ef80615507bac1caff4ca07c72a278d87b86c77d89ce13028",
+          "safe_raw_html": "<div class=\"why up-more\"><span class=\"lbl\">تکمیلی — تفسیر نتیجه Ping</span>Ping از ICMP استفاده می‌کند. پاسخ‌ندادن همیشه به معنی خرابی دستگاه نیست؛ ممکن است ICMP در Firewall مسدود شده باشد. در مقابل، پاسخ موفق نیز فقط دسترسی IP را نشان می‌دهد و سلامت RTSP، HTTP یا ضبط NVR را ثابت نمی‌کند.</div>",
+          "label": "تکمیلی — تفسیر نتیجه Ping",
+          "text": "تکمیلی — تفسیر نتیجه Ping Ping از ICMP استفاده می‌کند. پاسخ‌ندادن همیشه به معنی خرابی دستگاه نیست؛ ممکن است ICMP در Firewall مسدود شده باشد. در مقابل، پاسخ موفق نیز فقط دسترسی IP را نشان می‌دهد و سلامت RTSP، HTTP یا ضبط NVR را ثابت نمی‌کند.",
+          "children": [
+            {
+              "id": "block:t14:3441359e9595873e",
+              "type": "html_fragment",
+              "order": 1,
+              "source_path": "15.1",
+              "source_ref": "#t14::node[15.1]",
+              "source_html_id": null,
+              "classes": [
+                "lbl"
+              ],
+              "raw_sha256": "2bc2e79f9518b65e72ca6ae9eef7443f59222d2fe5c977aa4a99c1d998899e40",
+              "safe_raw_html": "<span class=\"lbl\">تکمیلی — تفسیر نتیجه Ping</span>",
+              "label": null,
+              "text": "تکمیلی — تفسیر نتیجه Ping",
+              "children": [
+                {
+                  "id": "block:t14:978effb1a238107a",
+                  "type": "text_fragment",
+                  "order": 1,
+                  "source_path": "15.1.1",
+                  "source_ref": "#t14::node[15.1.1]",
+                  "source_html_id": null,
+                  "text": "تکمیلی — تفسیر نتیجه Ping",
+                  "raw_sha256": "7c360d93d96172492d3f7624f7ef089f3bbffe4f62666ee1acb9e8ba970c3d28",
+                  "safe_raw_html": "تکمیلی — تفسیر نتیجه Ping"
+                }
+              ]
+            },
+            {
+              "id": "block:t14:5b90a766c9eeb12a",
+              "type": "text_fragment",
+              "order": 2,
+              "source_path": "15.2",
+              "source_ref": "#t14::node[15.2]",
+              "source_html_id": null,
+              "text": "Ping از ICMP استفاده می‌کند. پاسخ‌ندادن همیشه به معنی خرابی دستگاه نیست؛ ممکن است ICMP در Firewall مسدود شده باشد. در مقابل، پاسخ موفق نیز فقط دسترسی IP را نشان می‌دهد و سلامت RTSP، HTTP یا ضبط NVR را ثابت نمی‌کند.",
+              "raw_sha256": "6b3008c9bf823b08e20963179ede5b86ad86dedbe0406fad7280f915f02d259b",
+              "safe_raw_html": "Ping از ICMP استفاده می‌کند. پاسخ‌ندادن همیشه به معنی خرابی دستگاه نیست؛ ممکن است ICMP در Firewall مسدود شده باشد. در مقابل، پاسخ موفق نیز فقط دسترسی IP را نشان می‌دهد و سلامت RTSP، HTTP یا ضبط NVR را ثابت نمی‌کند."
+            }
+          ]
+        },
+        {
+          "id": "block:t14:a21762dda6451b84",
+          "type": "section",
+          "order": 17,
+          "source_path": "17",
+          "source_ref": "#t14::node[17]",
+          "source_html_id": null,
+          "classes": [
+            "sec"
+          ],
+          "raw_sha256": "28b36faef99f0ff234c744dc82ec56f9cc62e1992cae95d1b8fd29ee6300bf42",
+          "safe_raw_html": "<div class=\"sec\" data-sec=\"v1\"><span class=\"lbl\">تحلیل امنیتی اختصاصی این موضوع</span><ul><li><b>دارایی:</b> ابزار عیب‌یابی که هم برای کارشناس و هم مهاجم مفید است.</li><li><b>تهدید و عامل:</b> شناسایی دستگاه‌ها با ICMP؛ سیل ICMP.</li><li><b>آسیب‌پذیری:</b> ICMP کاملاً باز از همه‌جا یا کاملاً بسته (که عیب‌یابی را مختل می‌کند).</li><li><b>پیامد:</b> افشای ساختار شبکه یا از کار افتادن عیب‌یابی.</li><li><b>کنترل و روش پیاده‌سازی:</b> ICMP را به بازهٔ مدیریت و عیب‌یابی محدود و Rate Limit کن؛ پیام‌های لازم برای کشف MTU را مسدود نکن.</li><li><b>آزمون اثربخشی:</b> از شبکهٔ کاربران و از بیرون Ping بزن و نتیجه را با سیاست مقایسه کن.</li><li><b>مدارک و شواهد:</b> سیاست ICMP، قواعد فایروال.</li></ul></div>",
+          "label": "تحلیل امنیتی اختصاصی این موضوع",
+          "text": "تحلیل امنیتی اختصاصی این موضوع دارایی: ابزار عیب‌یابی که هم برای کارشناس و هم مهاجم مفید است. تهدید و عامل: شناسایی دستگاه‌ها با ICMP؛ سیل ICMP. آسیب‌پذیری: ICMP کاملاً باز از همه‌جا یا کاملاً بسته (که عیب‌یابی را مختل می‌کند). پیامد: افشای ساختار شبکه یا از کار افتادن عیب‌یابی. کنترل و روش پیاده‌سازی: ICMP را به بازهٔ مدیریت و عیب‌یابی محدود و Rate Limit کن؛ پیام‌های لازم برای کشف MTU را مسدود نکن. آزمون اثربخشی: از شبکهٔ کاربران و از بیرون Ping بزن و نتیجه را با سیاست مقایسه کن. مدارک و شواهد: سیاست ICMP، قواعد فایروال.",
+          "children": [
+            {
+              "id": "block:t14:1c21347f65434ee1",
+              "type": "html_fragment",
+              "order": 1,
+              "source_path": "17.1",
+              "source_ref": "#t14::node[17.1]",
+              "source_html_id": null,
+              "classes": [
+                "lbl"
+              ],
+              "raw_sha256": "103779f5d57e737df7b4774c7bb53bf7b178089eb27c679a08a24580417eae01",
+              "safe_raw_html": "<span class=\"lbl\">تحلیل امنیتی اختصاصی این موضوع</span>",
+              "label": null,
+              "text": "تحلیل امنیتی اختصاصی این موضوع",
+              "children": [
+                {
+                  "id": "block:t14:47345286a332455a",
+                  "type": "text_fragment",
+                  "order": 1,
+                  "source_path": "17.1.1",
+                  "source_ref": "#t14::node[17.1.1]",
+                  "source_html_id": null,
+                  "text": "تحلیل امنیتی اختصاصی این موضوع",
+                  "raw_sha256": "b4fed676bb134e6f66a384bd5e825bd06cb7096d2af1011c2e829ced8a941ff5",
+                  "safe_raw_html": "تحلیل امنیتی اختصاصی این موضوع"
+                }
+              ]
+            },
+            {
+              "id": "block:t14:a67cf736ee5476c8",
+              "type": "list",
+              "order": 2,
+              "source_path": "17.2",
+              "source_ref": "#t14::node[17.2]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "da8c9c6251211b71660b3bf7354f9d2fbbce2479c6bd8a990a0efd6ed2791d98",
+              "safe_raw_html": "<ul><li><b>دارایی:</b> ابزار عیب‌یابی که هم برای کارشناس و هم مهاجم مفید است.</li><li><b>تهدید و عامل:</b> شناسایی دستگاه‌ها با ICMP؛ سیل ICMP.</li><li><b>آسیب‌پذیری:</b> ICMP کاملاً باز از همه‌جا یا کاملاً بسته (که عیب‌یابی را مختل می‌کند).</li><li><b>پیامد:</b> افشای ساختار شبکه یا از کار افتادن عیب‌یابی.</li><li><b>کنترل و روش پیاده‌سازی:</b> ICMP را به بازهٔ مدیریت و عیب‌یابی محدود و Rate Limit کن؛ پیام‌های لازم برای کشف MTU را مسدود نکن.</li><li><b>آزمون اثربخشی:</b> از شبکهٔ کاربران و از بیرون Ping بزن و نتیجه را با سیاست مقایسه کن.</li><li><b>مدارک و شواهد:</b> سیاست ICMP، قواعد فایروال.</li></ul>",
+              "ordered": false,
+              "items": [
+                "دارایی: ابزار عیب‌یابی که هم برای کارشناس و هم مهاجم مفید است.",
+                "تهدید و عامل: شناسایی دستگاه‌ها با ICMP؛ سیل ICMP.",
+                "آسیب‌پذیری: ICMP کاملاً باز از همه‌جا یا کاملاً بسته (که عیب‌یابی را مختل می‌کند).",
+                "پیامد: افشای ساختار شبکه یا از کار افتادن عیب‌یابی.",
+                "کنترل و روش پیاده‌سازی: ICMP را به بازهٔ مدیریت و عیب‌یابی محدود و Rate Limit کن؛ پیام‌های لازم برای کشف MTU را مسدود نکن.",
+                "آزمون اثربخشی: از شبکهٔ کاربران و از بیرون Ping بزن و نتیجه را با سیاست مقایسه کن.",
+                "مدارک و شواهد: سیاست ICMP، قواعد فایروال."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "block:t14:09b7952ea0078f74",
+          "type": "quiz_ref",
+          "order": 18,
+          "source_path": "18",
+          "source_ref": "#t14 .exercise[1]",
+          "source_html_id": null,
+          "classes": [
+            "exercise"
+          ],
+          "raw_sha256": "53c9400161aa8d5b9d0e7549bf2826c37e8f3c7105b9620edf8ccb13a5f0beae",
+          "safe_raw_html": "<div aria-label=\"Ping پاسخ داد. یعنی تصویر NVR سالم است؟\" class=\"exercise\" data-why=\"پاسخ Ping فقط دسترسی در سطح IP/ICMP را نشان می‌دهد؛ سرویس RTSP، احراز هویت، Stream و ارتباط NVR ممکن است همچنان مشکل داشته باشند.\" role=\"radiogroup\"><div class=\"q\">Ping پاسخ داد. یعنی تصویر NVR سالم است؟</div>\n<button aria-checked=\"false\" class=\"opt\" data-ok=\"0\" role=\"radio\" type=\"button\">بله، چون دوربین پاسخ داده تصویر هم حتماً سالم است</button>\n<button aria-checked=\"false\" class=\"opt\" data-ok=\"0\" role=\"radio\" type=\"button\">بله، چون پورت ویدئو هم باز است</button>\n<button aria-checked=\"false\" class=\"opt\" data-ok=\"1\" role=\"radio\" type=\"button\">خیر، فقط در دسترس‌بودن IP را نشان می‌دهد</button>\n<button aria-checked=\"false\" class=\"opt\" data-ok=\"0\" role=\"radio\" type=\"button\">بله، اگر زمان پاسخ کم باشد</button>\n<div aria-live=\"polite\" class=\"fb\"></div>\n</div>",
+          "native_ref_id": "quiz:b16486d6f465898e",
+          "ordinal_in_topic": 1,
+          "render_as": "QuizBlock"
+        },
+        {
+          "id": "block:t14:c30343f65f974d58",
+          "type": "example",
+          "order": 20,
+          "source_path": "20",
+          "source_ref": "#t14::node[20]",
+          "source_html_id": null,
+          "classes": [
+            "example"
+          ],
+          "raw_sha256": "dd79cd230ec2cc536795dc14f0b0ad04fd0ed47061dcd3deb6519e7ba69eabe6",
+          "safe_raw_html": "<div class=\"example\"><span class=\"lbl\">تکمیلی</span>\n<h3>تعریف دقیق‌تر و سازوکار Ping</h3>\n<p><b>تعریف:</b> <code dir=\"ltr\" lang=\"en\">Ping</code> یک ابزار عیب‌یابی مبتنی بر پیام‌های <code dir=\"ltr\" lang=\"en\">ICMP Echo Request</code> و <code dir=\"ltr\" lang=\"en\">Echo Reply</code> است. این ابزار برای سنجش پاسخ‌گویی IP مقصد و تخمین زمان رفت‌وبرگشت بسته به کار می‌رود؛ Ping آزمون مستقیم سرویس‌هایی مانند <code dir=\"ltr\" lang=\"en\">HTTP</code>، <code dir=\"ltr\" lang=\"en\">RTSP</code> یا ورود به دوربین نیست.</p>\n<p><b>چگونه کار می‌کند:</b> ۱) اگر مقصد با نام وارد شده باشد، سیستم ممکن است ابتدا آن را با DNS به IP تبدیل کند؛ برای مقصدی که مستقیماً با IP مشخص شده، این مرحله لازم نیست. ۲) مبدأ پیام ICMP Echo Request را می‌فرستد. ۳) مقصد یا یک تجهیز میانی، در صورت مجازبودن سیاست شبکه، ممکن است پاسخ مناسب برگرداند؛ پاسخ معمول مقصد، Echo Reply است. ۴) ابزار Ping زمان رفت‌وبرگشت و پاسخ‌های دریافت‌نشده را گزارش می‌کند. بعضی ابزارها TTL بسته پاسخ را نیز نمایش می‌دهند، اما TTL معیار زمان تأخیر نیست و از آن به‌تنهایی نمی‌توان مسیر یا سلامت مقصد را نتیجه گرفت. ۵) آزمون تکراری در زمان‌های مختلف، الگوی تغییر تأخیر و ازدست‌رفتن پاسخ را نشان می‌دهد.</p>\n<p><b>سناریوی نصب:</b> پس از تنظیم IP دوربین، از همان VLAN یا مسیر شبکه‌ای که کلاینت واقعی استفاده می‌کند، IP دوربین را Ping کنید. پاسخ پایدار فقط پاسخ‌گویی ICMP را در زمان آزمون نشان می‌دهد. سپس صفحه مدیریتی، پورت و پروتکل سرویس و دریافت Stream را جداگانه بررسی کنید. اگر Ping شکست خورد، مسدودبودن ICMP را از خرابی مسیر تفکیک کنید و کابل، لینک سوئیچ، VLAN، آدرس، ماسک، Gateway و فایروال را بررسی کنید.</p>\n<p><b>خطاهای رایج و نشانه‌ها:</b> موفقیت Ping را معادل سالم‌بودن تصویر ندانید. مسدودبودن ICMP ممکن است با وجود کارکرد RTSP پاسخ Ping را متوقف کند؛ برعکس، پاسخ Ping ممکن است در حالی برقرار باشد که پورت RTSP بسته یا اعتبارنامه اشتباه است. افزایش RTT یا پاسخ‌های ازدست‌رفته می‌تواند نشانه مشکل مسیر باشد، اما محل و علت را به‌تنهایی مشخص نمی‌کند. برای تفکیک مشکل، آزمون را از مبدأ واقعی NVR انجام دهید و نتیجه Ping، آزمون پورت و لاگ NVR را کنار هم بگذارید.</p>\n<p><b>مرتبط:</b> <a href=\"#t9\">DNS</a>، <a href=\"#t15\">عیب‌یابی تصویر</a>، <a href=\"#t19\">لایه Network</a>، <a href=\"#t34\">Packet Loss</a> و <a href=\"#t35\">Latency</a>.</p> </div>",
+          "label": "تکمیلی",
+          "text": "تکمیلی تعریف دقیق‌تر و سازوکار Ping تعریف: Ping یک ابزار عیب‌یابی مبتنی بر پیام‌های ICMP Echo Request و Echo Reply است. این ابزار برای سنجش پاسخ‌گویی IP مقصد و تخمین زمان رفت‌وبرگشت بسته به کار می‌رود؛ Ping آزمون مستقیم سرویس‌هایی مانند HTTP ، RTSP یا ورود به دوربین نیست. چگونه کار می‌کند: ۱) اگر مقصد با نام وارد شده باشد، سیستم ممکن است ابتدا آن را با DNS به IP تبدیل کند؛ برای مقصدی که مستقیماً با IP مشخص شده، این مرحله لازم نیست. ۲) مبدأ پیام ICMP Echo Request را می‌فرستد. ۳) مقصد یا یک تجهیز میانی، در صورت مجازبودن سیاست شبکه، ممکن است پاسخ مناسب برگرداند؛ پاسخ معمول مقصد، Echo Reply است. ۴) ابزار Ping زمان رفت‌وبرگشت و پاسخ‌های دریافت‌نشده را گزارش می‌کند. بعضی ابزارها TTL بسته پاسخ را نیز نمایش می‌دهند، اما TTL معیار زمان تأخیر نیست و از آن به‌تنهایی نمی‌توان مسیر یا سلامت مقصد را نتیجه گرفت. ۵) آزمون تکراری در زمان‌های مختلف، الگوی تغییر تأخیر و ازدست‌رفتن پاسخ را نشان می‌دهد. سناریوی نصب: پس از تنظیم IP دوربین، از همان VLAN یا مسیر شبکه‌ای که کلاینت واقعی استفاده می‌کند، IP دوربین را Ping کنید. پاسخ پایدار فقط پاسخ‌گویی ICMP را در زمان آزمون نشان می‌دهد. سپس صفحه مدیریتی، پورت و پروتکل سرویس و دریافت Stream را جداگانه بررسی کنید. اگر Ping شکست خورد، مسدودبودن ICMP را از خرابی مسیر تفکیک کنید و کابل، لینک سوئیچ، VLAN، آدرس، ماسک، Gateway و فایروال را بررسی کنید. خطاهای رایج و نشانه‌ها: موفقیت Ping را معادل سالم‌بودن تصویر ندانید. مسدودبودن ICMP ممکن است با وجود کارکرد RTSP پاسخ Ping را متوقف کند؛ برعکس، پاسخ Ping ممکن است در حالی برقرار باشد که پورت RTSP بسته یا اعتبارنامه اشتباه است. افزایش RTT یا پاسخ‌های ازدست‌رفته می‌تواند نشانه مشکل مسیر باشد، اما محل و علت را به‌تنهایی مشخص نمی‌کند. برای تفکیک مشکل، آزمون را از مبدأ واقعی NVR انجام دهید و نتیجه Ping، آزمون پورت و لاگ NVR را کنار هم بگذارید. مرتبط: DNS ، عیب‌یابی تصویر ، لایه Network ، Packet Loss و Latency .",
+          "children": [
+            {
+              "id": "block:t14:b579efa1d8b60399",
+              "type": "html_fragment",
+              "order": 1,
+              "source_path": "20.1",
+              "source_ref": "#t14::node[20.1]",
+              "source_html_id": null,
+              "classes": [
+                "lbl"
+              ],
+              "raw_sha256": "1124172b06ed65c39a22e4b4b8212772a54bc6a0e27b00a956bc479a318dc781",
+              "safe_raw_html": "<span class=\"lbl\">تکمیلی</span>",
+              "label": null,
+              "text": "تکمیلی",
+              "children": [
+                {
+                  "id": "block:t14:61c0ac71c7d3d443",
+                  "type": "text_fragment",
+                  "order": 1,
+                  "source_path": "20.1.1",
+                  "source_ref": "#t14::node[20.1.1]",
+                  "source_html_id": null,
+                  "text": "تکمیلی",
+                  "raw_sha256": "77124f7f4606da73db94004884e26e0225bebdc6ce31c75aadd32b5ee64a16bf",
+                  "safe_raw_html": "تکمیلی"
+                }
+              ]
+            },
+            {
+              "id": "block:t14:613aa20abde076ae",
+              "type": "heading",
+              "order": 3,
+              "source_path": "20.3",
+              "source_ref": "#t14::node[20.3]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "ff9055d8ddcc46127bba4c1ea6266b969f567bad45edd7d994cd314c7657c003",
+              "safe_raw_html": "<h3>تعریف دقیق‌تر و سازوکار Ping</h3>",
+              "level": 3,
+              "text": "تعریف دقیق‌تر و سازوکار Ping",
+              "role": "section_heading"
+            },
+            {
+              "id": "block:t14:8b8d00f5f4d656e1",
+              "type": "paragraph",
+              "order": 5,
+              "source_path": "20.5",
+              "source_ref": "#t14::node[20.5]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "80e6a59ae5454b3047b1102a0fcc742e45a31cb16ec934c4f98b4f6c8a15a805",
+              "safe_raw_html": "<p><b>تعریف:</b> <code dir=\"ltr\" lang=\"en\">Ping</code> یک ابزار عیب‌یابی مبتنی بر پیام‌های <code dir=\"ltr\" lang=\"en\">ICMP Echo Request</code> و <code dir=\"ltr\" lang=\"en\">Echo Reply</code> است. این ابزار برای سنجش پاسخ‌گویی IP مقصد و تخمین زمان رفت‌وبرگشت بسته به کار می‌رود؛ Ping آزمون مستقیم سرویس‌هایی مانند <code dir=\"ltr\" lang=\"en\">HTTP</code>، <code dir=\"ltr\" lang=\"en\">RTSP</code> یا ورود به دوربین نیست.</p>",
+              "text": "تعریف: Ping یک ابزار عیب‌یابی مبتنی بر پیام‌های ICMP Echo Request و Echo Reply است. این ابزار برای سنجش پاسخ‌گویی IP مقصد و تخمین زمان رفت‌وبرگشت بسته به کار می‌رود؛ Ping آزمون مستقیم سرویس‌هایی مانند HTTP، RTSP یا ورود به دوربین نیست."
+            },
+            {
+              "id": "block:t14:4a6e1bbc1bf782d1",
+              "type": "paragraph",
+              "order": 7,
+              "source_path": "20.7",
+              "source_ref": "#t14::node[20.7]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "afc4db7a3688578066210c6b31dc1c404a7340a6421fc96cb25c7d6a3d9164c9",
+              "safe_raw_html": "<p><b>چگونه کار می‌کند:</b> ۱) اگر مقصد با نام وارد شده باشد، سیستم ممکن است ابتدا آن را با DNS به IP تبدیل کند؛ برای مقصدی که مستقیماً با IP مشخص شده، این مرحله لازم نیست. ۲) مبدأ پیام ICMP Echo Request را می‌فرستد. ۳) مقصد یا یک تجهیز میانی، در صورت مجازبودن سیاست شبکه، ممکن است پاسخ مناسب برگرداند؛ پاسخ معمول مقصد، Echo Reply است. ۴) ابزار Ping زمان رفت‌وبرگشت و پاسخ‌های دریافت‌نشده را گزارش می‌کند. بعضی ابزارها TTL بسته پاسخ را نیز نمایش می‌دهند، اما TTL معیار زمان تأخیر نیست و از آن به‌تنهایی نمی‌توان مسیر یا سلامت مقصد را نتیجه گرفت. ۵) آزمون تکراری در زمان‌های مختلف، الگوی تغییر تأخیر و ازدست‌رفتن پاسخ را نشان می‌دهد.</p>",
+              "text": "چگونه کار می‌کند: ۱) اگر مقصد با نام وارد شده باشد، سیستم ممکن است ابتدا آن را با DNS به IP تبدیل کند؛ برای مقصدی که مستقیماً با IP مشخص شده، این مرحله لازم نیست. ۲) مبدأ پیام ICMP Echo Request را می‌فرستد. ۳) مقصد یا یک تجهیز میانی، در صورت مجازبودن سیاست شبکه، ممکن است پاسخ مناسب برگرداند؛ پاسخ معمول مقصد، Echo Reply است. ۴) ابزار Ping زمان رفت‌وبرگشت و پاسخ‌های دریافت‌نشده را گزارش می‌کند. بعضی ابزارها TTL بسته پاسخ را نیز نمایش می‌دهند، اما TTL معیار زمان تأخیر نیست و از آن به‌تنهایی نمی‌توان مسیر یا سلامت مقصد را نتیجه گرفت. ۵) آزمون تکراری در زمان‌های مختلف، الگوی تغییر تأخیر و ازدست‌رفتن پاسخ را نشان می‌دهد."
+            },
+            {
+              "id": "block:t14:0eb17f4f74b0fc80",
+              "type": "paragraph",
+              "order": 9,
+              "source_path": "20.9",
+              "source_ref": "#t14::node[20.9]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "b9969e6e9a0a3d3a9b3b684d247051683ead079bc6c27f5d7af1bef76cae4f14",
+              "safe_raw_html": "<p><b>سناریوی نصب:</b> پس از تنظیم IP دوربین، از همان VLAN یا مسیر شبکه‌ای که کلاینت واقعی استفاده می‌کند، IP دوربین را Ping کنید. پاسخ پایدار فقط پاسخ‌گویی ICMP را در زمان آزمون نشان می‌دهد. سپس صفحه مدیریتی، پورت و پروتکل سرویس و دریافت Stream را جداگانه بررسی کنید. اگر Ping شکست خورد، مسدودبودن ICMP را از خرابی مسیر تفکیک کنید و کابل، لینک سوئیچ، VLAN، آدرس، ماسک، Gateway و فایروال را بررسی کنید.</p>",
+              "text": "سناریوی نصب: پس از تنظیم IP دوربین، از همان VLAN یا مسیر شبکه‌ای که کلاینت واقعی استفاده می‌کند، IP دوربین را Ping کنید. پاسخ پایدار فقط پاسخ‌گویی ICMP را در زمان آزمون نشان می‌دهد. سپس صفحه مدیریتی، پورت و پروتکل سرویس و دریافت Stream را جداگانه بررسی کنید. اگر Ping شکست خورد، مسدودبودن ICMP را از خرابی مسیر تفکیک کنید و کابل، لینک سوئیچ، VLAN، آدرس، ماسک، Gateway و فایروال را بررسی کنید."
+            },
+            {
+              "id": "block:t14:5413691560e10b49",
+              "type": "paragraph",
+              "order": 11,
+              "source_path": "20.11",
+              "source_ref": "#t14::node[20.11]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "cfa00b39265406d4faf0822404a1f97cfeccbdb603938a6ccd1347bace16db4f",
+              "safe_raw_html": "<p><b>خطاهای رایج و نشانه‌ها:</b> موفقیت Ping را معادل سالم‌بودن تصویر ندانید. مسدودبودن ICMP ممکن است با وجود کارکرد RTSP پاسخ Ping را متوقف کند؛ برعکس، پاسخ Ping ممکن است در حالی برقرار باشد که پورت RTSP بسته یا اعتبارنامه اشتباه است. افزایش RTT یا پاسخ‌های ازدست‌رفته می‌تواند نشانه مشکل مسیر باشد، اما محل و علت را به‌تنهایی مشخص نمی‌کند. برای تفکیک مشکل، آزمون را از مبدأ واقعی NVR انجام دهید و نتیجه Ping، آزمون پورت و لاگ NVR را کنار هم بگذارید.</p>",
+              "text": "خطاهای رایج و نشانه‌ها: موفقیت Ping را معادل سالم‌بودن تصویر ندانید. مسدودبودن ICMP ممکن است با وجود کارکرد RTSP پاسخ Ping را متوقف کند؛ برعکس، پاسخ Ping ممکن است در حالی برقرار باشد که پورت RTSP بسته یا اعتبارنامه اشتباه است. افزایش RTT یا پاسخ‌های ازدست‌رفته می‌تواند نشانه مشکل مسیر باشد، اما محل و علت را به‌تنهایی مشخص نمی‌کند. برای تفکیک مشکل، آزمون را از مبدأ واقعی NVR انجام دهید و نتیجه Ping، آزمون پورت و لاگ NVR را کنار هم بگذارید."
+            },
+            {
+              "id": "block:t14:705a86f1df4cc6c8",
+              "type": "paragraph",
+              "order": 13,
+              "source_path": "20.13",
+              "source_ref": "#t14::node[20.13]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "87034bd9d23db177d1b2ec693f3f18803dd9a5ab4c61ad6cff33aeecf474fd23",
+              "safe_raw_html": "<p><b>مرتبط:</b> <a href=\"#t9\">DNS</a>، <a href=\"#t15\">عیب‌یابی تصویر</a>، <a href=\"#t19\">لایه Network</a>، <a href=\"#t34\">Packet Loss</a> و <a href=\"#t35\">Latency</a>.</p>",
+              "text": "مرتبط: DNS، عیب‌یابی تصویر، لایه Network، Packet Loss و Latency."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "native_id": "t109",
+      "source_html_id": "t109",
+      "source_ref": "#t109",
+      "chapter_group_title": "فصل ۹ — انواع دوربین و PTZ",
+      "display_label": "فصل ۹ · موضوع ۱۲۴",
+      "learning_number": 124,
+      "title": "انواع بدنه: Dome، Bullet، Turret، Box",
+      "source_order_in_index": 109,
+      "display_order_in_chapter": 1,
+      "source_content_html_sha256": "a1929387cba2cd2875b2f07cdffb6ec5868acc818d8ef0e74bda076e71a77c2a",
+      "element_counts": {
+        "tables": 1,
+        "svg": 1,
+        "images": 3,
+        "exercises": 1,
+        "labs": 1,
+        "links": 0
+      },
+      "blocks": [
+        {
+          "id": "block:t109:71ff6daaf39267d9",
+          "type": "source_metadata",
+          "order": 2,
+          "source_path": "2",
+          "source_ref": "#t109::node[2]",
+          "source_html_id": null,
+          "classes": [
+            "tnum"
+          ],
+          "raw_sha256": "cf63f49aafd50edc4a63bee278b20ec15433d98d51379be42a71616388e01902",
+          "safe_raw_html": "<span class=\"tnum\">فصل ۹ · موضوع ۱۲۴</span>",
+          "text": "فصل ۹ · موضوع ۱۲۴"
+        },
+        {
+          "id": "block:t109:460d49532e846643",
+          "type": "heading",
+          "order": 4,
+          "source_path": "4",
+          "source_ref": "#t109::node[4]",
+          "source_html_id": null,
+          "classes": [],
+          "raw_sha256": "2b5e51eeb691f6a1e131ce56f81429c225d121978521cc4c32db8c5e3d3b00b3",
+          "safe_raw_html": "<h2>انواع بدنه: Dome، Bullet، Turret، Box</h2>",
+          "level": 2,
+          "text": "انواع بدنه: Dome، Bullet، Turret، Box",
+          "role": "topic_title"
+        },
+        {
+          "id": "block:t109:a23872ace43b04ac",
+          "type": "image_placeholder",
+          "order": 6,
+          "source_path": "6",
+          "source_ref": "#t109::node[6]",
+          "source_html_id": null,
+          "classes": [
+            "topic-image-reference"
+          ],
+          "raw_sha256": "f7dfe10e88d5870471f86ff72189d42be47aa0075c932199488bf4445b88ae7e",
+          "safe_raw_html": "<figure class=\"topic-image-reference\" style=\"max-width:680px;margin:1rem auto;padding:.75rem;border:1px solid var(--border-color,#455);border-radius:12px;text-align:center\"><a rel=\"noopener noreferrer\" target=\"_blank\"><img alt=\"دو دوربین مداربسته واقعی از نوع Bullet و Vandal Dome در یک نصب بیرونی\" decoding=\"async\" loading=\"lazy\" style=\"display:block;max-width:100%;max-height:420px;width:auto;height:auto;margin:auto;object-fit:contain\"/></a><figcaption style=\"margin-top:.6rem;font-size:.9rem;line-height:1.8\">مقایسه ظاهری دو فرم بدنه واقعی Bullet و Dome؛ این عکس نمونه دو نوع است و نماینده Turret یا Box نیست<br/><small>پدیدآورنده: Myotus؛ مجوز: CC BY-SA 4.0.</small><br/><a rel=\"noopener noreferrer\" target=\"_blank\">صفحه منبع و جزئیات مجوز</a></figcaption></figure>",
+          "alt_text": "دو دوربین مداربسته واقعی از نوع Bullet و Vandal Dome در یک نصب بیرونی",
+          "caption": "مقایسه ظاهری دو فرم بدنه واقعی Bullet و Dome؛ این عکس نمونه دو نوع است و نماینده Turret یا Box نیست پدیدآورنده: Myotus؛ مجوز: CC BY-SA 4.0. صفحه منبع و جزئیات مجوز",
+          "placeholder_state": "awaiting_local_asset",
+          "external_source_removed": true
+        },
+        {
+          "id": "block:t109:246753846d8d2fad",
+          "type": "source_text",
+          "order": 8,
+          "source_path": "8",
+          "source_ref": "#t109::node[8]",
+          "source_html_id": null,
+          "classes": [
+            "pdf"
+          ],
+          "raw_sha256": "5c2bd6cdaac86fb34b178fd06864758b42aa93698a96f6694469c09911c55543",
+          "safe_raw_html": "<div class=\"pdf\"><span class=\"lbl\">متن کامل PDF — بخش دوم، سؤال ۵۳-۵۵ و تکمیلی</span>Dome: دوربین گنبدی. مزایا: ظاهر مناسب، مناسب فضای داخلی، برخی مدل‌ها مقاوم در برابر تخریب، مناسب نصب سقفی.  Bullet: ظاهر استوانه‌ای/لوله‌ای. مزایا: مناسب فضای بیرونی، امکان استفاده از IR قوی، جهت دید مشخص.\n\nTurret: ساختار چرخشی برای تنظیم جهت لنز. نصب و تنظیم آسان.\n\nBox: بدنه اصلی دوربین جدا از لنز است. امکان انتخاب لنز مناسب.</div>",
+          "label": "متن کامل PDF — بخش دوم، سؤال ۵۳-۵۵ و تکمیلی",
+          "text": "متن کامل PDF — بخش دوم، سؤال ۵۳-۵۵ و تکمیلی Dome: دوربین گنبدی. مزایا: ظاهر مناسب، مناسب فضای داخلی، برخی مدل‌ها مقاوم در برابر تخریب، مناسب نصب سقفی.  Bullet: ظاهر استوانه‌ای/لوله‌ای. مزایا: مناسب فضای بیرونی، امکان استفاده از IR قوی، جهت دید مشخص.\n\nTurret: ساختار چرخشی برای تنظیم جهت لنز. نصب و تنظیم آسان.\n\nBox: بدنه اصلی دوربین جدا از لنز است. امکان انتخاب لنز مناسب.",
+          "children": [
+            {
+              "id": "block:t109:ed092aaeaf3ba1b2",
+              "type": "html_fragment",
+              "order": 1,
+              "source_path": "8.1",
+              "source_ref": "#t109::node[8.1]",
+              "source_html_id": null,
+              "classes": [
+                "lbl"
+              ],
+              "raw_sha256": "96ce8c87fd4fb81c48bbd959d7aae291a51951d057d76faa2edf43fd21beb73c",
+              "safe_raw_html": "<span class=\"lbl\">متن کامل PDF — بخش دوم، سؤال ۵۳-۵۵ و تکمیلی</span>",
+              "label": null,
+              "text": "متن کامل PDF — بخش دوم، سؤال ۵۳-۵۵ و تکمیلی",
+              "children": [
+                {
+                  "id": "block:t109:0a97289bc63d547c",
+                  "type": "text_fragment",
+                  "order": 1,
+                  "source_path": "8.1.1",
+                  "source_ref": "#t109::node[8.1.1]",
+                  "source_html_id": null,
+                  "text": "متن کامل PDF — بخش دوم، سؤال ۵۳-۵۵ و تکمیلی",
+                  "raw_sha256": "c8559fcb0977afd69d9992e0b1f051afeaa9bacd76faa877390babcd8b4b06a5",
+                  "safe_raw_html": "متن کامل PDF — بخش دوم، سؤال ۵۳-۵۵ و تکمیلی"
+                }
+              ]
+            },
+            {
+              "id": "block:t109:78f910487dd95741",
+              "type": "text_fragment",
+              "order": 2,
+              "source_path": "8.2",
+              "source_ref": "#t109::node[8.2]",
+              "source_html_id": null,
+              "text": "Dome: دوربین گنبدی. مزایا: ظاهر مناسب، مناسب فضای داخلی، برخی مدل‌ها مقاوم در برابر تخریب، مناسب نصب سقفی.  Bullet: ظاهر استوانه‌ای/لوله‌ای. مزایا: مناسب فضای بیرونی، امکان استفاده از IR قوی، جهت دید مشخص.\n\nTurret: ساختار چرخشی برای تنظیم جهت لنز. نصب و تنظیم آسان.\n\nBox: بدنه اصلی دوربین جدا از لنز است. امکان انتخاب لنز مناسب.",
+              "raw_sha256": "925d737f1e61d540ae7741354186058b92f67d5ec1f0cbd67276061b729e51ca",
+              "safe_raw_html": "Dome: دوربین گنبدی. مزایا: ظاهر مناسب، مناسب فضای داخلی، برخی مدل‌ها مقاوم در برابر تخریب، مناسب نصب سقفی.  Bullet: ظاهر استوانه‌ای/لوله‌ای. مزایا: مناسب فضای بیرونی، امکان استفاده از IR قوی، جهت دید مشخص.\n\nTurret: ساختار چرخشی برای تنظیم جهت لنز. نصب و تنظیم آسان.\n\nBox: بدنه اصلی دوربین جدا از لنز است. امکان انتخاب لنز مناسب."
+            }
+          ]
+        },
+        {
+          "id": "block:t109:1aca5a587793ea72",
+          "type": "callout",
+          "order": 10,
+          "source_path": "10",
+          "source_ref": "#t109::node[10]",
+          "source_html_id": null,
+          "classes": [
+            "why"
+          ],
+          "raw_sha256": "c43a283db19646a1192bf7319da0e16b3d54d4c336458dd7af840af1f10cde69",
+          "safe_raw_html": "<div class=\"why\"><span class=\"lbl\">چرا مهم است</span>انتخاب اشتباه بدنه = ظاهر بد، نصب سخت، یا عدم مقاومت در برابر شرایط. هر بدنه برای کاربرد خاصی مناسب است.</div>",
+          "label": "چرا مهم است",
+          "text": "چرا مهم است انتخاب اشتباه بدنه = ظاهر بد، نصب سخت، یا عدم مقاومت در برابر شرایط. هر بدنه برای کاربرد خاصی مناسب است.",
+          "children": [
+            {
+              "id": "block:t109:040039ee76674acf",
+              "type": "html_fragment",
+              "order": 1,
+              "source_path": "10.1",
+              "source_ref": "#t109::node[10.1]",
+              "source_html_id": null,
+              "classes": [
+                "lbl"
+              ],
+              "raw_sha256": "23c8bb4b16891f329fae73c8219686ca8da527ff093ac569ebf3f0b14904cf1e",
+              "safe_raw_html": "<span class=\"lbl\">چرا مهم است</span>",
+              "label": null,
+              "text": "چرا مهم است",
+              "children": [
+                {
+                  "id": "block:t109:63c2bdecbccf7a8b",
+                  "type": "text_fragment",
+                  "order": 1,
+                  "source_path": "10.1.1",
+                  "source_ref": "#t109::node[10.1.1]",
+                  "source_html_id": null,
+                  "text": "چرا مهم است",
+                  "raw_sha256": "88ac9a636a41138f48bc642c4d4cf069af163706d7c1da95836f6db60b0fa78d",
+                  "safe_raw_html": "چرا مهم است"
+                }
+              ]
+            },
+            {
+              "id": "block:t109:13b731f8c069ec4f",
+              "type": "text_fragment",
+              "order": 2,
+              "source_path": "10.2",
+              "source_ref": "#t109::node[10.2]",
+              "source_html_id": null,
+              "text": "انتخاب اشتباه بدنه = ظاهر بد، نصب سخت، یا عدم مقاومت در برابر شرایط. هر بدنه برای کاربرد خاصی مناسب است.",
+              "raw_sha256": "c2c9e63ce2798eb09b463698f14e25109f78f2c854c9ebffac4237d5a4d06424",
+              "safe_raw_html": "انتخاب اشتباه بدنه = ظاهر بد، نصب سخت، یا عدم مقاومت در برابر شرایط. هر بدنه برای کاربرد خاصی مناسب است."
+            }
+          ]
+        },
+        {
+          "id": "block:t109:1a7279dd597beafc",
+          "type": "example",
+          "order": 12,
+          "source_path": "12",
+          "source_ref": "#t109::node[12]",
+          "source_html_id": null,
+          "classes": [
+            "example"
+          ],
+          "raw_sha256": "623ef29ee316eeb29527f57f09480af11282a18570ef8da2fdbf95f1c87f6b70",
+          "safe_raw_html": "<div class=\"example\"><span class=\"lbl\">جدول مقایسه</span>\n<table>\n<tr><th>بدنه</th><th>محل نصب</th><th>مزیت</th></tr>\n<tr><td>Dome</td><td>سقف داخل</td><td>ظاهر زیبا، ضد تخریب</td></tr>\n<tr><td>Bullet</td><td>دیوار بیرون</td><td>IR قوی، دید مشخص</td></tr>\n<tr><td>Turret</td><td>سقف/دیوار</td><td>تنظیم آسان، IR خوب</td></tr>\n<tr><td>Box</td><td>با لنز جدا</td><td>انعطاف لنز</td></tr>\n</table>\n</div>",
+          "label": "جدول مقایسه",
+          "text": "جدول مقایسه بدنه محل نصب مزیت Dome سقف داخل ظاهر زیبا، ضد تخریب Bullet دیوار بیرون IR قوی، دید مشخص Turret سقف/دیوار تنظیم آسان، IR خوب Box با لنز جدا انعطاف لنز",
+          "children": [
+            {
+              "id": "block:t109:c91e8f6e63cd06de",
+              "type": "html_fragment",
+              "order": 1,
+              "source_path": "12.1",
+              "source_ref": "#t109::node[12.1]",
+              "source_html_id": null,
+              "classes": [
+                "lbl"
+              ],
+              "raw_sha256": "f0b2237d4038f3196588ff6956acb4369117938c25da56b6768493446d119b4e",
+              "safe_raw_html": "<span class=\"lbl\">جدول مقایسه</span>",
+              "label": null,
+              "text": "جدول مقایسه",
+              "children": [
+                {
+                  "id": "block:t109:7864504116e41ed1",
+                  "type": "text_fragment",
+                  "order": 1,
+                  "source_path": "12.1.1",
+                  "source_ref": "#t109::node[12.1.1]",
+                  "source_html_id": null,
+                  "text": "جدول مقایسه",
+                  "raw_sha256": "bb19af18305ce192b79f184c08c440d8efd71537f4045d137f3e49335076c71e",
+                  "safe_raw_html": "جدول مقایسه"
+                }
+              ]
+            },
+            {
+              "id": "block:t109:df9bc95914bc1a49",
+              "type": "table",
+              "order": 3,
+              "source_path": "12.3",
+              "source_ref": "#t109::node[12.3]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "563c33e8efbc5e5636940ab0124c7d60c91917b07d0af486ea2fd9c4cfe8bf6f",
+              "safe_raw_html": "<table>\n<tr><th>بدنه</th><th>محل نصب</th><th>مزیت</th></tr>\n<tr><td>Dome</td><td>سقف داخل</td><td>ظاهر زیبا، ضد تخریب</td></tr>\n<tr><td>Bullet</td><td>دیوار بیرون</td><td>IR قوی، دید مشخص</td></tr>\n<tr><td>Turret</td><td>سقف/دیوار</td><td>تنظیم آسان، IR خوب</td></tr>\n<tr><td>Box</td><td>با لنز جدا</td><td>انعطاف لنز</td></tr>\n</table>",
+              "rows": [
+                [
+                  {
+                    "kind": "header",
+                    "text": "بدنه",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "header",
+                    "text": "محل نصب",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "header",
+                    "text": "مزیت",
+                    "colspan": 1,
+                    "rowspan": 1
+                  }
+                ],
+                [
+                  {
+                    "kind": "data",
+                    "text": "Dome",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "سقف داخل",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "ظاهر زیبا، ضد تخریب",
+                    "colspan": 1,
+                    "rowspan": 1
+                  }
+                ],
+                [
+                  {
+                    "kind": "data",
+                    "text": "Bullet",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "دیوار بیرون",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "IR قوی، دید مشخص",
+                    "colspan": 1,
+                    "rowspan": 1
+                  }
+                ],
+                [
+                  {
+                    "kind": "data",
+                    "text": "Turret",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "سقف/دیوار",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "تنظیم آسان، IR خوب",
+                    "colspan": 1,
+                    "rowspan": 1
+                  }
+                ],
+                [
+                  {
+                    "kind": "data",
+                    "text": "Box",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "با لنز جدا",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "انعطاف لنز",
+                    "colspan": 1,
+                    "rowspan": 1
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "block:t109:fafe8e1ab9752a60",
+          "type": "trap",
+          "order": 14,
+          "source_path": "14",
+          "source_ref": "#t109::node[14]",
+          "source_html_id": null,
+          "classes": [
+            "trap"
+          ],
+          "raw_sha256": "1fdbec23eb81998c3c2412e098f5d2f656f9d72cf0ca47bce97e6884cb9820c9",
+          "safe_raw_html": "<div class=\"trap\"><span class=\"lbl\">دام رایج</span>برای فضای بیرونی، درجه IP متناسب با آب‌وهوا و IK متناسب با خطر ضربه را از دیتاشیت بررسی کن؛ شکل Dome به‌تنهایی مقاومت محیطی یا ضدتخریب‌بودن را تضمین نمی‌کند.</div>",
+          "label": "دام رایج",
+          "text": "دام رایج برای فضای بیرونی، درجه IP متناسب با آب‌وهوا و IK متناسب با خطر ضربه را از دیتاشیت بررسی کن؛ شکل Dome به‌تنهایی مقاومت محیطی یا ضدتخریب‌بودن را تضمین نمی‌کند.",
+          "children": [
+            {
+              "id": "block:t109:9c90546dbaf30cf8",
+              "type": "html_fragment",
+              "order": 1,
+              "source_path": "14.1",
+              "source_ref": "#t109::node[14.1]",
+              "source_html_id": null,
+              "classes": [
+                "lbl"
+              ],
+              "raw_sha256": "f3d1752469acc77219a2eca83593b41ce31a745c3966da5be78182d438fa101d",
+              "safe_raw_html": "<span class=\"lbl\">دام رایج</span>",
+              "label": null,
+              "text": "دام رایج",
+              "children": [
+                {
+                  "id": "block:t109:e34331ae752242f6",
+                  "type": "text_fragment",
+                  "order": 1,
+                  "source_path": "14.1.1",
+                  "source_ref": "#t109::node[14.1.1]",
+                  "source_html_id": null,
+                  "text": "دام رایج",
+                  "raw_sha256": "07d1d78e2f89efa0d9d801276ae0d081204d6f6800d63ebd5d23f274a6eeb42c",
+                  "safe_raw_html": "دام رایج"
+                }
+              ]
+            },
+            {
+              "id": "block:t109:6c678a03ea58e49c",
+              "type": "text_fragment",
+              "order": 2,
+              "source_path": "14.2",
+              "source_ref": "#t109::node[14.2]",
+              "source_html_id": null,
+              "text": "برای فضای بیرونی، درجه IP متناسب با آب‌وهوا و IK متناسب با خطر ضربه را از دیتاشیت بررسی کن؛ شکل Dome به‌تنهایی مقاومت محیطی یا ضدتخریب‌بودن را تضمین نمی‌کند.",
+              "raw_sha256": "9f135f8b1c329694393a2ba5d74faf170e9459b38f708a63cfb736c40ad72b53",
+              "safe_raw_html": "برای فضای بیرونی، درجه IP متناسب با آب‌وهوا و IK متناسب با خطر ضربه را از دیتاشیت بررسی کن؛ شکل Dome به‌تنهایی مقاومت محیطی یا ضدتخریب‌بودن را تضمین نمی‌کند."
+            }
+          ]
+        },
+        {
+          "id": "block:t109:c5f90f80938a1997",
+          "type": "motion_omitted",
+          "order": 16,
+          "source_path": "16",
+          "source_ref": "#t109::node[16]",
+          "source_html_id": null,
+          "raw_sha256": "63ad5c4eb9daae280f1a428f8e2c19336ccdf1afe8c8cd28f20f3280a5971089",
+          "omitted_reason": "animation_and_motion_are_excluded_by_project_policy"
+        },
+        {
+          "id": "block:t109:3a08f4dfca559ff6",
+          "type": "lab_ref",
+          "order": 18,
+          "source_path": "18",
+          "source_ref": "#t109 .lab[1]",
+          "source_html_id": null,
+          "classes": [
+            "lab"
+          ],
+          "raw_sha256": "3905ca83f40e19a1f4643aee53f921961f09cc64615a4790ac3b28fbacdd1063",
+          "safe_raw_html": "<div class=\"lab\">\n<div class=\"title\">آزمایشگاه: برای هر نقطه کدام بدنه؟</div>\n<div class=\"lf\"><label>ورودی داخل ساختمان</label>\n<select id=\"bt1\"><option value=\"\">—</option><option value=\"dome\">Dome</option><option value=\"bullet\">Bullet</option><option value=\"turret\">Turret</option></select>\n</div>\n<div class=\"lf\"><label>محوطه بیرونی با IR قوی</label>\n<select id=\"bt2\"><option value=\"\">—</option><option value=\"dome\">Dome</option><option value=\"bullet\">Bullet</option><option value=\"turret\">Turret</option></select>\n</div>\n<div class=\"lf\"><label>صندوق فروشگاه</label>\n<select id=\"bt3\"><option value=\"\">—</option><option value=\"dome\">Dome</option><option value=\"bullet\">Bullet</option><option value=\"turret\">Turret</option></select>\n</div>\n<button class=\"btn\" id=\"bt-btn\" type=\"button\">بررسی</button>\n<div class=\"res\" id=\"bt-res\"></div>\n</div>",
+          "native_ref_id": "lab:d96fd6a294bffd04",
+          "ordinal_in_topic": 1,
+          "render_as": "LabBlock"
+        },
+        {
+          "id": "block:t109:be0c519a7262d62f",
+          "type": "quiz_ref",
+          "order": 20,
+          "source_path": "20",
+          "source_ref": "#t109 .exercise[1]",
+          "source_html_id": null,
+          "classes": [
+            "exercise"
+          ],
+          "raw_sha256": "49674a7e5b98d5d8518911c885916f384fdf637cb8c59a1498984d165f26739b",
+          "safe_raw_html": "<div aria-label=\"برای دیوار یا محوطهٔ بیرونی با نیاز به IR قوی و جهت دید مشخص، کدام بدنه معمولاً مناسب‌تر است؟\" class=\"exercise\" data-why=\"بدنه Bullet معمولاً برای نصب بیرونی و جهت‌دهی مشخص کاربرد دارد و بسیاری از مدل‌ها IR داخلی دارند؛ درجه حفاظت و برد واقعی هر مدل را جداگانه بررسی کن.\" role=\"radiogroup\"><div class=\"q\">برای دیوار یا محوطهٔ بیرونی با نیاز به IR قوی و جهت دید مشخص، کدام بدنه معمولاً مناسب‌تر است؟</div>\n<button aria-checked=\"false\" class=\"opt\" data-ok=\"1\" role=\"radio\" type=\"button\">Bullet</button>\n<button aria-checked=\"false\" class=\"opt\" data-ok=\"0\" role=\"radio\" type=\"button\">Dome داخلی</button>\n<button aria-checked=\"false\" class=\"opt\" data-ok=\"0\" role=\"radio\" type=\"button\">Box</button>\n<button aria-checked=\"false\" class=\"opt\" data-ok=\"0\" role=\"radio\" type=\"button\">Turret</button>\n<div aria-live=\"polite\" class=\"fb\"></div>\n</div>",
+          "native_ref_id": "quiz:b5a6a7455eaf9898",
+          "ordinal_in_topic": 1,
+          "render_as": "QuizBlock"
+        },
+        {
+          "id": "block:t109:8f936c5f65701adb",
+          "type": "callout",
+          "order": 22,
+          "source_path": "22",
+          "source_ref": "#t109::node[22]",
+          "source_html_id": null,
+          "classes": [
+            "why",
+            "up-more"
+          ],
+          "raw_sha256": "77a3e4a43610ae9508f4c8735789e7453f6192d450066c287ec1aaca0bc20d39",
+          "safe_raw_html": "<div class=\"why up-more\"><span class=\"lbl\">تکمیل آموزشی — کاربرد و ارزیابی فنی</span>انتخاب بدنه را فقط بر اساس ظاهر انجام نده؛ درجه حفاظت IP، مقاومت IK، دمای کاری، محل نصب و امکان تنظیم زاویه را از دیتاشیت بررسی کن. گنبد شفاف نیز ممکن است بازتاب IR ایجاد کند.</div>",
+          "label": "تکمیل آموزشی — کاربرد و ارزیابی فنی",
+          "text": "تکمیل آموزشی — کاربرد و ارزیابی فنی انتخاب بدنه را فقط بر اساس ظاهر انجام نده؛ درجه حفاظت IP، مقاومت IK، دمای کاری، محل نصب و امکان تنظیم زاویه را از دیتاشیت بررسی کن. گنبد شفاف نیز ممکن است بازتاب IR ایجاد کند.",
+          "children": [
+            {
+              "id": "block:t109:1c26fede9bfa4d2f",
+              "type": "html_fragment",
+              "order": 1,
+              "source_path": "22.1",
+              "source_ref": "#t109::node[22.1]",
+              "source_html_id": null,
+              "classes": [
+                "lbl"
+              ],
+              "raw_sha256": "f54f152c46fd95e39c843c0ee65441625e3d946adbcf4016519037942d7461eb",
+              "safe_raw_html": "<span class=\"lbl\">تکمیل آموزشی — کاربرد و ارزیابی فنی</span>",
+              "label": null,
+              "text": "تکمیل آموزشی — کاربرد و ارزیابی فنی",
+              "children": [
+                {
+                  "id": "block:t109:a95348f3d528f380",
+                  "type": "text_fragment",
+                  "order": 1,
+                  "source_path": "22.1.1",
+                  "source_ref": "#t109::node[22.1.1]",
+                  "source_html_id": null,
+                  "text": "تکمیل آموزشی — کاربرد و ارزیابی فنی",
+                  "raw_sha256": "99d999282d7e1655f175d6e42a06522acbeda4fda117232cce820a0e3d12d650",
+                  "safe_raw_html": "تکمیل آموزشی — کاربرد و ارزیابی فنی"
+                }
+              ]
+            },
+            {
+              "id": "block:t109:02a3efe0f74c2139",
+              "type": "text_fragment",
+              "order": 2,
+              "source_path": "22.2",
+              "source_ref": "#t109::node[22.2]",
+              "source_html_id": null,
+              "text": "انتخاب بدنه را فقط بر اساس ظاهر انجام نده؛ درجه حفاظت IP، مقاومت IK، دمای کاری، محل نصب و امکان تنظیم زاویه را از دیتاشیت بررسی کن. گنبد شفاف نیز ممکن است بازتاب IR ایجاد کند.",
+              "raw_sha256": "497381746930ac7f97985b25453b2f07365d5fca7e20ef3fe1753ab7020e5f27",
+              "safe_raw_html": "انتخاب بدنه را فقط بر اساس ظاهر انجام نده؛ درجه حفاظت IP، مقاومت IK، دمای کاری، محل نصب و امکان تنظیم زاویه را از دیتاشیت بررسی کن. گنبد شفاف نیز ممکن است بازتاب IR ایجاد کند."
+            }
+          ]
+        },
+        {
+          "id": "block:t109:85a2506b808cf171",
+          "type": "callout",
+          "order": 24,
+          "source_path": "24",
+          "source_ref": "#t109::node[24]",
+          "source_html_id": null,
+          "classes": [
+            "why",
+            "up-more"
+          ],
+          "raw_sha256": "7b1b82631e047b0cf4158bdf052029c66d41eacb7f9d7450a6d0c66e1a04394a",
+          "safe_raw_html": "<div class=\"why up-more\"><span class=\"lbl\">آموزش برای مبتدی</span>Dome، Bullet، Turret و Box شکل بدنه و شیوه نصب دوربین را توصیف می‌کنند، نه کیفیت تصویر را. انتخاب را با محل نصب، احتمال دستکاری، انعکاس IR، دید موردنیاز و حفاظت محیطی انجام بده.</div>",
+          "label": "آموزش برای مبتدی",
+          "text": "آموزش برای مبتدی Dome، Bullet، Turret و Box شکل بدنه و شیوه نصب دوربین را توصیف می‌کنند، نه کیفیت تصویر را. انتخاب را با محل نصب، احتمال دستکاری، انعکاس IR، دید موردنیاز و حفاظت محیطی انجام بده.",
+          "children": [
+            {
+              "id": "block:t109:cc2ce93bdf64908b",
+              "type": "html_fragment",
+              "order": 1,
+              "source_path": "24.1",
+              "source_ref": "#t109::node[24.1]",
+              "source_html_id": null,
+              "classes": [
+                "lbl"
+              ],
+              "raw_sha256": "078869a048a963d804734b0cb83de970ccdc7118e2ccc5dd8ae27a4b693dd9e4",
+              "safe_raw_html": "<span class=\"lbl\">آموزش برای مبتدی</span>",
+              "label": null,
+              "text": "آموزش برای مبتدی",
+              "children": [
+                {
+                  "id": "block:t109:bd3137a9ca9cc1e7",
+                  "type": "text_fragment",
+                  "order": 1,
+                  "source_path": "24.1.1",
+                  "source_ref": "#t109::node[24.1.1]",
+                  "source_html_id": null,
+                  "text": "آموزش برای مبتدی",
+                  "raw_sha256": "725d83f86e530c9069214504e1e59a117a23fc5049d7804d1fe01f1647922ba9",
+                  "safe_raw_html": "آموزش برای مبتدی"
+                }
+              ]
+            },
+            {
+              "id": "block:t109:b0ab84655b56318f",
+              "type": "text_fragment",
+              "order": 2,
+              "source_path": "24.2",
+              "source_ref": "#t109::node[24.2]",
+              "source_html_id": null,
+              "text": "Dome، Bullet، Turret و Box شکل بدنه و شیوه نصب دوربین را توصیف می‌کنند، نه کیفیت تصویر را. انتخاب را با محل نصب، احتمال دستکاری، انعکاس IR، دید موردنیاز و حفاظت محیطی انجام بده.",
+              "raw_sha256": "94ce362016bf123bf2ccb2941c97678bc14c5bbfe7db1ad80ddde95b4393ec80",
+              "safe_raw_html": "Dome، Bullet، Turret و Box شکل بدنه و شیوه نصب دوربین را توصیف می‌کنند، نه کیفیت تصویر را. انتخاب را با محل نصب، احتمال دستکاری، انعکاس IR، دید موردنیاز و حفاظت محیطی انجام بده."
+            }
+          ]
+        },
+        {
+          "id": "block:t109:5d757810851f8a12",
+          "type": "note",
+          "order": 26,
+          "source_path": "26",
+          "source_ref": "#t109::node[26]",
+          "source_html_id": null,
+          "classes": [
+            "part-note"
+          ],
+          "raw_sha256": "0d59a137095fb25d6afb2abdb7407c6a0e241b76b86dbdc203b69f88272da89e",
+          "safe_raw_html": "<div class=\"part-note\" data-audit-batch=\"batch-13\"><div class=\"why up-more\"><span class=\"lbl\">کنترل گنبد دوربین در عیب‌یابی شب</span>در Domeهای دارای IR داخلی، گنبد کثیف، خراشیده یا خیس می‌تواند نور را به لنز برگرداند. از گنبد اصلی و سازگار با همان مدل استفاده کن؛ افزودن طلق یا شیشه دیگر ممکن است بازتاب یا خطای فوکوس ایجاد کند. رینگ فومی اطراف لنز باید سالم و در تماس با گنبد باشد. برای نظافت، روش سازنده و پارچه نرم را به کار ببر؛ سطح را پولیش نکن و از حلال‌هایی مانند استون یا بنزین استفاده نکن. پس از تمیزکاری، تصویر روز و شب را دوباره کنترل کن.</div></div>",
+          "label": null,
+          "text": "کنترل گنبد دوربین در عیب‌یابی شب در Domeهای دارای IR داخلی، گنبد کثیف، خراشیده یا خیس می‌تواند نور را به لنز برگرداند. از گنبد اصلی و سازگار با همان مدل استفاده کن؛ افزودن طلق یا شیشه دیگر ممکن است بازتاب یا خطای فوکوس ایجاد کند. رینگ فومی اطراف لنز باید سالم و در تماس با گنبد باشد. برای نظافت، روش سازنده و پارچه نرم را به کار ببر؛ سطح را پولیش نکن و از حلال‌هایی مانند استون یا بنزین استفاده نکن. پس از تمیزکاری، تصویر روز و شب را دوباره کنترل کن.",
+          "children": [
+            {
+              "id": "block:t109:03a4f71c799a1622",
+              "type": "callout",
+              "order": 1,
+              "source_path": "26.1",
+              "source_ref": "#t109::node[26.1]",
+              "source_html_id": null,
+              "classes": [
+                "why",
+                "up-more"
+              ],
+              "raw_sha256": "e14d6c024d6118e35d82ed206d9ba8f115a05d849c56c15dd23bba062719a5fb",
+              "safe_raw_html": "<div class=\"why up-more\"><span class=\"lbl\">کنترل گنبد دوربین در عیب‌یابی شب</span>در Domeهای دارای IR داخلی، گنبد کثیف، خراشیده یا خیس می‌تواند نور را به لنز برگرداند. از گنبد اصلی و سازگار با همان مدل استفاده کن؛ افزودن طلق یا شیشه دیگر ممکن است بازتاب یا خطای فوکوس ایجاد کند. رینگ فومی اطراف لنز باید سالم و در تماس با گنبد باشد. برای نظافت، روش سازنده و پارچه نرم را به کار ببر؛ سطح را پولیش نکن و از حلال‌هایی مانند استون یا بنزین استفاده نکن. پس از تمیزکاری، تصویر روز و شب را دوباره کنترل کن.</div>",
+              "label": "کنترل گنبد دوربین در عیب‌یابی شب",
+              "text": "کنترل گنبد دوربین در عیب‌یابی شب در Domeهای دارای IR داخلی، گنبد کثیف، خراشیده یا خیس می‌تواند نور را به لنز برگرداند. از گنبد اصلی و سازگار با همان مدل استفاده کن؛ افزودن طلق یا شیشه دیگر ممکن است بازتاب یا خطای فوکوس ایجاد کند. رینگ فومی اطراف لنز باید سالم و در تماس با گنبد باشد. برای نظافت، روش سازنده و پارچه نرم را به کار ببر؛ سطح را پولیش نکن و از حلال‌هایی مانند استون یا بنزین استفاده نکن. پس از تمیزکاری، تصویر روز و شب را دوباره کنترل کن.",
+              "children": [
+                {
+                  "id": "block:t109:4202c6a4d080f243",
+                  "type": "html_fragment",
+                  "order": 1,
+                  "source_path": "26.1.1",
+                  "source_ref": "#t109::node[26.1.1]",
+                  "source_html_id": null,
+                  "classes": [
+                    "lbl"
+                  ],
+                  "raw_sha256": "280e94fd6ff37ee07857b819293bb87ef8f4d80a2aa1dadb015ddec7ccd13f2f",
+                  "safe_raw_html": "<span class=\"lbl\">کنترل گنبد دوربین در عیب‌یابی شب</span>",
+                  "label": null,
+                  "text": "کنترل گنبد دوربین در عیب‌یابی شب",
+                  "children": [
+                    {
+                      "id": "block:t109:ad125536be574520",
+                      "type": "text_fragment",
+                      "order": 1,
+                      "source_path": "26.1.1.1",
+                      "source_ref": "#t109::node[26.1.1.1]",
+                      "source_html_id": null,
+                      "text": "کنترل گنبد دوربین در عیب‌یابی شب",
+                      "raw_sha256": "9dd190fe9ee36a2fdaaa82a2db2884b13a1ab0e4a1385807b565bd8241656097",
+                      "safe_raw_html": "کنترل گنبد دوربین در عیب‌یابی شب"
+                    }
+                  ]
+                },
+                {
+                  "id": "block:t109:cb9eb312fdaa9c05",
+                  "type": "text_fragment",
+                  "order": 2,
+                  "source_path": "26.1.2",
+                  "source_ref": "#t109::node[26.1.2]",
+                  "source_html_id": null,
+                  "text": "در Domeهای دارای IR داخلی، گنبد کثیف، خراشیده یا خیس می‌تواند نور را به لنز برگرداند. از گنبد اصلی و سازگار با همان مدل استفاده کن؛ افزودن طلق یا شیشه دیگر ممکن است بازتاب یا خطای فوکوس ایجاد کند. رینگ فومی اطراف لنز باید سالم و در تماس با گنبد باشد. برای نظافت، روش سازنده و پارچه نرم را به کار ببر؛ سطح را پولیش نکن و از حلال‌هایی مانند استون یا بنزین استفاده نکن. پس از تمیزکاری، تصویر روز و شب را دوباره کنترل کن.",
+                  "raw_sha256": "8b7485cd5ebd70f682799ef3e90e15e7fbfbe52640ada7b06910ef3c28fd8a45",
+                  "safe_raw_html": "در Domeهای دارای IR داخلی، گنبد کثیف، خراشیده یا خیس می‌تواند نور را به لنز برگرداند. از گنبد اصلی و سازگار با همان مدل استفاده کن؛ افزودن طلق یا شیشه دیگر ممکن است بازتاب یا خطای فوکوس ایجاد کند. رینگ فومی اطراف لنز باید سالم و در تماس با گنبد باشد. برای نظافت، روش سازنده و پارچه نرم را به کار ببر؛ سطح را پولیش نکن و از حلال‌هایی مانند استون یا بنزین استفاده نکن. پس از تمیزکاری، تصویر روز و شب را دوباره کنترل کن."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "block:t109:334e7047b117c3d5",
+          "type": "image_placeholder",
+          "order": 28,
+          "source_path": "28",
+          "source_ref": "#t109::node[28]",
+          "source_html_id": null,
+          "classes": [
+            "topic-image-reference"
+          ],
+          "raw_sha256": "06a546703409edfbe260fe2d4ec9f5c32456d3ccd7f5e9f189243a740a238a80",
+          "safe_raw_html": "<figure class=\"topic-image-reference\" style=\"max-width:680px;margin:1rem auto;padding:.75rem;border:1px solid var(--border-color,#455);border-radius:12px;text-align:center\"><a rel=\"noopener noreferrer\" target=\"_blank\"><img alt=\"دو دوربین نظارتی با محفظه گنبدی و پایه نصب بیرونی؛ نمونه واقعی بدنه Dome\" decoding=\"async\" loading=\"lazy\" style=\"display:block;max-width:100%;max-height:420px;width:auto;height:auto;margin:auto;object-fit:contain\"/></a><figcaption style=\"margin-top:.6rem;font-size:.9rem;line-height:1.8\">نمونه واقعی دوربین Dome نصب‌شده روی نمای ساختمان؛ برای شناخت محفظه گنبدی و پایه نصب. پدیدآورنده: Artechvideo؛ مجوز CC BY-SA 4.0.<br/><a rel=\"noopener noreferrer\" target=\"_blank\">صفحه منبع، مشخصات و مجوز</a> · <a rel=\"noopener noreferrer\" target=\"_blank\">متن مجوز</a></figcaption></figure>",
+          "alt_text": "دو دوربین نظارتی با محفظه گنبدی و پایه نصب بیرونی؛ نمونه واقعی بدنه Dome",
+          "caption": "نمونه واقعی دوربین Dome نصب‌شده روی نمای ساختمان؛ برای شناخت محفظه گنبدی و پایه نصب. پدیدآورنده: Artechvideo؛ مجوز CC BY-SA 4.0. صفحه منبع، مشخصات و مجوز · متن مجوز",
+          "placeholder_state": "awaiting_local_asset",
+          "external_source_removed": true
+        },
+        {
+          "id": "block:t109:068dbe353db82dc5",
+          "type": "image_placeholder",
+          "order": 30,
+          "source_path": "30",
+          "source_ref": "#t109::node[30]",
+          "source_html_id": null,
+          "classes": [
+            "topic-image-reference"
+          ],
+          "raw_sha256": "ecf8b604cc4bb2a64d9e747f0ab72737ce8d51dbe882a0cc0344b8af9656478b",
+          "safe_raw_html": "<figure class=\"topic-image-reference\" style=\"max-width:680px;margin:1rem auto;padding:.75rem;border:1px solid var(--border-color,#455);border-radius:12px;text-align:center\"><a rel=\"noopener noreferrer\" target=\"_blank\"><img alt=\"دوربین مداربسته Turret نصب‌شده در گوشه سقف با لنز و آرایه LED مادون‌قرمز\" decoding=\"async\" loading=\"lazy\" style=\"display:block;max-width:100%;max-height:420px;width:auto;height:auto;margin:auto;object-fit:contain\"/></a><figcaption style=\"margin-top:.6rem;font-size:.9rem;line-height:1.8\">نمونه نصب واقعی دوربین Turret؛ زاویه تصویر و آرایه LED پیرامون لنز قابل مشاهده است. پدیدآورنده: ADIM GÜVENLİK | CCTV/ALARM*CEO HASAN KANDALLI؛ مجوز: CC BY-SA 4.0.<br/><a rel=\"noopener noreferrer\" target=\"_blank\">صفحه منبع، مشخصات و مجوز</a> · <a rel=\"noopener noreferrer\" target=\"_blank\">متن مجوز</a></figcaption></figure>",
+          "alt_text": "دوربین مداربسته Turret نصب‌شده در گوشه سقف با لنز و آرایه LED مادون‌قرمز",
+          "caption": "نمونه نصب واقعی دوربین Turret؛ زاویه تصویر و آرایه LED پیرامون لنز قابل مشاهده است. پدیدآورنده: ADIM GÜVENLİK | CCTV/ALARM*CEO HASAN KANDALLI؛ مجوز: CC BY-SA 4.0. صفحه منبع، مشخصات و مجوز · متن مجوز",
+          "placeholder_state": "awaiting_local_asset",
+          "external_source_removed": true
+        }
+      ]
+    },
+    {
+      "native_id": "t382",
+      "source_html_id": "t382",
+      "source_ref": "#t382",
+      "chapter_group_title": "فصل ۱ — مبانی شبکه و آدرس‌دهی",
+      "display_label": "فصل ۱ · موضوع ۱۰",
+      "learning_number": 10,
+      "title": "Router و مسیریابی: چگونه بسته از شبکهٔ دوربین به شبکهٔ دیگر می‌رسد",
+      "source_order_in_index": 382,
+      "display_order_in_chapter": 10,
+      "source_content_html_sha256": "9651d57d5a5d6bd39204b8f59dcb4b40a70da5d447d2a105e73d31bea09afd97",
+      "element_counts": {
+        "tables": 1,
+        "svg": 0,
+        "images": 0,
+        "exercises": 3,
+        "labs": 1,
+        "links": 7
+      },
+      "blocks": [
+        {
+          "id": "block:t382:ac5fb8b179630289",
+          "type": "source_metadata",
+          "order": 1,
+          "source_path": "1",
+          "source_ref": "#t382::node[1]",
+          "source_html_id": null,
+          "classes": [
+            "tnum"
+          ],
+          "raw_sha256": "d35cfdfffd0b90225a8b9e8eaf4e1d1eae3506d8a58ee143f485b4a9aa856abb",
+          "safe_raw_html": "<span class=\"tnum\">فصل ۱ · موضوع ۱۰</span>",
+          "text": "فصل ۱ · موضوع ۱۰"
+        },
+        {
+          "id": "block:t382:0fbc781d8be7c690",
+          "type": "heading",
+          "order": 2,
+          "source_path": "2",
+          "source_ref": "#t382::node[2]",
+          "source_html_id": null,
+          "classes": [],
+          "raw_sha256": "6ba6001bb8e8554b7771ba09108062af796c11736a259fa61cd243735c60eaca",
+          "safe_raw_html": "<h2>Router و مسیریابی: چگونه بسته از شبکهٔ دوربین به شبکهٔ دیگر می‌رسد</h2>",
+          "level": 2,
+          "text": "Router و مسیریابی: چگونه بسته از شبکهٔ دوربین به شبکهٔ دیگر می‌رسد",
+          "role": "topic_title"
+        },
+        {
+          "id": "block:t382:4c4c74bede32269d",
+          "type": "callout",
+          "order": 4,
+          "source_path": "4",
+          "source_ref": "#t382::node[4]",
+          "source_html_id": null,
+          "classes": [
+            "why"
+          ],
+          "raw_sha256": "47049003380b19bf13ea8dcb9c50f03fba1a0c53879606655dae611a54844b71",
+          "safe_raw_html": "<div class=\"why\"><span class=\"lbl\">چرا مهم است</span>Gateway در واقع یک Router است. وقتی NVR در یک شبکه و دوربین در شبکهٔ دیگر باشد، یا بخواهی از بیرون به دستگاه برسی، بسته باید از Router عبور کند. بدون فهم مسیریابی، خطای «دوربین پینگ می‌شود ولی تصویر نمی‌آید» یا «پاسخ برنمی‌گردد» گیج‌کننده می‌ماند. Router همان نقطه‌ای است که قواعد ACL بین بخش‌های شبکه را اعمال می‌کند، پس مدیریت آن باید خودش حفاظت‌شده باشد.</div>",
+          "label": "چرا مهم است",
+          "text": "چرا مهم است Gateway در واقع یک Router است. وقتی NVR در یک شبکه و دوربین در شبکهٔ دیگر باشد، یا بخواهی از بیرون به دستگاه برسی، بسته باید از Router عبور کند. بدون فهم مسیریابی، خطای «دوربین پینگ می‌شود ولی تصویر نمی‌آید» یا «پاسخ برنمی‌گردد» گیج‌کننده می‌ماند. Router همان نقطه‌ای است که قواعد ACL بین بخش‌های شبکه را اعمال می‌کند، پس مدیریت آن باید خودش حفاظت‌شده باشد.",
+          "children": [
+            {
+              "id": "block:t382:a6f1087d1324f5a2",
+              "type": "html_fragment",
+              "order": 1,
+              "source_path": "4.1",
+              "source_ref": "#t382::node[4.1]",
+              "source_html_id": null,
+              "classes": [
+                "lbl"
+              ],
+              "raw_sha256": "23c8bb4b16891f329fae73c8219686ca8da527ff093ac569ebf3f0b14904cf1e",
+              "safe_raw_html": "<span class=\"lbl\">چرا مهم است</span>",
+              "label": null,
+              "text": "چرا مهم است",
+              "children": [
+                {
+                  "id": "block:t382:ea49df3721fb1c49",
+                  "type": "text_fragment",
+                  "order": 1,
+                  "source_path": "4.1.1",
+                  "source_ref": "#t382::node[4.1.1]",
+                  "source_html_id": null,
+                  "text": "چرا مهم است",
+                  "raw_sha256": "88ac9a636a41138f48bc642c4d4cf069af163706d7c1da95836f6db60b0fa78d",
+                  "safe_raw_html": "چرا مهم است"
+                }
+              ]
+            },
+            {
+              "id": "block:t382:c3890f6ffad3368e",
+              "type": "text_fragment",
+              "order": 2,
+              "source_path": "4.2",
+              "source_ref": "#t382::node[4.2]",
+              "source_html_id": null,
+              "text": "Gateway در واقع یک Router است. وقتی NVR در یک شبکه و دوربین در شبکهٔ دیگر باشد، یا بخواهی از بیرون به دستگاه برسی، بسته باید از Router عبور کند. بدون فهم مسیریابی، خطای «دوربین پینگ می‌شود ولی تصویر نمی‌آید» یا «پاسخ برنمی‌گردد» گیج‌کننده می‌ماند. Router همان نقطه‌ای است که قواعد ACL بین بخش‌های شبکه را اعمال می‌کند، پس مدیریت آن باید خودش حفاظت‌شده باشد.",
+              "raw_sha256": "b90b6c5032ce78708c2fd62075f69c04820b149fe119482ed94a8f4d0020c0ef",
+              "safe_raw_html": "Gateway در واقع یک Router است. وقتی NVR در یک شبکه و دوربین در شبکهٔ دیگر باشد، یا بخواهی از بیرون به دستگاه برسی، بسته باید از Router عبور کند. بدون فهم مسیریابی، خطای «دوربین پینگ می‌شود ولی تصویر نمی‌آید» یا «پاسخ برنمی‌گردد» گیج‌کننده می‌ماند. Router همان نقطه‌ای است که قواعد ACL بین بخش‌های شبکه را اعمال می‌کند، پس مدیریت آن باید خودش حفاظت‌شده باشد."
+            }
+          ]
+        },
+        {
+          "id": "block:t382:64f553e021462e39",
+          "type": "example",
+          "order": 6,
+          "source_path": "6",
+          "source_ref": "#t382::node[6]",
+          "source_html_id": null,
+          "classes": [
+            "example"
+          ],
+          "raw_sha256": "8df7c614ea542a780ebbea25bc7f8413b13f1dfc71bd4ee1640821f55c13c80f",
+          "safe_raw_html": "<div class=\"example\"><span class=\"lbl\">تکمیل آموزشی — Router چه می‌کند؟</span>\n<p><b>تکمیل آموزشی (غیرمنتسب به PDF اصلی).</b> Router شبکه‌های مختلف (Subnetهای جدا) را به هم وصل می‌کند و برای هر بسته بر اساس <b>آدرس IP مقصد</b> تصمیم می‌گیرد از کدام مسیر برود. Switch فقط درون یک شبکه، بر اساس MAC، بسته را جابه‌جا می‌کند.</p>\n<table><tr><th>مورد</th><th>Switch (لایه ۲)</th><th>Router (لایه ۳)</th></tr>\n<tr><td>تصمیم بر اساس</td><td>آدرس MAC</td><td>آدرس IP مقصد</td></tr>\n<tr><td>محدوده</td><td>درون یک شبکه</td><td>بین شبکه‌ها</td></tr>\n<tr><td>Broadcast</td><td>عبور می‌دهد</td><td>معمولاً عبور نمی‌دهد</td></tr>\n<tr><td>نمونه در CCTV</td><td>اتصال دوربین‌ها و NVR</td><td>اتصال شبکهٔ دوربین به شبکهٔ شرکت یا اینترنت</td></tr></table>\n<h3>جدول مسیریابی (Routing Table)</h3>\n<p>هر Router جدولی دارد: «برای مقصد X، بسته را به گام بعدی Y بده». ورودی خاص <code>0.0.0.0/0</code> مسیر پیش‌فرض (Default Route) است: اگر مقصد در جدول نبود، بسته به سمت اینترنت یا Router بالادست می‌رود. دستگاه‌های داخلی با تنظیم Gateway فقط می‌دانند «هر چه بیرون از شبکهٔ من است را به این Router بده».</p>\n<h3>مثال پروژه</h3>\n<p>دوربین‌ها در <code>192.168.20.0/24</code> و NVR در <code>192.168.10.0/24</code> هستند. اگر Router یا Switch لایه ۳ بین دو شبکه نباشد، NVR دوربین را نمی‌بیند. اگر مسیر رفت هست اما دوربین Gateway ندارد یا اشتباه دارد، درخواست NVR به دوربین می‌رسد ولی پاسخ دوربین برنمی‌گردد.</p>\n<h3>NAT در یک نگاه</h3>\n<p>Router خانگی و اداری معمولاً آدرس خصوصی داخلی را هنگام خروج به یک آدرس عمومی تبدیل می‌کند (NAT). به همین دلیل دستگاه داخلی از بیرون مستقیم دیده نمی‌شود، مگر Port Forwarding یا VPN باشد (<a href=\"#t53\">Port Forwarding</a>، <a href=\"#t52\">VPN</a>). جزئیات NAT را در <a href=\"#t6\">Public IP</a> ببین.</p>\n<h3>عیب‌یابی سریع</h3>\n<ol><li>Gateway دستگاه را بررسی کن و به آن Ping بزن.</li><li>اگر Gateway جواب می‌دهد ولی مقصد دور نه، مسیر یا Firewall روی Router را بررسی کن.</li><li>در Windows با <code>tracert</code> (یا <code>traceroute</code>) ببین بسته تا کدام گام می‌رود.</li><li>مطمئن شو مقصد هم Gateway درست دارد تا پاسخ برگردد.</li></ol></div>",
+          "label": "تکمیل آموزشی — Router چه می‌کند؟",
+          "text": "تکمیل آموزشی — Router چه می‌کند؟ تکمیل آموزشی (غیرمنتسب به PDF اصلی). Router شبکه‌های مختلف (Subnetهای جدا) را به هم وصل می‌کند و برای هر بسته بر اساس آدرس IP مقصد تصمیم می‌گیرد از کدام مسیر برود. Switch فقط درون یک شبکه، بر اساس MAC، بسته را جابه‌جا می‌کند. مورد Switch (لایه ۲) Router (لایه ۳) تصمیم بر اساس آدرس MAC آدرس IP مقصد محدوده درون یک شبکه بین شبکه‌ها Broadcast عبور می‌دهد معمولاً عبور نمی‌دهد نمونه در CCTV اتصال دوربین‌ها و NVR اتصال شبکهٔ دوربین به شبکهٔ شرکت یا اینترنت جدول مسیریابی (Routing Table) هر Router جدولی دارد: «برای مقصد X، بسته را به گام بعدی Y بده». ورودی خاص 0.0.0.0/0 مسیر پیش‌فرض (Default Route) است: اگر مقصد در جدول نبود، بسته به سمت اینترنت یا Router بالادست می‌رود. دستگاه‌های داخلی با تنظیم Gateway فقط می‌دانند «هر چه بیرون از شبکهٔ من است را به این Router بده». مثال پروژه دوربین‌ها در 192.168.20.0/24 و NVR در 192.168.10.0/24 هستند. اگر Router یا Switch لایه ۳ بین دو شبکه نباشد، NVR دوربین را نمی‌بیند. اگر مسیر رفت هست اما دوربین Gateway ندارد یا اشتباه دارد، درخواست NVR به دوربین می‌رسد ولی پاسخ دوربین برنمی‌گردد. NAT در یک نگاه Router خانگی و اداری معمولاً آدرس خصوصی داخلی را هنگام خروج به یک آدرس عمومی تبدیل می‌کند (NAT). به همین دلیل دستگاه داخلی از بیرون مستقیم دیده نمی‌شود، مگر Port Forwarding یا VPN باشد ( Port Forwarding ، VPN ). جزئیات NAT را در Public IP ببین. عیب‌یابی سریع Gateway دستگاه را بررسی کن و به آن Ping بزن. اگر Gateway جواب می‌دهد ولی مقصد دور نه، مسیر یا Firewall روی Router را بررسی کن. در Windows با tracert (یا traceroute ) ببین بسته تا کدام گام می‌رود. مطمئن شو مقصد هم Gateway درست دارد تا پاسخ برگردد.",
+          "children": [
+            {
+              "id": "block:t382:e7c7acded60658ef",
+              "type": "html_fragment",
+              "order": 1,
+              "source_path": "6.1",
+              "source_ref": "#t382::node[6.1]",
+              "source_html_id": null,
+              "classes": [
+                "lbl"
+              ],
+              "raw_sha256": "e3041c17fd1d96d05930570e01c4fb767410c4e59a2f85552425684210db78d8",
+              "safe_raw_html": "<span class=\"lbl\">تکمیل آموزشی — Router چه می‌کند؟</span>",
+              "label": null,
+              "text": "تکمیل آموزشی — Router چه می‌کند؟",
+              "children": [
+                {
+                  "id": "block:t382:f392ca235efdbc9e",
+                  "type": "text_fragment",
+                  "order": 1,
+                  "source_path": "6.1.1",
+                  "source_ref": "#t382::node[6.1.1]",
+                  "source_html_id": null,
+                  "text": "تکمیل آموزشی — Router چه می‌کند؟",
+                  "raw_sha256": "6454b9c2ab85651944190058fb31e39602ce4852ab8d7e29cacdf301a0af04bf",
+                  "safe_raw_html": "تکمیل آموزشی — Router چه می‌کند؟"
+                }
+              ]
+            },
+            {
+              "id": "block:t382:9a1497fd18fea949",
+              "type": "paragraph",
+              "order": 3,
+              "source_path": "6.3",
+              "source_ref": "#t382::node[6.3]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "c7276f6548b83f1d10d659b4fd25c273dbd7a51ae34ca40a624378ef3a493a6d",
+              "safe_raw_html": "<p><b>تکمیل آموزشی (غیرمنتسب به PDF اصلی).</b> Router شبکه‌های مختلف (Subnetهای جدا) را به هم وصل می‌کند و برای هر بسته بر اساس <b>آدرس IP مقصد</b> تصمیم می‌گیرد از کدام مسیر برود. Switch فقط درون یک شبکه، بر اساس MAC، بسته را جابه‌جا می‌کند.</p>",
+              "text": "تکمیل آموزشی (غیرمنتسب به PDF اصلی). Router شبکه‌های مختلف (Subnetهای جدا) را به هم وصل می‌کند و برای هر بسته بر اساس آدرس IP مقصد تصمیم می‌گیرد از کدام مسیر برود. Switch فقط درون یک شبکه، بر اساس MAC، بسته را جابه‌جا می‌کند."
+            },
+            {
+              "id": "block:t382:2efa74c57f6921a1",
+              "type": "table",
+              "order": 5,
+              "source_path": "6.5",
+              "source_ref": "#t382::node[6.5]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "73236489d982ae2f7a0e76c132f358442d7865108c92d4b3ccbc5d7051e78103",
+              "safe_raw_html": "<table><tr><th>مورد</th><th>Switch (لایه ۲)</th><th>Router (لایه ۳)</th></tr>\n<tr><td>تصمیم بر اساس</td><td>آدرس MAC</td><td>آدرس IP مقصد</td></tr>\n<tr><td>محدوده</td><td>درون یک شبکه</td><td>بین شبکه‌ها</td></tr>\n<tr><td>Broadcast</td><td>عبور می‌دهد</td><td>معمولاً عبور نمی‌دهد</td></tr>\n<tr><td>نمونه در CCTV</td><td>اتصال دوربین‌ها و NVR</td><td>اتصال شبکهٔ دوربین به شبکهٔ شرکت یا اینترنت</td></tr></table>",
+              "rows": [
+                [
+                  {
+                    "kind": "header",
+                    "text": "مورد",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "header",
+                    "text": "Switch (لایه ۲)",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "header",
+                    "text": "Router (لایه ۳)",
+                    "colspan": 1,
+                    "rowspan": 1
+                  }
+                ],
+                [
+                  {
+                    "kind": "data",
+                    "text": "تصمیم بر اساس",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "آدرس MAC",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "آدرس IP مقصد",
+                    "colspan": 1,
+                    "rowspan": 1
+                  }
+                ],
+                [
+                  {
+                    "kind": "data",
+                    "text": "محدوده",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "درون یک شبکه",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "بین شبکه‌ها",
+                    "colspan": 1,
+                    "rowspan": 1
+                  }
+                ],
+                [
+                  {
+                    "kind": "data",
+                    "text": "Broadcast",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "عبور می‌دهد",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "معمولاً عبور نمی‌دهد",
+                    "colspan": 1,
+                    "rowspan": 1
+                  }
+                ],
+                [
+                  {
+                    "kind": "data",
+                    "text": "نمونه در CCTV",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "اتصال دوربین‌ها و NVR",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "اتصال شبکهٔ دوربین به شبکهٔ شرکت یا اینترنت",
+                    "colspan": 1,
+                    "rowspan": 1
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "block:t382:9045a604b18d2de7",
+              "type": "heading",
+              "order": 7,
+              "source_path": "6.7",
+              "source_ref": "#t382::node[6.7]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "f1765be5a28ae8f637dc0af4e8f244cdfe60b0f3ad92ac8b08e65a8ca161f51b",
+              "safe_raw_html": "<h3>جدول مسیریابی (Routing Table)</h3>",
+              "level": 3,
+              "text": "جدول مسیریابی (Routing Table)",
+              "role": "section_heading"
+            },
+            {
+              "id": "block:t382:77a57d2b72735fba",
+              "type": "paragraph",
+              "order": 9,
+              "source_path": "6.9",
+              "source_ref": "#t382::node[6.9]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "aebd078e6a88ebd263240f583579d215e208a3b9bb9450781ea7f9461a0fb1be",
+              "safe_raw_html": "<p>هر Router جدولی دارد: «برای مقصد X، بسته را به گام بعدی Y بده». ورودی خاص <code>0.0.0.0/0</code> مسیر پیش‌فرض (Default Route) است: اگر مقصد در جدول نبود، بسته به سمت اینترنت یا Router بالادست می‌رود. دستگاه‌های داخلی با تنظیم Gateway فقط می‌دانند «هر چه بیرون از شبکهٔ من است را به این Router بده».</p>",
+              "text": "هر Router جدولی دارد: «برای مقصد X، بسته را به گام بعدی Y بده». ورودی خاص 0.0.0.0/0 مسیر پیش‌فرض (Default Route) است: اگر مقصد در جدول نبود، بسته به سمت اینترنت یا Router بالادست می‌رود. دستگاه‌های داخلی با تنظیم Gateway فقط می‌دانند «هر چه بیرون از شبکهٔ من است را به این Router بده»."
+            },
+            {
+              "id": "block:t382:f06f83a6cb7ffb65",
+              "type": "heading",
+              "order": 11,
+              "source_path": "6.11",
+              "source_ref": "#t382::node[6.11]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "ca475e4ce430e65a231052a4a89c13eadb318ab6212cf77e86cc702ac8b97015",
+              "safe_raw_html": "<h3>مثال پروژه</h3>",
+              "level": 3,
+              "text": "مثال پروژه",
+              "role": "section_heading"
+            },
+            {
+              "id": "block:t382:98b9fd64b1368ec1",
+              "type": "paragraph",
+              "order": 13,
+              "source_path": "6.13",
+              "source_ref": "#t382::node[6.13]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "006f886cbf167d15b60b8db10ffa0e4c778cf5b8e5187862063575d041766c19",
+              "safe_raw_html": "<p>دوربین‌ها در <code>192.168.20.0/24</code> و NVR در <code>192.168.10.0/24</code> هستند. اگر Router یا Switch لایه ۳ بین دو شبکه نباشد، NVR دوربین را نمی‌بیند. اگر مسیر رفت هست اما دوربین Gateway ندارد یا اشتباه دارد، درخواست NVR به دوربین می‌رسد ولی پاسخ دوربین برنمی‌گردد.</p>",
+              "text": "دوربین‌ها در 192.168.20.0/24 و NVR در 192.168.10.0/24 هستند. اگر Router یا Switch لایه ۳ بین دو شبکه نباشد، NVR دوربین را نمی‌بیند. اگر مسیر رفت هست اما دوربین Gateway ندارد یا اشتباه دارد، درخواست NVR به دوربین می‌رسد ولی پاسخ دوربین برنمی‌گردد."
+            },
+            {
+              "id": "block:t382:de29ec28e6927a69",
+              "type": "heading",
+              "order": 15,
+              "source_path": "6.15",
+              "source_ref": "#t382::node[6.15]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "866863fad64463e7631011ca54b922c8155cc83943637f18af7d5e930b6d90ea",
+              "safe_raw_html": "<h3>NAT در یک نگاه</h3>",
+              "level": 3,
+              "text": "NAT در یک نگاه",
+              "role": "section_heading"
+            },
+            {
+              "id": "block:t382:27dba85a663392b5",
+              "type": "paragraph",
+              "order": 17,
+              "source_path": "6.17",
+              "source_ref": "#t382::node[6.17]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "0c9526c6826f20e4f544dfeb5ca75ae63347247bae35c591f744d890223898da",
+              "safe_raw_html": "<p>Router خانگی و اداری معمولاً آدرس خصوصی داخلی را هنگام خروج به یک آدرس عمومی تبدیل می‌کند (NAT). به همین دلیل دستگاه داخلی از بیرون مستقیم دیده نمی‌شود، مگر Port Forwarding یا VPN باشد (<a href=\"#t53\">Port Forwarding</a>، <a href=\"#t52\">VPN</a>). جزئیات NAT را در <a href=\"#t6\">Public IP</a> ببین.</p>",
+              "text": "Router خانگی و اداری معمولاً آدرس خصوصی داخلی را هنگام خروج به یک آدرس عمومی تبدیل می‌کند (NAT). به همین دلیل دستگاه داخلی از بیرون مستقیم دیده نمی‌شود، مگر Port Forwarding یا VPN باشد (Port Forwarding، VPN). جزئیات NAT را در Public IP ببین."
+            },
+            {
+              "id": "block:t382:1358a0a6c55d410a",
+              "type": "heading",
+              "order": 19,
+              "source_path": "6.19",
+              "source_ref": "#t382::node[6.19]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "11c86134ce1ff3810ac7b23fe3d53f83af3b01d759e5e2bd332e01c784941067",
+              "safe_raw_html": "<h3>عیب‌یابی سریع</h3>",
+              "level": 3,
+              "text": "عیب‌یابی سریع",
+              "role": "section_heading"
+            },
+            {
+              "id": "block:t382:584c8bc62a907ffd",
+              "type": "list",
+              "order": 21,
+              "source_path": "6.21",
+              "source_ref": "#t382::node[6.21]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "abfdf470404357ec99915b5990ee30b1e694342fe592c3d9237b822e82d0b9e6",
+              "safe_raw_html": "<ol><li>Gateway دستگاه را بررسی کن و به آن Ping بزن.</li><li>اگر Gateway جواب می‌دهد ولی مقصد دور نه، مسیر یا Firewall روی Router را بررسی کن.</li><li>در Windows با <code>tracert</code> (یا <code>traceroute</code>) ببین بسته تا کدام گام می‌رود.</li><li>مطمئن شو مقصد هم Gateway درست دارد تا پاسخ برگردد.</li></ol>",
+              "ordered": true,
+              "items": [
+                "Gateway دستگاه را بررسی کن و به آن Ping بزن.",
+                "اگر Gateway جواب می‌دهد ولی مقصد دور نه، مسیر یا Firewall روی Router را بررسی کن.",
+                "در Windows با tracert (یا traceroute ) ببین بسته تا کدام گام می‌رود.",
+                "مطمئن شو مقصد هم Gateway درست دارد تا پاسخ برگردد."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "block:t382:da7c43e721a97748",
+          "type": "trap",
+          "order": 8,
+          "source_path": "8",
+          "source_ref": "#t382::node[8]",
+          "source_html_id": null,
+          "classes": [
+            "trap"
+          ],
+          "raw_sha256": "b8368326ae241cc38f3a02fe72a1a0e9329e2c3e4eb6ecf5258ad4a40d1e24b8",
+          "safe_raw_html": "<div class=\"trap\"><span class=\"lbl\">دام رایج</span>تنظیم نکردن Gateway یا نوشتن Gateway در شبکه‌ای دیگر. دوربین در شبکهٔ محلی کار می‌کند ولی هیچ مقصد بیرونی را نمی‌بیند.</div>",
+          "label": "دام رایج",
+          "text": "دام رایج تنظیم نکردن Gateway یا نوشتن Gateway در شبکه‌ای دیگر. دوربین در شبکهٔ محلی کار می‌کند ولی هیچ مقصد بیرونی را نمی‌بیند.",
+          "children": [
+            {
+              "id": "block:t382:60f1f0ec15084df5",
+              "type": "html_fragment",
+              "order": 1,
+              "source_path": "8.1",
+              "source_ref": "#t382::node[8.1]",
+              "source_html_id": null,
+              "classes": [
+                "lbl"
+              ],
+              "raw_sha256": "f3d1752469acc77219a2eca83593b41ce31a745c3966da5be78182d438fa101d",
+              "safe_raw_html": "<span class=\"lbl\">دام رایج</span>",
+              "label": null,
+              "text": "دام رایج",
+              "children": [
+                {
+                  "id": "block:t382:ee7cc29b16ec9d9a",
+                  "type": "text_fragment",
+                  "order": 1,
+                  "source_path": "8.1.1",
+                  "source_ref": "#t382::node[8.1.1]",
+                  "source_html_id": null,
+                  "text": "دام رایج",
+                  "raw_sha256": "07d1d78e2f89efa0d9d801276ae0d081204d6f6800d63ebd5d23f274a6eeb42c",
+                  "safe_raw_html": "دام رایج"
+                }
+              ]
+            },
+            {
+              "id": "block:t382:44200b31660160d1",
+              "type": "text_fragment",
+              "order": 2,
+              "source_path": "8.2",
+              "source_ref": "#t382::node[8.2]",
+              "source_html_id": null,
+              "text": "تنظیم نکردن Gateway یا نوشتن Gateway در شبکه‌ای دیگر. دوربین در شبکهٔ محلی کار می‌کند ولی هیچ مقصد بیرونی را نمی‌بیند.",
+              "raw_sha256": "e51c23218b64b1d05b3c04a3f637ad3d7ca83b4dacbd224eefcbe5df87c3a574",
+              "safe_raw_html": "تنظیم نکردن Gateway یا نوشتن Gateway در شبکه‌ای دیگر. دوربین در شبکهٔ محلی کار می‌کند ولی هیچ مقصد بیرونی را نمی‌بیند."
+            }
+          ]
+        },
+        {
+          "id": "block:t382:e14c962927241138",
+          "type": "trap",
+          "order": 10,
+          "source_path": "10",
+          "source_ref": "#t382::node[10]",
+          "source_html_id": null,
+          "classes": [
+            "trap"
+          ],
+          "raw_sha256": "8fc3e3cf2f28b45ee9b556496a79b5ac17da4a39dba74253cd6367886ab54895",
+          "safe_raw_html": "<div class=\"trap\"><span class=\"lbl\">دام رایج</span>دو Router پشت‌سرهم (مثلاً مودم اپراتور و روتر دوم) با NAT مضاعف. Port Forward روی یکی کافی نیست و دسترسی از راه دور شکست می‌خورد.</div>",
+          "label": "دام رایج",
+          "text": "دام رایج دو Router پشت‌سرهم (مثلاً مودم اپراتور و روتر دوم) با NAT مضاعف. Port Forward روی یکی کافی نیست و دسترسی از راه دور شکست می‌خورد.",
+          "children": [
+            {
+              "id": "block:t382:c79ef33bbd0e9824",
+              "type": "html_fragment",
+              "order": 1,
+              "source_path": "10.1",
+              "source_ref": "#t382::node[10.1]",
+              "source_html_id": null,
+              "classes": [
+                "lbl"
+              ],
+              "raw_sha256": "f3d1752469acc77219a2eca83593b41ce31a745c3966da5be78182d438fa101d",
+              "safe_raw_html": "<span class=\"lbl\">دام رایج</span>",
+              "label": null,
+              "text": "دام رایج",
+              "children": [
+                {
+                  "id": "block:t382:a56967f4fd5840b7",
+                  "type": "text_fragment",
+                  "order": 1,
+                  "source_path": "10.1.1",
+                  "source_ref": "#t382::node[10.1.1]",
+                  "source_html_id": null,
+                  "text": "دام رایج",
+                  "raw_sha256": "07d1d78e2f89efa0d9d801276ae0d081204d6f6800d63ebd5d23f274a6eeb42c",
+                  "safe_raw_html": "دام رایج"
+                }
+              ]
+            },
+            {
+              "id": "block:t382:3057b71b40c924f3",
+              "type": "text_fragment",
+              "order": 2,
+              "source_path": "10.2",
+              "source_ref": "#t382::node[10.2]",
+              "source_html_id": null,
+              "text": "دو Router پشت‌سرهم (مثلاً مودم اپراتور و روتر دوم) با NAT مضاعف. Port Forward روی یکی کافی نیست و دسترسی از راه دور شکست می‌خورد.",
+              "raw_sha256": "75cb272fbec7fabe4d8921398757c81753a62a493de2f9fea9980b2016d84f5d",
+              "safe_raw_html": "دو Router پشت‌سرهم (مثلاً مودم اپراتور و روتر دوم) با NAT مضاعف. Port Forward روی یکی کافی نیست و دسترسی از راه دور شکست می‌خورد."
+            }
+          ]
+        },
+        {
+          "id": "block:t382:a923133ec42c966f",
+          "type": "trap",
+          "order": 12,
+          "source_path": "12",
+          "source_ref": "#t382::node[12]",
+          "source_html_id": null,
+          "classes": [
+            "trap"
+          ],
+          "raw_sha256": "8cd4b7064119327c95d8488ae991ea4b0aabf0624ce183071af72f6b187b33f9",
+          "safe_raw_html": "<div class=\"trap\"><span class=\"lbl\">دام رایج</span>تصور اینکه Switch معمولی دو شبکهٔ مختلف را به هم وصل می‌کند. برای ارتباط بین Subnetها Router یا Switch لایه ۳ لازم است.</div>",
+          "label": "دام رایج",
+          "text": "دام رایج تصور اینکه Switch معمولی دو شبکهٔ مختلف را به هم وصل می‌کند. برای ارتباط بین Subnetها Router یا Switch لایه ۳ لازم است.",
+          "children": [
+            {
+              "id": "block:t382:dce86322abba1bc5",
+              "type": "html_fragment",
+              "order": 1,
+              "source_path": "12.1",
+              "source_ref": "#t382::node[12.1]",
+              "source_html_id": null,
+              "classes": [
+                "lbl"
+              ],
+              "raw_sha256": "f3d1752469acc77219a2eca83593b41ce31a745c3966da5be78182d438fa101d",
+              "safe_raw_html": "<span class=\"lbl\">دام رایج</span>",
+              "label": null,
+              "text": "دام رایج",
+              "children": [
+                {
+                  "id": "block:t382:14020745499e0636",
+                  "type": "text_fragment",
+                  "order": 1,
+                  "source_path": "12.1.1",
+                  "source_ref": "#t382::node[12.1.1]",
+                  "source_html_id": null,
+                  "text": "دام رایج",
+                  "raw_sha256": "07d1d78e2f89efa0d9d801276ae0d081204d6f6800d63ebd5d23f274a6eeb42c",
+                  "safe_raw_html": "دام رایج"
+                }
+              ]
+            },
+            {
+              "id": "block:t382:2807ccb749f40c4a",
+              "type": "text_fragment",
+              "order": 2,
+              "source_path": "12.2",
+              "source_ref": "#t382::node[12.2]",
+              "source_html_id": null,
+              "text": "تصور اینکه Switch معمولی دو شبکهٔ مختلف را به هم وصل می‌کند. برای ارتباط بین Subnetها Router یا Switch لایه ۳ لازم است.",
+              "raw_sha256": "a74e19ee608029773a24e0c977ca81c9fa00a50e2c5a9bf7d2caa8fea2b6e5bb",
+              "safe_raw_html": "تصور اینکه Switch معمولی دو شبکهٔ مختلف را به هم وصل می‌کند. برای ارتباط بین Subnetها Router یا Switch لایه ۳ لازم است."
+            }
+          ]
+        },
+        {
+          "id": "block:t382:3ad822a1d0cc9b90",
+          "type": "section",
+          "order": 14,
+          "source_path": "14",
+          "source_ref": "#t382::node[14]",
+          "source_html_id": null,
+          "classes": [
+            "sec"
+          ],
+          "raw_sha256": "36d06f69056cbe6f5707dad15ca46333669f17bf2649395a8e89dcf0ba468612",
+          "safe_raw_html": "<div class=\"sec\" data-sec=\"v1\"><span class=\"lbl\">تحلیل امنیتی اختصاصی این موضوع</span><ul><li><b>دارایی:</b> روتر یا سوئیچ لایه ۳ به‌عنوان نقطهٔ اعمال سیاست بین شبکه‌ها.</li><li><b>تهدید و عامل:</b> ورود به رابط مدیریتی؛ تغییر مسیر؛ سوءاستفاده از Inter-VLAN باز.</li><li><b>آسیب‌پذیری:</b> Telnet/HTTP روشن، رمز ضعیف، ACL ندارد، مدیریت از همه‌جا ممکن است.</li><li><b>پیامد:</b> عبور ترافیک آزاد بین بخش‌ها؛ کنترل کامل مسیر تصویر توسط مهاجم.</li><li><b>کنترل و روش پیاده‌سازی:</b> مدیریت فقط از شبکهٔ مدیریت و فقط با SSH/HTTPS؛ حساب فردی و AAA؛ ACL بین VLANها؛ به‌روزرسانی Firmware و پشتیبان پیکربندی.</li><li><b>آزمون اثربخشی:</b> از هر VLAN مسیر مجاز و غیرمجاز را امتحان کن و نتیجه را با ماتریس مقایسه کن.</li><li><b>مدارک و شواهد:</b> پیکربندی ذخیره‌شده، نتیجهٔ آزمون مسیر، لاگ ورود مدیریتی.</li></ul></div>",
+          "label": "تحلیل امنیتی اختصاصی این موضوع",
+          "text": "تحلیل امنیتی اختصاصی این موضوع دارایی: روتر یا سوئیچ لایه ۳ به‌عنوان نقطهٔ اعمال سیاست بین شبکه‌ها. تهدید و عامل: ورود به رابط مدیریتی؛ تغییر مسیر؛ سوءاستفاده از Inter-VLAN باز. آسیب‌پذیری: Telnet/HTTP روشن، رمز ضعیف، ACL ندارد، مدیریت از همه‌جا ممکن است. پیامد: عبور ترافیک آزاد بین بخش‌ها؛ کنترل کامل مسیر تصویر توسط مهاجم. کنترل و روش پیاده‌سازی: مدیریت فقط از شبکهٔ مدیریت و فقط با SSH/HTTPS؛ حساب فردی و AAA؛ ACL بین VLANها؛ به‌روزرسانی Firmware و پشتیبان پیکربندی. آزمون اثربخشی: از هر VLAN مسیر مجاز و غیرمجاز را امتحان کن و نتیجه را با ماتریس مقایسه کن. مدارک و شواهد: پیکربندی ذخیره‌شده، نتیجهٔ آزمون مسیر، لاگ ورود مدیریتی.",
+          "children": [
+            {
+              "id": "block:t382:235cbafaaef2e0da",
+              "type": "html_fragment",
+              "order": 1,
+              "source_path": "14.1",
+              "source_ref": "#t382::node[14.1]",
+              "source_html_id": null,
+              "classes": [
+                "lbl"
+              ],
+              "raw_sha256": "103779f5d57e737df7b4774c7bb53bf7b178089eb27c679a08a24580417eae01",
+              "safe_raw_html": "<span class=\"lbl\">تحلیل امنیتی اختصاصی این موضوع</span>",
+              "label": null,
+              "text": "تحلیل امنیتی اختصاصی این موضوع",
+              "children": [
+                {
+                  "id": "block:t382:279500ce06e12d7d",
+                  "type": "text_fragment",
+                  "order": 1,
+                  "source_path": "14.1.1",
+                  "source_ref": "#t382::node[14.1.1]",
+                  "source_html_id": null,
+                  "text": "تحلیل امنیتی اختصاصی این موضوع",
+                  "raw_sha256": "b4fed676bb134e6f66a384bd5e825bd06cb7096d2af1011c2e829ced8a941ff5",
+                  "safe_raw_html": "تحلیل امنیتی اختصاصی این موضوع"
+                }
+              ]
+            },
+            {
+              "id": "block:t382:5f16434295fe45ca",
+              "type": "list",
+              "order": 2,
+              "source_path": "14.2",
+              "source_ref": "#t382::node[14.2]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "9d6ada096e9ab68b051afe38864b5335e611b1626a0936d64c85fb14521f2718",
+              "safe_raw_html": "<ul><li><b>دارایی:</b> روتر یا سوئیچ لایه ۳ به‌عنوان نقطهٔ اعمال سیاست بین شبکه‌ها.</li><li><b>تهدید و عامل:</b> ورود به رابط مدیریتی؛ تغییر مسیر؛ سوءاستفاده از Inter-VLAN باز.</li><li><b>آسیب‌پذیری:</b> Telnet/HTTP روشن، رمز ضعیف، ACL ندارد، مدیریت از همه‌جا ممکن است.</li><li><b>پیامد:</b> عبور ترافیک آزاد بین بخش‌ها؛ کنترل کامل مسیر تصویر توسط مهاجم.</li><li><b>کنترل و روش پیاده‌سازی:</b> مدیریت فقط از شبکهٔ مدیریت و فقط با SSH/HTTPS؛ حساب فردی و AAA؛ ACL بین VLANها؛ به‌روزرسانی Firmware و پشتیبان پیکربندی.</li><li><b>آزمون اثربخشی:</b> از هر VLAN مسیر مجاز و غیرمجاز را امتحان کن و نتیجه را با ماتریس مقایسه کن.</li><li><b>مدارک و شواهد:</b> پیکربندی ذخیره‌شده، نتیجهٔ آزمون مسیر، لاگ ورود مدیریتی.</li></ul>",
+              "ordered": false,
+              "items": [
+                "دارایی: روتر یا سوئیچ لایه ۳ به‌عنوان نقطهٔ اعمال سیاست بین شبکه‌ها.",
+                "تهدید و عامل: ورود به رابط مدیریتی؛ تغییر مسیر؛ سوءاستفاده از Inter-VLAN باز.",
+                "آسیب‌پذیری: Telnet/HTTP روشن، رمز ضعیف، ACL ندارد، مدیریت از همه‌جا ممکن است.",
+                "پیامد: عبور ترافیک آزاد بین بخش‌ها؛ کنترل کامل مسیر تصویر توسط مهاجم.",
+                "کنترل و روش پیاده‌سازی: مدیریت فقط از شبکهٔ مدیریت و فقط با SSH/HTTPS؛ حساب فردی و AAA؛ ACL بین VLANها؛ به‌روزرسانی Firmware و پشتیبان پیکربندی.",
+                "آزمون اثربخشی: از هر VLAN مسیر مجاز و غیرمجاز را امتحان کن و نتیجه را با ماتریس مقایسه کن.",
+                "مدارک و شواهد: پیکربندی ذخیره‌شده، نتیجهٔ آزمون مسیر، لاگ ورود مدیریتی."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "block:t382:0be43c90f8cf53b3",
+          "type": "quiz_ref",
+          "order": 15,
+          "source_path": "15",
+          "source_ref": "#t382 .exercise[1]",
+          "source_html_id": null,
+          "classes": [
+            "exercise"
+          ],
+          "raw_sha256": "ffacc9004251b5863a8ff2a60e1eb6ebc0513bcccd8aeee1e24c2efba21167cb",
+          "safe_raw_html": "<div aria-label=\"1. دوربین 192.168.1.20/24 می‌خواهد به NVR با آدرس 192.168.2.10 بسته بفرستد. بسته ابتدا به کجا می‌رود؟\" class=\"exercise\" data-why=\"مقصد در شبکهٔ دیگری است، پس دستگاه بسته را به Gateway (Router) می‌دهد و Router مسیر را ادامه می‌دهد.\" role=\"radiogroup\"><div class=\"q\">1. دوربین 192.168.1.20/24 می‌خواهد به NVR با آدرس 192.168.2.10 بسته بفرستد. بسته ابتدا به کجا می‌رود؟</div><button aria-checked=\"false\" class=\"opt\" data-ok=\"0\" role=\"radio\" type=\"button\">مستقیم به NVR</button><button aria-checked=\"false\" class=\"opt\" data-ok=\"1\" role=\"radio\" type=\"button\">به Gateway دوربین</button><button aria-checked=\"false\" class=\"opt\" data-ok=\"0\" role=\"radio\" type=\"button\">به DNS Server</button><button aria-checked=\"false\" class=\"opt\" data-ok=\"0\" role=\"radio\" type=\"button\">به نزدیک‌ترین Switch در شبکهٔ دیگر</button><div aria-live=\"polite\" class=\"fb\"></div></div>",
+          "native_ref_id": "quiz:1a9b128ca38c119a",
+          "ordinal_in_topic": 1,
+          "render_as": "QuizBlock"
+        },
+        {
+          "id": "block:t382:eba001d684ea9428",
+          "type": "quiz_ref",
+          "order": 16,
+          "source_path": "16",
+          "source_ref": "#t382 .exercise[2]",
+          "source_html_id": null,
+          "classes": [
+            "exercise"
+          ],
+          "raw_sha256": "549ce6325afadc25e2e713cfb63de1e8de800e8380fce36a25061f6c97b660a5",
+          "safe_raw_html": "<div aria-label=\"2. Default Route (0.0.0.0/0) چه کاری می‌کند؟\" class=\"exercise\" data-why=\"مسیر پیش‌فرض برای هر مقصدی که ورودی مشخص ندارد استفاده می‌شود؛ معمولاً به سمت اینترنت یا Router بالادست.\" role=\"radiogroup\"><div class=\"q\">2. Default Route (0.0.0.0/0) چه کاری می‌کند؟</div><button aria-checked=\"false\" class=\"opt\" data-ok=\"0\" role=\"radio\" type=\"button\">فقط آدرس‌های خصوصی را بلوکه می‌کند</button><button aria-checked=\"false\" class=\"opt\" data-ok=\"1\" role=\"radio\" type=\"button\">برای مقصدهایی که در جدول نیستند بسته را به گام بعدی پیش‌فرض می‌دهد</button><button aria-checked=\"false\" class=\"opt\" data-ok=\"0\" role=\"radio\" type=\"button\">آدرس IP دستگاه‌ها را تعیین می‌کند</button><button aria-checked=\"false\" class=\"opt\" data-ok=\"0\" role=\"radio\" type=\"button\">سرعت لینک را افزایش می‌دهد</button><div aria-live=\"polite\" class=\"fb\"></div></div>",
+          "native_ref_id": "quiz:b2accf8005bb38eb",
+          "ordinal_in_topic": 2,
+          "render_as": "QuizBlock"
+        },
+        {
+          "id": "block:t382:e0040e630b3f2bb1",
+          "type": "quiz_ref",
+          "order": 17,
+          "source_path": "17",
+          "source_ref": "#t382 .exercise[3]",
+          "source_html_id": null,
+          "classes": [
+            "exercise"
+          ],
+          "raw_sha256": "12ae992778b890a0964596749de9b9e42a63ea25d8c6ea06539cb1f8f357b6f6",
+          "safe_raw_html": "<div aria-label=\"3. NVR دوربین را در شبکهٔ دیگر پینگ می‌کند و جواب نمی‌گیرد، ولی دوربین در همان شبکهٔ خودش سالم است. کدام علت محتمل‌تر است؟\" class=\"exercise\" data-why=\"درخواست به دوربین می‌رسد ولی بدون Gateway درست، دوربین پاسخ را به شبکهٔ دیگر برنمی‌گرداند.\" role=\"radiogroup\"><div class=\"q\">3. NVR دوربین را در شبکهٔ دیگر پینگ می‌کند و جواب نمی‌گیرد، ولی دوربین در همان شبکهٔ خودش سالم است. کدام علت محتمل‌تر است؟</div><button aria-checked=\"false\" class=\"opt\" data-ok=\"0\" role=\"radio\" type=\"button\">رنگ کابل اشتباه است</button><button aria-checked=\"false\" class=\"opt\" data-ok=\"1\" role=\"radio\" type=\"button\">دوربین Gateway ندارد یا اشتباه دارد و پاسخ برنمی‌گردد</button><button aria-checked=\"false\" class=\"opt\" data-ok=\"0\" role=\"radio\" type=\"button\">NVR باید حتماً Wi-Fi باشد</button><button aria-checked=\"false\" class=\"opt\" data-ok=\"0\" role=\"radio\" type=\"button\">دوربین فقط یک پورت دارد</button><div aria-live=\"polite\" class=\"fb\"></div></div>",
+          "native_ref_id": "quiz:33f4d9416eebb9f0",
+          "ordinal_in_topic": 3,
+          "render_as": "QuizBlock"
+        },
+        {
+          "id": "block:t382:34847b3684b313d4",
+          "type": "lab_ref",
+          "order": 18,
+          "source_path": "18",
+          "source_ref": "#t382 .lab[1]",
+          "source_html_id": null,
+          "classes": [
+            "lab"
+          ],
+          "raw_sha256": "d446addcb7df8a0dba40fe1a81343acb556a3d8dd4535f614f3d22daf0abe7b0",
+          "safe_raw_html": "<div class=\"lab\">\n<div class=\"title\">آزمایشگاه: مقصد محلی است یا از Gateway؟</div>\n<div class=\"desc\">IP مبدأ، Prefix و IP مقصد را وارد کن.</div>\n<div class=\"lf\"><label>IP مبدأ</label><input dir=\"ltr\" id=\"rtr-s\" type=\"text\" value=\"192.168.1.20\"/></div>\n<div class=\"lf\"><label>Prefix</label><input dir=\"ltr\" id=\"rtr-p\" max=\"32\" min=\"0\" type=\"number\" value=\"24\"/></div>\n<div class=\"lf\"><label>IP مقصد</label><input dir=\"ltr\" id=\"rtr-d\" type=\"text\" value=\"192.168.2.10\"/></div>\n<button class=\"btn\" id=\"rtr-btn\" type=\"button\">بررسی</button>\n<div class=\"res\" id=\"rtr-res\"></div></div>",
+          "native_ref_id": "lab:80c50b300f725665",
+          "ordinal_in_topic": 1,
+          "render_as": "LabBlock"
+        },
+        {
+          "id": "block:t382:574da81439748008",
+          "type": "html_fragment",
+          "order": 20,
+          "source_path": "20",
+          "source_ref": "#t382::node[20]",
+          "source_html_id": null,
+          "classes": [],
+          "raw_sha256": "d1a6978ade34b88c003163ae04ebe2d8aaba2e832d57941c3f1b12e524f2bab1",
+          "safe_raw_html": "<script>(function(){function ip(s){var m=s.trim().match(/^(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})$/);if(!m)return null;var r=0;for(var i=1;i<5;i++){if(+m[i]>255)return null;r=r*256+(+m[i])}return r}\nfunction go(){var r=document.getElementById('rtr-res'),a=ip(document.getElementById('rtr-s').value),b=ip(document.getElementById('rtr-d').value),p=parseInt(document.getElementById('rtr-p').value,10);\nif(a===null||b===null||isNaN(p)||p<0||p>32){r.textContent='ورودی نامعتبر است.';return}\nvar m=p===0?0:(0xFFFFFFFF<<(32-p))>>>0;\nr.textContent=((a&m)>>>0)===((b&m)>>>0)?'مقصد در همان شبکه است: بسته مستقیم (با ARP و MAC) ارسال می‌شود.':'مقصد در شبکهٔ دیگر است: بسته به Gateway (Router) داده می‌شود.'}\ndocument.getElementById('rtr-btn').onclick=go;go()})();</script>",
+          "label": null,
+          "text": "(function(){function ip(s){var m=s.trim().match(/^(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})$/);if(!m)return null;var r=0;for(var i=1;i<5;i++){if(+m[i]>255)return null;r=r*256+(+m[i])}return r}\nfunction go(){var r=document.getElementById('rtr-res'),a=ip(document.getElementById('rtr-s').value),b=ip(document.getElementById('rtr-d').value),p=parseInt(document.getElementById('rtr-p').value,10);\nif(a===null||b===null||isNaN(p)||p<0||p>32){r.textContent='ورودی نامعتبر است.';return}\nvar m=p===0?0:(0xFFFFFFFF<<(32-p))>>>0;\nr.textContent=((a&m)>>>0)===((b&m)>>>0)?'مقصد در همان شبکه است: بسته مستقیم (با ARP و MAC) ارسال می‌شود.':'مقصد در شبکهٔ دیگر است: بسته به Gateway (Router) داده می‌شود.'}\ndocument.getElementById('rtr-btn').onclick=go;go()})();",
+          "children": [
+            {
+              "id": "block:t382:c3ae03f4ad70f652",
+              "type": "text_fragment",
+              "order": 1,
+              "source_path": "20.1",
+              "source_ref": "#t382::node[20.1]",
+              "source_html_id": null,
+              "text": "(function(){function ip(s){var m=s.trim().match(/^(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})$/);if(!m)return null;var r=0;for(var i=1;i<5;i++){if(+m[i]>255)return null;r=r*256+(+m[i])}return r}\nfunction go(){var r=document.getElementById('rtr-res'),a=ip(document.getElementById('rtr-s').value),b=ip(document.getElementById('rtr-d').value),p=parseInt(document.getElementById('rtr-p').value,10);\nif(a===null||b===null||isNaN(p)||p<0||p>32){r.textContent='ورودی نامعتبر است.';return}\nvar m=p===0?0:(0xFFFFFFFF<<(32-p))>>>0;\nr.textContent=((a&m)>>>0)===((b&m)>>>0)?'مقصد در همان شبکه است: بسته مستقیم (با ARP و MAC) ارسال می‌شود.':'مقصد در شبکهٔ دیگر است: بسته به Gateway (Router) داده می‌شود.'}\ndocument.getElementById('rtr-btn').onclick=go;go()})();",
+              "raw_sha256": "045e623f57c0ab240cd9b195874647e3dd147c9df2fb2d51bdc01d2d5f82335f",
+              "safe_raw_html": "(function(){function ip(s){var m=s.trim().match(/^(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})$/);if(!m)return null;var r=0;for(var i=1;i<5;i++){if(+m[i]>255)return null;r=r*256+(+m[i])}return r}\nfunction go(){var r=document.getElementById('rtr-res'),a=ip(document.getElementById('rtr-s').value),b=ip(document.getElementById('rtr-d').value),p=parseInt(document.getElementById('rtr-p').value,10);\nif(a===null||b===null||isNaN(p)||p<0||p>32){r.textContent='ورودی نامعتبر است.';return}\nvar m=p===0?0:(0xFFFFFFFF<<(32-p))>>>0;\nr.textContent=((a&m)>>>0)===((b&m)>>>0)?'مقصد در همان شبکه است: بسته مستقیم (با ARP و MAC) ارسال می‌شود.':'مقصد در شبکهٔ دیگر است: بسته به Gateway (Router) داده می‌شود.'}\ndocument.getElementById('rtr-btn').onclick=go;go()})();"
+            }
+          ]
+        },
+        {
+          "id": "block:t382:8d07dfd7d318cb73",
+          "type": "callout",
+          "order": 22,
+          "source_path": "22",
+          "source_ref": "#t382::node[22]",
+          "source_html_id": null,
+          "classes": [
+            "why",
+            "up-more"
+          ],
+          "raw_sha256": "192d4bb6a8490d6c19058e2828721a873317a995d88d15ebff47754c7abd3795",
+          "safe_raw_html": "<div class=\"why up-more\"><span class=\"lbl\">ارتباط با فصل‌های دیگر</span>پیش‌نیاز: <a href=\"#t7\">Subnet Mask</a> و <a href=\"#t8\">Gateway</a>. بعد از این درس، <a href=\"#t29\">VLAN</a> و <a href=\"#t381\">CIDR و ساب‌نت‌بندی</a> را ببین.</div>",
+          "label": "ارتباط با فصل‌های دیگر",
+          "text": "ارتباط با فصل‌های دیگر پیش‌نیاز: Subnet Mask و Gateway . بعد از این درس، VLAN و CIDR و ساب‌نت‌بندی را ببین.",
+          "children": [
+            {
+              "id": "block:t382:f24af1309b03c055",
+              "type": "html_fragment",
+              "order": 1,
+              "source_path": "22.1",
+              "source_ref": "#t382::node[22.1]",
+              "source_html_id": null,
+              "classes": [
+                "lbl"
+              ],
+              "raw_sha256": "f7e43f3da200d7240c2be586fbf6070c8c494e48871227ce2b318d168578ad04",
+              "safe_raw_html": "<span class=\"lbl\">ارتباط با فصل‌های دیگر</span>",
+              "label": null,
+              "text": "ارتباط با فصل‌های دیگر",
+              "children": [
+                {
+                  "id": "block:t382:cd59e05f4397c05a",
+                  "type": "text_fragment",
+                  "order": 1,
+                  "source_path": "22.1.1",
+                  "source_ref": "#t382::node[22.1.1]",
+                  "source_html_id": null,
+                  "text": "ارتباط با فصل‌های دیگر",
+                  "raw_sha256": "6584260f28c8e53a64bbdf5dfc91b73608070bab91a935612fc047796716bc41",
+                  "safe_raw_html": "ارتباط با فصل‌های دیگر"
+                }
+              ]
+            },
+            {
+              "id": "block:t382:309ad55d7b0d585d",
+              "type": "text_fragment",
+              "order": 2,
+              "source_path": "22.2",
+              "source_ref": "#t382::node[22.2]",
+              "source_html_id": null,
+              "text": "پیش‌نیاز: ",
+              "raw_sha256": "03d7440e051312ee216ba6ed5cf1efd2ffad4bce93d87f86ece100054da3db75",
+              "safe_raw_html": "پیش‌نیاز: "
+            },
+            {
+              "id": "block:t382:7723e65ca1b60970",
+              "type": "html_fragment",
+              "order": 3,
+              "source_path": "22.3",
+              "source_ref": "#t382::node[22.3]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "c1b16c9126b9b0a0264f5a6366a1c4230f0e1ade1d97b52f36228e72f4c9770b",
+              "safe_raw_html": "<a href=\"#t7\">Subnet Mask</a>",
+              "label": null,
+              "text": "Subnet Mask",
+              "children": [
+                {
+                  "id": "block:t382:ad8e9f4a193bf9fd",
+                  "type": "text_fragment",
+                  "order": 1,
+                  "source_path": "22.3.1",
+                  "source_ref": "#t382::node[22.3.1]",
+                  "source_html_id": null,
+                  "text": "Subnet Mask",
+                  "raw_sha256": "feed381082634b506e3f69a57613a2cd9d6ce270dab89d8889bb77cb277c387c",
+                  "safe_raw_html": "Subnet Mask"
+                }
+              ]
+            },
+            {
+              "id": "block:t382:f69def8242da70e7",
+              "type": "text_fragment",
+              "order": 4,
+              "source_path": "22.4",
+              "source_ref": "#t382::node[22.4]",
+              "source_html_id": null,
+              "text": " و ",
+              "raw_sha256": "1a51e219ec5bba4ec2d10948fb055c55d62de215eec8b554e28d4294bd9caeb9",
+              "safe_raw_html": " و "
+            },
+            {
+              "id": "block:t382:7256671b87cfae76",
+              "type": "html_fragment",
+              "order": 5,
+              "source_path": "22.5",
+              "source_ref": "#t382::node[22.5]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "6b3420c09c4c6cf45a4b1e54413b1001bd500a5272db240fa55db5842fa5a273",
+              "safe_raw_html": "<a href=\"#t8\">Gateway</a>",
+              "label": null,
+              "text": "Gateway",
+              "children": [
+                {
+                  "id": "block:t382:6caf389f1cc0be44",
+                  "type": "text_fragment",
+                  "order": 1,
+                  "source_path": "22.5.1",
+                  "source_ref": "#t382::node[22.5.1]",
+                  "source_html_id": null,
+                  "text": "Gateway",
+                  "raw_sha256": "41ed52921661c7f0d68d92511589cc9d7aaeab2b5db49fb27f0be336cbfdb7df",
+                  "safe_raw_html": "Gateway"
+                }
+              ]
+            },
+            {
+              "id": "block:t382:248f3a3646ae8adb",
+              "type": "text_fragment",
+              "order": 6,
+              "source_path": "22.6",
+              "source_ref": "#t382::node[22.6]",
+              "source_html_id": null,
+              "text": ". بعد از این درس، ",
+              "raw_sha256": "313b28e0f6bc6376ec579c3976897cf08897ffae53b5073ac25e22063908272e",
+              "safe_raw_html": ". بعد از این درس، "
+            },
+            {
+              "id": "block:t382:ec81d68356ec8246",
+              "type": "html_fragment",
+              "order": 7,
+              "source_path": "22.7",
+              "source_ref": "#t382::node[22.7]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "9a8d92a749d267a276ce6660ef323b0ff9984e737b7c68537842bbe3f2ea310e",
+              "safe_raw_html": "<a href=\"#t29\">VLAN</a>",
+              "label": null,
+              "text": "VLAN",
+              "children": [
+                {
+                  "id": "block:t382:a8899387f1403d7f",
+                  "type": "text_fragment",
+                  "order": 1,
+                  "source_path": "22.7.1",
+                  "source_ref": "#t382::node[22.7.1]",
+                  "source_html_id": null,
+                  "text": "VLAN",
+                  "raw_sha256": "9c72b8791ad309506f08f14590534fd06bc7848813cf7a718f72827b268b5176",
+                  "safe_raw_html": "VLAN"
+                }
+              ]
+            },
+            {
+              "id": "block:t382:098d898365c7cc58",
+              "type": "text_fragment",
+              "order": 8,
+              "source_path": "22.8",
+              "source_ref": "#t382::node[22.8]",
+              "source_html_id": null,
+              "text": " و ",
+              "raw_sha256": "1a51e219ec5bba4ec2d10948fb055c55d62de215eec8b554e28d4294bd9caeb9",
+              "safe_raw_html": " و "
+            },
+            {
+              "id": "block:t382:0ea9098f3618495b",
+              "type": "html_fragment",
+              "order": 9,
+              "source_path": "22.9",
+              "source_ref": "#t382::node[22.9]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "dfc310c37fe98108a00563ef66687fa85e177eaced2e1cfad75ec40f0e113e0d",
+              "safe_raw_html": "<a href=\"#t381\">CIDR و ساب‌نت‌بندی</a>",
+              "label": null,
+              "text": "CIDR و ساب‌نت‌بندی",
+              "children": [
+                {
+                  "id": "block:t382:3a36a6fbddd65711",
+                  "type": "text_fragment",
+                  "order": 1,
+                  "source_path": "22.9.1",
+                  "source_ref": "#t382::node[22.9.1]",
+                  "source_html_id": null,
+                  "text": "CIDR و ساب‌نت‌بندی",
+                  "raw_sha256": "eaf916cd3e5d30fd3cd3b53f66eec95338fb59c6d207fe801ebb78a9cf8eec01",
+                  "safe_raw_html": "CIDR و ساب‌نت‌بندی"
+                }
+              ]
+            },
+            {
+              "id": "block:t382:5f97a70c512a9bac",
+              "type": "text_fragment",
+              "order": 10,
+              "source_path": "22.10",
+              "source_ref": "#t382::node[22.10]",
+              "source_html_id": null,
+              "text": " را ببین.",
+              "raw_sha256": "9c1894d627089feca0048fe47449b9a494cffd13ee4a8cf436b0a8cf6a183ef6",
+              "safe_raw_html": " را ببین."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "appendices": [],
+  "quizzes": [
+    {
+      "native_id": "quiz:1f51f3638b7ae504",
+      "source_html_id": null,
+      "source_ref": "#t1 .exercise[1]",
+      "topic_html_id": "t1",
+      "ordinal_in_topic": 1,
+      "question": "۱. کدام‌یک جزء وظایف کارشناس CCTV طبق PDF نیست؟",
+      "options": [
+        "تنظیم IP، Subnet و Gateway دوربین‌ها در شبکه",
+        "طراحی مدار الکترونیکی سنسور دوربین",
+        "محاسبه پهنای باند",
+        "ایجاد VLAN"
+      ],
+      "correct_option_indexes": [
+        1
+      ],
+      "explanation": "طراحی مدار الکترونیکی سنسور، وظیفه طراحی سخت‌افزار دوربین است؛ این موضوع وظایف شبکه‌ای کارشناس CCTV مانند تنظیم IP، محاسبه پهنای باند و VLAN را فهرست می‌کند.",
+      "source_content_html_sha256": "58f0f6bf65c1750b1c1d29f727c1d2fcdfddfbb22f88bcd70d874b7edcef7ad1"
+    },
+    {
+      "native_id": "quiz:c8740fc4a7b24ea5",
+      "source_html_id": null,
+      "source_ref": "#t1 .exercise[2]",
+      "topic_html_id": "t1",
+      "ordinal_in_topic": 2,
+      "question": "۲. چرا کارشناس CCTV باید شبکه بداند؟ (طبق PDF)",
+      "options": [
+        "چون دوربین آنالوگ هم IP مستقل دارد",
+        "چون فقط نصب کابل کواکسیال مهم است",
+        "دوربین IP یک تجهیز شبکه‌ای است",
+        "چون طراحی مدار دوربین وظیفهٔ او است"
+      ],
+      "correct_option_indexes": [
+        2
+      ],
+      "explanation": "دوربین IP یک عضو شبکه است؛ بنابراین کارشناس باید آدرس آن را تنظیم و ارتباطش با NVR را عیب‌یابی کند. گزینه‌های مربوط به مدار یا کابل کواکسیال این نیاز شبکه‌ای را پوشش نمی‌دهند.",
+      "source_content_html_sha256": "3f02e7b443be8f9a7c411ab17b0eafab048dcc6c46f368e2ce41c616ad1606b3"
+    },
+    {
+      "native_id": "quiz:b16486d6f465898e",
+      "source_html_id": null,
+      "source_ref": "#t14 .exercise[1]",
+      "topic_html_id": "t14",
+      "ordinal_in_topic": 1,
+      "question": "Ping پاسخ داد. یعنی تصویر NVR سالم است؟",
+      "options": [
+        "بله، چون دوربین پاسخ داده تصویر هم حتماً سالم است",
+        "بله، چون پورت ویدئو هم باز است",
+        "خیر، فقط در دسترس‌بودن IP را نشان می‌دهد",
+        "بله، اگر زمان پاسخ کم باشد"
+      ],
+      "correct_option_indexes": [
+        2
+      ],
+      "explanation": "پاسخ Ping فقط دسترسی در سطح IP/ICMP را نشان می‌دهد؛ سرویس RTSP، احراز هویت، Stream و ارتباط NVR ممکن است همچنان مشکل داشته باشند.",
+      "source_content_html_sha256": "c56fea7882b1f8432d20acc89b64f28cd413694914fcf5cbd445e549851bbdba"
+    },
+    {
+      "native_id": "quiz:b5a6a7455eaf9898",
+      "source_html_id": null,
+      "source_ref": "#t109 .exercise[1]",
+      "topic_html_id": "t109",
+      "ordinal_in_topic": 1,
+      "question": "برای دیوار یا محوطهٔ بیرونی با نیاز به IR قوی و جهت دید مشخص، کدام بدنه معمولاً مناسب‌تر است؟",
+      "options": [
+        "Bullet",
+        "Dome داخلی",
+        "Box",
+        "Turret"
+      ],
+      "correct_option_indexes": [
+        0
+      ],
+      "explanation": "بدنه Bullet معمولاً برای نصب بیرونی و جهت‌دهی مشخص کاربرد دارد و بسیاری از مدل‌ها IR داخلی دارند؛ درجه حفاظت و برد واقعی هر مدل را جداگانه بررسی کن.",
+      "source_content_html_sha256": "2da21d25bbe14407c8cefbcdca31c3d9382016d589b5ff4149d63b1fe2bccbd7"
+    },
+    {
+      "native_id": "quiz:1a9b128ca38c119a",
+      "source_html_id": null,
+      "source_ref": "#t382 .exercise[1]",
+      "topic_html_id": "t382",
+      "ordinal_in_topic": 1,
+      "question": "1. دوربین 192.168.1.20/24 می‌خواهد به NVR با آدرس 192.168.2.10 بسته بفرستد. بسته ابتدا به کجا می‌رود؟",
+      "options": [
+        "مستقیم به NVR",
+        "به Gateway دوربین",
+        "به DNS Server",
+        "به نزدیک‌ترین Switch در شبکهٔ دیگر"
+      ],
+      "correct_option_indexes": [
+        1
+      ],
+      "explanation": "مقصد در شبکهٔ دیگری است، پس دستگاه بسته را به Gateway (Router) می‌دهد و Router مسیر را ادامه می‌دهد.",
+      "source_content_html_sha256": "e723fd228c80b2f4f02e94369aeedf2b4f174c46c43b62c9bd5b965eff1352c0"
+    },
+    {
+      "native_id": "quiz:b2accf8005bb38eb",
+      "source_html_id": null,
+      "source_ref": "#t382 .exercise[2]",
+      "topic_html_id": "t382",
+      "ordinal_in_topic": 2,
+      "question": "2. Default Route (0.0.0.0/0) چه کاری می‌کند؟",
+      "options": [
+        "فقط آدرس‌های خصوصی را بلوکه می‌کند",
+        "برای مقصدهایی که در جدول نیستند بسته را به گام بعدی پیش‌فرض می‌دهد",
+        "آدرس IP دستگاه‌ها را تعیین می‌کند",
+        "سرعت لینک را افزایش می‌دهد"
+      ],
+      "correct_option_indexes": [
+        1
+      ],
+      "explanation": "مسیر پیش‌فرض برای هر مقصدی که ورودی مشخص ندارد استفاده می‌شود؛ معمولاً به سمت اینترنت یا Router بالادست.",
+      "source_content_html_sha256": "13fe7a385689961b8ffc4c61592dd73a045dd0a4e850e0351b76fc3de50b5c2a"
+    },
+    {
+      "native_id": "quiz:33f4d9416eebb9f0",
+      "source_html_id": null,
+      "source_ref": "#t382 .exercise[3]",
+      "topic_html_id": "t382",
+      "ordinal_in_topic": 3,
+      "question": "3. NVR دوربین را در شبکهٔ دیگر پینگ می‌کند و جواب نمی‌گیرد، ولی دوربین در همان شبکهٔ خودش سالم است. کدام علت محتمل‌تر است؟",
+      "options": [
+        "رنگ کابل اشتباه است",
+        "دوربین Gateway ندارد یا اشتباه دارد و پاسخ برنمی‌گردد",
+        "NVR باید حتماً Wi-Fi باشد",
+        "دوربین فقط یک پورت دارد"
+      ],
+      "correct_option_indexes": [
+        1
+      ],
+      "explanation": "درخواست به دوربین می‌رسد ولی بدون Gateway درست، دوربین پاسخ را به شبکهٔ دیگر برنمی‌گرداند.",
+      "source_content_html_sha256": "8edd83ae8dd48d390381c21665123050e36d01753b43ff7e798eb380f110c3bf"
+    }
+  ],
+  "practices": [
+    {
+      "native_id": "practice:p7-3",
+      "source_html_id": null,
+      "source_ref": "practice-bank:1/items/p7-3",
+      "source_practice_id": "p7-3",
+      "source_topic_learning_number": 7,
+      "source_topic_html_id": "t7",
+      "bank_number": 1,
+      "level": 2,
+      "type": "numeric",
+      "title": "محاسبهٔ میزبان‌های Subnet",
+      "prompt": "در شبکهٔ 192.168.10.0/27 چند آدرس میزبان قابل‌استفاده وجود دارد؟",
+      "options": null,
+      "answer": 30,
+      "explanation": "/27 یعنی ۳۲ آدرس؛ آدرس شبکه و Broadcast کنار می‌روند، پس ۳۰ میزبان.",
+      "common_error": "فراموش‌کردن کم‌کردن آدرس شبکه و Broadcast (جواب ۳۲).",
+      "safety_note": "",
+      "numeric_rule": [
+        0,
+        "آدرس"
+      ],
+      "spot_svg": null,
+      "spot_zones": [],
+      "uninterpreted_source_fields": {}
+    },
+    {
+      "native_id": "practice:p331-702",
+      "source_html_id": null,
+      "source_ref": "practice-bank:8/items/p331-702",
+      "source_practice_id": "p331-702",
+      "source_topic_learning_number": 331,
+      "source_topic_html_id": "t330",
+      "bank_number": 8,
+      "level": 1,
+      "type": "spot",
+      "title": "شناخت اجزای کواکسیال",
+      "prompt": "روی بخشی بزن که سیگنال تصویر را روی رسانای وسط حمل می‌کند.",
+      "options": [],
+      "answer": "D",
+      "explanation": "سیگنال ویدئو روی رسانای مرکزی (D) حرکت می‌کند؛ بافته یا braid (B) مسیر برگشت/شیلد است، دی‌الکتریک (C) عایق وسط است و A روکش بیرونی.",
+      "common_error": "بافته را با رسانای وسط اشتباه می‌گیرند. اگر این دو به هم برسند سیگنال اتصال کوتاه می‌شود.",
+      "safety_note": "",
+      "numeric_rule": null,
+      "spot_svg": "<svg aria-label=\"مقطع کابل کواکسیال با چهار بخش A تا D\" role=\"img\" viewbox=\"0 0 326 150\" xmlns=\"http://www.w3.org/2000/svg\"><g aria-label=\"بخش A\" class=\"pq-hot\" data-k=\"A\" role=\"button\" tabindex=\"0\"><rect fill=\"#374151\" height=\"80\" rx=\"6\" width=\"96\" x=\"14\" y=\"30\"></rect><rect class=\"hit\" height=\"84\" rx=\"7\" width=\"100\" x=\"12\" y=\"28\"></rect></g><g aria-label=\"بخش B\" class=\"pq-hot\" data-k=\"B\" role=\"button\" tabindex=\"0\"><rect fill=\"#cbd5e1\" height=\"56\" width=\"70\" x=\"110\" y=\"42\"></rect><line stroke=\"#64748b\" stroke-width=\"1.5\" x1=\"110\" x2=\"180\" y1=\"50\" y2=\"50\"></line><line stroke=\"#64748b\" stroke-width=\"1.5\" x1=\"110\" x2=\"180\" y1=\"60\" y2=\"60\"></line><line stroke=\"#64748b\" stroke-width=\"1.5\" x1=\"110\" x2=\"180\" y1=\"70\" y2=\"70\"></line><line stroke=\"#64748b\" stroke-width=\"1.5\" x1=\"110\" x2=\"180\" y1=\"80\" y2=\"80\"></line><line stroke=\"#64748b\" stroke-width=\"1.5\" x1=\"110\" x2=\"180\" y1=\"90\" y2=\"90\"></line><rect class=\"hit\" height=\"60\" width=\"74\" x=\"108\" y=\"40\"></rect></g><g aria-label=\"بخش C\" class=\"pq-hot\" data-k=\"C\" role=\"button\" tabindex=\"0\"><rect fill=\"#f8fafc\" height=\"36\" stroke=\"#94a3b8\" width=\"70\" x=\"180\" y=\"52\"></rect><rect class=\"hit\" height=\"40\" width=\"74\" x=\"178\" y=\"50\"></rect></g><g aria-label=\"بخش D\" class=\"pq-hot\" data-k=\"D\" role=\"button\" tabindex=\"0\"><rect fill=\"#b45309\" height=\"12\" rx=\"3\" width=\"62\" x=\"250\" y=\"64\"></rect><rect class=\"hit\" height=\"24\" width=\"66\" x=\"248\" y=\"58\"></rect></g><text class=\"\" style=\"direction:ltr;unicode-bidi:isolate;font-size:15px;\" text-anchor=\"middle\" x=\"62\" y=\"138\">A</text><text class=\"\" style=\"direction:ltr;unicode-bidi:isolate;font-size:15px;\" text-anchor=\"middle\" x=\"145\" y=\"138\">B</text><text class=\"\" style=\"direction:ltr;unicode-bidi:isolate;font-size:15px;\" text-anchor=\"middle\" x=\"215\" y=\"138\">C</text><text class=\"\" style=\"direction:ltr;unicode-bidi:isolate;font-size:15px;\" text-anchor=\"middle\" x=\"281\" y=\"138\">D</text></svg>",
+      "spot_zones": [
+        {
+          "key": "A",
+          "label": "بخش A",
+          "source_order": 1
+        },
+        {
+          "key": "B",
+          "label": "بخش B",
+          "source_order": 2
+        },
+        {
+          "key": "C",
+          "label": "بخش C",
+          "source_order": 3
+        },
+        {
+          "key": "D",
+          "label": "بخش D",
+          "source_order": 4
+        }
+      ],
+      "uninterpreted_source_fields": {
+        "ga": ""
+      }
+    }
+  ],
+  "labs": [
+    {
+      "native_id": "lab:f576678c9e67f754",
+      "source_html_id": null,
+      "source_ref": "#t14 .lab[1]",
+      "topic_html_id": "t14",
+      "ordinal_in_topic": 1,
+      "category": "html_controls",
+      "title": "آزمایشگاه: شبیه‌سازی Ping و تشخیص علت خطا IP مقصد و شرایط را انتخاب کن. IP مقصد شرایط شبکه همه چیز سالم ICMP در فایروال مسدود VLAN اشتباه دستگاه خاموش است شبیه‌",
+      "control_count": 3,
+      "control_ids": [
+        "pg-ip",
+        "pg-cond",
+        "pg-btn"
+      ],
+      "controls": [
+        {
+          "order": 1,
+          "tag": "input",
+          "html_id": "pg-ip",
+          "label": "IP مقصد",
+          "input_type": "text",
+          "default_value": "192.168.1.50"
+        },
+        {
+          "order": 2,
+          "tag": "select",
+          "html_id": "pg-cond",
+          "label": "شرایط شبکه",
+          "input_type": null,
+          "default_value": null,
+          "options": [
+            {
+              "value": "ok",
+              "label": "همه چیز سالم",
+              "selected": false
+            },
+            {
+              "value": "icmp-blocked",
+              "label": "ICMP در فایروال مسدود",
+              "selected": false
+            },
+            {
+              "value": "vlan-wrong",
+              "label": "VLAN اشتباه",
+              "selected": false
+            },
+            {
+              "value": "offline",
+              "label": "دستگاه خاموش است",
+              "selected": false
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "tag": "button",
+          "html_id": "pg-btn",
+          "label": null,
+          "input_type": "button",
+          "default_value": null
+        }
+      ],
+      "dynamic_mount_ids": [],
+      "script_refs": [],
+      "raw_html_sha256": "bfc6b19964f05e3fa6c3c3e0d35bc85dc81d5a5c5902acecdcebb8ce17246427",
+      "safe_raw_html": "\n<div class=\"title\">آزمایشگاه: شبیه‌سازی Ping و تشخیص علت خطا</div>\n<div class=\"desc\">IP مقصد و شرایط را انتخاب کن.</div>\n<div class=\"lf\"><label>IP مقصد</label><input dir=\"ltr\" id=\"pg-ip\" type=\"text\" value=\"192.168.1.50\"/></div>\n<div class=\"lf\"><label>شرایط شبکه</label>\n<select id=\"pg-cond\">\n<option value=\"ok\">همه چیز سالم</option>\n<option value=\"icmp-blocked\">ICMP در فایروال مسدود</option>\n<option value=\"vlan-wrong\">VLAN اشتباه</option>\n<option value=\"offline\">دستگاه خاموش است</option>\n</select>\n</div>\n<button class=\"btn\" id=\"pg-btn\" type=\"button\">شبیه‌سازی Ping</button>\n<div class=\"res\" id=\"pg-res\"></div>\n"
+    },
+    {
+      "native_id": "lab:8b61ec004b48cf08",
+      "source_html_id": null,
+      "source_ref": "#t15 .lab[1]",
+      "topic_html_id": "t15",
+      "ordinal_in_topic": 1,
+      "category": "javascript_generated",
+      "title": "آزمایشگاه: چک‌لیست ۱۲ موردی هر موردی که بررسی کردی تیک بزن.",
+      "control_count": 0,
+      "control_ids": [],
+      "controls": [],
+      "dynamic_mount_ids": [
+        "ping-list",
+        "ping-res"
+      ],
+      "script_refs": [
+        {
+          "script_ordinal": 8,
+          "script_html_id": null,
+          "source_sha256": "8a18a317ffe27f39a6999b6739ddb32b0a9f01eeb858760bd310952e530450ad",
+          "source_bytes": 323239
+        }
+      ],
+      "raw_html_sha256": "d313771d80b17637ac027ad02888c0d300244409e21961dc50eb58ca350bcdb0",
+      "safe_raw_html": "\n<div class=\"title\">آزمایشگاه: چک‌لیست ۱۲ موردی</div>\n<div class=\"desc\">هر موردی که بررسی کردی تیک بزن.</div>\n<div id=\"ping-list\"></div>\n<div class=\"res\" id=\"ping-res\"></div>\n"
+    },
+    {
+      "native_id": "lab:25e64eabe7313164",
+      "source_html_id": null,
+      "source_ref": "#t34 .lab[1]",
+      "topic_html_id": "t34",
+      "ordinal_in_topic": 1,
+      "category": "workshop",
+      "title": "کارگاه میدانی — پیدا کردن محل Packet Lossهدف: تشخیص محدوده افت بسته، بدون متهم‌کردن زودهنگام دوربین.از رایانه مدیریتی، به IP دوربین Ping پیوسته بفرست: در Window",
+      "control_count": 0,
+      "control_ids": [],
+      "controls": [],
+      "dynamic_mount_ids": [],
+      "script_refs": [],
+      "raw_html_sha256": "60cba782b4136c8eb1af1d3a314ab16abe02809bd0739b7a76777c4e40118761",
+      "safe_raw_html": "<div class=\"title\">کارگاه میدانی — پیدا کردن محل Packet Loss</div><div class=\"desc\">هدف: تشخیص محدوده افت بسته، بدون متهم‌کردن زودهنگام دوربین.</div><ol><li>از رایانه مدیریتی، به IP دوربین Ping پیوسته بفرست: در Windows از <code>ping -n 300 IP</code> و در Linux از <code>ping -c 300 IP</code> استفاده کن.</li><li>همین آزمون را به Gateway و سپس IP رابط NVR انجام بده؛ زمان و درصد افت را ثبت کن.</li><li>شمارنده‌های CRC، خطای پورت و Drop سوئیچ مسیر را پیش و پس از آزمون مقایسه کن.</li><li>آزمون را در زمان کم‌ترافیک و پرترافیک تکرار کن.</li></ol><p><b>معیار پذیرش:</b> محل احتمالی مشکل را با دست‌کم دو شاهد مشخص کن. Ping سالم به‌تنهایی سلامت استریم ویدئو را ثابت نمی‌کند.</p>"
+    },
+    {
+      "native_id": "lab:d96fd6a294bffd04",
+      "source_html_id": null,
+      "source_ref": "#t109 .lab[1]",
+      "topic_html_id": "t109",
+      "ordinal_in_topic": 1,
+      "category": "html_controls",
+      "title": "آزمایشگاه: برای هر نقطه کدام بدنه؟ ورودی داخل ساختمان —DomeBulletTurret محوطه بیرونی با IR قوی —DomeBulletTurret صندوق فروشگاه —DomeBulletTurret بررسی",
+      "control_count": 4,
+      "control_ids": [
+        "bt1",
+        "bt2",
+        "bt3",
+        "bt-btn"
+      ],
+      "controls": [
+        {
+          "order": 1,
+          "tag": "select",
+          "html_id": "bt1",
+          "label": "ورودی داخل ساختمان",
+          "input_type": null,
+          "default_value": null,
+          "options": [
+            {
+              "value": "",
+              "label": "—",
+              "selected": false
+            },
+            {
+              "value": "dome",
+              "label": "Dome",
+              "selected": false
+            },
+            {
+              "value": "bullet",
+              "label": "Bullet",
+              "selected": false
+            },
+            {
+              "value": "turret",
+              "label": "Turret",
+              "selected": false
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "tag": "select",
+          "html_id": "bt2",
+          "label": "محوطه بیرونی با IR قوی",
+          "input_type": null,
+          "default_value": null,
+          "options": [
+            {
+              "value": "",
+              "label": "—",
+              "selected": false
+            },
+            {
+              "value": "dome",
+              "label": "Dome",
+              "selected": false
+            },
+            {
+              "value": "bullet",
+              "label": "Bullet",
+              "selected": false
+            },
+            {
+              "value": "turret",
+              "label": "Turret",
+              "selected": false
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "tag": "select",
+          "html_id": "bt3",
+          "label": "صندوق فروشگاه",
+          "input_type": null,
+          "default_value": null,
+          "options": [
+            {
+              "value": "",
+              "label": "—",
+              "selected": false
+            },
+            {
+              "value": "dome",
+              "label": "Dome",
+              "selected": false
+            },
+            {
+              "value": "bullet",
+              "label": "Bullet",
+              "selected": false
+            },
+            {
+              "value": "turret",
+              "label": "Turret",
+              "selected": false
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "tag": "button",
+          "html_id": "bt-btn",
+          "label": null,
+          "input_type": "button",
+          "default_value": null
+        }
+      ],
+      "dynamic_mount_ids": [],
+      "script_refs": [],
+      "raw_html_sha256": "99ad8e34e0d15aad8bf27ab87dc1749fc1364a68abdd5736a086e234b9a0da3d",
+      "safe_raw_html": "\n<div class=\"title\">آزمایشگاه: برای هر نقطه کدام بدنه؟</div>\n<div class=\"lf\"><label>ورودی داخل ساختمان</label>\n<select id=\"bt1\"><option value=\"\">—</option><option value=\"dome\">Dome</option><option value=\"bullet\">Bullet</option><option value=\"turret\">Turret</option></select>\n</div>\n<div class=\"lf\"><label>محوطه بیرونی با IR قوی</label>\n<select id=\"bt2\"><option value=\"\">—</option><option value=\"dome\">Dome</option><option value=\"bullet\">Bullet</option><option value=\"turret\">Turret</option></select>\n</div>\n<div class=\"lf\"><label>صندوق فروشگاه</label>\n<select id=\"bt3\"><option value=\"\">—</option><option value=\"dome\">Dome</option><option value=\"bullet\">Bullet</option><option value=\"turret\">Turret</option></select>\n</div>\n<button class=\"btn\" id=\"bt-btn\" type=\"button\">بررسی</button>\n<div class=\"res\" id=\"bt-res\"></div>\n"
+    },
+    {
+      "native_id": "lab:80c50b300f725665",
+      "source_html_id": null,
+      "source_ref": "#t382 .lab[1]",
+      "topic_html_id": "t382",
+      "ordinal_in_topic": 1,
+      "category": "html_controls",
+      "title": "آزمایشگاه: مقصد محلی است یا از Gateway؟ IP مبدأ، Prefix و IP مقصد را وارد کن. IP مبدأ Prefix IP مقصد بررسی",
+      "control_count": 4,
+      "control_ids": [
+        "rtr-s",
+        "rtr-p",
+        "rtr-d",
+        "rtr-btn"
+      ],
+      "controls": [
+        {
+          "order": 1,
+          "tag": "input",
+          "html_id": "rtr-s",
+          "label": "IP مبدأ",
+          "input_type": "text",
+          "default_value": "192.168.1.20"
+        },
+        {
+          "order": 2,
+          "tag": "input",
+          "html_id": "rtr-p",
+          "label": "Prefix",
+          "input_type": "number",
+          "default_value": "24"
+        },
+        {
+          "order": 3,
+          "tag": "input",
+          "html_id": "rtr-d",
+          "label": "IP مقصد",
+          "input_type": "text",
+          "default_value": "192.168.2.10"
+        },
+        {
+          "order": 4,
+          "tag": "button",
+          "html_id": "rtr-btn",
+          "label": null,
+          "input_type": "button",
+          "default_value": null
+        }
+      ],
+      "dynamic_mount_ids": [],
+      "script_refs": [],
+      "raw_html_sha256": "b1c1da950d5238108c242e7f1b9860852218a863b353a947bb923da48a7a6bab",
+      "safe_raw_html": "\n<div class=\"title\">آزمایشگاه: مقصد محلی است یا از Gateway؟</div>\n<div class=\"desc\">IP مبدأ، Prefix و IP مقصد را وارد کن.</div>\n<div class=\"lf\"><label>IP مبدأ</label><input dir=\"ltr\" id=\"rtr-s\" type=\"text\" value=\"192.168.1.20\"/></div>\n<div class=\"lf\"><label>Prefix</label><input dir=\"ltr\" id=\"rtr-p\" max=\"32\" min=\"0\" type=\"number\" value=\"24\"/></div>\n<div class=\"lf\"><label>IP مقصد</label><input dir=\"ltr\" id=\"rtr-d\" type=\"text\" value=\"192.168.2.10\"/></div>\n<button class=\"btn\" id=\"rtr-btn\" type=\"button\">بررسی</button>\n<div class=\"res\" id=\"rtr-res\"></div>"
+    }
+  ],
+  "scenarios": [],
+  "internal_references": [],
+  "omission_policy": {
+    "motion": "omitted from Native fixture; original raw block hash retained",
+    "images": "external src/href removed; caption and alt retained as local placeholder metadata"
+  }
+}

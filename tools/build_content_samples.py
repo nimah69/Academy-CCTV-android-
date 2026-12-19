@@ -1,0 +1,242 @@
+#!/usr/bin/env python3
+"""Build small, traceable Native content fixtures from the audited source-index.json.
+
+Requires beautifulsoup4. It intentionally exports only four requested topics, one numeric
+practice and one spot practice; it never exports the full course. External href/src values
+are removed from snapshots. Original HTML hashes are retained for source verification.
+"""
+from __future__ import annotations
+import argparse, hashlib, json, re
+from pathlib import Path
+from bs4 import BeautifulSoup, NavigableString, Tag
+
+EXPECTED_HTML_SHA = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039"
+TOPIC_IDS = ["t1", "t14", "t109", "t382"]
+PRACTICE_IDS = ["p7-3", "p331-702"]
+EXTRA_LAB_REFS = {"#t15 .lab[1]", "#t34 .lab[1]"}
+
+
+def sha(s: str) -> str:
+    return hashlib.sha256(s.encode("utf-8")).hexdigest()
+
+
+def clean_html(tag: Tag) -> str:
+    clone = BeautifulSoup(str(tag), "html.parser")
+    for node in clone.find_all(True):
+        for attr in ("src", "srcset", "poster"):
+            if node.has_attr(attr):
+                del node[attr]
+        if node.has_attr("href") and re.match(r"(?i)^https?://", str(node.get("href", ""))):
+            del node["href"]
+        # Never ship inline event handlers from source HTML.
+        for attr in list(node.attrs):
+            if attr.lower().startswith("on"):
+                del node[attr]
+    return str(clone)
+
+
+def node_kind(node: Tag) -> str:
+    classes = set(node.get("class", []))
+    if node.name in {"h1", "h2", "h3", "h4", "h5", "h6"}: return "heading"
+    if node.name == "p": return "paragraph"
+    if node.name == "table": return "table"
+    if node.name == "math" or classes.intersection({"formula", "equation", "math-block"}): return "formula"
+    if node.name == "img": return "image_placeholder"
+    if node.name == "svg": return "diagram"
+    if node.name in {"pre"}: return "code"
+    if node.name == "code": return "inline_code"
+    if node.name in {"ul", "ol"}: return "list"
+    if node.name == "figure" and "topic-diagram" in classes: return "diagram"
+    if node.name == "figure" and "topic-image-reference" in classes: return "image_placeholder"
+    if node.name == "div":
+        for cls, kind in [("exercise","quiz_ref"),("lab","lab_ref"),("example","example"),("tip","tip"),("trap","trap"),("why","callout"),("alert","callout"),("warning","callout"),("info","callout"),("pdf","source_text"),("sec","section"),("part-note","note"),("motion","motion_omitted")]:
+            if cls in classes: return kind
+    if node.name == "span" and "tnum" in classes: return "source_metadata"
+    if node.name == "details": return "disclosure"
+    if node.name == "figure": return "figure"
+    return "html_fragment"
+
+
+def make_block(node, topic_id: str, order_path: str, topic_title: str, labs_by_ref: dict, quizzes_by_ref: dict, ordinals: dict):
+    if isinstance(node, NavigableString):
+        value = str(node)
+        if not value.strip(): return None
+        raw = value
+        raw_hash=sha(raw)
+        return {"id": f"block:{topic_id}:{sha(order_path+'|'+raw_hash)[:16]}", "type": "text_fragment", "order": int(order_path.split(".")[-1]), "source_path": order_path,
+                "source_ref": f"#{topic_id}::node[{order_path}]", "source_html_id": None,
+                "text": value, "raw_sha256": raw_hash, "safe_raw_html": value}
+    if not isinstance(node, Tag): return None
+    kind = node_kind(node)
+    raw_original = str(node)
+    raw_hash = sha(raw_original)
+    result = {"id": f"block:{topic_id}:{sha(order_path+'|'+raw_hash)[:16]}", "type": kind, "order": int(order_path.split(".")[-1]), "source_path": order_path,
+              "source_ref": f"#{topic_id}::node[{order_path}]", "source_html_id": node.get("id"),
+              "classes": list(node.get("class", [])), "raw_sha256": raw_hash,
+              "safe_raw_html": clean_html(node)}
+    if kind == "motion_omitted":
+        return {"id": result["id"], "type": kind, "order": int(order_path.split(".")[-1]), "source_path": order_path, "source_ref": result["source_ref"],
+                "source_html_id": result["source_html_id"], "raw_sha256": result["raw_sha256"],
+                "omitted_reason": "animation_and_motion_are_excluded_by_project_policy"}
+    if kind == "image_placeholder":
+        img = node if node.name == "img" else node.find("img")
+        cap = node.find("figcaption") if node.name != "img" else None
+        result.update({"alt_text": (img.get("alt", "") if img else "") or (node.get("aria-label", "") or ""),
+                       "caption": cap.get_text(" ", strip=True) if cap else (node.get_text(" ", strip=True) if node.name != "img" else ""),
+                       "placeholder_state": "awaiting_local_asset", "external_source_removed": True})
+        return result
+    if kind == "diagram":
+        svg = node if node.name == "svg" else node.find("svg")
+        cap = node.find("figcaption") if node.name != "svg" else None
+        result.update({"svg_markup": clean_html(svg) if svg else None,
+                       "accessibility_label": (svg.get("aria-label", "") if svg else ""),
+                       "caption": cap.get_text(" ", strip=True) if cap else "", "is_animated": False})
+        return result
+    if kind == "quiz_ref":
+        ref = f"#{topic_id} .exercise[{len([x for x in quizzes_by_ref if x.startswith('#'+topic_id+' .exercise[')])+1}]"
+        # source_ref is computed from the actual source order via ordinal below
+        ordinals["exercise"] = ordinals.get("exercise", 0) + 1
+        ordinal = ordinals["exercise"]
+        ref = f"#{topic_id} .exercise[{ordinal}]"
+        q = quizzes_by_ref.get(ref)
+        result.update({"native_ref_id": q["native_id"] if q else None, "source_ref": ref,
+                       "ordinal_in_topic": ordinal, "render_as": "QuizBlock"})
+        return result
+    if kind == "lab_ref":
+        ordinals["lab"] = ordinals.get("lab", 0) + 1
+        ordinal = ordinals["lab"]
+        ref = f"#{topic_id} .lab[{ordinal}]"
+        lab = labs_by_ref.get(ref)
+        result.update({"native_ref_id": lab["native_id"] if lab else None, "source_ref": ref,
+                       "ordinal_in_topic": ordinal, "render_as": "LabBlock"})
+        return result
+    if kind == "formula":
+        result.update({"expression": node.get_text("", strip=False), "notation": node.get("data-notation")})
+    elif kind == "heading":
+        result.update({"level": int(node.name[1]), "text": node.get_text(" ", strip=True),
+                       "role": "topic_title" if node.name == "h2" and node.get_text(" ", strip=True) == topic_title else "section_heading"})
+    elif kind in {"paragraph", "inline_code"}:
+        result["text"] = node.get_text("", strip=False)
+    elif kind == "table":
+        rows=[]
+        for tr in node.find_all("tr"):
+            cells=[]
+            for cell in tr.find_all(["th","td"], recursive=False):
+                cells.append({"kind":"header" if cell.name=="th" else "data", "text":cell.get_text(" ",strip=True),
+                              "colspan":int(cell.get("colspan",1)), "rowspan":int(cell.get("rowspan",1))})
+            rows.append(cells)
+        result["rows"] = rows
+    elif kind == "code":
+        result["code"] = node.get_text("", strip=False)
+        result["language"] = node.get("data-language") or node.get("class", [None])[0]
+    elif kind == "list":
+        result["ordered"] = node.name == "ol"
+        result["items"] = [li.get_text(" ",strip=True) for li in node.find_all("li",recursive=False)]
+    elif kind in {"callout","source_text","example","tip","trap","section","note","disclosure","figure","html_fragment"}:
+        label = node.find(class_="lbl", recursive=False)
+        result["label"] = label.get_text(" ",strip=True) if label else None
+        result["text"] = node.get_text(" ",strip=True)
+        result["children"] = []
+        child_idx=0
+        for child in node.children:
+            child_idx += 1
+            sub = make_block(child, topic_id, f"{order_path}.{child_idx}", topic_title, labs_by_ref, quizzes_by_ref, ordinals)
+            if sub is not None: result["children"].append(sub)
+    else:
+        result["text"] = node.get_text(" ",strip=True)
+    return result
+
+
+def main():
+    ap=argparse.ArgumentParser(); ap.add_argument("--source-index",required=True); ap.add_argument("--output",required=True)
+    args=ap.parse_args(); d=json.loads(Path(args.source_index).read_text(encoding="utf-8"))
+    assert d["source"]["sha256"] == EXPECTED_HTML_SHA, "Source HTML hash mismatch"
+    topics={t["html_id"]:t for t in d["topics"]}
+    quizzes_by_ref={}
+    for q in d["quizzes"]:
+        q["native_id"]="quiz:"+sha(q["source_ref"])[:16]
+        quizzes_by_ref[q["source_ref"]]=q
+    labs_by_ref={}
+    for l in d["labs"]:
+        l["native_id"]="lab:"+sha(l["source_ref"])[:16]
+        labs_by_ref[l["source_ref"]]=l
+    practice_by_id={p["id"]:p for p in d["practices"]}
+    sample_practices=[]
+    for pid in PRACTICE_IDS:
+        p=practice_by_id[pid]
+        source_ref=f"practice-bank:{p['bank']}/items/{p['id']}"
+        row={"native_id":"practice:"+p["id"], "source_html_id":None, "source_ref":source_ref,
+             "source_practice_id":p["id"], "source_topic_learning_number":p["t"],
+             "source_topic_html_id":next((t["html_id"] for t in d["topics"] if t["learning_number"]==p["t"]),None),
+             "bank_number":p["bank"], "level":p["l"], "type":p["y"], "title":p["h"], "prompt":p["q"],
+             "options":p["o"], "answer":p["a"], "explanation":p["w"], "common_error":p["x"],
+             "safety_note":p["s"], "numeric_rule":p["e"] if p["y"]=="numeric" else None,
+             "spot_svg":clean_html(BeautifulSoup(p["g"],"html.parser")) if p.get("g") else None, "spot_zones":[], "uninterpreted_source_fields":{k:p[k] for k in ("ga",) if k in p}}
+        if p["y"]=="spot" and p.get("g"):
+            svg=BeautifulSoup(p["g"],"html.parser")
+            row["spot_zones"]=[{"key":g.get("data-k"),"label":g.get("aria-label"),"source_order":i}
+                               for i,g in enumerate(svg.select("[data-k]"),1)]
+        sample_practices.append(row)
+    selected_quizzes=[]
+    for q in d["quizzes"]:
+        if q["topic_html_id"] in TOPIC_IDS:
+            selected_quizzes.append({"native_id":q["native_id"],"source_html_id":q["source_html_id"],
+              "source_ref":q["source_ref"],"topic_html_id":q["topic_html_id"],"ordinal_in_topic":q["ordinal_in_topic"],
+              "question":q["question"],"options":q["options"],"correct_option_indexes":q["correct_option_indexes"],
+              "explanation":q["explanation"],"source_content_html_sha256":sha(q["content_html"])})
+    selected_labs=[]
+    for l in d["labs"]:
+        if l["topic_html_id"] in TOPIC_IDS or l["source_ref"] in EXTRA_LAB_REFS:
+            soup=BeautifulSoup(l["content_html"],"html.parser")
+            controls=[]
+            for i,c in enumerate(soup.find_all(["input","select","button","textarea"]),1):
+                item={"order":i,"tag":c.name,"html_id":c.get("id"),"label":None,"input_type":c.get("type"),"default_value":c.get("value")}
+                label=c.find_parent(class_="lf")
+                if label:
+                    lab=label.find("label",recursive=False); item["label"]=lab.get_text(" ",strip=True) if lab else None
+                if c.name=="select": item["options"]=[{"value":o.get("value"),"label":o.get_text(" ",strip=True),"selected":o.has_attr("selected")} for o in c.find_all("option")]
+                controls.append(item)
+            mount_ids=[x.get("id") for x in soup.find_all(id=True)]
+            script_refs=[]
+            if l["category"]=="javascript_generated":
+                for sc in d["scripts"]:
+                    if any(mid and mid in sc["source"] for mid in mount_ids):
+                        script_refs.append({"script_ordinal":sc["ordinal"],"script_html_id":sc["html_id"],"source_sha256":sc["sha256"],"source_bytes":sc["bytes"]})
+            selected_labs.append({"native_id":l["native_id"],"source_html_id":l["source_html_id"],"source_ref":l["source_ref"],
+              "topic_html_id":l["topic_html_id"],"ordinal_in_topic":l["ordinal_in_topic"],"category":l["category"],
+              "title":l["title"],"control_count":l["control_count"],"control_ids":l["control_ids"],"controls":controls,
+              "dynamic_mount_ids":mount_ids if l["category"]=="javascript_generated" else [],"script_refs":script_refs,
+              "raw_html_sha256":sha(l["content_html"]),"safe_raw_html":clean_html(soup)})
+    sample_topics=[]
+    for tid in TOPIC_IDS:
+        t=topics[tid]; soup=BeautifulSoup(t["content_html"],"html.parser")
+        blocks=[]; idx=0; ordinals={"exercise":0,"lab":0}
+        for child in soup.contents:
+            idx+=1
+            block=make_block(child,tid,str(idx),t["title"],labs_by_ref,quizzes_by_ref,ordinals)
+            if block is not None: blocks.append(block)
+        chapter=next((c for c in d["chapters"] if tid in c["topic_ids"]),None)
+        sample_topics.append({"native_id":tid,"source_html_id":t["html_id"],"source_ref":"#"+tid,
+          "chapter_group_title":t["chapter_group"],"display_label":t["display_label"],"learning_number":t["learning_number"],
+          "title":t["title"],"source_order_in_index":next(i for i,x in enumerate(d["topics"],1) if x["html_id"]==tid),
+          "display_order_in_chapter":(chapter["topic_ids"].index(tid)+1 if chapter else None),
+          "source_content_html_sha256":sha(t["content_html"]),"element_counts":t["element_counts"],"blocks":blocks})
+    # only one chapter group record is needed for fixture navigation examples
+    chapter_rows=[]
+    for c in d["chapters"]:
+        if any(tid in c["topic_ids"] for tid in TOPIC_IDS):
+            nav_order=d["chapters"].index(c)+1
+            chapter_rows.append({"native_id":f"group:nav-{nav_order:02d}","source_html_id":None,"source_ref":f"source-index:chapters[{nav_order}]","title":c["title"],
+              "display_order":nav_order,"kind":"chapter","topic_ids":[x for x in c["topic_ids"] if x in TOPIC_IDS]})
+    out={"schema_version":1,"source":{"filename":d["source"]["filename"],"sha256":d["source"]["sha256"],"bytes":d["source"]["bytes"]},
+      "fixture_scope":{"topic_ids":TOPIC_IDS,"practice_ids":PRACTICE_IDS,"extra_lab_source_refs":sorted(EXTRA_LAB_REFS),"note":"Samples only; not a course import."},
+      "chapter_groups":chapter_rows,"topics":sample_topics,"appendices":[],"quizzes":selected_quizzes,"practices":sample_practices,"labs":selected_labs,
+      "scenarios":[],"internal_references":[],
+      "omission_policy":{"motion":"omitted from Native fixture; original raw block hash retained","images":"external src/href removed; caption and alt retained as local placeholder metadata"}}
+    Path(args.output).parent.mkdir(parents=True,exist_ok=True)
+    Path(args.output).write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print(json.dumps({"output":args.output,"topics":len(sample_topics),"blocks":sum(len(t['blocks']) for t in sample_topics),
+      "quizzes":len(selected_quizzes),"practices":len(sample_practices),"labs":len(selected_labs),
+      "sha256":sha(Path(args.output).read_text(encoding='utf-8'))},ensure_ascii=False))
+
+if __name__=="__main__": main()
