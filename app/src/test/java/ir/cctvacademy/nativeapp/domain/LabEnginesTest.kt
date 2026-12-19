@@ -18,7 +18,7 @@ class LabEnginesTest {
  @Test fun pingScenariosMatchHtml() {
   assertEquals("ok",simulatePing("192.168.1.50",PingCondition.OK).kind)
   assertEquals("warning",simulatePing("192.168.1.50",PingCondition.ICMP_BLOCKED).kind)
-  assertEquals("error",simulatePing("192.168.1.50",PingCondition.WRONG_VLAN).kind)
+  assertEquals("error",simulatePing("192.168.1.50",PingCondition.VLAN_WRONG).kind)
   assertEquals("error",simulatePing("bad-ip",PingCondition.OK).kind)
  }
  @Test fun macSwitchLearnsThenForwards() {
