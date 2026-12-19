@@ -183,15 +183,15 @@ object ContentFixtureReader {
         var cursor = 0
         matches.forEach { match ->
             if (match.range.first > cursor) {
-                val before = stripTags(raw.substring(cursor, match.range.first))
+                val before = stripTagsPreservingSpaces(raw.substring(cursor, match.range.first))
                 if (before.isNotBlank()) segments += RichTextSegment(before, false)
             }
-            val code = stripTags(match.groupValues[1])
+            val code = stripTagsPreservingSpaces(match.groupValues[1])
             if (code.isNotBlank()) segments += RichTextSegment(code, true)
             cursor = match.range.last + 1
         }
         if (cursor < raw.length) {
-            val after = stripTags(raw.substring(cursor))
+            val after = stripTagsPreservingSpaces(raw.substring(cursor))
             if (after.isNotBlank()) segments += RichTextSegment(after, false)
         }
         return RichTextBlock(id, order, path, source, segments)
@@ -237,6 +237,11 @@ object ContentFixtureReader {
             .findAll(raw).map { stripTags(it.groupValues[1]).trim() }.filter { it.isNotBlank() }.toList()
         return items.ifEmpty { fallback.lines().map(String::trim).filter(String::isNotBlank) }
     }
+
+    private fun stripTagsPreservingSpaces(value: String): String = decodeEntities(
+        value.replace(Regex("<br\\s*/?>", RegexOption.IGNORE_CASE), "\n")
+            .replace(Regex("<[^>]+>"), "")
+    ).replace(Regex("[\\t ]+"), " ")
 
     private fun stripTags(value: String): String = decodeEntities(
         value.replace(Regex("<br\\s*/?>", RegexOption.IGNORE_CASE), "\n")
