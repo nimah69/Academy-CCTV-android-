@@ -39,6 +39,15 @@ class ContentFixtureReaderTest {
         assertEquals(5, table.rows.size)
     }
 
+    @Test fun preservesInlineCodeFromRealRouterLessonInReadingOrder() {
+        val rich = flatten(topics.getValue("t382").blocks).filterIsInstance<RichTextBlock>()
+        assertTrue("The source contains inline code spans", rich.isNotEmpty())
+        val code = rich.flatMap { it.segments }.filter { it.isCode }.map { it.text }
+        assertTrue(code.any { it.contains("0.0.0.0/0") })
+        assertTrue(code.any { it.contains("tracert") })
+        assertTrue(code.any { it.contains("traceroute") })
+    }
+
     @Test fun loadsActualStaticSvgAndDoesNotTreatMotionAsStatic() {
         val diagrams = flatten(topics.getValue("t1").blocks).filterIsInstance<DiagramBlock>()
         assertTrue("t1 has an audited static SVG diagram", diagrams.isNotEmpty())
