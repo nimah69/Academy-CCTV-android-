@@ -146,19 +146,22 @@ object GeneratedLabEngines {
         val spec = checklists[sourceRef] ?: return null
         val completed = checkedIndexes.count { it in spec.items.indices }
         val total = spec.items.size
-        val percent = if (total == 0) 0 else (completed * 100.0 / total).toInt().let { (completed * 100.0 / total).roundToIntCompat() }
+        val percent = if (total == 0) 0 else kotlin.math.floor(completed * 100.0 / total + 0.5).toInt()
         val tone: LabResultTone
         val message: String
         if (spec.mode == ChecklistMode.COUNT_ONLY) {
             tone = if (completed == total) LabResultTone.SUCCESS else LabResultTone.WARNING
-            message = if (completed == total && spec.completeMessage != "✓ همه موارد تکمیل شد.") spec.completeMessage
-                else "$completed از $total مورد تکمیل شده ($percent٪)."
+            message = when {
+                completed == total && spec.completeMessage != "✓ همه موارد تکمیل شد." -> spec.completeMessage
+                sourceRef == "#t15 .lab[1]" -> "$completed از $total بررسی شده"
+                else -> "$completed از $total مورد تکمیل شده ($percent٪)."
+            }
         } else if (completed == total) {
             tone = LabResultTone.SUCCESS
             message = spec.completeMessage
         } else if (percent >= spec.warningThreshold) {
             tone = LabResultTone.WARNING
-            message = spec.warningMessage.replace("%d", percent.toString(), ignoreCase = false)
+            message = spec.warningMessage.replaceFirst("%d", percent.toString())
                 .replaceFirst("%d", (total - completed).toString())
         } else {
             tone = LabResultTone.DANGER
@@ -186,5 +189,4 @@ object GeneratedLabEngines {
         return wizardNode(if (yes) question.yesKey else question.noKey)
     }
 
-    private fun Double.roundToIntCompat(): Int = kotlin.math.round(this).toInt()
 }
