@@ -76,6 +76,7 @@ fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = empt
         }
         is QuizBlock -> quizzes[block.quizId]?.let { ir.cctvacademy.nativeapp.ui.NativeQuizBlock(it, onQuizAnswered) }
             ?: ReferencePending(block.id, block.source.sourceRef, "آزمون مرجع", "داده این آزمون در Fixture موجود نیست.")
+        is PracticeBlock -> ReferencePending(block.id, block.source.sourceRef, "تمرین مرجع", "موتور تمرین Native این رفرنس هنوز مهاجرت نشده است.")
         is LabBlock -> {
             val lab = labs[block.source.sourceRef]
             when (lab?.category) {
