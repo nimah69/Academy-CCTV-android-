@@ -100,14 +100,16 @@ class PrototypeAcceptanceTest {
         val firstRepo = AcademyRepository(firstDb.academyDao())
         firstRepo.markVisited("t109")
         firstRepo.recordQuiz("t109", true)
-        firstRepo.markPracticeAnswered("p3-1")
+        firstRepo.markPracticeAnswered("p3-1", true)
+        firstRepo.markPracticeAnswered("p5-2", false)
         firstDb.close()
 
         val secondDb = Room.databaseBuilder(context, AcademyDatabase::class.java, name).build()
         val secondRepo = AcademyRepository(secondDb.academyDao())
         assertEquals(1, secondRepo.visitedCount())
         assertEquals(QuizProgress("t109", 1, 1), secondRepo.quizProgress("t109"))
-        assertEquals(PracticeProgress("p3-1", true), secondDb.academyDao().practice("p3-1"))
+        assertEquals(PracticeProgress("p3-1", true, true), secondDb.academyDao().practice("p3-1")
+        assertEquals(PracticeProgress("p5-2", true, false), secondDb.academyDao().practice("p5-2")))
         secondDb.close()
         context.deleteDatabase(name)
     }
