@@ -15,6 +15,16 @@ class GeneratedLabEnginesTest {
         assertEquals(30, GeneratedLabEngines.checklists.getValue("#t294 .lab[2]").items.size)
     }
 
+    @Test fun preservesWhichSourceChecklistsShowAnInitialResult() {
+        assertFalse(GeneratedLabEngines.checklists.getValue("#t15 .lab[1]").showInitialResult)
+        assertFalse(GeneratedLabEngines.checklists.getValue("#t54 .lab[1]").showInitialResult)
+        assertFalse(GeneratedLabEngines.checklists.getValue("#t214 .lab[1]").showInitialResult)
+        assertFalse(GeneratedLabEngines.checklists.getValue("#t239 .lab[1]").showInitialResult)
+        assertTrue(GeneratedLabEngines.checklists.getValue("#t263 .lab[1]").showInitialResult)
+        assertTrue(GeneratedLabEngines.checklists.getValue("#t294 .lab[1]").showInitialResult)
+        assertTrue(GeneratedLabEngines.checklists.getValue("#t294 .lab[2]").showInitialResult)
+    }
+
     @Test fun checklistResultsFollowSourceThresholdsAndCounts() {
         val rack = "#t214 .lab[1]"
         assertEquals(LabResultTone.DANGER, GeneratedLabEngines.evaluateChecklist(rack, emptySet())!!.tone)
