@@ -19,7 +19,7 @@ class PracticesFixtureTest {
         val ids = practices.map { it.item.id }
         assertEquals("no duplicate practice ids", ids.size, ids.toSet().size)
         assertTrue(ids.containsAll(chapter3Ids))
-        val groups = ir.cctvacademy.nativeapp.ui.groupPracticesByChapter(practices, index)
+        val groups = groupPracticesByChapter(practices, index)
         assertEquals(11, groups.first { it.first == 3 }.second.size)
         assertEquals(chapter3Ids.toSet(), groups.first { it.first == 3 }.second.map { it.item.id }.toSet())
         assertEquals("every practice belongs to exactly one group", practices.size, groups.sumOf { it.second.size })

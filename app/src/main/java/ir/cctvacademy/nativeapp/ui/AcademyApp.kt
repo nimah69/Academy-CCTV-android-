@@ -866,30 +866,20 @@ private fun PracticeScreen(repo: AcademyRepository) {
             }
         }.getOrDefault(emptyList())
     }
-    val groups = remember(practices, navigator) { groupPracticesByChapter(practices, navigator?.index) }
+    val groups = remember(practices, navigator) { ir.cctvacademy.nativeapp.content.groupPracticesByChapter(practices, navigator?.index) }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item {
             Text("تمرین‌ها", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             Text("${practices.size} تمرین از بانک تمرین منبع؛ فقط تمرین‌های فصل‌های مهاجرت‌شده نمایش داده می‌شوند", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        groups.forEach { (chapter, items) ->
+        groups.forEach { (chapter, chapterPractices) ->
             item(key = "chapter-$chapter") {
                 Text(chapter?.let { c -> SeedData.chapters.firstOrNull { it.number == c }?.title ?: "فصل $c" } ?: "سایر",
                     style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
             }
-            items(items, key = { it.item.id }) { practice -> PracticeCard(practice.item, repo) }
+            items(chapterPractices, key = { it.item.id }) { practice -> PracticeCard(practice.item, repo) }
         }
     }
-}
-
-/** Groups practices by the chapter of their source topic, preserving source order inside and between chapters. */
-internal fun groupPracticesByChapter(
-    practices: List<ir.cctvacademy.nativeapp.content.AcademyPractice>,
-    index: SourceNavigationIndex?,
-): List<Pair<Int?, List<ir.cctvacademy.nativeapp.content.AcademyPractice>>> {
-    val chapterOf = { p: ir.cctvacademy.nativeapp.content.AcademyPractice -> p.sourceTopicHtmlId?.let { index?.topics?.get(it)?.chapter } }
-    val order = practices.map(chapterOf).distinct().sortedWith(compareBy<Int?>(nullsLast()) { it })
-    return order.map { ch -> ch to practices.filter { chapterOf(it) == ch } }
 }
 
 @Composable

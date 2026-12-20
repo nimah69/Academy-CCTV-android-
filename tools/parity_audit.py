@@ -396,12 +396,42 @@ def layer_c(idx, fx):
             (info if not miss else fail)(f"C7 chapter {n} {kind}: source={len(src_set)} missing={len(miss)} {miss[:5]}")
 
 
+# ---------------------------------------------------------------- Layer D/E
+def layer_d(src, idx, nav_path, kt_engines_path):
+    """D: navigation index == source ids/titles; every source link classified; cards of t16/t23 == source JS."""
+    if nav_path:
+        nav = json.load(open(nav_path, encoding="utf-8"))
+        want_t = [(t["html_id"], t["title"], t["learning_number"]) for t in idx["topics"]]
+        got_t = [(t["id"], t["title"], t["learning_number"]) for t in nav["topics"]]
+        (info if want_t == got_t else fail)(f"D1 navigation index topics == source ({len(got_t)})")
+        want_a = [(t["html_id"], t["title"]) for t in idx["appendices"]]
+        got_a = [(t["id"], t["title"]) for t in nav["appendices"]]
+        (info if want_a == got_a else fail)(f"D1 navigation index appendices == source ({len(got_a)})")
+        ids = {t[0] for t in got_t} | {t[0] for t in got_a}
+        kinds = Counter()
+        for link in idx["internal_links"]:
+            tid = link.get("target_id")
+            kinds["topic" if tid in {t[0] for t in got_t} else "appendix" if tid in {t[0] for t in got_a} else "page-anchor" if link.get("target_exists") else "BROKEN"] += 1
+        (fail if kinds["BROKEN"] else info)(f"D2 source internal links by target kind (all {sum(kinds.values())}): {dict(kinds)}")
+    if kt_engines_path:
+        kt = open(kt_engines_path, encoding="utf-8").read()
+        for name, cid in (("osiCards", "osi-list"), ("tcpUdpCards", "tcpudp-list")):
+            m = re.search(r"val " + name + r" = listOf\(([\s\S]*?)\n    \)", kt)
+            kcards = re.findall(r'LabCard\("([^"]*)",\s*"([^"]*)"\)', m.group(1)) if m else []
+            i = src.index("cards('%s'" % cid)
+            j = src.index("]);", i)
+            jcards = re.findall(r"\{label:'((?:[^'\\]|\\.)*)',answer:'((?:[^'\\]|\\.)*)'\}", src[i:j])
+            (info if kcards == jcards and kcards else fail)(f"D3 {name}: app cards == source JS cards ({len(jcards)})")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--html", required=True)
     ap.add_argument("--index", required=True)
     ap.add_argument("--fixture", required=True)
     ap.add_argument("--json")
+    ap.add_argument("--nav-index")
+    ap.add_argument("--app-engines")
     args = ap.parse_args()
     raw = open(args.html, "rb").read()
     src = raw.decode("utf-8")
@@ -411,6 +441,7 @@ def main():
     practice_shapes(idx)
     layer_b(src, idx, fx)
     layer_c(idx, fx)
+    layer_d(src, idx, args.nav_index, args.app_engines)
     for label, bucket in (("PASS/INFO", INFO), ("WARN", WARNS), ("FAIL", FAILS)):
         print(f"\n== {label} ({len(bucket)})")
         for line in bucket:
