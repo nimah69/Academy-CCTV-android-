@@ -72,7 +72,11 @@ data class TextFragmentBlock(
     override val source: SourceTrace, val text: String,
 ) : ContentBlock
 
-data class RichTextSegment(val text: String, val isCode: Boolean)
+/**
+ * One styled run of inline text. [linkTarget] is the source id of an internal reference
+ * (for example "t17" for href="#t17"); null for plain or code text.
+ */
+data class RichTextSegment(val text: String, val isCode: Boolean, val linkTarget: String? = null)
 data class RichTextBlock(
     override val id: String, override val order: Int, override val sourcePath: String,
     override val source: SourceTrace, val segments: List<RichTextSegment>,
