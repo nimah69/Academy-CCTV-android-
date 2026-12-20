@@ -99,6 +99,81 @@ object ContentFixtureReader {
         }
     }
 
+    fun readPractices(json: String): Map<String, AcademyPractice> {
+        val array = JSONObject(json).optJSONArray("practices") ?: JSONArray()
+        return buildMap {
+            for (i in 0 until array.length()) {
+                val item = array.optJSONObject(i) ?: continue
+                val id = item.optString("native_id")
+                val sourceRef = item.optString("source_ref")
+                if (id.isBlank() || sourceRef.isBlank()) continue
+
+                val type = when (item.optString("type")) {
+                    "single" -> PracticeType.SINGLE
+                    "multi" -> PracticeType.MULTI
+                    "numeric" -> PracticeType.NUMERIC
+                    "order" -> PracticeType.ORDER
+                    "spot" -> PracticeType.SPOT
+                    else -> continue
+                }
+                val optionsArray = item.optJSONArray("options")
+                val options = if (optionsArray == null) emptyList() else
+                    (0 until optionsArray.length()).map { optionsArray.optString(it) }
+                val answerJson = item.opt("answer") ?: continue
+                val answer = when (type) {
+                    PracticeType.SINGLE -> PracticeAnswer.Single((answerJson as? Number)?.toInt() ?: continue)
+                    PracticeType.MULTI -> {
+                        val values = answerJson as? JSONArray ?: continue
+                        PracticeAnswer.Multiple((0 until values.length()).map { values.optInt(it) })
+                    }
+                    PracticeType.NUMERIC -> {
+                        val value = (answerJson as? Number)?.toDouble() ?: continue
+                        val rule = item.optJSONArray("numeric_rule")
+                        val tolerance = rule?.optDouble(0, 0.0) ?: 0.0
+                        val unit = rule?.optString(1)?.takeIf { it.isNotBlank() && it != "null" }
+                        PracticeAnswer.Numeric(value, tolerance, unit)
+                    }
+                    PracticeType.ORDER -> {
+                        val values = answerJson as? JSONArray ?: continue
+                        PracticeAnswer.Ordered((0 until values.length()).map { values.optInt(it) })
+                    }
+                    PracticeType.SPOT -> PracticeAnswer.Spot(answerJson as? String ?: continue)
+                }
+                val extra = item.optJSONObject("uninterpreted_source_fields")
+                val uninterpreted = buildMap {
+                    if (extra != null) {
+                        val keys = extra.keys()
+                        while (keys.hasNext()) {
+                            val key = keys.next()
+                            put(key, extra.opt(key)?.toString().orEmpty())
+                        }
+                    }
+                }
+                put(id, AcademyPractice(
+                    id = id,
+                    source = SourceTrace(
+                        sourceRef = sourceRef,
+                        sourceHtmlId = item.optString("source_html_id").takeIf { it.isNotBlank() && it != "null" },
+                    ),
+                    sourcePracticeId = item.optString("source_practice_id"),
+                    sourceTopicLearningNumber = item.optInt("source_topic_learning_number"),
+                    topicId = item.optString("source_topic_html_id").takeIf { it.isNotBlank() && it != "null" },
+                    bankNumber = item.optInt("bank_number"),
+                    level = item.optInt("level"),
+                    type = type,
+                    title = item.optString("title"),
+                    prompt = item.optString("prompt"),
+                    options = options,
+                    answer = answer,
+                    explanation = item.optString("explanation"),
+                    commonError = item.optString("common_error"),
+                    safetyNote = item.optString("safety_note").takeIf { it.isNotBlank() },
+                    uninterpretedSourceFields = uninterpreted,
+                ))
+            }
+        }
+    }
+
     fun readLabs(json: String): Map<String, AcademyLab> {
         val array = JSONObject(json).optJSONArray("labs") ?: JSONArray()
         return buildMap {
