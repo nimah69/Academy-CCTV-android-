@@ -124,6 +124,80 @@ class ContentFixtureReaderTest {
         assertEquals("t12", practice.topicId)
     }
 
+    @Test fun parsesAppendicesAndTheirNestedContentFromSourceShapedFixture() {
+        val json = """{"appendices":[{
+            "native_id":"appendix:apA",
+            "source_html_id":"apA",
+            "source_ref":"#apA",
+            "title":"Appendix A",
+            "display_label":"پیوست A",
+            "display_order":4,
+            "blocks":[{
+                "id":"block:apA:1",
+                "type":"paragraph",
+                "order":1,
+                "source_path":"1",
+                "source_ref":"#apA.1",
+                "source_html_id":"apA",
+                "raw_sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "text":"Appendix body"
+            }]
+        }]}"""
+        val appendix = ContentFixtureReader.readAppendices(json).getValue("appendix:apA")
+        assertEquals("apA", appendix.sourceHtmlId)
+        assertEquals("#apA", appendix.source.sourceRef)
+        assertEquals("پیوست A", appendix.displayLabel)
+        assertEquals(4, appendix.displayOrder)
+        assertEquals("Appendix body", (appendix.blocks.single() as ParagraphBlock).text)
+        assertEquals("#apA.1", appendix.blocks.single().source.sourceRef)
+    }
+
+    @Test fun parsesCaseScenariosAndKeepsAppendixLinkAndSourceIdentity() {
+        val json = """{"scenarios":[{
+            "html_id":"case-17",
+            "appendix_html_id":"apE",
+            "title":"Case scenario",
+            "full_text":"Observed event and required response.",
+            "content_html":"<p>Observed event and required response.</p>"
+        }]}"""
+        val scenario = ContentFixtureReader.readScenarios(json).getValue("case-17")
+        assertEquals("case-17", scenario.id)
+        assertEquals("apE", scenario.appendixId)
+        assertEquals("#case-17", scenario.source.sourceRef)
+        assertEquals("Case scenario", scenario.title)
+        assertEquals("Observed event and required response.", (scenario.blocks.single() as ParagraphBlock).text)
+        assertEquals("1", scenario.blocks.single().sourcePath)
+    }
+
+    @Test fun parsesInternalReferencesIncludingUnresolvedTargets() {
+        val json = """{"internal_references":[
+            {
+                "source_section_id":"t14",
+                "href":"#t19",
+                "target_id":"t19",
+                "label":"Related lesson",
+                "target_exists":true
+            },
+            {
+                "source_section_id":null,
+                "href":"#missing-target",
+                "target_id":"missing-target",
+                "label":"Unresolved source link",
+                "target_exists":false
+            }
+        ]}"""
+        val references = ContentFixtureReader.readInternalReferences(json)
+        assertEquals(2, references.size)
+        assertEquals("#t19", references[0].sourceRef)
+        assertEquals("t14", references[0].sourceSectionId)
+        assertEquals("t19", references[0].targetId)
+        assertTrue(references[0].targetExists)
+        assertNull(references[1].sourceSectionId)
+        assertEquals("missing-target", references[1].targetId)
+        assertFalse(references[1].targetExists)
+        assertTrue(references.all { it.id.isNotBlank() })
+    }
+
     @Test fun parsesRealWorkshopAsOrderedStepsAndAcceptanceCriteria() {
         val fixture = File("src/main/assets/content-samples-v1.json").readText(Charsets.UTF_8)
         val lab = ContentFixtureReader.readLabs(fixture).getValue("#t34 .lab[1]")
