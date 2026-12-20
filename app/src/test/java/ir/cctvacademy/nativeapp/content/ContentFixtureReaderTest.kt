@@ -5,6 +5,12 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class ContentFixtureReaderTest {
+    private val fixture by lazy {
+        val file = File("src/main/assets/content-samples-v1.json")
+        assertTrue("Audited sample fixture must exist", file.isFile)
+        file.readText(Charsets.UTF_8)
+    }
+
     private val topics by lazy {
         val fixture = File("src/main/assets/content-samples-v1.json")
         assertTrue("Audited sample fixture must exist", fixture.isFile)
