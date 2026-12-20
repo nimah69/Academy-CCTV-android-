@@ -737,10 +737,11 @@ private fun PingChecklistCard() {
         Column(Modifier.padding(14.dp)) {
             Text("چک‌لیست تعاملی · " + pingChecklistItems.size + " مورد در JavaScript فعلی HTML", fontWeight = FontWeight.Bold)
             pingChecklistItems.forEachIndexed { index, item ->
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Checkbox(checked[index], { checked[index] = it })
-                    AcademyChecklistRow(label = (index + 1).toString() + ". " + item, checked = checked[index], onCheckedChange = { checked[index] = it })
-                }
+                AcademyChecklistRow(
+                    label = (index + 1).toString() + ". " + item,
+                    checked = checked[index],
+                    onCheckedChange = { checked[index] = it }
+                )
             }
             Text(if (count == checked.size) "✓ چک‌لیست کامل" else "$count از " + checked.size + " بررسی شده", fontWeight = FontWeight.Bold)
         }
