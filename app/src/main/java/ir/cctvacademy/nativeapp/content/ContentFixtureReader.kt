@@ -7,6 +7,18 @@ import org.json.JSONObject
 object ContentFixtureReader {
     fun readTopics(json: String): Map<String, AcademyTopic> {
         val root = JSONObject(json)
+        val groups = root.optJSONArray("chapter_groups") ?: JSONArray()
+        val groupIdsByTopic = buildMap {
+            for (i in 0 until groups.length()) {
+                val group = groups.optJSONObject(i) ?: continue
+                val groupId = group.optString("native_id").takeIf { it.isNotBlank() } ?: continue
+                val topicIds = group.optJSONArray("topic_ids") ?: JSONArray()
+                for (j in 0 until topicIds.length()) {
+                    val topicId = topicIds.optString(j)
+                    if (topicId.isNotBlank() && !containsKey(topicId)) put(topicId, groupId)
+                }
+            }
+        }
         val topics = root.optJSONArray("topics") ?: JSONArray()
         return buildMap {
             for (i in 0 until topics.length()) {
@@ -22,12 +34,39 @@ object ContentFixtureReader {
                         sourceHtmlId = sourceHtmlId,
                         rawHtmlSha256 = item.optString("source_content_html_sha256").takeIf { it.isNotBlank() },
                     ),
-                    chapterGroupId = item.optString("chapter_group_title", ""),
+                    chapterGroupId = groupIdsByTopic[sourceHtmlId].orEmpty(),
                     displayLabel = item.optString("display_label", ""),
                     learningNumber = item.optInt("learning_number").takeIf { item.has("learning_number") && !item.isNull("learning_number") },
                     title = item.optString("title", id),
                     displayOrder = item.optInt("display_order_in_chapter", item.optInt("source_order_in_index")),
                     blocks = blocks,
+                ))
+            }
+        }
+    }
+
+    fun readChapterGroups(json: String): List<ChapterGroup> {
+        val array = JSONObject(json).optJSONArray("chapter_groups") ?: JSONArray()
+        return buildList {
+            for (i in 0 until array.length()) {
+                val item = array.optJSONObject(i) ?: continue
+                val id = item.optString("native_id").takeIf { it.isNotBlank() } ?: continue
+                val kind = when (item.optString("kind")) {
+                    "chapter" -> GroupKind.CHAPTER
+                    "appendix_navigation" -> GroupKind.APPENDIX_NAVIGATION
+                    else -> continue
+                }
+                val topicIds = item.optJSONArray("topic_ids") ?: JSONArray()
+                add(ChapterGroup(
+                    id = id,
+                    title = item.optString("title", id),
+                    displayOrder = item.optInt("display_order"),
+                    kind = kind,
+                    topicIds = (0 until topicIds.length()).map { topicIds.optString(it) }.filter { it.isNotBlank() },
+                    source = SourceTrace(
+                        sourceRef = item.optString("source_ref"),
+                        sourceHtmlId = item.optString("source_html_id").takeIf { it.isNotBlank() },
+                    ),
                 ))
             }
         }
