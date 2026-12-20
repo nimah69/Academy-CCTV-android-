@@ -20,8 +20,23 @@ def sha(s: str) -> str:
     return hashlib.sha256(s.encode("utf-8")).hexdigest()
 
 
+def strip_visual_nodes(soup: BeautifulSoup) -> BeautifulSoup:
+    for figure in list(soup.find_all("figure")):
+        classes = set(figure.get("class", []))
+        if classes.intersection({"topic-diagram", "topic-image-reference"}) or figure.find(["img", "svg"]):
+            figure.decompose()
+    for node in list(soup.find_all(["img", "svg", "figcaption"])):
+        node.decompose()
+    return soup
+
+
+def text_without_visuals(node: Tag, separator: str = " ", strip: bool = True) -> str:
+    clone = strip_visual_nodes(BeautifulSoup(str(node), "html.parser"))
+    return clone.get_text(separator, strip=strip)
+
+
 def clean_html(tag: Tag) -> str:
-    clone = BeautifulSoup(str(tag), "html.parser")
+    clone = strip_visual_nodes(BeautifulSoup(str(tag), "html.parser"))
     for node in clone.find_all(True):
         for attr in ("src", "srcset", "poster"):
             if node.has_attr(attr):
@@ -79,20 +94,6 @@ def make_block(node, topic_id: str, order_path: str, topic_title: str, labs_by_r
         return {"id": result["id"], "type": kind, "order": int(order_path.split(".")[-1]), "source_path": order_path, "source_ref": result["source_ref"],
                 "source_html_id": result["source_html_id"], "raw_sha256": result["raw_sha256"],
                 "omitted_reason": "animation_and_motion_are_excluded_by_project_policy"}
-    if kind == "image_placeholder":
-        img = node if node.name == "img" else node.find("img")
-        cap = node.find("figcaption") if node.name != "img" else None
-        result.update({"alt_text": (img.get("alt", "") if img else "") or (node.get("aria-label", "") or ""),
-                       "caption": cap.get_text(" ", strip=True) if cap else (node.get_text(" ", strip=True) if node.name != "img" else ""),
-                       "placeholder_state": "awaiting_local_asset", "external_source_removed": True})
-        return result
-    if kind == "diagram":
-        svg = node if node.name == "svg" else node.find("svg")
-        cap = node.find("figcaption") if node.name != "svg" else None
-        result.update({"svg_markup": clean_html(svg) if svg else None,
-                       "accessibility_label": (svg.get("aria-label", "") if svg else ""),
-                       "caption": cap.get_text(" ", strip=True) if cap else "", "is_animated": False})
-        return result
     if kind == "quiz_ref":
         ref = f"#{topic_id} .exercise[{len([x for x in quizzes_by_ref if x.startswith('#'+topic_id+' .exercise[')])+1}]"
         # source_ref is computed from the actual source order via ordinal below
@@ -112,7 +113,7 @@ def make_block(node, topic_id: str, order_path: str, topic_title: str, labs_by_r
                        "ordinal_in_topic": ordinal, "render_as": "LabBlock"})
         return result
     if kind == "formula":
-        result.update({"expression": node.get_text("", strip=False), "notation": node.get("data-notation")})
+        result.update({"expression": text_without_visuals(node, "", False), "notation": node.get("data-notation")})
     elif kind == "heading":
         result.update({"level": int(node.name[1]), "text": node.get_text(" ", strip=True),
                        "role": "topic_title" if node.name == "h2" and node.get_text(" ", strip=True) == topic_title else "section_heading"})
@@ -123,7 +124,7 @@ def make_block(node, topic_id: str, order_path: str, topic_title: str, labs_by_r
         for tr in node.find_all("tr"):
             cells=[]
             for cell in tr.find_all(["th","td"], recursive=False):
-                cells.append({"kind":"header" if cell.name=="th" else "data", "text":cell.get_text(" ",strip=True),
+                cells.append({"kind":"header" if cell.name=="th" else "data", "text":text_without_visuals(cell, " ", True),
                               "colspan":int(cell.get("colspan",1)), "rowspan":int(cell.get("rowspan",1))})
             rows.append(cells)
         result["rows"] = rows
@@ -132,10 +133,10 @@ def make_block(node, topic_id: str, order_path: str, topic_title: str, labs_by_r
         result["language"] = node.get("data-language") or node.get("class", [None])[0]
     elif kind == "list":
         result["ordered"] = node.name == "ol"
-        result["items"] = [li.get_text(" ",strip=True) for li in node.find_all("li",recursive=False)]
+        result["items"] = [text_without_visuals(li, " ", True) for li in node.find_all("li",recursive=False)]
     elif kind in {"callout","source_text","example","tip","trap","section","note","disclosure","figure","html_fragment"}:
         label = node.find(class_="lbl", recursive=False)
-        result["label"] = label.get_text(" ",strip=True) if label else None
+        result["label"] = text_without_visuals(label, " ", True) if label else None
         result["text"] = node.get_text(" ",strip=True)
         result["children"] = []
         child_idx=0
