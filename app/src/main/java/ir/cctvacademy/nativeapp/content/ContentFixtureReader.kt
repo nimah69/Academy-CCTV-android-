@@ -209,6 +209,37 @@ object ContentFixtureReader {
                     title = item.optString("title", id),
                     displayOrder = item.optInt("display_order", item.optInt("source_order_in_index", i + 1)),
                     blocks = parseBlocks(item.optJSONArray("blocks") ?: JSONArray()),
+                    ports = (item.optJSONArray("ports") ?: JSONArray()).let { values ->
+                        (0 until values.length()).mapNotNull { index ->
+                            val port = values.optJSONObject(index) ?: return@mapNotNull null
+                            AcademyPort(
+                                port = port.optString("port"),
+                                service = port.optString("service"),
+                                description = port.optString("desc"),
+                                category = port.optString("cat"),
+                                protocol = port.optString("proto"),
+                                risk = port.optString("risk"),
+                            )
+                        }
+                    },
+                    references = (item.optJSONArray("references") ?: JSONArray()).let { values ->
+                        (0 until values.length()).mapNotNull { index ->
+                            val ref = values.optJSONObject(index) ?: return@mapNotNull null
+                            AppendixReference(
+                                kind = ref.optString("kind"),
+                                href = ref.optString("href"),
+                                label = ref.optString("label"),
+                                targetId = ref.optString("target_id").takeIf { it.isNotBlank() && it != "null" },
+                                targetExists = ref.optBoolean("target_exists"),
+                            )
+                        }
+                    },
+                    portCategories = item.optJSONObject("port_categories")?.let { categories ->
+                        buildMap {
+                            val keys = categories.keys()
+                            while (keys.hasNext()) { val key = keys.next(); put(key, categories.optString(key)) }
+                        }
+                    } ?: emptyMap(),
                 ))
             }
         }
