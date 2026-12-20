@@ -124,6 +124,21 @@ class ContentFixtureReaderTest {
         assertEquals("t12", practice.topicId)
     }
 
+    @Test fun readsPackagedAppendixBWithAllSourceTablesAndPortRows() {
+        val file = File("src/main/assets/appendix-b-native.json.gz")
+        assertTrue("Compressed Appendix B asset must exist", file.isFile)
+        val json = java.util.zip.GZIPInputStream(file.inputStream()).bufferedReader(Charsets.UTF_8).use { it.readText() }
+        val appendix = ContentFixtureReader.readAppendix(json)
+        assertNotNull(appendix)
+        assertEquals("apB", appendix!!.sourceHtmlId)
+        assertEquals(33, appendix.ports.size)
+        assertEquals(5, appendix.portCategories.size)
+        assertEquals(3, appendix.blocks.filterIsInstance<TableBlock>().size)
+        assertEquals("#t352", appendix.references.first { it.kind == "internal" }.href)
+        assertEquals("https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml",
+            appendix.references.first { it.kind == "external" }.href)
+    }
+
     @Test fun readsStandaloneAppendixObjectWithoutRequiringFullBundle() {
         val json = """{
             "native_id":"appendix:apB",
