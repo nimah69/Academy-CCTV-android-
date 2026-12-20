@@ -388,6 +388,9 @@ object ContentFixtureReader {
             "html_fragment" -> {
                 if (Regex("<script\\b", RegexOption.IGNORE_CASE).containsMatchIn(raw)) {
                     OmittedBlock(id, order, path, source, "Source JavaScript is recorded but never evaluated in the renderer")
+                } else if (children.any { it !is TextFragmentBlock && it !is RichTextBlock }) {
+                    // Preserve typed nested content (for example tables wrapped in overflow divs).
+                    ContainerBlock(id, order, path, source, "html_fragment", "", children)
                 } else {
                     val pre = Regex("<pre\\b[^>]*>([\\s\\S]*?)</pre>", RegexOption.IGNORE_CASE).find(raw)
                     val formula = Regex("<math\\b[^>]*>([\\s\\S]*?)</math>", RegexOption.IGNORE_CASE).find(raw)
