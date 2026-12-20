@@ -450,7 +450,16 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
             }
         }.getOrNull()
     }
-    val appendix = bundle?.appendices?.firstOrNull { it.sourceHtmlId == id }
+    val appendix = remember(bundle, context, id) {
+        bundle?.appendices?.firstOrNull { it.sourceHtmlId == id } ?: if (id == "apB") {
+            runCatching {
+                java.util.zip.GZIPInputStream(context.assets.open("appendix-b-native.json.gz"))
+                    .bufferedReader(Charsets.UTF_8).use {
+                        ir.cctvacademy.nativeapp.content.ContentFixtureReader.readAppendix(it.readText())
+                    }
+            }.getOrNull()
+        } else null
+    }
     var query by remember(id) { mutableStateOf("") }
     var selectedCategory by remember(id) { mutableStateOf<String?>(null) }
     val filteredPorts = remember(appendix?.ports, query, selectedCategory) {
