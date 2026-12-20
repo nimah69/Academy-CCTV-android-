@@ -453,8 +453,7 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
     val appendix = remember(bundle, context, id) {
         bundle?.appendices?.firstOrNull { it.sourceHtmlId == id } ?: if (id == "apB") {
             runCatching {
-                java.util.zip.GZIPInputStream(context.assets.open("appendix-b-native.json.gz"))
-                    .bufferedReader(Charsets.UTF_8).use {
+                context.assets.open("appendix-b-native.json").bufferedReader(Charsets.UTF_8).use {
                         ir.cctvacademy.nativeapp.content.ContentFixtureReader.readAppendix(it.readText())
                     }
             }.getOrNull()
