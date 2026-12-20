@@ -18,6 +18,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Set up Python for content validation
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate sanitized Native content fixture against JSON Schema
+        run: |
+          python -m pip install --disable-pip-version-check jsonschema==4.23.0
+          python tools/validate_native_fixture.py \
+            --fixture app/src/main/assets/content-samples-v1.json \
+            --schema docs/content-schema-v1.json
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
