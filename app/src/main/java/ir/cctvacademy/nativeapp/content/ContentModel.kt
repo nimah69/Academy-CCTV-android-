@@ -45,7 +45,40 @@ data class AcademyAppendix(
     val title: String,
     val displayOrder: Int,
     val blocks: List<ContentBlock>,
+    val ports: List<AcademyPort> = emptyList(),
+    val references: List<AppendixReference> = emptyList(),
+    val portCategories: Map<String, String> = emptyMap(),
 )
+
+data class AcademyPort(
+    val port: String,
+    val service: String,
+    val description: String,
+    val category: String,
+    val protocol: String,
+    val risk: String,
+)
+
+data class AppendixReference(
+    val kind: String,
+    val href: String,
+    val label: String,
+    val targetId: String? = null,
+    val targetExists: Boolean = false,
+)
+
+fun filterAcademyPorts(
+    ports: List<AcademyPort>,
+    query: String,
+    category: String?,
+): List<AcademyPort> {
+    val term = query.trim().lowercase()
+    return ports.filter { port ->
+        (category == null || port.category == category) &&
+            (term.isBlank() || listOf(port.port, port.service, port.description, port.protocol, port.risk)
+                .any { term in it.lowercase() })
+    }
+}
 
 sealed interface ContentBlock {
     val id: String
