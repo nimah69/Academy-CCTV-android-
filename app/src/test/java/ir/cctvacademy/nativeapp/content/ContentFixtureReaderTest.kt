@@ -73,6 +73,57 @@ class ContentFixtureReaderTest {
         assertTrue(router.explanation.isNotBlank())
     }
 
+    @Test fun parsesRealPracticeBankAnswersWithoutLosingTypesOrSourceRefs() {
+        val practices = ContentFixtureReader.readPractices(fixture)
+        assertEquals(13, practices.size)
+        assertEquals(9, practices.values.count { it.type == PracticeType.SINGLE })
+        assertEquals(1, practices.values.count { it.type == PracticeType.MULTI })
+        assertEquals(2, practices.values.count { it.type == PracticeType.NUMERIC })
+        assertEquals(1, practices.values.count { it.type == PracticeType.SPOT })
+
+        val single = practices.getValue("practice:p31-19")
+        assertEquals("#t16", single.topicId?.let { "#$it" })
+        assertEquals(PracticeAnswer.Single(0), single.answer)
+        assertEquals(4, single.options.size)
+        assertEquals("practice-bank:1/items/p31-19", single.source.sourceRef)
+
+        val multi = practices.getValue("practice:p40-627")
+        assertEquals(PracticeAnswer.Multiple(listOf(0, 1, 2)), multi.answer)
+        assertEquals(5, multi.options.size)
+
+        val numeric = practices.getValue("practice:p34-634")
+        assertEquals(PracticeAnswer.Numeric(6.0, 0.1, "درصد"), numeric.answer)
+        assertEquals("t19", numeric.topicId)
+
+        val spot = practices.getValue("practice:p331-702")
+        assertEquals(PracticeAnswer.Spot("D"), spot.answer)
+        assertEquals("", spot.uninterpretedSourceFields["ga"])
+    }
+
+    @Test fun parsesOrderPracticeAnswerFromMinimalSourceShapedRecord() {
+        val json = """{"practices":[{
+            "native_id":"practice:order-test",
+            "source_ref":"practice-bank:1/items/order-test",
+            "source_practice_id":"order-test",
+            "source_topic_learning_number":12,
+            "source_topic_html_id":"t12",
+            "bank_number":1,
+            "level":2,
+            "type":"order",
+            "title":"synthetic parser fixture",
+            "prompt":"synthetic prompt",
+            "options":["A","B","C"],
+            "answer":[2,0,1],
+            "explanation":"",
+            "common_error":"",
+            "safety_note":""
+        }]}"""
+        val practice = ContentFixtureReader.readPractices(json).getValue("practice:order-test")
+        assertEquals(PracticeType.ORDER, practice.type)
+        assertEquals(PracticeAnswer.Ordered(listOf(2, 0, 1)), practice.answer)
+        assertEquals("t12", practice.topicId)
+    }
+
     @Test fun parsesRealWorkshopAsOrderedStepsAndAcceptanceCriteria() {
         val fixture = File("src/main/assets/content-samples-v1.json").readText(Charsets.UTF_8)
         val lab = ContentFixtureReader.readLabs(fixture).getValue("#t34 .lab[1]")
