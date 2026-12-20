@@ -466,6 +466,15 @@ private fun TopicScreen(id: String, repo: AcademyRepository) {
     val fixtureLabs = contentBundle?.labs?.associateBy { it.source.sourceRef }.orEmpty()
     val fixtureQuizzes = contentBundle?.quizzes?.associateBy { it.id }.orEmpty()
     val fixtureTopic = fixtureTopics[id]
+    val quizResults = remember(id) { mutableStateMapOf<String, Boolean>() }
+    var quizResultsLoaded by remember(id) { mutableStateOf(false) }
+    LaunchedEffect(id, contentBundle) {
+        quizResults.clear()
+        contentBundle?.quizzes?.filter { it.topicId == id }?.forEach { quiz ->
+            repo.quizAnswer(quiz.id)?.let { quizResults[quiz.id] = it.correct }
+        }
+        quizResultsLoaded = true
+    }
     val topic = SeedData.topics.firstOrNull { it.id == id }
     val chapter = topic?.let { item -> SeedData.chapters.firstOrNull { it.number == item.chapter } }
     Column(Modifier.fillMaxSize()) {
@@ -507,7 +516,12 @@ private fun TopicScreen(id: String, repo: AcademyRepository) {
                         fixtureTopic.blocks,
                         labs = fixtureLabs,
                         quizzes = fixtureQuizzes,
-                        onQuizAnswered = { quiz, correct -> scope.launch { repo.recordQuiz(quiz.topicId, correct) } }
+                        quizResults = quizResults,
+                        quizResultsLoaded = quizResultsLoaded,
+                        onQuizAnswered = { quiz, correct -> scope.launch {
+                            repo.recordQuizAnswer(quiz.id, quiz.topicId, correct)
+                            quizResults[quiz.id] = correct
+                        } }
                     )
                 }
             } else when (id) {
