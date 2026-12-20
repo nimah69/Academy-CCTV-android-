@@ -521,7 +521,7 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
                                 Text(reference.label)
                             }
                         } else {
-                            Text("${reference.label} — مقصد در منبع موجود نیست.",
+                            Text("${reference.label} — مقصد در نسخه Native هنوز منتقل نشده است.",
                                 color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
