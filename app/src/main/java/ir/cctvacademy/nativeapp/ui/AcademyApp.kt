@@ -131,13 +131,32 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
 
 @Composable
 private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: AcademyRepository) {
+    val context = LocalContext.current
+    val contentBundle = remember(context) {
+        runCatching {
+            context.assets.open("content-samples-v1.json").bufferedReader(Charsets.UTF_8).use {
+                ir.cctvacademy.nativeapp.content.ContentFixtureReader.readBundle(it.readText())
+            }
+        }.getOrNull()
+    }
+    val sourceChapters = contentBundle?.chapterGroups
+        ?.filter { it.kind == ir.cctvacademy.nativeapp.content.GroupKind.CHAPTER }
+        ?.sortedBy { it.displayOrder }
+        .orEmpty()
+    val sourceTopics = contentBundle?.topics.orEmpty()
+    val availableChapterNumbers = sourceChapters.map { it.displayOrder }.toSet()
+    val chapterRows = SeedData.chapters.map { chapter ->
+        val sourceGroup = sourceChapters.firstOrNull { it.displayOrder == chapter.number }
+        Triple(chapter.number, sourceGroup?.title ?: chapter.title, sourceGroup?.topicIds.orEmpty())
+    }
     var visitedIds by remember { mutableStateOf<Set<String>>(emptySet()) }
     var recentTopicId by remember { mutableStateOf<String?>(null) }
-    LaunchedEffect(Unit) {
-        visitedIds = SeedData.topics.filter { repo.topicProgress(it.id)?.visited == true }.map { it.id }.toSet()
-        recentTopicId = repo.latestVisitedTopic()?.topicId?.takeIf { id -> SeedData.topics.any { it.id == id } }
+    LaunchedEffect(contentBundle) {
+        val allTopicIds = (sourceTopics.map { it.id } + SeedData.topics.filter { it.chapter !in availableChapterNumbers }.map { it.id }).distinct()
+        visitedIds = allTopicIds.filter { repo.topicProgress(it)?.visited == true }.toSet()
+        recentTopicId = repo.latestVisitedTopic()?.topicId?.takeIf { id -> allTopicIds.contains(id) }
     }
-    val totalSampleTopics = SeedData.topics.size
+    val totalSampleTopics = sourceTopics.size + SeedData.topics.count { it.chapter !in availableChapterNumbers }
     val progress = if (totalSampleTopics == 0) 0f else visitedIds.size.toFloat() / totalSampleTopics
 
     LazyColumn(
@@ -167,7 +186,7 @@ private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: Academy
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(if (recentTopicId == null) "مسیر یادگیری را آغاز کن" else "به مطالعه ادامه بده", color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.78f), style = MaterialTheme.typography.labelLarge)
                             Text(
-                                recentTopicId?.let { id -> SeedData.topics.firstOrNull { it.id == id }?.title } ?: "از مبانی شبکه و CCTV شروع کن",
+                                recentTopicId?.let { id -> sourceTopics.firstOrNull { it.id == id }?.title ?: SeedData.topics.firstOrNull { it.id == id }?.title } ?: "از مبانی شبکه و CCTV شروع کن",
                                 color = MaterialTheme.colorScheme.onPrimary,
                                 style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold
@@ -176,7 +195,7 @@ private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: Academy
                         Icon(Icons.Default.MenuBook, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(34.dp))
                     }
                     Text(
-                        "پیشرفت موضوعات نمونه  ·  ${visitedIds.size} از ${totalSampleTopics}",
+                        "پیشرفت موضوعات موجود در نمونه  ·  ${visitedIds.size} از ${totalSampleTopics}",
                         color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.82f),
                         style = MaterialTheme.typography.bodySmall
                     )
@@ -204,13 +223,13 @@ private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: Academy
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 AcademyMetric(
                     modifier = Modifier.weight(1f),
-                    value = "۲۷",
+                    value = chapterRows.size.toString(),
                     label = "فصل آموزشی",
                     icon = { Icon(Icons.Default.MenuBook, contentDescription = null) }
                 )
                 AcademyMetric(
                     modifier = Modifier.weight(1f),
-                    value = SeedData.topics.size.toString(),
+                    value = totalSampleTopics.toString(),
                     label = "موضوع نمونه",
                     icon = { Icon(Icons.Default.Article, contentDescription = null) }
                 )
@@ -249,14 +268,16 @@ private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: Academy
             }
         }
         item {
-            Text("فصل‌ها · ۲۷ فصل", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("فصل‌ها · ${chapterRows.size} فصل", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         }
-        items(SeedData.chapters, key = { it.number }) { chapter ->
-            val chapterTopics = SeedData.topics.filter { it.chapter == chapter.number }
+        items(chapterRows, key = { it.first }) { chapter ->
+            val chapterNumber = chapter.first
+            val chapterTitle = chapter.second
+            val chapterTopics = if (chapter.third.isNotEmpty()) chapter.third.mapNotNull { id -> sourceTopics.firstOrNull { it.id == id }?.id } else SeedData.topics.filter { it.chapter == chapterNumber }.map { it.id }
             val completed = chapterTopics.count { it.id in visitedIds }
             val chapterProgress = if (chapterTopics.isEmpty()) 0f else completed.toFloat() / chapterTopics.size
             Surface(
-                modifier = Modifier.fillMaxWidth().clickable { nav.navigate("chapter/" + chapter.number) },
+                modifier = Modifier.fillMaxWidth().clickable { nav.navigate("chapter/" + chapterNumber) },
                 shape = MaterialTheme.shapes.medium,
                 color = MaterialTheme.colorScheme.surface,
                 tonalElevation = 1.dp,
@@ -266,16 +287,16 @@ private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: Academy
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Surface(shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.secondaryContainer, modifier = Modifier.size(30.dp)) {
                             Box(contentAlignment = Alignment.Center) {
-                                Text(chapter.number.toString().padStart(2, '0'), color = MaterialTheme.colorScheme.onSecondaryContainer, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                                Text(chapterNumber.toString().padStart(2, '0'), color = MaterialTheme.colorScheme.onSecondaryContainer, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
                             }
                         }
                         Spacer(Modifier.width(9.dp))
-                        Text(chapter.title, modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                        Text(chapterTitle, modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, maxLines = 3, overflow = TextOverflow.Ellipsis)
                         Icon(Icons.Default.ChevronLeft, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            if (chapterTopics.isEmpty()) "محتوای نمونه هنوز منتقل نشده" else "$completed از ${chapterTopics.size} موضوع نمونه مطالعه شده",
+                            if (chapterTopics.isEmpty()) "فهرست موضوعات هنوز در نمونه Native موجود نیست" else "$completed از ${chapterTopics.size} موضوع موجود مطالعه شده",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.weight(1f)
