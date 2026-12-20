@@ -54,7 +54,7 @@ class ContentBundleTest {
         assertFalse(labRefs.any { ref -> labsBySourceRef.values.none { it.id == ref.labId } })
     }
     @Test
-    fun auditedPracticesAdaptToNativeCardsAndPreserveAllAnswerTypes() {
+    fun auditedPracticesAdaptToNativeCardsAndPreserveSourceAnswerTypes() {
         val json = File("src/main/assets/content-samples-v1.json").readText(Charsets.UTF_8)
         val practices = ContentFixtureReader.readBundle(json).practices
         val cards = practices.map { it.toPracticeItem() }
@@ -77,6 +77,32 @@ class ContentBundleTest {
             }
             assertTrue("Native answer mapping failed for ${source.id}", accepted)
         }
+    }
+
+    @Test
+    fun orderedPracticeAdapterIsCoveredWithoutInventingAnAuditedSourceRecord() {
+        val source = AcademyPractice(
+            id = "test-order",
+            source = SourceTrace(sourceRef = "#test-order"),
+            sourcePracticeId = "test-order",
+            sourceTopicLearningNumber = 1,
+            topicId = null,
+            bankNumber = 1,
+            level = 1,
+            type = PracticeType.ORDER,
+            title = "ترتیب آزمایشی",
+            prompt = "موارد را مرتب کن",
+            options = listOf("اول", "دوم"),
+            answer = PracticeAnswer.Ordered(listOf(1, 0)),
+            explanation = "",
+            commonError = "",
+            safetyNote = null,
+        )
+
+        val card = source.toPracticeItem()
+        assertEquals("order", card.type)
+        assertEquals(listOf(1, 0), card.answerIndices)
+        assertTrue(validatePractice(card, order = listOf(1, 0)))
     }
 
 }
