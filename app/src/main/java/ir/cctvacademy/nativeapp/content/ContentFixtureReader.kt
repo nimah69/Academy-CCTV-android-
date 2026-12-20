@@ -174,6 +174,81 @@ object ContentFixtureReader {
         }
     }
 
+    fun readAppendices(json: String): Map<String, AcademyAppendix> {
+        val array = JSONObject(json).optJSONArray("appendices") ?: JSONArray()
+        return buildMap {
+            for (i in 0 until array.length()) {
+                val item = array.optJSONObject(i) ?: continue
+                val id = item.optString("native_id")
+                val htmlId = item.optString("source_html_id")
+                if (id.isBlank() || htmlId.isBlank()) continue
+                val sourceRef = item.optString("source_ref").ifBlank { "#$htmlId" }
+                put(id, AcademyAppendix(
+                    id = id,
+                    sourceHtmlId = htmlId,
+                    source = SourceTrace(sourceRef, htmlId, item.optString("source_content_html_sha256").takeIf { it.isNotBlank() }),
+                    displayLabel = item.optString("display_label"),
+                    title = item.optString("title", id),
+                    displayOrder = item.optInt("display_order", item.optInt("source_order_in_index", i + 1)),
+                    blocks = parseBlocks(item.optJSONArray("blocks") ?: JSONArray()),
+                ))
+            }
+        }
+    }
+
+    fun readScenarios(json: String): Map<String, CaseScenario> {
+        val array = JSONObject(json).optJSONArray("scenarios") ?: JSONArray()
+        return buildMap {
+            for (i in 0 until array.length()) {
+                val item = array.optJSONObject(i) ?: continue
+                val htmlId = item.optString("html_id")
+                val appendixHtmlId = item.optString("appendix_html_id")
+                if (htmlId.isBlank() || appendixHtmlId.isBlank()) continue
+                val title = item.optString("title")
+                val fullText = item.optString("full_text")
+                val source = SourceTrace(sourceRef = "#$htmlId", sourceHtmlId = htmlId)
+                val blocks = if (fullText.isBlank()) emptyList() else listOf(
+                    ParagraphBlock(
+                        id = stableNativeId("block", "$htmlId|1|$fullText"),
+                        order = 1,
+                        sourcePath = "1",
+                        source = source,
+                        text = fullText,
+                    )
+                )
+                put(htmlId, CaseScenario(
+                    id = htmlId,
+                    source = source,
+                    appendixId = appendixHtmlId,
+                    displayOrder = item.optInt("display_order", i + 1),
+                    title = title,
+                    blocks = blocks,
+                ))
+            }
+        }
+    }
+
+    fun readInternalReferences(json: String): List<InternalReference> {
+        val array = JSONObject(json).optJSONArray("internal_references") ?: JSONArray()
+        return buildList {
+            for (i in 0 until array.length()) {
+                val item = array.optJSONObject(i) ?: continue
+                val targetId = item.optString("target_id")
+                val href = item.optString("href")
+                if (targetId.isBlank() || href.isBlank()) continue
+                add(InternalReference(
+                    id = item.optString("native_id").ifBlank { stableNativeId("reference", "$href|$i") },
+                    sourceRef = href,
+                    sourceTopicId = item.optString("source_topic_id").takeIf { it.isNotBlank() && it != "null" },
+                    sourceSectionId = item.optString("source_section_id").takeIf { it.isNotBlank() && it != "null" },
+                    targetId = targetId,
+                    label = item.optString("label"),
+                    targetExists = item.optBoolean("target_exists"),
+                ))
+            }
+        }
+    }
+
     fun readLabs(json: String): Map<String, AcademyLab> {
         val array = JSONObject(json).optJSONArray("labs") ?: JSONArray()
         return buildMap {
