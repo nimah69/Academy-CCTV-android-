@@ -176,8 +176,22 @@ def make_blocks(child, topic_id, order_path, topic_title, labs_by_ref, quizzes_b
 
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument("--source-index",required=True); ap.add_argument("--output",required=True)
+    ap.add_argument("--chapter",type=int,action="append",default=[],help="1-based nav chapter to migrate completely (all topics, their quizzes, labs and practice-bank items); repeatable")
     args=ap.parse_args(); d=json.loads(Path(args.source_index).read_text(encoding="utf-8"))
     assert d["source"]["sha256"] == EXPECTED_HTML_SHA, "Source HTML hash mismatch"
+    # Scope = the original 4 audited sample topics + every topic of each requested chapter, in source chapter order.
+    topic_ids = list(TOPIC_IDS)
+    practice_ids = list(PRACTICE_IDS)
+    chapter_scope = []
+    learning_to_tid = {t["learning_number"]: t["html_id"] for t in d["topics"]}
+    for n in args.chapter:
+        ch = d["chapters"][n-1]
+        chapter_scope.append({"chapter":n,"title":ch["title"],"topic_ids":list(ch["topic_ids"])})
+        for tid_ in ch["topic_ids"]:
+            if tid_ not in topic_ids: topic_ids.append(tid_)
+        nums = {t["learning_number"] for t in d["topics"] if t["html_id"] in ch["topic_ids"]}
+        for pr in d["practices"]:
+            if pr["t"] in nums and pr["id"] not in practice_ids: practice_ids.append(pr["id"])
     topics={t["html_id"]:t for t in d["topics"]}
     quizzes_by_ref={}
     for q in d["quizzes"]:
@@ -189,7 +203,7 @@ def main():
         labs_by_ref[l["source_ref"]]=l
     practice_by_id={p["id"]:p for p in d["practices"]}
     sample_practices=[]
-    for pid in PRACTICE_IDS:
+    for pid in practice_ids:
         p=practice_by_id[pid]
         source_ref=f"practice-bank:{p['bank']}/items/{p['id']}"
         row={"native_id":"practice:"+p["id"], "source_html_id":None, "source_ref":source_ref,
@@ -206,14 +220,14 @@ def main():
         sample_practices.append(row)
     selected_quizzes=[]
     for q in d["quizzes"]:
-        if q["topic_html_id"] in TOPIC_IDS:
+        if q["topic_html_id"] in topic_ids:
             selected_quizzes.append({"native_id":q["native_id"],"source_html_id":q["source_html_id"],
               "source_ref":q["source_ref"],"topic_html_id":q["topic_html_id"],"ordinal_in_topic":q["ordinal_in_topic"],
               "question":q["question"],"options":q["options"],"correct_option_indexes":q["correct_option_indexes"],
               "explanation":q["explanation"],"source_content_html_sha256":sha(q["content_html"])})
     selected_labs=[]
     for l in d["labs"]:
-        if l["topic_html_id"] in TOPIC_IDS or l["source_ref"] in EXTRA_LAB_REFS:
+        if l["topic_html_id"] in topic_ids or l["source_ref"] in EXTRA_LAB_REFS:
             soup=BeautifulSoup(l["content_html"],"html.parser")
             controls=[]
             for i,c in enumerate(soup.find_all(["input","select","button","textarea"]),1):
@@ -235,7 +249,7 @@ def main():
               "dynamic_mount_ids":mount_ids if l["category"]=="javascript_generated" else [],"script_refs":script_refs,
               "raw_html_sha256":sha(l["content_html"]),"safe_raw_html":clean_html(soup)})
     sample_topics=[]
-    for tid in TOPIC_IDS:
+    for tid in topic_ids:
         t=topics[tid]; soup=BeautifulSoup(t["content_html"],"html.parser")
         blocks=[]; idx=0; ordinals={"exercise":0,"lab":0}
         for child in soup.contents:
@@ -250,12 +264,12 @@ def main():
     # only one chapter group record is needed for fixture navigation examples
     chapter_rows=[]
     for c in d["chapters"]:
-        if any(tid in c["topic_ids"] for tid in TOPIC_IDS):
+        if any(tid in c["topic_ids"] for tid in topic_ids):
             nav_order=d["chapters"].index(c)+1
             chapter_rows.append({"native_id":f"group:nav-{nav_order:02d}","source_html_id":None,"source_ref":f"source-index:chapters[{nav_order}]","title":c["title"],
-              "display_order":nav_order,"kind":"chapter","topic_ids":[x for x in c["topic_ids"] if x in TOPIC_IDS]})
+              "display_order":nav_order,"kind":"chapter","topic_ids":[x for x in c["topic_ids"] if x in topic_ids]})
     out={"schema_version":1,"source":{"filename":d["source"]["filename"],"sha256":d["source"]["sha256"],"bytes":d["source"]["bytes"]},
-      "fixture_scope":{"topic_ids":TOPIC_IDS,"practice_ids":PRACTICE_IDS,"extra_lab_source_refs":sorted(EXTRA_LAB_REFS),"note":"Samples only; not a course import."},
+      "fixture_scope":{"topic_ids":topic_ids,"practice_ids":practice_ids,**({"chapters":chapter_scope} if chapter_scope else {}),"extra_lab_source_refs":sorted(EXTRA_LAB_REFS),"note":"Samples only; not a course import."},
       "chapter_groups":chapter_rows,"topics":sample_topics,"appendices":[],"quizzes":selected_quizzes,"practices":sample_practices,"labs":selected_labs,
       "scenarios":[],"internal_references":[],
       "omission_policy":{"motion":"animation/SVG/title omitted from Native fixture; educational <p> captions inside it are preserved as paragraph blocks; original raw block hash retained","images":"external src/href removed; caption and alt retained as local placeholder metadata"}}

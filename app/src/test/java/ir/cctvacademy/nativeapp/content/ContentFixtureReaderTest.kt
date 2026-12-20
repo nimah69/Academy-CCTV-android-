@@ -127,6 +127,49 @@ class ContentFixtureReaderTest {
         assertTrue(callouts.any { it.style == CalloutStyle.TRAP })
     }
 
+    private val chapter3 = listOf("t16", "t17", "t18", "t19", "t20", "t21", "t22", "t23", "t24", "t33")
+
+    @Test fun chapter3IsMigratedCompletelyInSourceOrder() {
+        assertEquals(chapter3, topics.keys.filter { it in chapter3 })
+        assertEquals((31..40).toList(), chapter3.map { topics.getValue(it).learningNumber })
+        chapter3.forEach { id ->
+            val t = topics.getValue(id)
+            assertEquals(id, t.sourceHtmlId)
+            assertTrue("$id has blocks", t.blocks.isNotEmpty())
+            assertEquals("#$id", t.source.sourceRef)
+            val paths = flatten(t.blocks).map { it.sourcePath }
+            assertEquals("$id duplicate source paths", paths.size, paths.toSet().size)
+            assertTrue(flatten(t.blocks).all { it.source.sourceRef.startsWith("#$id") })
+        }
+    }
+
+    @Test fun chapter3KeepsEveryTableDiagramQuizAndLabOfTheSource() {
+        val all = chapter3.flatMap { flatten(topics.getValue(it).blocks) }
+        assertEquals(2, all.count { it is TableBlock })
+        assertEquals(3, all.count { it is DiagramBlock })      // t18, t20, t22 static SVG
+        assertEquals(6, all.count { it is OmittedBlock })      // only the 6 motion animations
+        assertEquals(1, all.count { it is ImagePlaceholderBlock }) // t17 external photo -> offline placeholder
+        assertEquals(16, all.count { it is QuizBlock })
+        assertEquals(3, all.count { it is LabBlock })
+        assertTrue(all.filterIsInstance<DiagramBlock>().none { it.animated })
+        // every quiz/lab reference resolves to a real fixture record
+        val quizzes = ContentFixtureReader.readQuizzes(File("src/main/assets/content-samples-v1.json").readText(Charsets.UTF_8))
+        val labs = ContentFixtureReader.readLabs(File("src/main/assets/content-samples-v1.json").readText(Charsets.UTF_8))
+        assertTrue(all.filterIsInstance<QuizBlock>().all { quizzes.values.any { q -> q.id == it.quizId } })
+        assertTrue(all.filterIsInstance<LabBlock>().all { labs.values.any { l -> l.id == it.labId } })
+        assertEquals(setOf("#t16 .lab[1]", "#t23 .lab[1]", "#t33 .lab[1]"),
+            all.filterIsInstance<LabBlock>().mapNotNull { b -> labs.values.firstOrNull { it.id == b.labId }?.source?.sourceRef }.toSet())
+    }
+
+    @Test fun navigationSeedMatchesFixtureForChapter3() {
+        val seed = ir.cctvacademy.nativeapp.data.SeedData.topics.filter { it.chapter == 3 }.associateBy { it.id }
+        assertEquals(chapter3.toSet(), seed.keys)
+        chapter3.forEach { id ->
+            assertEquals(topics.getValue(id).title, seed.getValue(id).title)
+            assertEquals(topics.getValue(id).learningNumber, seed.getValue(id).learningNumber)
+        }
+    }
+
     private fun findNestedTable(blocks: List<ContentBlock>): TableBlock? =
         blocks.firstNotNullOfOrNull { block ->
             when (block) {

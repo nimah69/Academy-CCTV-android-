@@ -8,6 +8,10 @@ Read-only. Standard library only. Usage:
 Exit code 0 = no hard failure, 1 = at least one FAIL.
 Layer A checks that source-index.json faithfully describes index.html.
 Layer B checks that every item present in the fixture matches source-index.json.
+Layer C (only for chapters listed in fixture_scope.chapters) checks structure per topic:
+topic order, tables / static diagrams / motion / images / quiz refs / lab refs / internal links
+against the source DOM, table cell text, diagram label text, preserved motion captions, and
+completeness of the chapter's quizzes, labs and practice-bank items.
 Words that belong to deliberately removed motion/animation titles are reported as
 "policy" differences, never as silent matches.
 """
@@ -151,7 +155,23 @@ def layer_b(src, idx, fx):
         source_words = Counter(tokens(strip_tags(st["content_html"])))
         missing = source_words - Counter(tokens(" ".join(app_text)))
         total = sum(source_words.values())
-        policy = {w: c for w, c in missing.items() if w in {"موشن", "ویدئو", "انیمیشن"}}
+        # Policy words = text that lives only in the removed animation (title + SVG labels), i.e. the
+        # text of each .motion element minus its <p> captions, which are preserved natively (see C5).
+        motion_words = Counter()
+        for m in [n for n in parse_dom(st["content_html"]).walk() if "motion" in n.classes and not n.inside("motion")]:
+            motion_words.update(tokens(m.own_text()))
+            for c in m.children:
+                if isinstance(c, Node) and c.tag == "p":
+                    motion_words.subtract(tokens(c.own_text()))
+        motion_words = +motion_words
+        policy = dict((missing & motion_words).items())
+        # Button captions of labs are native-UI strings (hard-coded in the lab renderer), not fixture data.
+        btn_words = Counter()
+        for n_ in parse_dom(st["content_html"]).walk():
+            if n_.tag == "button" and n_.inside("lab"):
+                btn_words.update(tokens(n_.own_text()))
+        for w_, c_ in ((missing - Counter(policy)) & btn_words).items():
+            policy[w_] = policy.get(w_, 0) + c_
         real = sum(missing.values()) - sum(policy.values())
         line = (f"B2 {tid}: source words={total} missing={sum(missing.values())} "
                 f"(policy/motion={sum(policy.values())}, other={real})")
@@ -190,6 +210,164 @@ def layer_b(src, idx, fx):
         (info if same else fail)(f"B5 lab {fl['source_ref']}: {'identical' if same else 'DIFFERS'} ({fl['category']})")
 
 
+# ---------------------------------------------------------------- Layer C
+from html.parser import HTMLParser
+
+VOID = {"br", "img", "hr", "input", "meta", "link", "col", "source", "wbr", "area", "base", "embed", "track", "param"}
+
+
+class Node:
+    def __init__(self, tag, attrs, parent):
+        self.tag, self.attrs, self.parent, self.children, self.text = tag, dict(attrs), parent, [], []
+
+    @property
+    def classes(self):
+        return (self.attrs.get("class") or "").split()
+
+    def walk(self):
+        yield self
+        for c in self.children:
+            if isinstance(c, Node):
+                yield from c.walk()
+
+    def inside(self, cls_or_tag):
+        n = self.parent
+        while n is not None:
+            if cls_or_tag in n.classes or n.tag == cls_or_tag:
+                return True
+            n = n.parent
+        return False
+
+    def own_text(self):
+        out = []
+        for c in self.children:
+            out.append(c.own_text() if isinstance(c, Node) else c)
+        return " ".join(out)
+
+
+class _Tree(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.root = Node("root", [], None)
+        self.cur = self.root
+
+    def handle_starttag(self, tag, attrs):
+        n = Node(tag, attrs, self.cur)
+        self.cur.children.append(n)
+        if tag not in VOID:
+            self.cur = n
+
+    def handle_startendtag(self, tag, attrs):
+        self.cur.children.append(Node(tag, attrs, self.cur))
+
+    def handle_endtag(self, tag):
+        n = self.cur
+        while n is not None and n.tag != tag:
+            n = n.parent
+        if n is not None and n.parent is not None:
+            self.cur = n.parent
+
+    def handle_data(self, data):
+        if self.cur.tag not in ("script", "style"):
+            self.cur.children.append(data)
+
+
+def parse_dom(markup):
+    t = _Tree()
+    t.feed(markup)
+    return t.root
+
+
+def walk_blocks(blocks):
+    for b in blocks:
+        yield b
+        yield from walk_blocks(b.get("children", []))
+
+
+def cell_rows(table_node):
+    rows = []
+    for tr in [n for n in table_node.walk() if n.tag == "tr"]:
+        rows.append([norm(c.own_text()) for c in tr.children if isinstance(c, Node) and c.tag in ("td", "th")])
+    return rows
+
+
+def layer_c(idx, fx):
+    scope = fx.get("fixture_scope", {})
+    topics_fx = {t["native_id"]: t for t in fx["topics"]}
+    topics_src = {t["html_id"]: t for t in idx["topics"]}
+    for ch in scope.get("chapters", []):
+        n, ids = ch["chapter"], ch["topic_ids"]
+        want = idx["chapters"][n - 1]["topic_ids"]
+        (info if ids == want else fail)(f"C1 chapter {n}: topic order == source chapter order ({len(ids)} topics)")
+        fx_order = [t["native_id"] for t in fx["topics"] if t["native_id"] in ids]
+        (info if fx_order == ids else fail)(f"C1 chapter {n}: fixture topic order {fx_order == ids}")
+        tot = Counter()
+        for tid in ids:
+            ft, st = topics_fx.get(tid), topics_src[tid]
+            if ft is None:
+                fail(f"C2 {tid}: missing from fixture")
+                continue
+            root = parse_dom(st["content_html"])
+            nodes = list(root.walk())
+            src = {
+                "table": [n for n in nodes if n.tag == "table" and not n.inside("motion")],
+                "diagram": [n for n in nodes if n.tag == "svg" and not n.inside("motion") and not n.inside("lab") and not n.inside("exercise")],
+                "motion": [n for n in nodes if "motion" in n.classes],
+                "image": [n for n in nodes if n.tag == "img"],
+                "quiz": [n for n in nodes if "exercise" in n.classes],
+                "lab": [n for n in nodes if "lab" in n.classes],
+            }
+            blocks = list(walk_blocks(ft["blocks"]))
+            got = {
+                "table": [b for b in blocks if b["type"] == "table"],
+                "diagram": [b for b in blocks if b["type"] == "diagram"],
+                "motion": [b for b in blocks if b["type"] == "motion_omitted"],
+                "image": [b for b in blocks if b["type"] == "image_placeholder"],
+                "quiz": [b for b in blocks if b["type"] == "quiz_ref"],
+                "lab": [b for b in blocks if b["type"] == "lab_ref"],
+            }
+            diffs = {k: (len(src[k]), len(got[k])) for k in src if len(src[k]) != len(got[k])}
+            for k in src:
+                tot[k] += len(src[k])
+            (fail if diffs else info)(f"C2 {tid}: structure src/fixture " + (f"MISMATCH {diffs}" if diffs else
+                " ".join(f"{k}={len(src[k])}" for k in src)))
+            # C3 tables: cell text identical and in order
+            for i, (sn, fb) in enumerate(zip(src["table"], got["table"]), 1):
+                frows = [[norm(c["text"]) for c in r] for r in fb["rows"]]
+                same = cell_rows(sn) == frows
+                (info if same else fail)(f"C3 {tid} table[{i}]: cell text {'identical' if same else 'DIFFERS'} ({len(frows)} rows)")
+            # C4 diagrams: label text identical
+            for i, (sn, fb) in enumerate(zip(src["diagram"], got["diagram"]), 1):
+                fsvg = parse_dom(fb.get("svg_markup") or "")
+                same = tokens(sn.own_text()) == tokens(fsvg.own_text())
+                (info if same else fail)(f"C4 {tid} diagram[{i}]: svg label text {'identical' if same else 'DIFFERS'}; "
+                                         f"animated={fb.get('is_animated')}")
+                if re.search(r"<(script|animate|set|foreignObject)\b|animation\s*:", fb.get("svg_markup") or "", re.I):
+                    fail(f"C4 {tid} diagram[{i}]: contains animation/script")
+            # C5 motion captions preserved
+            fx_text = [norm(strip_tags(b.get("safe_raw_html", ""))) for b in blocks if b["type"] == "paragraph"]
+            for m in src["motion"]:
+                for c in m.children:
+                    if isinstance(c, Node) and c.tag == "p" and norm(c.own_text()):
+                        ok = norm(c.own_text()) in fx_text
+                        (info if ok else fail)(f"C5 {tid}: motion caption {'preserved' if ok else 'MISSING'}: {norm(c.own_text())[:40]}")
+            # C6 internal links outside motion
+            src_links = sorted(n.attrs.get("href") for n in nodes if n.tag == "a" and (n.attrs.get("href") or "").startswith("#") and not n.inside("motion"))
+            top = [b for b in ft["blocks"] if b["type"] != "motion_omitted"]
+            fx_links = sorted(re.findall(r'<a\b[^>]*\bhref="(#[^"]*)"', " ".join(b.get("safe_raw_html", "") for b in top)))
+            (info if src_links == fx_links else fail)(f"C6 {tid}: internal links src={len(src_links)} fixture={len(fx_links)}")
+        info(f"C2 chapter {n} totals (source): " + " ".join(f"{k}={v}" for k, v in tot.items()))
+        # C7 completeness of the chapter's satellites
+        nums = {topics_src[t]["learning_number"] for t in ids}
+        for kind, src_set, fx_set in (
+            ("quizzes", {q["source_ref"] for q in idx["quizzes"] if q["topic_html_id"] in ids}, {q["source_ref"] for q in fx["quizzes"]}),
+            ("labs", {l["source_ref"] for l in idx["labs"] if l["topic_html_id"] in ids}, {l["source_ref"] for l in fx["labs"]}),
+            ("practices", {p["id"] for p in idx["practices"] if p["t"] in nums}, {p["source_practice_id"] for p in fx["practices"]}),
+        ):
+            miss = sorted(src_set - fx_set)
+            (info if not miss else fail)(f"C7 chapter {n} {kind}: source={len(src_set)} missing={len(miss)} {miss[:5]}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--html", required=True)
@@ -203,6 +381,7 @@ def main():
     fx = json.load(open(args.fixture, encoding="utf-8"))
     layer_a(src, idx, raw)
     layer_b(src, idx, fx)
+    layer_c(idx, fx)
     for label, bucket in (("PASS/INFO", INFO), ("WARN", WARNS), ("FAIL", FAILS)):
         print(f"\n== {label} ({len(bucket)})")
         for line in bucket:

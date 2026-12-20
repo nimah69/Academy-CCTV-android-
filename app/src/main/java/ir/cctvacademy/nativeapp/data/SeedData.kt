@@ -25,6 +25,16 @@ object SeedData {
  TopicRef("t15",1,18,"عیب‌یابی: Ping موفق، ولی تصویر در NVR نیست"),
  TopicRef("t381",1,8,"CIDR و ساب‌نت‌بندی: محاسبه شبکه، Broadcast و تعداد میزبان"),
  TopicRef("t382",1,10,"Router و مسیریابی: چگونه بسته از شبکهٔ دوربین به شبکهٔ دیگر می‌رسد"),
+ TopicRef("t16",3,31,"مدل OSI — هفت لایه"),
+ TopicRef("t17",3,32,"لایه Physical"),
+ TopicRef("t18",3,33,"لایه Data Link"),
+ TopicRef("t19",3,34,"لایه Network"),
+ TopicRef("t20",3,35,"لایه Transport"),
+ TopicRef("t21",3,36,"TCP"),
+ TopicRef("t22",3,37,"UDP"),
+ TopicRef("t23",3,38,"تفاوت TCP و UDP"),
+ TopicRef("t24",3,39,"Unicast، Multicast، Broadcast و IGMP"),
+ TopicRef("t33",3,40,"MTU"),
  TopicRef("t383",4,42,"سوئیچ مدیریتی و غیرمدیریتی و جدول MAC"),
  TopicRef("t109",9,124,"انواع بدنه: Dome، Bullet، Turret، Box")
  )

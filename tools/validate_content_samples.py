@@ -27,7 +27,9 @@ def main():
         schema_result="jsonschema package unavailable; structural checks only"
     src_topics={t["html_id"]:t for t in source["topics"]}
     fixture_topics=fixture["topics"]
-    assert [t["native_id"] for t in fixture_topics] == ["t1","t14","t109","t382"]
+    scope=fixture["fixture_scope"]
+    assert [t["native_id"] for t in fixture_topics] == scope["topic_ids"]
+    assert [p["source_practice_id"] for p in fixture["practices"]] == scope["practice_ids"]
     assert len({t["native_id"] for t in fixture_topics})==len(fixture_topics)
     assert all(t["native_id"]==t["source_html_id"] for t in fixture_topics)
     for t in fixture_topics:
@@ -93,6 +95,8 @@ def main():
         resolved=[t["html_id"] for t in source["topics"] if t["learning_number"]==s["t"]]
         assert len(resolved)==1 and p["source_topic_html_id"]==resolved[0]
         assert p["answer"]==s["a"] and p["prompt"]==s["q"]
+        if p["type"] in ("single","multi","order"):
+            assert isinstance(p["options"],list) and len(p["options"])>=2, p["source_practice_id"]
         if p["type"]=="numeric":
             assert isinstance(p["numeric_rule"],list) and len(p["numeric_rule"])==2
             assert isinstance(p["answer"],(int,float))
@@ -105,7 +109,18 @@ def main():
         for b in walk(t["blocks"]):
             if b["type"]=="quiz_ref": assert b["native_ref_id"] in q_ids
             if b["type"]=="lab_ref": assert b["native_ref_id"] in lab_ids
-    assert len(fixture["topics"])==4 and len(fixture["practices"])==2
+    # Chapter-scoped completeness: every topic/quiz/lab/practice-bank item of each migrated chapter is present.
+    q_by_topic={}
+    for q in source["quizzes"]: q_by_topic.setdefault(q["topic_html_id"],[]).append(q["source_ref"])
+    fx_q={q["source_ref"] for q in fixture["quizzes"]}
+    for ch in scope.get("chapters",[]):
+        assert ch["topic_ids"]==source["chapters"][ch["chapter"]-1]["topic_ids"]
+        assert all(t in {x["native_id"] for x in fixture_topics} for t in ch["topic_ids"])
+        for tid in ch["topic_ids"]:
+            assert set(q_by_topic.get(tid,[])) <= fx_q, (tid,"missing quizzes")
+            assert {l["source_ref"] for l in source["labs"] if l["topic_html_id"]==tid} <= {l["source_ref"] for l in fixture["labs"]}, (tid,"missing labs")
+        nums={t["learning_number"] for t in source["topics"] if t["html_id"] in ch["topic_ids"]}
+        assert {p["id"] for p in source["practices"] if p["t"] in nums} <= set(scope["practice_ids"]), "missing practices"
     print("PASS",schema_result)
     print("PASS source hash, topic IDs/learning numbers/content hashes, exact DOM block order/raw fragment hashes and unique block paths")
     print("PASS quiz IDs/options/answer indexes and topic links")

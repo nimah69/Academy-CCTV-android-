@@ -39,6 +39,24 @@ object SourceHtmlLabEngines {
         }
     }
 
+    /** Mirrors source script "Lab 33: MTU" (#t33 .lab[1]): empty/zero/non-numeric size is rejected, size > MTU drops. */
+    fun mtuCheck(sizeText: String, mtu: Int): SourceLabResult {
+        val size = sizeText.trim().toDoubleOrNull()
+        if (size == null || size == 0.0 || size.isNaN()) return SourceLabResult(SourceLabTone.ERROR, "✗ اندازه بسته را وارد کن")
+        val sizeLabel = numberLabel(size)
+        return if (size > mtu) {
+            SourceLabResult(
+                SourceLabTone.ERROR,
+                "✗ بسته Drop یا Fragmentation می‌شود\nاندازه بسته: $sizeLabel بایت · MTU: $mtu بایت\nاضافه: ${numberLabel(size - mtu)} بایت\nنتیجه: یا بسته Fragmented می‌شود (کندتر) یا Drop می‌شود (تصویر پیکسلی).",
+            )
+        } else {
+            SourceLabResult(SourceLabTone.SUCCESS, "✓ سازگار\nاندازه بسته: $sizeLabel بایت · MTU: $mtu بایت\nحاشیه: ${numberLabel(mtu - size)} بایت.")
+        }
+    }
+
+    private fun numberLabel(value: Double): String =
+        if (value == Math.rint(value) && Math.abs(value) < 1e15) value.toLong().toString() else value.toString()
+
     private fun ipv4ToLong(value: String): Long? {
         val parts = value.trim().split('.')
         if (parts.size != 4) return null

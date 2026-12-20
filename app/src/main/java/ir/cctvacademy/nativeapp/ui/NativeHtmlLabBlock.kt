@@ -23,6 +23,7 @@ fun NativeHtmlLabBlock(lab: AcademyLab) {
         "#t14 .lab[1]" -> PingHtmlLab(lab)
         "#t109 .lab[1]" -> CameraBodyHtmlLab(lab)
         "#t382 .lab[1]" -> RouterHtmlLab(lab)
+        "#t33 .lab[1]" -> MtuHtmlLab(lab)
         else -> Text("Renderer بومی این آزمایشگاه HTML هنوز پیاده‌سازی نشده است: ${lab.source.sourceRef}")
     }
 }
@@ -119,6 +120,31 @@ private fun RouterHtmlLab(lab: AcademyLab) {
         }
         Button(onClick = { result = SourceHtmlLabEngines.routerRoute(source, prefix, destination) }) { Text("بررسی") }
         LabResultText(result)
+    }
+}
+
+@Composable
+private fun MtuHtmlLab(lab: AcademyLab) {
+    var size by remember(lab.id) { mutableStateOf("1600") }
+    var mtu by remember(lab.id) { mutableIntStateOf(1500) }
+    var result by remember(lab.id) { mutableStateOf<SourceLabResult?>(null) }
+    val options = listOf(1500 to "1500 (Ethernet استاندارد)", 1400 to "1400 (VPN)", 1492 to "1492 (PPPoE)", 9000 to "9000 (Jumbo Frame)")
+    HtmlLabCard(lab) {
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+            OutlinedTextField(size, { size = it; result = null }, label = { Text("اندازه بسته (بایت)") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), modifier = Modifier.fillMaxWidth(), singleLine = true)
+        }
+        var expanded by remember { mutableStateOf(false) }
+        Text("MTU لینک (بایت)", fontWeight = FontWeight.Medium)
+        Box {
+            OutlinedButton(onClick = { expanded = true }) { Text(options.first { it.first == mtu }.second) }
+            DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+                options.forEach { (value, label) ->
+                    DropdownMenuItem(text = { Text(label) }, onClick = { mtu = value; result = null; expanded = false })
+                }
+            }
+        }
+        Button(onClick = { result = SourceHtmlLabEngines.mtuCheck(size, mtu) }) { Text("بررسی") }
+        result?.let { LabResultText(it) }
     }
 }
 

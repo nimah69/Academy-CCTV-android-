@@ -30,4 +30,22 @@ class SourceHtmlLabEnginesTest {
         assertEquals("ورودی نامعتبر است.", SourceHtmlLabEngines.routerRoute("10.0.0.1", "33", "10.0.0.2").text)
         assertEquals("ورودی نامعتبر است.", SourceHtmlLabEngines.routerRoute("10.0.0.256", "24", "10.0.0.2").text)
     }
+
+    @Test fun mtuLabMirrorsSourceScriptForDropOkAndEmptyInput() {
+        val drop = SourceHtmlLabEngines.mtuCheck("1600", 1500)
+        assertEquals(SourceLabTone.ERROR, drop.tone)
+        assertTrue(drop.text.contains("اندازه بسته: 1600 بایت · MTU: 1500 بایت"))
+        assertTrue(drop.text.contains("اضافه: 100 بایت"))
+        val ok = SourceHtmlLabEngines.mtuCheck("1400", 1500)
+        assertEquals(SourceLabTone.SUCCESS, ok.tone)
+        assertTrue(ok.text.contains("حاشیه: 100 بایت."))
+        // boundary: equal size is compatible with margin 0 (source uses size > mtu)
+        assertEquals(SourceLabTone.SUCCESS, SourceHtmlLabEngines.mtuCheck("1492", 1492).tone)
+        assertTrue(SourceHtmlLabEngines.mtuCheck("1492", 1492).text.contains("حاشیه: 0 بایت."))
+        assertEquals("✗ اندازه بسته را وارد کن", SourceHtmlLabEngines.mtuCheck("", 1500).text)
+        assertEquals("✗ اندازه بسته را وارد کن", SourceHtmlLabEngines.mtuCheck("0", 1500).text)
+        assertEquals("✗ اندازه بسته را وارد کن", SourceHtmlLabEngines.mtuCheck("abc", 1500).text)
+        assertEquals(SourceLabTone.ERROR, SourceHtmlLabEngines.mtuCheck("1501", 1500).tone)
+        assertEquals(SourceLabTone.ERROR, SourceHtmlLabEngines.mtuCheck("9001", 9000).tone)
+    }
 }

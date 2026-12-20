@@ -477,7 +477,7 @@ private fun TopicScreen(id: String, repo: AcademyRepository) {
         }
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Box(Modifier.weight(1f).fillMaxWidth()) {
-            if (fixtureTopic != null && id in setOf("t1", "t14", "t109", "t382")) {
+            if (fixtureTopic != null) {
                 Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp)) {
                     ir.cctvacademy.nativeapp.content.NativeContentBlocks(
                         fixtureTopic.blocks,
