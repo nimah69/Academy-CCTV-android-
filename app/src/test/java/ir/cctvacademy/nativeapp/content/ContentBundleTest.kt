@@ -61,7 +61,8 @@ class ContentBundleTest {
 
         assertEquals(practices.size, cards.size)
         assertEquals(practices.map { it.id }, cards.map { it.id })
-        assertEquals(setOf("single", "multi", "numeric", "order", "spot"), cards.map { it.type }.toSet())
+        // The audited fixture contains four real source types; it has no ORDER record.
+        assertEquals(setOf("single", "multi", "numeric", "spot"), cards.map { it.type }.toSet())
 
         practices.zip(cards).forEach { (source, card) ->
             assertEquals(source.title, card.title)
