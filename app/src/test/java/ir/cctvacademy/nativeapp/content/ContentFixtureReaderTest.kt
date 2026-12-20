@@ -301,26 +301,6 @@ class ContentFixtureReaderTest {
         assertTrue(filterAcademyPorts(ports, "https", "remote").isEmpty())
     }
 
-    private fun findNestedTable(blocks: List<ContentBlock>): TableBlock? =
-        blocks.firstNotNullOfOrNull { block ->
-            when (block) {
-                is TableBlock -> block
-                is CalloutBlock -> findNestedTable(block.children)
-                is ContainerBlock -> findNestedTable(block.children)
-                else -> null
-            }
-        }
-
-    private fun flatten(blocks: List<ContentBlock>): List<ContentBlock> =
-        blocks.flatMap { block ->
-            listOf(block) + when (block) {
-                is CalloutBlock -> flatten(block.children)
-                is ContainerBlock -> flatten(block.children)
-                else -> emptyList()
-            }
-        }
-}
-
     @Test fun appendixBCarriesTheCompleteSourcePortRegistryAndAllThreeTables() {
         val bundle = ContentFixtureReader.readBundle(fixture)
         val apB = bundle.appendices.single { it.sourceHtmlId == "apB" }
