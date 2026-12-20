@@ -45,7 +45,40 @@ data class AcademyAppendix(
     val title: String,
     val displayOrder: Int,
     val blocks: List<ContentBlock>,
+    val ports: List<AcademyPort> = emptyList(),
+    val references: List<AppendixReference> = emptyList(),
+    val portCategories: Map<String, String> = emptyMap(),
 )
+
+data class AcademyPort(
+    val port: String,
+    val service: String,
+    val description: String,
+    val category: String,
+    val protocol: String,
+    val risk: String,
+)
+
+data class AppendixReference(
+    val kind: String,
+    val href: String,
+    val label: String,
+    val targetId: String? = null,
+    val targetExists: Boolean = false,
+)
+
+fun filterAcademyPorts(
+    ports: List<AcademyPort>,
+    query: String,
+    category: String?,
+): List<AcademyPort> {
+    val term = query.trim().lowercase()
+    return ports.filter { port ->
+        (category == null || port.category == category) &&
+            (term.isBlank() || listOf(port.port, port.service, port.description, port.protocol, port.risk)
+                .any { term in it.lowercase() })
+    }
+}
 
 sealed interface ContentBlock {
     val id: String
@@ -170,26 +203,7 @@ data class AcademyQuiz(
     val correctOptionIndexes: List<Int>, val explanation: String,
 )
 
-enum class PracticeType { SINGLE, MULTI, NUMERIC, ORDER, SPOT }
-sealed interface PracticeAnswer {
-    data class Single(val optionIndex: Int) : PracticeAnswer
-    data class Multiple(val optionIndexes: List<Int>) : PracticeAnswer
-    data class Numeric(val value: Double, val tolerance: Double, val unit: String?) : PracticeAnswer
-    data class Ordered(val optionIndexes: List<Int>) : PracticeAnswer
-    data class Spot(val zoneKey: String) : PracticeAnswer
-}
 data class SpotZone(val key: String, val label: String?, val sourceOrder: Int)
-data class AcademyPractice(
-    val id: String, val source: SourceTrace, val sourcePracticeId: String,
-    val sourceTopicLearningNumber: Int, val topicId: String?, val bankNumber: Int,
-    val level: Int, val type: PracticeType, val title: String, val prompt: String,
-    val options: List<String>, val answer: PracticeAnswer, val explanation: String,
-    val commonError: String, val safetyNote: String?, val spotSvg: String? = null,
-    val spotZones: List<SpotZone> = emptyList(),
-    /** Source-only fields not yet interpreted by a renderer stay losslessly traceable. */
-    val uninterpretedSourceFields: Map<String, String> = emptyMap(),
-)
-
 enum class LabCategory { HTML_CONTROLS, JAVASCRIPT_GENERATED, WORKSHOP }
 data class LabOption(val value: String?, val label: String, val selected: Boolean)
 data class LabControl(
@@ -218,7 +232,7 @@ data class ContentBundle(
     val schemaVersion: Int, val sourceHtmlSha256: String,
     val chapterGroups: List<ChapterGroup>, val topics: List<AcademyTopic>,
     val appendices: List<AcademyAppendix>, val quizzes: List<AcademyQuiz>,
-    val practices: List<AcademyPractice>, val labs: List<AcademyLab>,
+    val practices: List<PracticeEntry>, val labs: List<AcademyLab>,
     val scenarios: List<CaseScenario>, val internalReferences: List<InternalReference>,
 )
 
@@ -246,4 +260,8 @@ data class PracticeEntry(
     val sourceTopicHtmlId: String?,
     val bank: Int,
     val level: Int,
+    /** Interactive hotspot keys of a spot practice, in source order (from the kept static SVG). */
+    val spotZones: List<SpotZone> = emptyList(),
+    /** Source-only fields not interpreted by a renderer stay losslessly traceable (for example `ga`). */
+    val uninterpretedSourceFields: Map<String, String> = emptyMap(),
 )

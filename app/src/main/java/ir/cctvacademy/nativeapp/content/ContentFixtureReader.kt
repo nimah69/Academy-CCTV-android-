@@ -5,8 +5,38 @@ import org.json.JSONObject
 
 /** Reads the audited, sanitized sample fixture. It never evaluates source JavaScript or loads URLs. */
 object ContentFixtureReader {
+    /** Loads every currently supported fixture section through one shared parsing boundary. */
+    fun readBundle(json: String): ContentBundle {
+        val root = JSONObject(json)
+        val source = root.optJSONObject("source") ?: JSONObject()
+        return ContentBundle(
+            schemaVersion = root.optInt("schema_version"),
+            sourceHtmlSha256 = source.optString("sha256"),
+            chapterGroups = readChapterGroups(json),
+            topics = readTopics(json).values.toList(),
+            appendices = readAppendices(json).values.toList(),
+            quizzes = readQuizzes(json).values.toList(),
+            practices = readPractices(json),
+            labs = readLabs(json).values.toList(),
+            scenarios = readScenarios(json).values.toList(),
+            internalReferences = readInternalReferences(json),
+        )
+    }
+
     fun readTopics(json: String): Map<String, AcademyTopic> {
         val root = JSONObject(json)
+        val groups = root.optJSONArray("chapter_groups") ?: JSONArray()
+        val groupIdsByTopic = buildMap {
+            for (i in 0 until groups.length()) {
+                val group = groups.optJSONObject(i) ?: continue
+                val groupId = group.optString("native_id").takeIf { it.isNotBlank() } ?: continue
+                val topicIds = group.optJSONArray("topic_ids") ?: JSONArray()
+                for (j in 0 until topicIds.length()) {
+                    val topicId = topicIds.optString(j)
+                    if (topicId.isNotBlank() && !containsKey(topicId)) put(topicId, groupId)
+                }
+            }
+        }
         val topics = root.optJSONArray("topics") ?: JSONArray()
         return buildMap {
             for (i in 0 until topics.length()) {
@@ -22,7 +52,7 @@ object ContentFixtureReader {
                         sourceHtmlId = sourceHtmlId,
                         rawHtmlSha256 = item.optString("source_content_html_sha256").takeIf { it.isNotBlank() },
                     ),
-                    chapterGroupId = item.optString("chapter_group_title", ""),
+                    chapterGroupId = groupIdsByTopic[sourceHtmlId].orEmpty(),
                     displayLabel = item.optString("display_label", ""),
                     learningNumber = item.optInt("learning_number").takeIf { item.has("learning_number") && !item.isNull("learning_number") },
                     title = item.optString("title", id),
@@ -76,6 +106,43 @@ object ContentFixtureReader {
                     sourceTopicHtmlId = o.optString("source_topic_html_id").takeIf { it.isNotBlank() && it != "null" },
                     bank = o.optInt("bank_number"),
                     level = o.optInt("level"),
+                    spotZones = (o.optJSONArray("spot_zones") ?: JSONArray()).let { z ->
+                        (0 until z.length()).mapNotNull { zi ->
+                            val zo = z.optJSONObject(zi) ?: return@mapNotNull null
+                            val key = zo.optString("key").takeIf { it.isNotBlank() } ?: return@mapNotNull null
+                            SpotZone(key, zo.optString("label").takeIf { it.isNotBlank() }, zo.optInt("source_order"))
+                        }
+                    },
+                    uninterpretedSourceFields = o.optJSONObject("uninterpreted_source_fields")?.let { u ->
+                        buildMap { u.keys().forEach { k -> put(k, u.opt(k)?.toString().orEmpty()) } }
+                    } ?: emptyMap(),
+                ))
+            }
+        }
+    }
+
+    fun readChapterGroups(json: String): List<ChapterGroup> {
+        val array = JSONObject(json).optJSONArray("chapter_groups") ?: JSONArray()
+        return buildList {
+            for (i in 0 until array.length()) {
+                val item = array.optJSONObject(i) ?: continue
+                val id = item.optString("native_id").takeIf { it.isNotBlank() } ?: continue
+                val kind = when (item.optString("kind")) {
+                    "chapter" -> GroupKind.CHAPTER
+                    "appendix_navigation" -> GroupKind.APPENDIX_NAVIGATION
+                    else -> continue
+                }
+                val topicIds = item.optJSONArray("topic_ids") ?: JSONArray()
+                add(ChapterGroup(
+                    id = id,
+                    title = item.optString("title", id),
+                    displayOrder = item.optInt("display_order"),
+                    kind = kind,
+                    topicIds = (0 until topicIds.length()).map { topicIds.optString(it) }.filter { it.isNotBlank() },
+                    source = SourceTrace(
+                        sourceRef = item.optString("source_ref"),
+                        sourceHtmlId = item.optString("source_html_id").takeIf { it.isNotBlank() },
+                    ),
                 ))
             }
         }
@@ -103,6 +170,112 @@ object ContentFixtureReader {
                     options = (0 until options.length()).map { options.optString(it) },
                     correctOptionIndexes = (0 until answers.length()).map { answers.optInt(it) },
                     explanation = item.optString("explanation"),
+                ))
+            }
+        }
+    }
+
+    fun readAppendices(json: String): Map<String, AcademyAppendix> {
+        val array = JSONObject(json).optJSONArray("appendices") ?: JSONArray()
+        return buildMap {
+            for (i in 0 until array.length()) {
+                val item = array.optJSONObject(i) ?: continue
+                val id = item.optString("native_id")
+                val htmlId = item.optString("source_html_id")
+                if (id.isBlank() || htmlId.isBlank()) continue
+                val sourceRef = item.optString("source_ref").ifBlank { "#$htmlId" }
+                put(id, AcademyAppendix(
+                    id = id,
+                    sourceHtmlId = htmlId,
+                    source = SourceTrace(sourceRef, htmlId, item.optString("source_content_html_sha256").takeIf { it.isNotBlank() }),
+                    displayLabel = item.optString("display_label"),
+                    title = item.optString("title", id),
+                    displayOrder = item.optInt("display_order", item.optInt("source_order_in_index", i + 1)),
+                    blocks = parseBlocks(item.optJSONArray("blocks") ?: JSONArray()),
+                    ports = (item.optJSONArray("ports") ?: JSONArray()).let { values ->
+                        (0 until values.length()).mapNotNull { index ->
+                            val port = values.optJSONObject(index) ?: return@mapNotNull null
+                            AcademyPort(
+                                port = port.optString("port"),
+                                service = port.optString("service"),
+                                description = port.optString("desc"),
+                                category = port.optString("cat"),
+                                protocol = port.optString("proto"),
+                                risk = port.optString("risk"),
+                            )
+                        }
+                    },
+                    references = (item.optJSONArray("references") ?: JSONArray()).let { values ->
+                        (0 until values.length()).mapNotNull { index ->
+                            val ref = values.optJSONObject(index) ?: return@mapNotNull null
+                            AppendixReference(
+                                kind = ref.optString("kind"),
+                                href = ref.optString("href"),
+                                label = ref.optString("label"),
+                                targetId = ref.optString("target_id").takeIf { it.isNotBlank() && it != "null" },
+                                targetExists = ref.optBoolean("target_exists"),
+                            )
+                        }
+                    },
+                    portCategories = item.optJSONObject("port_categories")?.let { categories ->
+                        buildMap {
+                            val keys = categories.keys()
+                            while (keys.hasNext()) { val key = keys.next(); put(key, categories.optString(key)) }
+                        }
+                    } ?: emptyMap(),
+                ))
+            }
+        }
+    }
+
+    fun readScenarios(json: String): Map<String, CaseScenario> {
+        val array = JSONObject(json).optJSONArray("scenarios") ?: JSONArray()
+        return buildMap {
+            for (i in 0 until array.length()) {
+                val item = array.optJSONObject(i) ?: continue
+                val htmlId = item.optString("html_id")
+                val appendixHtmlId = item.optString("appendix_html_id")
+                if (htmlId.isBlank() || appendixHtmlId.isBlank()) continue
+                val title = item.optString("title")
+                val fullText = item.optString("full_text")
+                val source = SourceTrace(sourceRef = "#$htmlId", sourceHtmlId = htmlId)
+                val blocks = if (fullText.isBlank()) emptyList() else listOf(
+                    ParagraphBlock(
+                        id = stableNativeId("block", "$htmlId|1|$fullText"),
+                        order = 1,
+                        sourcePath = "1",
+                        source = source,
+                        text = fullText,
+                    )
+                )
+                put(htmlId, CaseScenario(
+                    id = htmlId,
+                    source = source,
+                    appendixId = appendixHtmlId,
+                    displayOrder = item.optInt("display_order", i + 1),
+                    title = title,
+                    blocks = blocks,
+                ))
+            }
+        }
+    }
+
+    fun readInternalReferences(json: String): List<InternalReference> {
+        val array = JSONObject(json).optJSONArray("internal_references") ?: JSONArray()
+        return buildList {
+            for (i in 0 until array.length()) {
+                val item = array.optJSONObject(i) ?: continue
+                val targetId = item.optString("target_id")
+                val href = item.optString("href")
+                if (targetId.isBlank() || href.isBlank()) continue
+                add(InternalReference(
+                    id = item.optString("native_id").ifBlank { stableNativeId("reference", "$href|$i") },
+                    sourceRef = href,
+                    sourceTopicId = item.optString("source_topic_id").takeIf { it.isNotBlank() && it != "null" },
+                    sourceSectionId = item.optString("source_section_id").takeIf { it.isNotBlank() && it != "null" },
+                    targetId = targetId,
+                    label = item.optString("label"),
+                    targetExists = item.optBoolean("target_exists"),
                 ))
             }
         }

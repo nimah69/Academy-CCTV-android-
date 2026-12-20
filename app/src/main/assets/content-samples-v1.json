@@ -8027,7 +8027,1244 @@
       ]
     }
   ],
-  "appendices": [],
+  "appendices": [
+    {
+      "native_id": "appendix:apB",
+      "source_html_id": "apB",
+      "source_ref": "#apB",
+      "display_label": "پیوست ب",
+      "title": "جدول پورت‌های IANA و پرکاربرد در CCTV",
+      "display_order": 2,
+      "source_content_html_sha256": "0b0aa62c31cd6cc04eb19ce658bfc677516474fa990b35682f5665e33fc36782",
+      "blocks": [
+        {
+          "id": "block:apB:210ed4ec17e9d031",
+          "type": "source_metadata",
+          "order": 2,
+          "source_path": "2",
+          "source_ref": "#apB::node[2]",
+          "source_html_id": null,
+          "classes": [
+            "tnum"
+          ],
+          "raw_sha256": "993745ac9322d16fc76ff53fe0dbf87c07dbec54f2fd31913b67028a7ddd82e4",
+          "safe_raw_html": "<span class=\"tnum\">پیوست ب</span>",
+          "text": "پیوست ب"
+        },
+        {
+          "id": "block:apB:914506c15f0d4f1b",
+          "type": "heading",
+          "order": 4,
+          "source_path": "4",
+          "source_ref": "#apB::node[4]",
+          "source_html_id": null,
+          "classes": [],
+          "raw_sha256": "ae31a5ecb1bddf2d9ac89d840debb6734f66cb50ce3a00e2aa804598b1f2187c",
+          "safe_raw_html": "<h2>جدول پورت‌های IANA و پرکاربرد در CCTV</h2>",
+          "level": 2,
+          "text": "جدول پورت‌های IANA و پرکاربرد در CCTV",
+          "role": "topic_title"
+        },
+        {
+          "id": "block:apB:baa3eaa043a9b50f",
+          "type": "paragraph",
+          "order": 6,
+          "source_path": "6",
+          "source_ref": "#apB::node[6]",
+          "source_html_id": null,
+          "classes": [
+            "why"
+          ],
+          "raw_sha256": "af3522e60bf866024320f38416b0f8c526560330194503b8036c3ff4f8d574b8",
+          "safe_raw_html": "<p class=\"why\">مرجع ثبت رسمی شماره پورت‌ها: <a rel=\"noopener\" target=\"_blank\">IANA Service Name and Transport Protocol Port Number Registry</a>. ثبت یک شماره پورت، اثبات نمی‌کند که ترافیک واقعی دستگاه همان سرویس است یا آن سرویس امن است؛ تنظیمات واقعی و مستندات مدل را بررسی کن.</p>",
+          "text": "مرجع ثبت رسمی شماره پورت‌ها: IANA Service Name and Transport Protocol Port Number Registry. ثبت یک شماره پورت، اثبات نمی‌کند که ترافیک واقعی دستگاه همان سرویس است یا آن سرویس امن است؛ تنظیمات واقعی و مستندات مدل را بررسی کن."
+        },
+        {
+          "id": "block:apB:e2f5a2436ec9d0ab",
+          "type": "callout",
+          "order": 8,
+          "source_path": "8",
+          "source_ref": "#apB::node[8]",
+          "source_html_id": null,
+          "classes": [
+            "info"
+          ],
+          "raw_sha256": "36db459009b6d4e0b6875a107151cb3acfbc36c8165af657deb88c21aa853188",
+          "safe_raw_html": "<div class=\"info\"><strong>هشدار امنیتی:</strong> شماره پورت به‌تنهایی سرویس واقعی یا امن‌بودن آن را ثابت نمی‌کند. پورت‌های پیش‌فرض با مدل و Firmware تغییر می‌کنند؛ دیتاشیت سازنده، تنظیم دستگاه و IANA را بررسی کن و فقط سرویس‌های لازم را مجاز بدان.</div>",
+          "label": null,
+          "text": "هشدار امنیتی: شماره پورت به‌تنهایی سرویس واقعی یا امن‌بودن آن را ثابت نمی‌کند. پورت‌های پیش‌فرض با مدل و Firmware تغییر می‌کنند؛ دیتاشیت سازنده، تنظیم دستگاه و IANA را بررسی کن و فقط سرویس‌های لازم را مجاز بدان.",
+          "children": [
+            {
+              "id": "block:apB:82a4f2fec2536a21",
+              "type": "html_fragment",
+              "order": 1,
+              "source_path": "8.1",
+              "source_ref": "#apB::node[8.1]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "115bf86ef868a88cf1d1aaee5a921e3d81569f5beb7a119cf58547a762657d38",
+              "safe_raw_html": "<strong>هشدار امنیتی:</strong>",
+              "label": null,
+              "text": "هشدار امنیتی:",
+              "children": [
+                {
+                  "id": "block:apB:10e05fe4a62bf330",
+                  "type": "text_fragment",
+                  "order": 1,
+                  "source_path": "8.1.1",
+                  "source_ref": "#apB::node[8.1.1]",
+                  "source_html_id": null,
+                  "text": "هشدار امنیتی:",
+                  "raw_sha256": "847dba704f0b1ec5ab37e10f4fc5cd3ef28e327be70eb3eaef538ceb19c30d76",
+                  "safe_raw_html": "هشدار امنیتی:"
+                }
+              ]
+            },
+            {
+              "id": "block:apB:f2c4c4416136a7db",
+              "type": "text_fragment",
+              "order": 2,
+              "source_path": "8.2",
+              "source_ref": "#apB::node[8.2]",
+              "source_html_id": null,
+              "text": " شماره پورت به‌تنهایی سرویس واقعی یا امن‌بودن آن را ثابت نمی‌کند. پورت‌های پیش‌فرض با مدل و Firmware تغییر می‌کنند؛ دیتاشیت سازنده، تنظیم دستگاه و IANA را بررسی کن و فقط سرویس‌های لازم را مجاز بدان.",
+              "raw_sha256": "46ed0d54dce12551e11fbfcb80f3429360c0a96bb8f50235c1ad81ec49159a15",
+              "safe_raw_html": " شماره پورت به‌تنهایی سرویس واقعی یا امن‌بودن آن را ثابت نمی‌کند. پورت‌های پیش‌فرض با مدل و Firmware تغییر می‌کنند؛ دیتاشیت سازنده، تنظیم دستگاه و IANA را بررسی کن و فقط سرویس‌های لازم را مجاز بدان."
+            }
+          ]
+        },
+        {
+          "id": "block:apB:7c7c44a79e56a293",
+          "type": "callout",
+          "order": 10,
+          "source_path": "10",
+          "source_ref": "#apB::node[10]",
+          "source_html_id": null,
+          "classes": [
+            "why"
+          ],
+          "raw_sha256": "c1e7ad27ad601216a088567c03c11e88313814477dac0f8499ea3a373872f0b6",
+          "safe_raw_html": "<div class=\"why\"><strong>نکته مهم درباره دوربین آنالوگ:</strong> CVBS و HD-over-Coax به‌خودی‌خود سرویس IP نیستند و پورت TCP/UDP ندارند. BNC پورت IP یا پورت شبکه نیست؛ اتصال فیزیکی ویدئوی کواکسیال است. فرمان UTC روی کواکسیال و PTZ مبتنی بر RS-485 ارتباطات کنترلی جدا از پورت‌های IP هستند. فقط DVR/XVR یا دوربین‌های دارای رابط شبکه، در صورت فعال بودن سرویس، به پورت‌های IP نیاز دارند.</div>",
+          "label": null,
+          "text": "نکته مهم درباره دوربین آنالوگ: CVBS و HD-over-Coax به‌خودی‌خود سرویس IP نیستند و پورت TCP/UDP ندارند. BNC پورت IP یا پورت شبکه نیست؛ اتصال فیزیکی ویدئوی کواکسیال است. فرمان UTC روی کواکسیال و PTZ مبتنی بر RS-485 ارتباطات کنترلی جدا از پورت‌های IP هستند. فقط DVR/XVR یا دوربین‌های دارای رابط شبکه، در صورت فعال بودن سرویس، به پورت‌های IP نیاز دارند.",
+          "children": [
+            {
+              "id": "block:apB:94b901fe7a971f6a",
+              "type": "html_fragment",
+              "order": 1,
+              "source_path": "10.1",
+              "source_ref": "#apB::node[10.1]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "0d2f47057318760bbbaf5ac4752574c0d803b88836aea7446915462e0ed020c8",
+              "safe_raw_html": "<strong>نکته مهم درباره دوربین آنالوگ:</strong>",
+              "label": null,
+              "text": "نکته مهم درباره دوربین آنالوگ:",
+              "children": [
+                {
+                  "id": "block:apB:ef84c8a154598463",
+                  "type": "text_fragment",
+                  "order": 1,
+                  "source_path": "10.1.1",
+                  "source_ref": "#apB::node[10.1.1]",
+                  "source_html_id": null,
+                  "text": "نکته مهم درباره دوربین آنالوگ:",
+                  "raw_sha256": "2fc966bbdc69e466f990ca4b9f4c0a9783ec685966a89d380726905543eb5866",
+                  "safe_raw_html": "نکته مهم درباره دوربین آنالوگ:"
+                }
+              ]
+            },
+            {
+              "id": "block:apB:80143238973aec2a",
+              "type": "text_fragment",
+              "order": 2,
+              "source_path": "10.2",
+              "source_ref": "#apB::node[10.2]",
+              "source_html_id": null,
+              "text": " CVBS و HD-over-Coax به‌خودی‌خود سرویس IP نیستند و پورت TCP/UDP ندارند. BNC پورت IP یا پورت شبکه نیست؛ اتصال فیزیکی ویدئوی کواکسیال است. فرمان UTC روی کواکسیال و PTZ مبتنی بر RS-485 ارتباطات کنترلی جدا از پورت‌های IP هستند. فقط DVR/XVR یا دوربین‌های دارای رابط شبکه، در صورت فعال بودن سرویس، به پورت‌های IP نیاز دارند.",
+              "raw_sha256": "a7cf5a5bfd4a3a97985e2f2a4da561ca557f396785ff6d444892de08dfa2674f",
+              "safe_raw_html": " CVBS و HD-over-Coax به‌خودی‌خود سرویس IP نیستند و پورت TCP/UDP ندارند. BNC پورت IP یا پورت شبکه نیست؛ اتصال فیزیکی ویدئوی کواکسیال است. فرمان UTC روی کواکسیال و PTZ مبتنی بر RS-485 ارتباطات کنترلی جدا از پورت‌های IP هستند. فقط DVR/XVR یا دوربین‌های دارای رابط شبکه، در صورت فعال بودن سرویس، به پورت‌های IP نیاز دارند."
+            }
+          ]
+        },
+        {
+          "id": "block:apB:425633006ddcc883",
+          "type": "heading",
+          "order": 12,
+          "source_path": "12",
+          "source_ref": "#apB::node[12]",
+          "source_html_id": null,
+          "classes": [],
+          "raw_sha256": "1e5a1f5eb3b3c61d43ffc5f9d4de6779c7badee2216756d1d21f3e978642dc37",
+          "safe_raw_html": "<h3>پارامترهای مرجع سامانه کواکسیال</h3>",
+          "level": 3,
+          "text": "پارامترهای مرجع سامانه کواکسیال",
+          "role": "section_heading"
+        },
+        {
+          "id": "block:apB:544e52fccab246d2",
+          "type": "html_fragment",
+          "order": 14,
+          "source_path": "14",
+          "source_ref": "#apB::node[14]",
+          "source_html_id": null,
+          "classes": [],
+          "raw_sha256": "ff118bb45295efa25018f19d2002f97be27e3425e457923b355f2314849c34c7",
+          "safe_raw_html": "<div style=\"overflow-x:auto\"><table><thead><tr><th>پارامتر</th><th>مقدار یا گزینه مرجع</th><th>محدودیت و روش تأیید</th></tr></thead><tbody>\n<tr><td>امپدانس مسیر ویدئو</td><td>۷۵ اهم</td><td>کابل، BNC، بالون و ورودی باید برای همان مسیر ویدئو مناسب باشند.</td></tr>\n<tr><td>CVBS</td><td>حدود ۱ Vpp روی بار ۷۵ اهم؛ PAL یا NTSC بر اساس سامانه</td><td>مقدار مرجع ویدئوی کامپوزیت است؛ به AHD/TVI/CVI تعمیم داده نشود.</td></tr>\n<tr><td>HD-over-Coax</td><td>AHD / HD-TVI / HD-CVI</td><td>وضوح، FPS، برد و قابلیت‌های جانبی فقط از دیتاشیت مدل و آزمون مسیر تأیید شوند.</td></tr>\n<tr><td>اتصال تصویر</td><td>BNC یا رابط تأییدشده سازنده</td><td>نوع فیش به‌تنهایی سازگاری فرمت یا کیفیت کابل را تضمین نمی‌کند.</td></tr>\n<tr><td>تغذیه دوربین</td><td>مطابق برچسب و دیتاشیت؛ ۱۲V DC در بسیاری از مدل‌ها رایج است</td><td>قطبیت، جریان راه‌اندازی، مصرف IR و افت ولتاژ در انتهای مسیر بررسی شود.</td></tr>\n<tr><td>PoC</td><td>فقط در مدل‌های صریحاً پشتیبانی‌شده</td><td>ولتاژ و روش PoC بین خانواده‌ها و مدل‌ها قابل تعمیم نیست.</td></tr>\n<tr><td>کنترل OSD/PTZ</td><td>UTC روی کواکسیال یا RS-485، بسته به مدل</td><td>نوع کنترل، پروتکل، شناسه و سیم‌بندی را از راهنمای همان دستگاه بگیر.</td></tr>\n</tbody></table></div>",
+          "label": null,
+          "text": "پارامتر مقدار یا گزینه مرجع محدودیت و روش تأیید امپدانس مسیر ویدئو ۷۵ اهم کابل، BNC، بالون و ورودی باید برای همان مسیر ویدئو مناسب باشند. CVBS حدود ۱ Vpp روی بار ۷۵ اهم؛ PAL یا NTSC بر اساس سامانه مقدار مرجع ویدئوی کامپوزیت است؛ به AHD/TVI/CVI تعمیم داده نشود. HD-over-Coax AHD / HD-TVI / HD-CVI وضوح، FPS، برد و قابلیت‌های جانبی فقط از دیتاشیت مدل و آزمون مسیر تأیید شوند. اتصال تصویر BNC یا رابط تأییدشده سازنده نوع فیش به‌تنهایی سازگاری فرمت یا کیفیت کابل را تضمین نمی‌کند. تغذیه دوربین مطابق برچسب و دیتاشیت؛ ۱۲V DC در بسیاری از مدل‌ها رایج است قطبیت، جریان راه‌اندازی، مصرف IR و افت ولتاژ در انتهای مسیر بررسی شود. PoC فقط در مدل‌های صریحاً پشتیبانی‌شده ولتاژ و روش PoC بین خانواده‌ها و مدل‌ها قابل تعمیم نیست. کنترل OSD/PTZ UTC روی کواکسیال یا RS-485، بسته به مدل نوع کنترل، پروتکل، شناسه و سیم‌بندی را از راهنمای همان دستگاه بگیر.",
+          "children": [
+            {
+              "id": "block:apB:37a63c69984d9cc8",
+              "type": "table",
+              "order": 1,
+              "source_path": "14.1",
+              "source_ref": "#apB::node[14.1]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "223ba97d8461b5edb2d3efe15c29050b6d9c7e1865c33a394351e78c57b3662c",
+              "safe_raw_html": "<table><thead><tr><th>پارامتر</th><th>مقدار یا گزینه مرجع</th><th>محدودیت و روش تأیید</th></tr></thead><tbody>\n<tr><td>امپدانس مسیر ویدئو</td><td>۷۵ اهم</td><td>کابل، BNC، بالون و ورودی باید برای همان مسیر ویدئو مناسب باشند.</td></tr>\n<tr><td>CVBS</td><td>حدود ۱ Vpp روی بار ۷۵ اهم؛ PAL یا NTSC بر اساس سامانه</td><td>مقدار مرجع ویدئوی کامپوزیت است؛ به AHD/TVI/CVI تعمیم داده نشود.</td></tr>\n<tr><td>HD-over-Coax</td><td>AHD / HD-TVI / HD-CVI</td><td>وضوح، FPS، برد و قابلیت‌های جانبی فقط از دیتاشیت مدل و آزمون مسیر تأیید شوند.</td></tr>\n<tr><td>اتصال تصویر</td><td>BNC یا رابط تأییدشده سازنده</td><td>نوع فیش به‌تنهایی سازگاری فرمت یا کیفیت کابل را تضمین نمی‌کند.</td></tr>\n<tr><td>تغذیه دوربین</td><td>مطابق برچسب و دیتاشیت؛ ۱۲V DC در بسیاری از مدل‌ها رایج است</td><td>قطبیت، جریان راه‌اندازی، مصرف IR و افت ولتاژ در انتهای مسیر بررسی شود.</td></tr>\n<tr><td>PoC</td><td>فقط در مدل‌های صریحاً پشتیبانی‌شده</td><td>ولتاژ و روش PoC بین خانواده‌ها و مدل‌ها قابل تعمیم نیست.</td></tr>\n<tr><td>کنترل OSD/PTZ</td><td>UTC روی کواکسیال یا RS-485، بسته به مدل</td><td>نوع کنترل، پروتکل، شناسه و سیم‌بندی را از راهنمای همان دستگاه بگیر.</td></tr>\n</tbody></table>",
+              "rows": [
+                [
+                  {
+                    "kind": "header",
+                    "text": "پارامتر",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "header",
+                    "text": "مقدار یا گزینه مرجع",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "header",
+                    "text": "محدودیت و روش تأیید",
+                    "colspan": 1,
+                    "rowspan": 1
+                  }
+                ],
+                [
+                  {
+                    "kind": "data",
+                    "text": "امپدانس مسیر ویدئو",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "۷۵ اهم",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "کابل، BNC، بالون و ورودی باید برای همان مسیر ویدئو مناسب باشند.",
+                    "colspan": 1,
+                    "rowspan": 1
+                  }
+                ],
+                [
+                  {
+                    "kind": "data",
+                    "text": "CVBS",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "حدود ۱ Vpp روی بار ۷۵ اهم؛ PAL یا NTSC بر اساس سامانه",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "مقدار مرجع ویدئوی کامپوزیت است؛ به AHD/TVI/CVI تعمیم داده نشود.",
+                    "colspan": 1,
+                    "rowspan": 1
+                  }
+                ],
+                [
+                  {
+                    "kind": "data",
+                    "text": "HD-over-Coax",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "AHD / HD-TVI / HD-CVI",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "وضوح، FPS، برد و قابلیت‌های جانبی فقط از دیتاشیت مدل و آزمون مسیر تأیید شوند.",
+                    "colspan": 1,
+                    "rowspan": 1
+                  }
+                ],
+                [
+                  {
+                    "kind": "data",
+                    "text": "اتصال تصویر",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "BNC یا رابط تأییدشده سازنده",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "نوع فیش به‌تنهایی سازگاری فرمت یا کیفیت کابل را تضمین نمی‌کند.",
+                    "colspan": 1,
+                    "rowspan": 1
+                  }
+                ],
+                [
+                  {
+                    "kind": "data",
+                    "text": "تغذیه دوربین",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "مطابق برچسب و دیتاشیت؛ ۱۲V DC در بسیاری از مدل‌ها رایج است",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "قطبیت، جریان راه‌اندازی، مصرف IR و افت ولتاژ در انتهای مسیر بررسی شود.",
+                    "colspan": 1,
+                    "rowspan": 1
+                  }
+                ],
+                [
+                  {
+                    "kind": "data",
+                    "text": "PoC",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "فقط در مدل‌های صریحاً پشتیبانی‌شده",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "ولتاژ و روش PoC بین خانواده‌ها و مدل‌ها قابل تعمیم نیست.",
+                    "colspan": 1,
+                    "rowspan": 1
+                  }
+                ],
+                [
+                  {
+                    "kind": "data",
+                    "text": "کنترل OSD/PTZ",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "UTC روی کواکسیال یا RS-485، بسته به مدل",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "نوع کنترل، پروتکل، شناسه و سیم‌بندی را از راهنمای همان دستگاه بگیر.",
+                    "colspan": 1,
+                    "rowspan": 1
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "block:apB:79cee4f63179d862",
+          "type": "html_fragment",
+          "order": 16,
+          "source_path": "16",
+          "source_ref": "#apB::node[16]",
+          "source_html_id": null,
+          "classes": [
+            "search-box"
+          ],
+          "raw_sha256": "50dfb7c36a3b01c9aee58d91b19e38c696a5aa53f6765a09cff7ae7e8aaeb525",
+          "safe_raw_html": "<div class=\"search-box\">\n<input id=\"port-search\" placeholder=\"جستجوی پورت یا سرویس...\" type=\"text\"/>\n<select id=\"port-cat\">\n<option value=\"all\">همه دسته‌ها</option>\n<option value=\"web\">وب</option>\n<option value=\"remote\">دسترسی راه دور</option>\n<option value=\"stream\">استریم ویدئو</option>\n<option value=\"infra\">زیرساخت شبکه</option>\n<option value=\"vendor\">اختصاصی سازنده</option>\n</select>\n</div>",
+          "label": null,
+          "text": "همه دسته‌ها وب دسترسی راه دور استریم ویدئو زیرساخت شبکه اختصاصی سازنده",
+          "children": [
+            {
+              "id": "block:apB:891a14bbc871c715",
+              "type": "html_fragment",
+              "order": 2,
+              "source_path": "16.2",
+              "source_ref": "#apB::node[16.2]",
+              "source_html_id": "port-search",
+              "classes": [],
+              "raw_sha256": "a47395c8124115d58c9f7ff0610f8d4d42bee23990699d6094571b4dda88476d",
+              "safe_raw_html": "<input id=\"port-search\" placeholder=\"جستجوی پورت یا سرویس...\" type=\"text\"/>",
+              "label": null,
+              "text": "",
+              "children": []
+            },
+            {
+              "id": "block:apB:c9d2e6f453830712",
+              "type": "html_fragment",
+              "order": 4,
+              "source_path": "16.4",
+              "source_ref": "#apB::node[16.4]",
+              "source_html_id": "port-cat",
+              "classes": [],
+              "raw_sha256": "72d22c73aa6c212b6566ed2505312e505a41953110d89825806341183a6dfa66",
+              "safe_raw_html": "<select id=\"port-cat\">\n<option value=\"all\">همه دسته‌ها</option>\n<option value=\"web\">وب</option>\n<option value=\"remote\">دسترسی راه دور</option>\n<option value=\"stream\">استریم ویدئو</option>\n<option value=\"infra\">زیرساخت شبکه</option>\n<option value=\"vendor\">اختصاصی سازنده</option>\n</select>",
+              "label": null,
+              "text": "همه دسته‌ها وب دسترسی راه دور استریم ویدئو زیرساخت شبکه اختصاصی سازنده",
+              "children": [
+                {
+                  "id": "block:apB:b7748cbce98b7dac",
+                  "type": "html_fragment",
+                  "order": 2,
+                  "source_path": "16.4.2",
+                  "source_ref": "#apB::node[16.4.2]",
+                  "source_html_id": null,
+                  "classes": [],
+                  "raw_sha256": "fea254c1d7462f6f5a260759efde24d2fb5756f710d4c09db4e659a2ebe1294d",
+                  "safe_raw_html": "<option value=\"all\">همه دسته‌ها</option>",
+                  "label": null,
+                  "text": "همه دسته‌ها",
+                  "children": [
+                    {
+                      "id": "block:apB:0687bb9801684437",
+                      "type": "text_fragment",
+                      "order": 1,
+                      "source_path": "16.4.2.1",
+                      "source_ref": "#apB::node[16.4.2.1]",
+                      "source_html_id": null,
+                      "text": "همه دسته‌ها",
+                      "raw_sha256": "b14c30aac2932aa5dc5dbfe848c0237bd167408ef149e38f99056dacc0ad676d",
+                      "safe_raw_html": "همه دسته‌ها"
+                    }
+                  ]
+                },
+                {
+                  "id": "block:apB:ee55eea97681091c",
+                  "type": "html_fragment",
+                  "order": 4,
+                  "source_path": "16.4.4",
+                  "source_ref": "#apB::node[16.4.4]",
+                  "source_html_id": null,
+                  "classes": [],
+                  "raw_sha256": "ca6556ee9788ed2cc68cf4665b68f23c90912df50bb69dc2e65471c6cbfce398",
+                  "safe_raw_html": "<option value=\"web\">وب</option>",
+                  "label": null,
+                  "text": "وب",
+                  "children": [
+                    {
+                      "id": "block:apB:1b8349b63409f257",
+                      "type": "text_fragment",
+                      "order": 1,
+                      "source_path": "16.4.4.1",
+                      "source_ref": "#apB::node[16.4.4.1]",
+                      "source_html_id": null,
+                      "text": "وب",
+                      "raw_sha256": "9987deb20fd2d19f6b07437ee7e597960b172625780636d7685edb88651450fd",
+                      "safe_raw_html": "وب"
+                    }
+                  ]
+                },
+                {
+                  "id": "block:apB:c7b75d4b75cb3328",
+                  "type": "html_fragment",
+                  "order": 6,
+                  "source_path": "16.4.6",
+                  "source_ref": "#apB::node[16.4.6]",
+                  "source_html_id": null,
+                  "classes": [],
+                  "raw_sha256": "3d2b31b289b3c64781a5a35694e700a0ae2bc9227eb76ef1ffc3baaf80668e03",
+                  "safe_raw_html": "<option value=\"remote\">دسترسی راه دور</option>",
+                  "label": null,
+                  "text": "دسترسی راه دور",
+                  "children": [
+                    {
+                      "id": "block:apB:95087ed184f5abba",
+                      "type": "text_fragment",
+                      "order": 1,
+                      "source_path": "16.4.6.1",
+                      "source_ref": "#apB::node[16.4.6.1]",
+                      "source_html_id": null,
+                      "text": "دسترسی راه دور",
+                      "raw_sha256": "6f879cff32a74972a2237d7ebea17d64cbc8396da19e891b04c6b8c12f28e8b3",
+                      "safe_raw_html": "دسترسی راه دور"
+                    }
+                  ]
+                },
+                {
+                  "id": "block:apB:e53bf02ffdf932a4",
+                  "type": "html_fragment",
+                  "order": 8,
+                  "source_path": "16.4.8",
+                  "source_ref": "#apB::node[16.4.8]",
+                  "source_html_id": null,
+                  "classes": [],
+                  "raw_sha256": "93903549a6c2abad917f18294b67a2c4d3ed10f35514abc544c32d2ad923212d",
+                  "safe_raw_html": "<option value=\"stream\">استریم ویدئو</option>",
+                  "label": null,
+                  "text": "استریم ویدئو",
+                  "children": [
+                    {
+                      "id": "block:apB:278075392c89dea6",
+                      "type": "text_fragment",
+                      "order": 1,
+                      "source_path": "16.4.8.1",
+                      "source_ref": "#apB::node[16.4.8.1]",
+                      "source_html_id": null,
+                      "text": "استریم ویدئو",
+                      "raw_sha256": "f5d02a862635bc800da51765a90796816da46ddd9abf2ee0bd46a805c5c00c1a",
+                      "safe_raw_html": "استریم ویدئو"
+                    }
+                  ]
+                },
+                {
+                  "id": "block:apB:39dd6227122821f1",
+                  "type": "html_fragment",
+                  "order": 10,
+                  "source_path": "16.4.10",
+                  "source_ref": "#apB::node[16.4.10]",
+                  "source_html_id": null,
+                  "classes": [],
+                  "raw_sha256": "44840d9f7d2ac782b0c867b401e0caab067ba48e5cb2d9435ddeab9186f586a2",
+                  "safe_raw_html": "<option value=\"infra\">زیرساخت شبکه</option>",
+                  "label": null,
+                  "text": "زیرساخت شبکه",
+                  "children": [
+                    {
+                      "id": "block:apB:c7deb3b10dac5dd6",
+                      "type": "text_fragment",
+                      "order": 1,
+                      "source_path": "16.4.10.1",
+                      "source_ref": "#apB::node[16.4.10.1]",
+                      "source_html_id": null,
+                      "text": "زیرساخت شبکه",
+                      "raw_sha256": "51ca1593ed3a1ad3e53c8b247d6287415600a437cb163bdfb0a2141c3e2c3e85",
+                      "safe_raw_html": "زیرساخت شبکه"
+                    }
+                  ]
+                },
+                {
+                  "id": "block:apB:2287e37d96496dc4",
+                  "type": "html_fragment",
+                  "order": 12,
+                  "source_path": "16.4.12",
+                  "source_ref": "#apB::node[16.4.12]",
+                  "source_html_id": null,
+                  "classes": [],
+                  "raw_sha256": "8db51e2ea615f36f908baeb29a610de48147e3a034b846df1086b5ad7746408f",
+                  "safe_raw_html": "<option value=\"vendor\">اختصاصی سازنده</option>",
+                  "label": null,
+                  "text": "اختصاصی سازنده",
+                  "children": [
+                    {
+                      "id": "block:apB:39b4c42ec1ea113f",
+                      "type": "text_fragment",
+                      "order": 1,
+                      "source_path": "16.4.12.1",
+                      "source_ref": "#apB::node[16.4.12.1]",
+                      "source_html_id": null,
+                      "text": "اختصاصی سازنده",
+                      "raw_sha256": "b0c98f26cd80ad7ce7973a95ff7c16e53722ecd8286d2267467def1ec059bce8",
+                      "safe_raw_html": "اختصاصی سازنده"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "block:apB:17bc98b6a16cd8cb",
+          "type": "html_fragment",
+          "order": 18,
+          "source_path": "18",
+          "source_ref": "#apB::node[18]",
+          "source_html_id": "port-count",
+          "classes": [
+            "count"
+          ],
+          "raw_sha256": "86232b0e2036516e505420b73b44a1c5f457aea9f5d2db4143cfd35b3ce7654c",
+          "safe_raw_html": "<div class=\"count\" id=\"port-count\"></div>",
+          "label": null,
+          "text": "",
+          "children": []
+        },
+        {
+          "id": "block:apB:5b23acbb11ae0313",
+          "type": "table",
+          "order": 20,
+          "source_path": "20",
+          "source_ref": "#apB::node[20]",
+          "source_html_id": null,
+          "classes": [],
+          "raw_sha256": "b943624da1fee0538e21473f8583bb73459ce8db47ff4cc8d17b16c1c7d0bbf9",
+          "safe_raw_html": "<table>\n<thead><tr><th>پورت</th><th>پروتکل/سرویس</th><th>کاربرد</th><th>دسته</th><th>لایه ۴</th><th>ریسک امنیتی</th></tr></thead>\n<tbody id=\"port-body\"></tbody>\n</table>",
+          "rows": [
+            [
+              {
+                "kind": "header",
+                "text": "پورت",
+                "colspan": 1,
+                "rowspan": 1
+              },
+              {
+                "kind": "header",
+                "text": "پروتکل/سرویس",
+                "colspan": 1,
+                "rowspan": 1
+              },
+              {
+                "kind": "header",
+                "text": "کاربرد",
+                "colspan": 1,
+                "rowspan": 1
+              },
+              {
+                "kind": "header",
+                "text": "دسته",
+                "colspan": 1,
+                "rowspan": 1
+              },
+              {
+                "kind": "header",
+                "text": "لایه ۴",
+                "colspan": 1,
+                "rowspan": 1
+              },
+              {
+                "kind": "header",
+                "text": "ریسک امنیتی",
+                "colspan": 1,
+                "rowspan": 1
+              }
+            ]
+          ]
+        },
+        {
+          "id": "block:apB:ade5989fea873bc0",
+          "type": "heading",
+          "order": 22,
+          "source_path": "22",
+          "source_ref": "#apB::node[22]",
+          "source_html_id": null,
+          "classes": [],
+          "raw_sha256": "39331f7c9290bf38c7b55e9e2e086663ed0ce327feaa8f5e1ff497c3b021fc78",
+          "safe_raw_html": "<h3>ارتباط سلولی و دسترسی از راه دور — مرجع طراحی</h3>",
+          "level": 3,
+          "text": "ارتباط سلولی و دسترسی از راه دور — مرجع طراحی",
+          "role": "section_heading"
+        },
+        {
+          "id": "block:apB:7e4bba9e1384d58a",
+          "type": "callout",
+          "order": 24,
+          "source_path": "24",
+          "source_ref": "#apB::node[24]",
+          "source_html_id": null,
+          "classes": [
+            "info"
+          ],
+          "raw_sha256": "011b29f6b884f350760c250c5eade74b7040f405c977a2ba9090af4702c4a4ed",
+          "safe_raw_html": "<div class=\"info\">شبکه سلولی برای خودِ دوربین «پورت ثابت و جهانی» ندارد. پورت‌های قابل مشاهده به سرویس فعال دستگاه، اپلیکیشن، VPN، Relay، APN و Firmware بستگی دارند. پیش از ایجاد Rule، جریان واقعی را مستند کن و از بازکردن سرویس مدیریتی به اینترنت خودداری کن.</div>",
+          "label": null,
+          "text": "شبکه سلولی برای خودِ دوربین «پورت ثابت و جهانی» ندارد. پورت‌های قابل مشاهده به سرویس فعال دستگاه، اپلیکیشن، VPN، Relay، APN و Firmware بستگی دارند. پیش از ایجاد Rule، جریان واقعی را مستند کن و از بازکردن سرویس مدیریتی به اینترنت خودداری کن.",
+          "children": [
+            {
+              "id": "block:apB:f55778963e0acaa9",
+              "type": "text_fragment",
+              "order": 1,
+              "source_path": "24.1",
+              "source_ref": "#apB::node[24.1]",
+              "source_html_id": null,
+              "text": "شبکه سلولی برای خودِ دوربین «پورت ثابت و جهانی» ندارد. پورت‌های قابل مشاهده به سرویس فعال دستگاه، اپلیکیشن، VPN، Relay، APN و Firmware بستگی دارند. پیش از ایجاد Rule، جریان واقعی را مستند کن و از بازکردن سرویس مدیریتی به اینترنت خودداری کن.",
+              "raw_sha256": "8871acd87c2c592c3e8b88e90881c90f6aa8526554a821d6d2c9d12792aa3c3f",
+              "safe_raw_html": "شبکه سلولی برای خودِ دوربین «پورت ثابت و جهانی» ندارد. پورت‌های قابل مشاهده به سرویس فعال دستگاه، اپلیکیشن، VPN، Relay، APN و Firmware بستگی دارند. پیش از ایجاد Rule، جریان واقعی را مستند کن و از بازکردن سرویس مدیریتی به اینترنت خودداری کن."
+            }
+          ]
+        },
+        {
+          "id": "block:apB:15f853cc927e9dc8",
+          "type": "html_fragment",
+          "order": 26,
+          "source_path": "26",
+          "source_ref": "#apB::node[26]",
+          "source_html_id": null,
+          "classes": [],
+          "raw_sha256": "99620ecc97d589bfc6261e03ed67e687bdd52a2fd2040e5325c07b53f5cf6a02",
+          "safe_raw_html": "<div style=\"overflow-x:auto\"><table><thead><tr><th>مسیر</th><th>نقش</th><th>نکته امنیتی/محدودیت</th><th>مدرک لازم</th></tr></thead><tbody>\n<tr><td>دوربین → شبکه اپراتور</td><td>ثبت سلولی و نشست داده</td><td>APN و باندها اپراتور/مدل‌محورند؛ شماره پورت ثابت عمومی ندارد.</td><td>راهنمای مودم و قرارداد SIM</td></tr>\n<tr><td>دوربین → Cloud/P2P Relay</td><td>افزودن دستگاه و دسترسی برنامه</td><td>وابستگی سرویس، رمزنگاری، محل پردازش و مالکیت حساب را بررسی کن.</td><td>مستند رسمی اپلیکیشن/مدل</td></tr>\n<tr><td>روتر سلولی → VPN سازمان</td><td>تونل خروجی برای مدیریت امن</td><td>پروتکل، پورت و گواهی تابع VPN انتخابی است؛ ACL و کلیدها را محدود کن.</td><td>طرح شبکه و پیکربندی VPN</td></tr>\n<tr><td>SIM → Private APN</td><td>مسیریابی خصوصی اپراتور</td><td>دسترسی به LAN/مرکز و اینترنت عمومی را از قرارداد اپراتور تأیید کن.</td><td>مشخصات سرویس اپراتور</td></tr>\n<tr><td>IP عمومی → سرویس دستگاه</td><td>دسترسی مستقیم در صورت پشتیبانی و مجوز</td><td>IP ثابت/پویا، Firewall، TLS، MFA و محدودیت مبدأ لازم است؛ دسترسی مستقیم را پیش‌فرض نکن.</td><td>تأیید کتبی اپراتور و ارزیابی امنیت</td></tr>\n</tbody></table></div>",
+          "label": null,
+          "text": "مسیر نقش نکته امنیتی/محدودیت مدرک لازم دوربین → شبکه اپراتور ثبت سلولی و نشست داده APN و باندها اپراتور/مدل‌محورند؛ شماره پورت ثابت عمومی ندارد. راهنمای مودم و قرارداد SIM دوربین → Cloud/P2P Relay افزودن دستگاه و دسترسی برنامه وابستگی سرویس، رمزنگاری، محل پردازش و مالکیت حساب را بررسی کن. مستند رسمی اپلیکیشن/مدل روتر سلولی → VPN سازمان تونل خروجی برای مدیریت امن پروتکل، پورت و گواهی تابع VPN انتخابی است؛ ACL و کلیدها را محدود کن. طرح شبکه و پیکربندی VPN SIM → Private APN مسیریابی خصوصی اپراتور دسترسی به LAN/مرکز و اینترنت عمومی را از قرارداد اپراتور تأیید کن. مشخصات سرویس اپراتور IP عمومی → سرویس دستگاه دسترسی مستقیم در صورت پشتیبانی و مجوز IP ثابت/پویا، Firewall، TLS، MFA و محدودیت مبدأ لازم است؛ دسترسی مستقیم را پیش‌فرض نکن. تأیید کتبی اپراتور و ارزیابی امنیت",
+          "children": [
+            {
+              "id": "block:apB:1deafebf6f999098",
+              "type": "table",
+              "order": 1,
+              "source_path": "26.1",
+              "source_ref": "#apB::node[26.1]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "6b0eb31c6c8c5ca8c04012aa02d5cb353a2f8e5a6182329196474cb632a099ee",
+              "safe_raw_html": "<table><thead><tr><th>مسیر</th><th>نقش</th><th>نکته امنیتی/محدودیت</th><th>مدرک لازم</th></tr></thead><tbody>\n<tr><td>دوربین → شبکه اپراتور</td><td>ثبت سلولی و نشست داده</td><td>APN و باندها اپراتور/مدل‌محورند؛ شماره پورت ثابت عمومی ندارد.</td><td>راهنمای مودم و قرارداد SIM</td></tr>\n<tr><td>دوربین → Cloud/P2P Relay</td><td>افزودن دستگاه و دسترسی برنامه</td><td>وابستگی سرویس، رمزنگاری، محل پردازش و مالکیت حساب را بررسی کن.</td><td>مستند رسمی اپلیکیشن/مدل</td></tr>\n<tr><td>روتر سلولی → VPN سازمان</td><td>تونل خروجی برای مدیریت امن</td><td>پروتکل، پورت و گواهی تابع VPN انتخابی است؛ ACL و کلیدها را محدود کن.</td><td>طرح شبکه و پیکربندی VPN</td></tr>\n<tr><td>SIM → Private APN</td><td>مسیریابی خصوصی اپراتور</td><td>دسترسی به LAN/مرکز و اینترنت عمومی را از قرارداد اپراتور تأیید کن.</td><td>مشخصات سرویس اپراتور</td></tr>\n<tr><td>IP عمومی → سرویس دستگاه</td><td>دسترسی مستقیم در صورت پشتیبانی و مجوز</td><td>IP ثابت/پویا، Firewall، TLS، MFA و محدودیت مبدأ لازم است؛ دسترسی مستقیم را پیش‌فرض نکن.</td><td>تأیید کتبی اپراتور و ارزیابی امنیت</td></tr>\n</tbody></table>",
+              "rows": [
+                [
+                  {
+                    "kind": "header",
+                    "text": "مسیر",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "header",
+                    "text": "نقش",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "header",
+                    "text": "نکته امنیتی/محدودیت",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "header",
+                    "text": "مدرک لازم",
+                    "colspan": 1,
+                    "rowspan": 1
+                  }
+                ],
+                [
+                  {
+                    "kind": "data",
+                    "text": "دوربین → شبکه اپراتور",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "ثبت سلولی و نشست داده",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "APN و باندها اپراتور/مدل‌محورند؛ شماره پورت ثابت عمومی ندارد.",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "راهنمای مودم و قرارداد SIM",
+                    "colspan": 1,
+                    "rowspan": 1
+                  }
+                ],
+                [
+                  {
+                    "kind": "data",
+                    "text": "دوربین → Cloud/P2P Relay",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "افزودن دستگاه و دسترسی برنامه",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "وابستگی سرویس، رمزنگاری، محل پردازش و مالکیت حساب را بررسی کن.",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "مستند رسمی اپلیکیشن/مدل",
+                    "colspan": 1,
+                    "rowspan": 1
+                  }
+                ],
+                [
+                  {
+                    "kind": "data",
+                    "text": "روتر سلولی → VPN سازمان",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "تونل خروجی برای مدیریت امن",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "پروتکل، پورت و گواهی تابع VPN انتخابی است؛ ACL و کلیدها را محدود کن.",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "طرح شبکه و پیکربندی VPN",
+                    "colspan": 1,
+                    "rowspan": 1
+                  }
+                ],
+                [
+                  {
+                    "kind": "data",
+                    "text": "SIM → Private APN",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "مسیریابی خصوصی اپراتور",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "دسترسی به LAN/مرکز و اینترنت عمومی را از قرارداد اپراتور تأیید کن.",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "مشخصات سرویس اپراتور",
+                    "colspan": 1,
+                    "rowspan": 1
+                  }
+                ],
+                [
+                  {
+                    "kind": "data",
+                    "text": "IP عمومی → سرویس دستگاه",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "دسترسی مستقیم در صورت پشتیبانی و مجوز",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "IP ثابت/پویا، Firewall، TLS، MFA و محدودیت مبدأ لازم است؛ دسترسی مستقیم را پیش‌فرض نکن.",
+                    "colspan": 1,
+                    "rowspan": 1
+                  },
+                  {
+                    "kind": "data",
+                    "text": "تأیید کتبی اپراتور و ارزیابی امنیت",
+                    "colspan": 1,
+                    "rowspan": 1
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "block:apB:1ba4b2aa5992cdc0",
+          "type": "callout",
+          "order": 28,
+          "source_path": "28",
+          "source_ref": "#apB::node[28]",
+          "source_html_id": null,
+          "classes": [
+            "info"
+          ],
+          "raw_sha256": "862b1388ef9d604cbffdcd2215175f67683543b33bcd18884bf0ced815d11b56",
+          "safe_raw_html": "<div class=\"info\"><strong>قاعدهٔ ساده:</strong> برای هر مدل یک جدول جدا بساز: چه دستگاهی به چه دستگاهی وصل می‌شود، با چه پروتکل و پورتی، برای چه کاری و طبق کدام منبع رسمی. پورت‌های P2P، Cloud، VPN، DNS، NTP و به‌روزرسانی را از راهنمای همان مدل و Firmware بخوان. اگر سازنده اعلام نکرده، بنویس «نامشخص» و عدد حدسی ننویس. پشت CGNAT، Port Forwarding روتر به‌تنهایی کافی نیست (<a href=\"#t352\">موضوع ۳۵۶</a>).</div>",
+          "label": null,
+          "text": "قاعدهٔ ساده: برای هر مدل یک جدول جدا بساز: چه دستگاهی به چه دستگاهی وصل می‌شود، با چه پروتکل و پورتی، برای چه کاری و طبق کدام منبع رسمی. پورت‌های P2P، Cloud، VPN، DNS، NTP و به‌روزرسانی را از راهنمای همان مدل و Firmware بخوان. اگر سازنده اعلام نکرده، بنویس «نامشخص» و عدد حدسی ننویس. پشت CGNAT، Port Forwarding روتر به‌تنهایی کافی نیست ( موضوع ۳۵۶ ).",
+          "children": [
+            {
+              "id": "block:apB:28483e90b8fada8b",
+              "type": "html_fragment",
+              "order": 1,
+              "source_path": "28.1",
+              "source_ref": "#apB::node[28.1]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "2ea37b79a2b15a652c5e7b38018bb02b89890cc4d8f17836be2480d281e98b6f",
+              "safe_raw_html": "<strong>قاعدهٔ ساده:</strong>",
+              "label": null,
+              "text": "قاعدهٔ ساده:",
+              "children": [
+                {
+                  "id": "block:apB:5a5056b14a526f17",
+                  "type": "text_fragment",
+                  "order": 1,
+                  "source_path": "28.1.1",
+                  "source_ref": "#apB::node[28.1.1]",
+                  "source_html_id": null,
+                  "text": "قاعدهٔ ساده:",
+                  "raw_sha256": "30992c0630c8869f4079ce517d44bcef8439a273161b90238e0c0d832357eb7b",
+                  "safe_raw_html": "قاعدهٔ ساده:"
+                }
+              ]
+            },
+            {
+              "id": "block:apB:e6356f14de9c8771",
+              "type": "text_fragment",
+              "order": 2,
+              "source_path": "28.2",
+              "source_ref": "#apB::node[28.2]",
+              "source_html_id": null,
+              "text": " برای هر مدل یک جدول جدا بساز: چه دستگاهی به چه دستگاهی وصل می‌شود، با چه پروتکل و پورتی، برای چه کاری و طبق کدام منبع رسمی. پورت‌های P2P، Cloud، VPN، DNS، NTP و به‌روزرسانی را از راهنمای همان مدل و Firmware بخوان. اگر سازنده اعلام نکرده، بنویس «نامشخص» و عدد حدسی ننویس. پشت CGNAT، Port Forwarding روتر به‌تنهایی کافی نیست (",
+              "raw_sha256": "2d2c0ef4242e3626ca5fdf4219b7c636f67f7544b2141d97cdb10ce1693b0343",
+              "safe_raw_html": " برای هر مدل یک جدول جدا بساز: چه دستگاهی به چه دستگاهی وصل می‌شود، با چه پروتکل و پورتی، برای چه کاری و طبق کدام منبع رسمی. پورت‌های P2P، Cloud، VPN، DNS، NTP و به‌روزرسانی را از راهنمای همان مدل و Firmware بخوان. اگر سازنده اعلام نکرده، بنویس «نامشخص» و عدد حدسی ننویس. پشت CGNAT، Port Forwarding روتر به‌تنهایی کافی نیست ("
+            },
+            {
+              "id": "block:apB:76b6600ed3148964",
+              "type": "html_fragment",
+              "order": 3,
+              "source_path": "28.3",
+              "source_ref": "#apB::node[28.3]",
+              "source_html_id": null,
+              "classes": [],
+              "raw_sha256": "fa979e9a4c9f5a5f5642c623a2a2bd40c0c5b0b72d074d9a9a2b225b9cad8708",
+              "safe_raw_html": "<a href=\"#t352\">موضوع ۳۵۶</a>",
+              "label": null,
+              "text": "موضوع ۳۵۶",
+              "children": [
+                {
+                  "id": "block:apB:ac0460d9bf4e65fe",
+                  "type": "text_fragment",
+                  "order": 1,
+                  "source_path": "28.3.1",
+                  "source_ref": "#apB::node[28.3.1]",
+                  "source_html_id": null,
+                  "text": "موضوع ۳۵۶",
+                  "raw_sha256": "9c1ee7d883aa3320fcc1a2f789f26319561e25676e3fbe670ec7d397eeb164a3",
+                  "safe_raw_html": "موضوع ۳۵۶"
+                }
+              ]
+            },
+            {
+              "id": "block:apB:6b54f70d1c7ac8f1",
+              "type": "text_fragment",
+              "order": 4,
+              "source_path": "28.4",
+              "source_ref": "#apB::node[28.4]",
+              "source_html_id": null,
+              "text": ").",
+              "raw_sha256": "c4b2896a2081395e282313d6683f07c81e3339ef8b9d2b5a299ea5b626a0998f",
+              "safe_raw_html": ")."
+            }
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "port": "21 (کنترل)؛ 20 (داده Active)",
+          "service": "FTP",
+          "desc": "پورت 21 برای کنترل؛ پورت 20 برای داده در حالت Active. در Passive، پورت داده به‌صورت پویا مذاکره می‌شود.",
+          "cat": "remote",
+          "proto": "TCP",
+          "risk": "زیاد — رمزنگاری پیش‌فرض ندارد؛ SFTP یا FTPS را با پیکربندی امن ترجیح بده"
+        },
+        {
+          "port": "22",
+          "service": "SSH",
+          "desc": "مدیریت امن از راه دور",
+          "cat": "remote",
+          "proto": "TCP",
+          "risk": "متوسط — محدود به IP مدیریتی"
+        },
+        {
+          "port": "23",
+          "service": "Telnet",
+          "desc": "مدیریت متنی بدون رمزنگاری",
+          "cat": "remote",
+          "proto": "TCP",
+          "risk": "زیاد — غیرفعال شود"
+        },
+        {
+          "port": "25 / 587",
+          "service": "SMTP / Submission",
+          "desc": "25 معمولاً برای انتقال بین سرورها؛ 587 برای ارسال از کلاینت به سرور. STARTTLS به سیاست و پشتیبانی سرویس وابسته است.",
+          "cat": "web",
+          "proto": "TCP",
+          "risk": "متوسط — TLS، احراز هویت و محدودیت Relay"
+        },
+        {
+          "port": "53",
+          "service": "DNS",
+          "desc": "تبدیل نام دامنه به IP",
+          "cat": "infra",
+          "proto": "TCP/UDP",
+          "risk": "متوسط — فقط Resolverهای لازم"
+        },
+        {
+          "port": "67/68",
+          "service": "DHCP",
+          "desc": "تخصیص خودکار IP",
+          "cat": "infra",
+          "proto": "UDP",
+          "risk": "متوسط — DHCP ناشناس را مهار کن"
+        },
+        {
+          "port": "69",
+          "service": "TFTP",
+          "desc": "انتقال فایل ساده و بدون رمزنگاری",
+          "cat": "remote",
+          "proto": "UDP",
+          "risk": "زیاد — فقط شبکه ایزوله"
+        },
+        {
+          "port": "80",
+          "service": "HTTP",
+          "desc": "وب بدون TLS؛ پورت وب پیش‌فرض بسیاری از دوربین‌ها",
+          "cat": "web",
+          "proto": "TCP",
+          "risk": "زیاد — مدیریت را به HTTPS منتقل کن"
+        },
+        {
+          "port": "123",
+          "service": "NTP",
+          "desc": "هماهنگی زمان تجهیزات",
+          "cat": "infra",
+          "proto": "UDP",
+          "risk": "کم تا متوسط — سرور زمان معتبر"
+        },
+        {
+          "port": "161/162",
+          "service": "SNMP",
+          "desc": "۱۶۱ درخواست/پاسخ و ۱۶۲ دریافت Trap",
+          "cat": "infra",
+          "proto": "UDP",
+          "risk": "متوسط/زیاد — SNMPv3 و ACL"
+        },
+        {
+          "port": "389",
+          "service": "LDAP",
+          "desc": "سرویس دایرکتوری؛ LDAPS معمولاً 636 است",
+          "cat": "infra",
+          "proto": "TCP/UDP",
+          "risk": "متوسط — TLS برای تبادل حساس"
+        },
+        {
+          "port": "443",
+          "service": "HTTPS / HTTP/3",
+          "desc": "HTTPS معمولاً روی TCP؛ HTTP/3 از QUIC روی UDP 443 استفاده می‌کند. پشتیبانی به سرور و کلاینت وابسته است.",
+          "cat": "web",
+          "proto": "TCP؛ UDP برای HTTP/3",
+          "risk": "کم تا متوسط — گواهی معتبر و TLS امن"
+        },
+        {
+          "port": "445",
+          "service": "SMB/CIFS",
+          "desc": "اشتراک فایل ویندوز",
+          "cat": "infra",
+          "proto": "TCP",
+          "risk": "زیاد — هرگز بی‌نیاز به اینترنت باز نکن"
+        },
+        {
+          "port": "554",
+          "service": "RTSP",
+          "desc": "کنترل/دسترسی جریان ویدئو",
+          "cat": "stream",
+          "proto": "TCP/UDP",
+          "risk": "متوسط — احراز هویت و ACL"
+        },
+        {
+          "port": "636",
+          "service": "LDAPS",
+          "desc": "LDAP روی TLS",
+          "cat": "infra",
+          "proto": "TCP",
+          "risk": "متوسط — گواهی معتبر"
+        },
+        {
+          "port": "873",
+          "service": "rsync daemon",
+          "desc": "انتقال و همگام‌سازی فایل در حالت daemon؛ اجرای rsync روی SSH معمولاً از پورت 22 استفاده می‌کند.",
+          "cat": "remote",
+          "proto": "TCP",
+          "risk": "متوسط/زیاد — فقط میزبان‌های مجاز و احراز هویت مناسب"
+        },
+        {
+          "port": "1935",
+          "service": "RTMP",
+          "desc": "انتقال جریان رسانه؛ وابسته به نرم‌افزار",
+          "cat": "stream",
+          "proto": "TCP",
+          "risk": "متوسط — در صورت عدم نیاز بسته"
+        },
+        {
+          "port": "3389",
+          "service": "RDP",
+          "desc": "دسترسی دسکتاپ راه دور ویندوز؛ معمولاً از TCP و UDP استفاده می‌کند.",
+          "cat": "remote",
+          "proto": "TCP/UDP",
+          "risk": "زیاد — در معرض اینترنت نباشد؛ VPN یا Gateway و محدودسازی"
+        },
+        {
+          "port": "3702",
+          "service": "WS-Discovery",
+          "desc": "کشف دستگاه در شبکه محلی؛ از جمله برخی تجهیزات ONVIF",
+          "cat": "infra",
+          "proto": "UDP",
+          "risk": "متوسط — محدود به LAN"
+        },
+        {
+          "port": "1900",
+          "service": "SSDP / UPnP Discovery",
+          "desc": "کشف دستگاه UPnP؛ SSDP روی 1900/UDP است، نه 5000",
+          "cat": "infra",
+          "proto": "UDP",
+          "risk": "متوسط/زیاد — UPnP غیرضروری را غیرفعال کن"
+        },
+        {
+          "port": "5000",
+          "service": "Synology DSM HTTP",
+          "desc": "پنل DSM روی HTTP در Synology؛ پورت SSDP نیست",
+          "cat": "infra",
+          "proto": "TCP",
+          "risk": "زیاد — HTTP بدون TLS؛ از 5001 استفاده کن"
+        },
+        {
+          "port": "5001",
+          "service": "Synology DSM HTTPS",
+          "desc": "پنل DSM روی HTTPS در Synology",
+          "cat": "infra",
+          "proto": "TCP",
+          "risk": "متوسط — فقط شبکه مدیریت"
+        },
+        {
+          "port": "5060 / 5061",
+          "service": "SIP / SIPS",
+          "desc": "5060 برای سیگنالینگ SIP روی TCP یا UDP؛ 5061 معمولاً برای SIP روی TLS و TCP است.",
+          "cat": "stream",
+          "proto": "5060: TCP/UDP؛ 5061: TCP",
+          "risk": "متوسط — TLS، احراز هویت و ACL"
+        },
+        {
+          "port": "514",
+          "service": "Syslog",
+          "desc": "دریافت پیام Syslog؛ UDP 514 رایج است و تحویل را تضمین نمی‌کند. Syslog امن می‌تواند از TCP/TLS مانند 6514 استفاده کند.",
+          "cat": "infra",
+          "proto": "UDP؛ TLS معمولاً TCP 6514",
+          "risk": "متوسط — فرستنده‌ها را محدود و در صورت نیاز انتقال امن انتخاب کن"
+        },
+        {
+          "port": "8000",
+          "service": "Hikvision SDK / Server",
+          "desc": "پورت Server/SDK پیش‌فرض رایج در بسیاری از دستگاه‌های Hikvision؛ قابل‌تغییر و وابسته به مدل و Firmware.",
+          "cat": "vendor",
+          "proto": "TCP",
+          "risk": "متوسط/زیاد — فقط کلاینت مجاز و شبکه مدیریت"
+        },
+        {
+          "port": "8080",
+          "service": "HTTP Alt",
+          "desc": "پنل وب جایگزین بدون TLS، در صورت تنظیم",
+          "cat": "web",
+          "proto": "TCP",
+          "risk": "زیاد — در معرض اینترنت نباشد"
+        },
+        {
+          "port": "8443",
+          "service": "HTTPS Alt / Enhanced SDK",
+          "desc": "پورت جایگزین HTTPS در برخی محصولات؛ بعضی مدل‌های Hikvision از آن برای Enhanced SDK روی TLS استفاده می‌کنند. سرویس را از مستندات مدل تأیید کن.",
+          "cat": "vendor",
+          "proto": "TCP",
+          "risk": "متوسط — فقط در صورت نیاز و با گواهی/ACL معتبر"
+        },
+        {
+          "port": "8554",
+          "service": "RTSP Alt",
+          "desc": "پورت جایگزین RTSP؛ مقدار دستگاه‌محور",
+          "cat": "stream",
+          "proto": "TCP/UDP",
+          "risk": "متوسط — فقط در صورت نیاز"
+        },
+        {
+          "port": "9000",
+          "service": "پورت سفارشی (ISAPI نیست)",
+          "desc": "9000 پورت پیش‌فرض ISAPI هیک‌ویژن نیست؛ ISAPI روی HTTP/HTTPS یا پورت وب تنظیم‌شده اجرا می‌شود",
+          "cat": "vendor",
+          "proto": "وابسته به سرویس",
+          "risk": "نامشخص — سرویس را شناسایی کن"
+        },
+        {
+          "port": "34567",
+          "service": "Xiongmai / XM TCP",
+          "desc": "پورت TCP گزارش‌شده برای دستگاه‌های Xiongmai؛ مقدار دستگاه را بررسی کن",
+          "cat": "vendor",
+          "proto": "TCP",
+          "risk": "زیاد — فقط شبکه مدیریت"
+        },
+        {
+          "port": "37777",
+          "service": "Dahua TCP Service",
+          "desc": "پورت TCP سرویس دستگاه داهوا؛ مقدار پیش‌فرض رایج",
+          "cat": "vendor",
+          "proto": "TCP",
+          "risk": "متوسط/زیاد — فقط کلاینت مجاز"
+        },
+        {
+          "port": "37778",
+          "service": "Dahua UDP Service",
+          "desc": "پورت UDP سرویس دستگاه داهوا؛ HTTPS نیست",
+          "cat": "vendor",
+          "proto": "UDP",
+          "risk": "متوسط/زیاد — ACL و محدودسازی"
+        },
+        {
+          "port": "49152–65535",
+          "service": "Dynamic / Private / Ephemeral Ports",
+          "desc": "محدوده پورت‌های پویا برای استفاده محلی و موقت؛ یک پورت مشخص از این محدوده را شناسه ثابت سرویس فرض نکن.",
+          "cat": "infra",
+          "proto": "TCP/UDP (بسته به برنامه)",
+          "risk": "متغیر — سرویس واقعی و فرآیند مالک پورت را شناسایی کن"
+        }
+      ],
+      "references": [
+        {
+          "kind": "internal",
+          "href": "#t352",
+          "target_id": "t352",
+          "label": "موضوع ۳۵۶",
+          "target_exists": true
+        },
+        {
+          "kind": "external",
+          "href": "https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml",
+          "label": "IANA Service Name and Transport Protocol Port Number Registry"
+        }
+      ],
+      "port_categories": {
+        "web": "وب",
+        "remote": "دسترسی از راه دور",
+        "stream": "استریم",
+        "infra": "زیرساخت",
+        "vendor": "اختصاصی سازنده"
+      }
+    }
+  ],
   "quizzes": [
     {
       "native_id": "quiz:1f51f3638b7ae504",

@@ -54,7 +54,7 @@
     },
     "appendix": {
       "type": "object", "required": ["native_id", "source_html_id", "title", "blocks"],
-      "properties": {"native_id": {"type": "string"}, "source_html_id": {"type": "string"}, "title": {"type": "string"}, "blocks": {"type": "array", "items": {"$ref": "#/$defs/block"}}, "source_ref": {"type": "string"}},
+      "properties": {"native_id": {"type": "string"}, "source_html_id": {"type": "string"}, "title": {"type": "string"}, "blocks": {"type": "array", "items": {"$ref": "#/$defs/block"}}, "source_ref": {"type": "string"}, "display_label": {"type": "string"}, "display_order": {"type": "integer"}, "source_content_html_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "ports": {"type": "array", "items": {"$ref": "#/$defs/port"}}, "references": {"type": "array", "items": {"$ref": "#/$defs/appendixReference"}}, "port_categories": {"type": "object", "additionalProperties": {"type": "string"}}},
       "additionalProperties": true
     },
     "block": {
@@ -103,6 +103,8 @@
         "controls": {"type": "array"}, "raw_html_sha256": {"type": "string"}, "safe_raw_html": {"type": "string"}
       }, "additionalProperties": true
     },
+    "port": {"type": "object", "required": ["port", "service", "desc", "cat", "proto", "risk"], "properties": {"port": {"type": "string"}, "service": {"type": "string"}, "desc": {"type": "string"}, "cat": {"enum": ["web", "remote", "stream", "infra", "vendor"]}, "proto": {"type": "string"}, "risk": {"type": "string"}}, "additionalProperties": false},
+    "appendixReference": {"type": "object", "required": ["kind", "href", "label"], "properties": {"kind": {"enum": ["internal", "external"]}, "href": {"type": "string"}, "target_id": {"type": "string"}, "label": {"type": "string"}, "target_exists": {"type": "boolean"}}, "additionalProperties": false},
     "scenario": {"type": "object", "required": ["html_id", "appendix_html_id", "title", "full_text", "content_html"], "properties": {"html_id": {"type": "string"}, "appendix_html_id": {"type": "string"}, "title": {"type": "string"}, "full_text": {"type": "string"}, "content_html": {"type": "string"}}, "additionalProperties": false},
     "internalReference": {"type": "object", "required": ["source_section_id", "href", "target_id", "label", "target_exists"], "properties": {"source_section_id": {"type": ["string", "null"]}, "href": {"type": "string"}, "target_id": {"type": "string"}, "label": {"type": "string"}, "target_exists": {"type": "boolean"}}, "additionalProperties": false}
   },

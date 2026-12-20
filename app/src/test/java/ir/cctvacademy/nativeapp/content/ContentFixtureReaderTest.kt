@@ -5,6 +5,8 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class ContentFixtureReaderTest {
+    private val fixture by lazy { File("src/main/assets/content-samples-v1.json").readText(Charsets.UTF_8) }
+
     private val topics by lazy {
         val fixture = File("src/main/assets/content-samples-v1.json")
         assertTrue("Audited sample fixture must exist", fixture.isFile)
@@ -171,6 +173,193 @@ class ContentFixtureReaderTest {
             assertEquals(topics.getValue(id).title, seed.getValue(id).title)
             assertEquals(topics.getValue(id).learningNumber, seed.getValue(id).learningNumber)
         }
+    }
+
+    @Test fun parsesAppendicesAndTheirNestedContentFromSourceShapedFixture() {
+        val json = """{"appendices":[{
+            "native_id":"appendix:apA",
+            "source_html_id":"apA",
+            "source_ref":"#apA",
+            "title":"Appendix A",
+            "display_label":"پیوست A",
+            "display_order":4,
+            "blocks":[{
+                "id":"block:apA:1",
+                "type":"paragraph",
+                "order":1,
+                "source_path":"1",
+                "source_ref":"#apA.1",
+                "source_html_id":"apA",
+                "raw_sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "text":"Appendix body"
+            }]
+        }]}"""
+        val appendix = ContentFixtureReader.readAppendices(json).getValue("appendix:apA")
+        assertEquals("apA", appendix.sourceHtmlId)
+        assertEquals("#apA", appendix.source.sourceRef)
+        assertEquals("پیوست A", appendix.displayLabel)
+        assertEquals(4, appendix.displayOrder)
+        assertEquals("Appendix body", (appendix.blocks.single() as ParagraphBlock).text)
+        assertEquals("#apA.1", appendix.blocks.single().source.sourceRef)
+    }
+
+    @Test fun parsesCaseScenariosAndKeepsAppendixLinkAndSourceIdentity() {
+        val json = """{"scenarios":[{
+            "html_id":"case-17",
+            "appendix_html_id":"apE",
+            "title":"Case scenario",
+            "full_text":"Observed event and required response.",
+            "content_html":"<p>Observed event and required response.</p>"
+        }]}"""
+        val scenario = ContentFixtureReader.readScenarios(json).getValue("case-17")
+        assertEquals("case-17", scenario.id)
+        assertEquals("apE", scenario.appendixId)
+        assertEquals("#case-17", scenario.source.sourceRef)
+        assertEquals("Case scenario", scenario.title)
+        assertEquals("Observed event and required response.", (scenario.blocks.single() as ParagraphBlock).text)
+        assertEquals("1", scenario.blocks.single().sourcePath)
+    }
+
+    @Test fun parsesInternalReferencesIncludingUnresolvedTargets() {
+        val json = """{"internal_references":[
+            {
+                "source_section_id":"t14",
+                "href":"#t19",
+                "target_id":"t19",
+                "label":"Related lesson",
+                "target_exists":true
+            },
+            {
+                "source_section_id":null,
+                "href":"#missing-target",
+                "target_id":"missing-target",
+                "label":"Unresolved source link",
+                "target_exists":false
+            }
+        ]}"""
+        val references = ContentFixtureReader.readInternalReferences(json)
+        assertEquals(2, references.size)
+        assertEquals("#t19", references[0].sourceRef)
+        assertEquals("t14", references[0].sourceSectionId)
+        assertEquals("t19", references[0].targetId)
+        assertTrue(references[0].targetExists)
+        assertNull(references[1].sourceSectionId)
+        assertEquals("missing-target", references[1].targetId)
+        assertFalse(references[1].targetExists)
+        assertTrue(references.all { it.id.isNotBlank() })
+    }
+
+    @Test fun chapterGroupsKeepStableIdsSeparateFromTitles() {
+        val groups = ContentFixtureReader.readChapterGroups(fixture)
+        assertEquals(listOf("group:nav-01", "group:nav-03", "group:nav-09"), groups.map { it.id })
+        assertTrue(groups[1].title.startsWith("فصل ۳ — مدل OSI"))
+        assertEquals(listOf("t16", "t17", "t18", "t19", "t20", "t21", "t22", "t23", "t24", "t33"), groups[1].topicIds)
+
+        val topics = ContentFixtureReader.readTopics(fixture)
+        assertEquals("group:nav-01", topics.getValue("t1").chapterGroupId)
+        assertEquals("group:nav-03", topics.getValue("t16").chapterGroupId)
+        assertEquals("group:nav-09", topics.getValue("t109").chapterGroupId)
+    }
+
+    private val chapter3 = listOf("t16", "t17", "t18", "t19", "t20", "t21", "t22", "t23", "t24", "t33")
+
+    @Test fun parsesTypedAppendixPortRegistryAndExactSourceReferences() {
+        val json = """{"appendices":[{
+            "native_id":"appendix:apB","source_html_id":"apB","source_ref":"#apB",
+            "title":"جدول پورت‌ها","display_label":"پیوست ب","display_order":2,
+            "blocks":[],"ports":[
+                {"port":"22","service":"SSH","desc":"مدیریت امن از راه دور","cat":"remote","proto":"TCP","risk":"متوسط"},
+                {"port":"554","service":"RTSP","desc":"استریم ویدئو","cat":"stream","proto":"TCP/UDP","risk":"متغیر"}
+            ],
+            "references":[
+                {"kind":"internal","href":"#t352","target_id":"t352","label":"موضوع ۳۵۶","target_exists":true},
+                {"kind":"external","href":"https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml","label":"IANA"}
+            ],
+            "port_categories":{"remote":"دسترسی از راه دور","stream":"استریم"}
+        }]}"""
+        val appendix = ContentFixtureReader.readAppendices(json).getValue("appendix:apB")
+        assertEquals(2, appendix.ports.size)
+        assertEquals("SSH", appendix.ports.first().service)
+        assertEquals("remote", appendix.ports.first().category)
+        assertEquals("TCP/UDP", appendix.ports.last().protocol)
+        assertEquals("#t352", appendix.references.first().href)
+        assertEquals("t352", appendix.references.first().targetId)
+        assertTrue(appendix.references.first().targetExists)
+        assertEquals("https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml",
+            appendix.references.last().href)
+    }
+
+    @Test fun filtersPortRowsByCombinedCategoryAndSearchAndReturnsNoMatches() {
+        val ports = listOf(
+            AcademyPort("22","SSH","مدیریت امن از راه دور","remote","TCP","متوسط"),
+            AcademyPort("554","RTSP","استریم ویدئو","stream","TCP/UDP","متغیر"),
+            AcademyPort("443","HTTPS","وب امن","web","TCP","متوسط"),
+        )
+        assertEquals(listOf("SSH"), filterAcademyPorts(ports, "مدیریت", "remote").map { it.service })
+        assertEquals(listOf("RTSP"), filterAcademyPorts(ports, "554", null).map { it.service })
+        assertTrue(filterAcademyPorts(ports, "ناموجود", null).isEmpty())
+        assertTrue(filterAcademyPorts(ports, "https", "remote").isEmpty())
+    }
+
+    private fun findNestedTable(blocks: List<ContentBlock>): TableBlock? =
+        blocks.firstNotNullOfOrNull { block ->
+            when (block) {
+                is TableBlock -> block
+                is CalloutBlock -> findNestedTable(block.children)
+                is ContainerBlock -> findNestedTable(block.children)
+                else -> null
+            }
+        }
+
+    private fun flatten(blocks: List<ContentBlock>): List<ContentBlock> =
+        blocks.flatMap { block ->
+            listOf(block) + when (block) {
+                is CalloutBlock -> flatten(block.children)
+                is ContainerBlock -> flatten(block.children)
+                else -> emptyList()
+            }
+        }
+}
+
+    @Test fun appendixBCarriesTheCompleteSourcePortRegistryAndAllThreeTables() {
+        val bundle = ContentFixtureReader.readBundle(fixture)
+        val apB = bundle.appendices.single { it.sourceHtmlId == "apB" }
+        assertEquals(33, apB.ports.size)
+        assertTrue(apB.ports.all { it.port.isNotBlank() && it.service.isNotBlank() && it.category in apB.portCategories })
+        assertEquals(setOf("web", "remote", "stream", "infra", "vendor"), apB.portCategories.keys)
+        assertEquals(3, flatten(apB.blocks).count { it is TableBlock })
+        assertTrue(apB.references.any { it.kind == "internal" && it.targetExists })
+        assertTrue(apB.references.any { it.kind == "external" })
+    }
+
+    @Test fun practiceBankRecordsKeepSourceIdentityTypeAndUninterpretedFields() {
+        val practices = ContentFixtureReader.readPractices(fixture)
+        assertEquals(16, practices.size)
+        assertEquals(practices.map { it.item.id }.distinct().size, practices.size)
+        val spot = practices.single { it.item.id == "p331-702" }
+        assertEquals("D", spot.item.spotAnswer)
+        assertEquals(listOf("A", "B", "C", "D"), spot.spotZones.map { it.key })
+        assertTrue(spot.item.spotSvg!!.startsWith("<svg"))
+        assertEquals("", spot.uninterpretedSourceFields["ga"])
+        val numeric = practices.single { it.item.id == "p34-634" }
+        assertEquals(6.0, numeric.item.numericAnswer!!, 0.0)
+        assertEquals(0.1, numeric.item.tolerance, 0.0)
+        assertEquals("t19", numeric.sourceTopicHtmlId)
+        val multi = practices.single { it.item.id == "p40-627" }
+        assertEquals(listOf(0, 1, 2), multi.item.answerIndices)
+    }
+
+    @Test fun parsesOrderPracticeAnswerFromMinimalSourceShapedRecord() {
+        val json = """{"practices":[{
+            "native_id":"practice:order-test","source_ref":"practice-bank:1/items/order-test",
+            "source_practice_id":"order-test","source_topic_learning_number":12,"source_topic_html_id":"t12",
+            "bank_number":1,"level":2,"type":"order","title":"synthetic parser fixture","prompt":"synthetic prompt",
+            "options":["A","B","C"],"answer":[2,0,1],"explanation":"","common_error":"","safety_note":""
+        }]}"""
+        val practice = ContentFixtureReader.readPractices(json).single()
+        assertEquals("order", practice.item.type)
+        assertEquals(listOf(2, 0, 1), practice.item.answerIndices)
+        assertEquals("t12", practice.sourceTopicHtmlId)
     }
 
     private fun findNestedTable(blocks: List<ContentBlock>): TableBlock? =

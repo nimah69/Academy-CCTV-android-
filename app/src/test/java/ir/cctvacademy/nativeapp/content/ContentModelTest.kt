@@ -36,7 +36,10 @@ class ContentModelTest {
     @Test fun spotAnswerIsKeyedBySourceZoneNotByVisualGuess() {
         val zones = listOf(SpotZone("A", "بخش A", 1), SpotZone("B", "بخش B", 2),
             SpotZone("C", "بخش C", 3), SpotZone("D", "بخش D", 4))
-        val answer = PracticeAnswer.Spot("D")
-        assertTrue(zones.any { it.key == answer.zoneKey })
+        val answer = ir.cctvacademy.nativeapp.domain.PracticeItem(
+            id = "spot-test", topicNumber = 1, type = "spot", title = "t", question = "q",
+            spotAnswer = "D", explanation = "", commonError = "",
+        )
+        assertTrue(zones.any { it.key == answer.spotAnswer })
     }
 }

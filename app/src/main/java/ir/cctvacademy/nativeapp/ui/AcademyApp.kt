@@ -1,9 +1,6 @@
 package ir.cctvacademy.nativeapp.ui
 
-import android.graphics.drawable.PictureDrawable
-import android.widget.ImageView
 import androidx.compose.foundation.*
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -29,8 +26,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.nativeCanvas
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
@@ -40,7 +35,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.viewinterop.AndroidView
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import androidx.navigation.compose.*
@@ -140,7 +134,7 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
                     TopicScreen(it.arguments?.getString("id") ?: "t109", repo)
                 }
                 composable("appendix/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) {
-                    AppendixScreen(it.arguments?.getString("id") ?: "apA")
+                    AppendixScreen(it.arguments?.getString("id") ?: "apA", nav)
                 }
             }
             }
@@ -150,13 +144,32 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
 
 @Composable
 private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: AcademyRepository) {
+    val context = LocalContext.current
+    val contentBundle = remember(context) {
+        runCatching {
+            context.assets.open("content-samples-v1.json").bufferedReader(Charsets.UTF_8).use {
+                ir.cctvacademy.nativeapp.content.ContentFixtureReader.readBundle(it.readText())
+            }
+        }.getOrNull()
+    }
+    val sourceChapters = contentBundle?.chapterGroups
+        ?.filter { it.kind == ir.cctvacademy.nativeapp.content.GroupKind.CHAPTER }
+        ?.sortedBy { it.displayOrder }
+        .orEmpty()
+    val sourceTopics = contentBundle?.topics.orEmpty()
+    val availableChapterNumbers = sourceChapters.map { it.displayOrder }.toSet()
+    val chapterRows = SeedData.chapters.map { chapter ->
+        val sourceGroup = sourceChapters.firstOrNull { it.displayOrder == chapter.number }
+        Triple(chapter.number, sourceGroup?.title ?: chapter.title, sourceGroup?.topicIds.orEmpty())
+    }
     var visitedIds by remember { mutableStateOf<Set<String>>(emptySet()) }
     var recentTopicId by remember { mutableStateOf<String?>(null) }
-    LaunchedEffect(Unit) {
-        visitedIds = SeedData.topics.filter { repo.topicProgress(it.id)?.visited == true }.map { it.id }.toSet()
-        recentTopicId = repo.latestVisitedTopic()?.topicId?.takeIf { id -> SeedData.topics.any { it.id == id } }
+    LaunchedEffect(contentBundle) {
+        val allTopicIds = (sourceTopics.map { it.id } + SeedData.topics.filter { it.chapter !in availableChapterNumbers }.map { it.id }).distinct()
+        visitedIds = allTopicIds.filter { repo.topicProgress(it)?.visited == true }.toSet()
+        recentTopicId = repo.latestVisitedTopic()?.topicId?.takeIf { id -> allTopicIds.contains(id) }
     }
-    val totalSampleTopics = SeedData.topics.size
+    val totalSampleTopics = sourceTopics.size + SeedData.topics.count { it.chapter !in availableChapterNumbers }
     val progress = if (totalSampleTopics == 0) 0f else visitedIds.size.toFloat() / totalSampleTopics
 
     LazyColumn(
@@ -186,7 +199,7 @@ private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: Academy
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(if (recentTopicId == null) "مسیر یادگیری را آغاز کن" else "به مطالعه ادامه بده", color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.78f), style = MaterialTheme.typography.labelLarge)
                             Text(
-                                recentTopicId?.let { id -> SeedData.topics.firstOrNull { it.id == id }?.title } ?: "از مبانی شبکه و CCTV شروع کن",
+                                recentTopicId?.let { id -> sourceTopics.firstOrNull { it.id == id }?.title ?: SeedData.topics.firstOrNull { it.id == id }?.title } ?: "از مبانی شبکه و CCTV شروع کن",
                                 color = MaterialTheme.colorScheme.onPrimary,
                                 style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold
@@ -195,7 +208,7 @@ private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: Academy
                         Icon(Icons.Default.MenuBook, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(34.dp))
                     }
                     Text(
-                        "پیشرفت موضوعات نمونه  ·  ${visitedIds.size} از ${totalSampleTopics}",
+                        "پیشرفت موضوعات موجود در نمونه  ·  ${visitedIds.size} از ${totalSampleTopics}",
                         color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.82f),
                         style = MaterialTheme.typography.bodySmall
                     )
@@ -223,13 +236,13 @@ private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: Academy
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 AcademyMetric(
                     modifier = Modifier.weight(1f),
-                    value = "۲۷",
+                    value = chapterRows.size.toString(),
                     label = "فصل آموزشی",
                     icon = { Icon(Icons.Default.MenuBook, contentDescription = null) }
                 )
                 AcademyMetric(
                     modifier = Modifier.weight(1f),
-                    value = SeedData.topics.size.toString(),
+                    value = totalSampleTopics.toString(),
                     label = "موضوع نمونه",
                     icon = { Icon(Icons.Default.Article, contentDescription = null) }
                 )
@@ -268,14 +281,16 @@ private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: Academy
             }
         }
         item {
-            Text("فصل‌ها · ۲۷ فصل", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("فصل‌ها · ${chapterRows.size} فصل", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         }
-        items(SeedData.chapters, key = { it.number }) { chapter ->
-            val chapterTopics = SeedData.topics.filter { it.chapter == chapter.number }
-            val completed = chapterTopics.count { it.id in visitedIds }
+        items(chapterRows, key = { it.first }) { chapter ->
+            val chapterNumber = chapter.first
+            val chapterTitle = chapter.second
+            val chapterTopics = if (chapter.third.isNotEmpty()) chapter.third.mapNotNull { id -> sourceTopics.firstOrNull { it.id == id }?.id } else SeedData.topics.filter { it.chapter == chapterNumber }.map { it.id }
+            val completed = chapterTopics.count { it in visitedIds }
             val chapterProgress = if (chapterTopics.isEmpty()) 0f else completed.toFloat() / chapterTopics.size
             Surface(
-                modifier = Modifier.fillMaxWidth().clickable { nav.navigate("chapter/" + chapter.number) },
+                modifier = Modifier.fillMaxWidth().clickable { nav.navigate("chapter/" + chapterNumber) },
                 shape = MaterialTheme.shapes.medium,
                 color = MaterialTheme.colorScheme.surface,
                 tonalElevation = 1.dp,
@@ -285,16 +300,16 @@ private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: Academy
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Surface(shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.secondaryContainer, modifier = Modifier.size(30.dp)) {
                             Box(contentAlignment = Alignment.Center) {
-                                Text(chapter.number.toString().padStart(2, '0'), color = MaterialTheme.colorScheme.onSecondaryContainer, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                                Text(chapterNumber.toString().padStart(2, '0'), color = MaterialTheme.colorScheme.onSecondaryContainer, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
                             }
                         }
                         Spacer(Modifier.width(9.dp))
-                        Text(ir.cctvacademy.nativeapp.content.BidiText.display(chapter.title), modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                        Text(ir.cctvacademy.nativeapp.content.BidiText.display(chapterTitle), modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, maxLines = 3, overflow = TextOverflow.Ellipsis)
                         Icon(Icons.Default.ChevronLeft, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            if (chapterTopics.isEmpty()) "محتوای نمونه هنوز منتقل نشده" else "$completed از ${chapterTopics.size} موضوع نمونه مطالعه شده",
+                            if (chapterTopics.isEmpty()) "فهرست موضوعات هنوز در نمونه Native موجود نیست" else "$completed از ${chapterTopics.size} موضوع موجود مطالعه شده",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.weight(1f)
@@ -335,11 +350,32 @@ private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: Academy
 
 @Composable
 private fun ChapterScreen(number: Int, nav: androidx.navigation.NavHostController, repo: AcademyRepository) {
-    val chapter = SeedData.chapters.firstOrNull { it.number == number }
-    val topics = SeedData.topics.filter { it.chapter == number }.sortedBy { it.learningNumber }
+    val context = LocalContext.current
+    val bundle = remember(context) {
+        runCatching {
+            context.assets.open("content-samples-v1.json").bufferedReader(Charsets.UTF_8).use {
+                ir.cctvacademy.nativeapp.content.ContentFixtureReader.readBundle(it.readText())
+            }
+        }.getOrNull()
+    }
+    val fixtureGroup = bundle?.chapterGroups?.firstOrNull {
+        it.displayOrder == number && it.kind == ir.cctvacademy.nativeapp.content.GroupKind.CHAPTER
+    }
+    val fixtureTopics = fixtureGroup?.topicIds.orEmpty().mapNotNull { id ->
+        bundle?.topics?.firstOrNull { it.id == id }
+    }.sortedBy { it.displayOrder }.map { topic ->
+        Triple(topic.id, topic.learningNumber?.toString() ?: topic.displayLabel, topic.title)
+    }
+    // A present source group is authoritative, including an intentionally empty topic list.
+    val topics = if (fixtureGroup != null) fixtureTopics else {
+        SeedData.topics.filter { it.chapter == number }.sortedBy { it.learningNumber }.map {
+            Triple(it.id, it.learningNumber.toString(), it.title)
+        }
+    }
+    val chapterTitle = fixtureGroup?.title ?: SeedData.chapters.firstOrNull { it.number == number }?.title ?: "فصل $number"
     var visitedIds by remember(number) { mutableStateOf<Set<String>>(emptySet()) }
-    LaunchedEffect(number) {
-        visitedIds = topics.filter { repo.topicProgress(it.id)?.visited == true }.map { it.id }.toSet()
+    LaunchedEffect(number, topics) {
+        visitedIds = topics.filter { repo.topicProgress(it.first)?.visited == true }.map { it.first }.toSet()
     }
     LazyColumn(
         Modifier.fillMaxSize(),
@@ -349,7 +385,7 @@ private fun ChapterScreen(number: Int, nav: androidx.navigation.NavHostControlle
         item {
             Text("آکادمی  /  فصل‌ها", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.height(8.dp))
-            Text(chapter?.title ?: "فصل ${number.toPersianDigits()}", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text(ir.cctvacademy.nativeapp.content.BidiText.display(chapterTitle), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             Text(
                 if (topics.isEmpty()) "این فصل در فهرست مرجع وجود دارد؛ محتوای آن هنوز به نمونه Native منتقل نشده است."
                 else "${visitedIds.size} از ${topics.size} موضوع نمونه مطالعه شده",
@@ -382,10 +418,10 @@ private fun ChapterScreen(number: Int, nav: androidx.navigation.NavHostControlle
                 }
             }
         }
-        items(topics, key = { it.id }) { topic ->
-            val isVisited = topic.id in visitedIds
+        items(topics, key = { it.first }) { topic ->
+            val isVisited = topic.first in visitedIds
             Surface(
-                modifier = Modifier.fillMaxWidth().clickable { nav.navigate("topic/" + topic.id) },
+                modifier = Modifier.fillMaxWidth().clickable { nav.navigate("topic/" + topic.first) },
                 shape = MaterialTheme.shapes.medium,
                 color = MaterialTheme.colorScheme.surface,
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f))
@@ -402,12 +438,12 @@ private fun ChapterScreen(number: Int, nav: androidx.navigation.NavHostControlle
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             if (isVisited) Icon(Icons.Default.Check, contentDescription = "مطالعه شده", tint = MaterialTheme.colorScheme.onTertiaryContainer)
-                            else Text(topic.learningNumber.toPersianDigits(), color = MaterialTheme.colorScheme.onSecondaryContainer, fontWeight = FontWeight.Bold)
+                            else Text(topic.second.toIntOrNull()?.toPersianDigits() ?: topic.second, color = MaterialTheme.colorScheme.onSecondaryContainer, fontWeight = FontWeight.Bold)
                         }
                     }
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text("موضوع ${topic.learningNumber.toPersianDigits()}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
-                        Text(ir.cctvacademy.nativeapp.content.BidiText.display(topic.title), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                        Text("موضوع ${topic.second.toIntOrNull()?.toPersianDigits() ?: topic.second}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                        Text(ir.cctvacademy.nativeapp.content.BidiText.display(topic.third), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, maxLines = 3, overflow = TextOverflow.Ellipsis)
                         Text(if (isVisited) "مطالعه شده" else "برای مطالعه باز کن", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Icon(Icons.Default.ChevronLeft, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -423,12 +459,93 @@ private fun loadSourceNavigationIndex(context: android.content.Context): SourceN
     }.getOrDefault(SourceNavigationIndex.EMPTY)
 
 @Composable
-private fun AppendixScreen(id: String) {
-    val item = SeedData.appendices.firstOrNull { it.id == id }
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(item?.title ?: id, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-        Text("شناسه مرجع HTML: " + id)
-        Text("مسیر ناوبری پیوست در نمونه فعال است. محتوای کامل پیوست‌ها در این مرحله مهاجرت نشده است؛ نسخه HTML مرجع بدون تغییر نگهداری می‌شود.")
+private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostController) {
+    val context = LocalContext.current
+    val bundle = remember(context) {
+        runCatching {
+            context.assets.open("content-samples-v1.json").bufferedReader(Charsets.UTF_8).use {
+                ir.cctvacademy.nativeapp.content.ContentFixtureReader.readBundle(it.readText())
+            }
+        }.getOrNull()
+    }
+    val appendix = bundle?.appendices?.firstOrNull { it.sourceHtmlId == id }
+    var query by remember(id) { mutableStateOf("") }
+    var selectedCategory by remember(id) { mutableStateOf<String?>(null) }
+    val filteredPorts = remember(appendix?.ports, query, selectedCategory) {
+        ir.cctvacademy.nativeapp.content.filterAcademyPorts(appendix?.ports.orEmpty(), query, selectedCategory)
+    }
+    val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Text(appendix?.title ?: SeedData.appendices.firstOrNull { it.id == id }?.title ?: id,
+            style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+        Text("شناسه مرجع HTML: $id", style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (appendix == null) {
+            Text("محتوای این پیوست هنوز به Native منتقل نشده است؛ محتوای مرجع حفظ شده است.")
+        } else {
+            ir.cctvacademy.nativeapp.content.NativeContentBlocks(appendix.blocks)
+            if (appendix.ports.isNotEmpty()) {
+                HorizontalDivider()
+                Text("فهرست پورت‌ها", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                OutlinedTextField(
+                    value = query, onValueChange = { query = it }, modifier = Modifier.fillMaxWidth(),
+                    label = { Text("جست‌وجو در پورت، سرویس، کاربرد، پروتکل و ریسک") },
+                    singleLine = true
+                )
+                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterChip(selectedCategory == null, { selectedCategory = null }, label = { Text("همه") })
+                    appendix.portCategories.forEach { (key, label) ->
+                        FilterChip(selectedCategory == key, { selectedCategory = if (selectedCategory == key) null else key },
+                            label = { Text(label) })
+                    }
+                }
+                Text("نمایش ${filteredPorts.size} از ${appendix.ports.size} پورت",
+                    style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                if (filteredPorts.isEmpty()) {
+                    Text("نتیجه‌ای پیدا نشد.", modifier = Modifier.fillMaxWidth().padding(vertical = 18.dp),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                } else {
+                    filteredPorts.forEach { port ->
+                        Card(Modifier.fillMaxWidth()) {
+                            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically) {
+                                    Text(port.service, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                                    Text(port.port, style = MaterialTheme.typography.titleSmall,
+                                        color = MaterialTheme.colorScheme.primary)
+                                }
+                                Text("پروتکل: ${port.protocol}  •  ${appendix.portCategories[port.category] ?: port.category}",
+                                    style = MaterialTheme.typography.labelMedium)
+                                Text(port.description, style = MaterialTheme.typography.bodyMedium)
+                                Text("ریسک امنیتی: ${port.risk}", style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.error)
+                            }
+                        }
+                    }
+                }
+            }
+            appendix.references.forEach { reference ->
+                when (reference.kind) {
+                    "internal" -> {
+                        if (reference.targetExists && reference.targetId != null) {
+                            TextButton(onClick = { nav.navigate("topic/${reference.targetId}") }) {
+                                Text(reference.label)
+                            }
+                        } else {
+                            Text("${reference.label} — مقصد در منبع موجود نیست.",
+                                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                    "external" -> TextButton(onClick = {
+                        runCatching { uriHandler.openUri(reference.href) }
+                    }) { Text("مرجع رسمی: ${reference.label}") }
+                }
+            }
+        }
     }
 }
 
@@ -437,27 +554,16 @@ private fun TopicScreen(id: String, repo: AcademyRepository) {
     LaunchedEffect(id) { repo.markVisited(id) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val fixtureTopics = remember(context) {
+    val contentBundle = remember(context) {
         runCatching {
             context.assets.open("content-samples-v1.json").bufferedReader(Charsets.UTF_8).use {
-                ir.cctvacademy.nativeapp.content.ContentFixtureReader.readTopics(it.readText())
+                ir.cctvacademy.nativeapp.content.ContentFixtureReader.readBundle(it.readText())
             }
-        }.getOrDefault(emptyMap())
+        }.getOrNull()
     }
-    val fixtureLabs = remember(context) {
-        runCatching {
-            context.assets.open("content-samples-v1.json").bufferedReader(Charsets.UTF_8).use {
-                ir.cctvacademy.nativeapp.content.ContentFixtureReader.readLabs(it.readText())
-            }
-        }.getOrDefault(emptyMap())
-    }
-    val fixtureQuizzes = remember(context) {
-        runCatching {
-            context.assets.open("content-samples-v1.json").bufferedReader(Charsets.UTF_8).use {
-                ir.cctvacademy.nativeapp.content.ContentFixtureReader.readQuizzes(it.readText())
-            }
-        }.getOrDefault(emptyMap())
-    }
+    val fixtureTopics = contentBundle?.topics?.associateBy { it.id }.orEmpty()
+    val fixtureLabs = contentBundle?.labs?.associateBy { it.source.sourceRef }.orEmpty()
+    val fixtureQuizzes = contentBundle?.quizzes?.associateBy { it.id }.orEmpty()
     val fixtureTopic = fixtureTopics[id]
     val sourceInfo = LocalInternalLinkNavigator.current?.index?.topics?.get(id)
     val topic = SeedData.topics.firstOrNull { it.id == id }
@@ -541,12 +647,6 @@ private fun SimpleTopic(title: String, body: String, pageTitle: String? = null) 
 }
 
 
-private const val cameraSvg = """<svg viewBox="0 0 460 140" xmlns="http://www.w3.org/2000/svg">
-<g><ellipse cx="60" cy="70" fill="#eef1ff" rx="30" ry="25" stroke="#4f6ef7" stroke-width="2"/><text fill="#4f6ef7" font-family="Tahoma" font-size="11" font-weight="800" text-anchor="middle" x="60" y="115">Dome</text></g>
-<g><rect fill="#ecfdf5" height="30" rx="15" stroke="#059669" stroke-width="2" width="70" x="150" y="55"/><circle cx="155" cy="70" fill="#059669" r="6"/><text fill="#059669" font-family="Tahoma" font-size="11" font-weight="800" text-anchor="middle" x="185" y="115">Bullet</text></g>
-<g><ellipse cx="320" cy="65" fill="#fdf6e3" rx="25" ry="20" stroke="#d4a72c" stroke-width="2"/><circle cx="320" cy="65" fill="#d4a72c" r="8"/><text fill="#8a6d1a" font-family="Tahoma" font-size="11" font-weight="800" text-anchor="middle" x="320" y="115">Turret</text></g>
-<g><rect fill="#fef2f2" height="30" rx="4" stroke="#dc2626" stroke-width="2" width="60" x="380" y="55"/><rect fill="#dc2626" height="20" rx="2" width="15" x="385" y="60"/><text fill="#dc2626" font-family="Tahoma" font-size="11" font-weight="800" text-anchor="middle" x="410" y="115">Box</text></g></svg>"""
-
 @Composable
 private fun Topic109Screen(repo: AcademyRepository, pageTitle: String?) {
     val scope = rememberCoroutineScope()
@@ -561,9 +661,7 @@ private fun Topic109Screen(repo: AcademyRepository, pageTitle: String?) {
     }
     AcademyArticleColumn {
         AcademyArticleBody(articleText)
-        OfflineImagePanel("Bullet و Vandal Dome", "مقایسه دو فرم بدنه واقعی Bullet و Dome؛ این نمونه نماینده Turret یا Box نیست. نمایش تصویر خارجی در نسخه Native غیرفعال است.")
         CameraBodyTable()
-        SvgPanel(cameraSvg)
         BodyTypeLab()
         AcademyArticleSurface {
             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -586,47 +684,6 @@ private fun Topic109Screen(repo: AcademyRepository, pageTitle: String?) {
                 }
             }
         }
-        OfflineImagePanel("نمونه بدنه Dome", "نمونه HTML: دوربین Dome نصب‌شده روی نمای ساختمان؛ نمایش تصویر خارجی در نسخه Native غیرفعال است.")
-        OfflineImagePanel("نمونه بدنه Turret", "نمونه HTML: دوربین Turret نصب‌شده در گوشه سقف؛ نمایش تصویر خارجی در نسخه Native غیرفعال است.")
-    }
-}
-
-@Composable
-private fun OfflineImagePanel(title: String, description: String) {
-    AcademyArticleSurface(Modifier.fillMaxWidth()) {
-        Column(
-            Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant).padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Box(
-                Modifier.fillMaxWidth().height(150.dp).background(MaterialTheme.colorScheme.surface),
-                contentAlignment = Alignment.Center
-            ) {
-                Text("فضای تصویر · در نسخه Native غیرفعال", style = MaterialTheme.typography.bodySmall)
-            }
-            Text("جایگاه تصویر · نمایش آفلاین", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-            Text(description, style = MaterialTheme.typography.bodySmall)
-        }
-    }
-}
-
-@Composable
-private fun SvgPanel(svg: String) {
-    AcademyArticleSurface(Modifier.fillMaxWidth()) {
-        AndroidView(
-            factory = { context ->
-                ImageView(context).apply {
-                    adjustViewBounds = true
-                    scaleType = ImageView.ScaleType.FIT_CENTER
-                    setLayerType(android.view.View.LAYER_TYPE_SOFTWARE, null)
-                    val clean = svg.replace("viewbox=", "viewBox=")
-                    runCatching { PictureDrawable(SVG.getFromString(clean).renderToPicture()) }
-                        .onSuccess { setImageDrawable(it) }
-                }
-            },
-            modifier = Modifier.fillMaxWidth().height(150.dp).testTag("camera-svg")
-        )
     }
 }
 
@@ -798,10 +855,11 @@ private fun PingChecklistCard() {
         Column(Modifier.padding(14.dp)) {
             Text("چک‌لیست تعاملی · " + pingChecklistItems.size + " مورد در JavaScript فعلی HTML", fontWeight = FontWeight.Bold)
             pingChecklistItems.forEachIndexed { index, item ->
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Checkbox(checked[index], { checked[index] = it })
-                    AcademyChecklistRow(label = (index + 1).toString() + ". " + item, checked = checked[index], onCheckedChange = { checked[index] = it })
-                }
+                AcademyChecklistRow(
+                    label = (index + 1).toString() + ". " + item,
+                    checked = checked[index],
+                    onCheckedChange = { checked[index] = it }
+                )
             }
             Text(if (count == checked.size) "✓ چک‌لیست کامل" else "$count از " + checked.size + " بررسی شده", fontWeight = FontWeight.Bold)
         }
@@ -947,7 +1005,7 @@ private fun PracticeCard(item: PracticeItem, repo: AcademyRepository) {
                     savedProgress=PracticeProgress(item.id,true,correct)
                     scope.launch { repo.markPracticeAnswered(item.id,correct) }
                 }
-            }, enabled = progressLoaded && !checked && when(item.type) { "single" -> selected.isNotEmpty(); "multi" -> selected.isNotEmpty(); "numeric" -> numeric.isNotBlank(); "order" -> true; "spot" -> spot!=null; else -> false }) { Text("بررسی پاسخ") }
+            }, enabled = progressLoaded && !checked && when(item.type) { "single" -> selected.isNotEmpty(); "multi" -> selected.isNotEmpty(); "numeric" -> numeric.isNotBlank(); "order" -> true; "spot" -> false; else -> false }) { Text("بررسی پاسخ") }
             if (checked) {
                 if (savedProgress?.correct == null) {
                     Text("پاسخ قبلاً ثبت شده؛ نتیجه آن در نسخه قبلی ذخیره نشده است.", fontWeight = FontWeight.SemiBold)
@@ -962,40 +1020,3 @@ private fun PracticeCard(item: PracticeItem, repo: AcademyRepository) {
     }
 }
 
-@Composable
-private fun CoaxDiagram(svg: String?, selected: String?, onSelect: (String) -> Unit) {
-    val geometry = remember(svg) { svg?.let { parseSpotSvgGeometry(it) } }
-    val picture = remember(svg) {
-        svg?.let { source ->
-            runCatching { SVG.getFromString(source).renderToPicture(326, 150) }.getOrNull()
-        }
-    }
-    if (svg == null || geometry == null || picture == null) {
-        Text("نقشهٔ ناحیه‌ها در دادهٔ این تمرین موجود نیست.")
-        return
-    }
-    Canvas(
-        Modifier.fillMaxWidth().height(150.dp).pointerInput(geometry) {
-            detectTapGestures { point ->
-                hitTestSpotSvg(geometry, point.x, point.y, size.width.toFloat(), size.height.toFloat())?.let(onSelect)
-            }
-        }
-    ) {
-        drawContext.canvas.nativeCanvas.drawPicture(
-            picture,
-            android.graphics.RectF(0f, 0f, size.width, size.height)
-        )
-        val bounds = geometry.zones.firstOrNull { it.key == selected }?.bounds
-        if (bounds != null) {
-            val scale = minOf(size.width / geometry.viewBox.width, size.height / geometry.viewBox.height)
-            val offsetX = (size.width - geometry.viewBox.width * scale) / 2f
-            val offsetY = (size.height - geometry.viewBox.height * scale) / 2f
-            drawRect(
-                color = Color(0xFF1976D2),
-                topLeft = androidx.compose.ui.geometry.Offset(offsetX + bounds.x * scale, offsetY + bounds.y * scale),
-                size = androidx.compose.ui.geometry.Size(bounds.width * scale, bounds.height * scale),
-                style = androidx.compose.ui.graphics.drawscope.Stroke(width = 3.dp.toPx())
-            )
-        }
-    }
-}
