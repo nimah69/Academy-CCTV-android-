@@ -316,11 +316,32 @@ private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: Academy
 
 @Composable
 private fun ChapterScreen(number: Int, nav: androidx.navigation.NavHostController, repo: AcademyRepository) {
-    val chapter = SeedData.chapters.firstOrNull { it.number == number }
-    val topics = SeedData.topics.filter { it.chapter == number }.sortedBy { it.learningNumber }
+    val context = LocalContext.current
+    val bundle = remember(context) {
+        runCatching {
+            context.assets.open("content-samples-v1.json").bufferedReader(Charsets.UTF_8).use {
+                ir.cctvacademy.nativeapp.content.ContentFixtureReader.readBundle(it.readText())
+            }
+        }.getOrNull()
+    }
+    val fixtureGroup = bundle?.chapterGroups?.firstOrNull {
+        it.displayOrder == number && it.kind == ir.cctvacademy.nativeapp.content.GroupKind.CHAPTER
+    }
+    val fixtureTopics = fixtureGroup?.topicIds.orEmpty().mapNotNull { id ->
+        bundle?.topics?.firstOrNull { it.id == id }
+    }.sortedBy { it.displayOrder }.map { topic ->
+        Triple(topic.id, topic.learningNumber?.toString() ?: topic.displayLabel, topic.title)
+    }
+    // A present source group is authoritative, including an intentionally empty topic list.
+    val topics = if (fixtureGroup != null) fixtureTopics else {
+        SeedData.topics.filter { it.chapter == number }.sortedBy { it.learningNumber }.map {
+            Triple(it.id, it.learningNumber.toString(), it.title)
+        }
+    }
+    val chapterTitle = fixtureGroup?.title ?: SeedData.chapters.firstOrNull { it.number == number }?.title ?: "فصل $number"
     var visitedIds by remember(number) { mutableStateOf<Set<String>>(emptySet()) }
-    LaunchedEffect(number) {
-        visitedIds = topics.filter { repo.topicProgress(it.id)?.visited == true }.map { it.id }.toSet()
+    LaunchedEffect(number, topics) {
+        visitedIds = topics.filter { repo.topicProgress(it.first)?.visited == true }.map { it.first }.toSet()
     }
     LazyColumn(
         Modifier.fillMaxSize(),
@@ -330,7 +351,7 @@ private fun ChapterScreen(number: Int, nav: androidx.navigation.NavHostControlle
         item {
             Text("آکادمی  /  فصل‌ها", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.height(8.dp))
-            Text(chapter?.title ?: "فصل $number", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text(chapterTitle, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             Text(
                 if (topics.isEmpty()) "این فصل در فهرست مرجع وجود دارد؛ محتوای آن هنوز به نمونه Native منتقل نشده است."
                 else "${visitedIds.size} از ${topics.size} موضوع نمونه مطالعه شده",
@@ -363,10 +384,10 @@ private fun ChapterScreen(number: Int, nav: androidx.navigation.NavHostControlle
                 }
             }
         }
-        items(topics, key = { it.id }) { topic ->
-            val isVisited = topic.id in visitedIds
+        items(topics, key = { it.first }) { topic ->
+            val isVisited = topic.first in visitedIds
             Surface(
-                modifier = Modifier.fillMaxWidth().clickable { nav.navigate("topic/" + topic.id) },
+                modifier = Modifier.fillMaxWidth().clickable { nav.navigate("topic/" + topic.first) },
                 shape = MaterialTheme.shapes.medium,
                 color = MaterialTheme.colorScheme.surface,
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f))
@@ -383,12 +404,12 @@ private fun ChapterScreen(number: Int, nav: androidx.navigation.NavHostControlle
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             if (isVisited) Icon(Icons.Default.Check, contentDescription = "مطالعه شده", tint = MaterialTheme.colorScheme.onTertiaryContainer)
-                            else Text(topic.learningNumber.toString(), color = MaterialTheme.colorScheme.onSecondaryContainer, fontWeight = FontWeight.Bold)
+                            else Text(topic.second, color = MaterialTheme.colorScheme.onSecondaryContainer, fontWeight = FontWeight.Bold)
                         }
                     }
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text("موضوع ${topic.learningNumber}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
-                        Text(topic.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                        Text("موضوع ${topic.second}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                        Text(topic.third, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, maxLines = 3, overflow = TextOverflow.Ellipsis)
                         Text(if (isVisited) "مطالعه شده" else "برای مطالعه باز کن", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Icon(Icons.Default.ChevronLeft, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
