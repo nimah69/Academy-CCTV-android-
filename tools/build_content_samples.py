@@ -237,6 +237,40 @@ def main():
           "title":t["title"],"source_order_in_index":next(i for i,x in enumerate(d["topics"],1) if x["html_id"]==tid),
           "display_order_in_chapter":(chapter["topic_ids"].index(tid)+1 if chapter else None),
           "source_content_html_sha256":sha(t["content_html"]),"element_counts":t["element_counts"],"blocks":blocks})
+    # Appendix B: preserve its complete static HTML tables and the 33 data-driven port rows.
+    appendix_rows=[]
+    appendix=next(x for x in d["appendices"] if x["html_id"]=="apB")
+    appendix_soup=BeautifulSoup(appendix["content_html"],"html.parser")
+    appendix_blocks=[]
+    appendix_ordinals={"exercise":0,"lab":0}
+    for appendix_idx, child in enumerate(appendix_soup.contents,1):
+        appendix_blocks.extend(make_blocks(child,"apB",str(appendix_idx),appendix["title"],labs_by_ref,quizzes_by_ref,appendix_ordinals))
+    port_script=next(sc["source"] for sc in d["scripts"] if "function renderPorts" in sc["source"])
+    port_array=re.search(r"var\\s+PORTS\\s*=\\s*(\\[.*?\\])\\s*;",port_script,re.S)
+    if not port_array: raise ValueError("Could not locate source PORTS array")
+    port_objects=re.findall(r"\\{([^{}]*)\\}",port_array.group(1),re.S)
+    ports=[]
+    for obj in port_objects:
+        fields={}
+        for match in re.finditer(r"([A-Za-z_][A-Za-z0-9_]*)\\s*:\\s*('(?:\\\\.|[^'])*')",obj,re.S):
+            fields[match.group(1)]=json.loads('"'+match.group(2)[1:-1].replace('\\\\','\\\\\\\\').replace('"','\\\\"')+'"')
+        if fields:
+            required={"port","service","desc","cat","proto","risk"}
+            if set(fields)!=required: raise ValueError(f"Unexpected PORTS record fields: {set(fields)}")
+            ports.append(fields)
+    if len(ports)!=33: raise ValueError(f"Expected 33 source ports, got {len(ports)}")
+    appendix_rows.append({
+      "native_id":"appendix:apB","source_html_id":"apB","source_ref":"#apB",
+      "display_label":appendix["display_label"],"title":appendix["title"],
+      "display_order":next(i for i,x in enumerate(d["appendices"],1) if x["html_id"]=="apB"),
+      "source_content_html_sha256":sha(appendix["content_html"]),"blocks":appendix_blocks,
+      "ports":ports,
+      "references":[
+        {"kind":"internal","href":"#t352","target_id":"t352","label":"موضوع ۳۵۶","target_exists":any(t["html_id"]=="t352" for t in d["topics"])},
+        {"kind":"external","href":"https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml","label":"IANA Service Name and Transport Protocol Port Number Registry"}
+      ],
+      "port_categories":{"web":"وب","remote":"دسترسی از راه دور","stream":"استریم","infra":"زیرساخت","vendor":"اختصاصی سازنده"}
+    })
     # only one chapter group record is needed for fixture navigation examples
     chapter_rows=[]
     for c in d["chapters"]:
@@ -246,9 +280,9 @@ def main():
               "display_order":nav_order,"kind":"chapter","topic_ids":[x for x in c["topic_ids"] if x in topic_ids]})
     out={"schema_version":1,"source":{"filename":d["source"]["filename"],"sha256":d["source"]["sha256"],"bytes":d["source"]["bytes"]},
       "fixture_scope":{"topic_ids":topic_ids,"practice_ids":practice_ids,**({"chapters":chapter_scope} if chapter_scope else {}),"extra_lab_source_refs":sorted(EXTRA_LAB_REFS),"note":"Samples only; not a course import."},
-      "chapter_groups":chapter_rows,"topics":sample_topics,"appendices":[],"quizzes":selected_quizzes,"practices":sample_practices,"labs":selected_labs,
+      "chapter_groups":chapter_rows,"topics":sample_topics,"appendices":appendix_rows,"quizzes":selected_quizzes,"practices":sample_practices,"labs":selected_labs,
       "scenarios":[],"internal_references":[],
-      "omission_policy":{"motion":"animation and visual captions are omitted from Native fixture","visual_media":"all image, diagram, SVG and associated caption/alt/accessibility text are omitted; source hashes remain for audit"}}
+      "omission_policy":{"motion":"animation and visual captions are omitted from Native fixture","images":"images and image descriptions are excluded by project policy","visual_media":"all image, diagram, SVG and associated caption/alt/accessibility text are omitted; source hashes remain for audit"}}
     Path(args.output).parent.mkdir(parents=True,exist_ok=True)
     Path(args.output).write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({"output":args.output,"topics":len(sample_topics),"blocks":sum(len(t['blocks']) for t in sample_topics),
