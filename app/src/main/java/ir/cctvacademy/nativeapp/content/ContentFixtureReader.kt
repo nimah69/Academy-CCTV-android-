@@ -177,6 +177,8 @@ object ContentFixtureReader {
             "table" -> TableBlock(id, order, path, source, parseTable(raw))
             "code" -> CodeBlock(id, order, path, source, o.optString("code", text), o.optString("language").takeIf { it.isNotBlank() })
             "formula" -> FormulaBlock(id, order, path, source, o.optString("expression", text), o.optString("notation").takeIf { it.isNotBlank() })
+            "quiz_ref" -> QuizBlock(id, order, path, source, o.optString("native_ref_id"))
+            "lab_ref" -> LabBlock(id, order, path, source, o.optString("native_ref_id"))
             "diagram", "image_placeholder" -> OmittedBlock(id, order, path, source, "Visual media is excluded from Native content")
             "motion_omitted" -> OmittedBlock(id, order, path, source, o.optString("omitted_reason", "Motion is disabled by native policy"))
             "list" -> ListBlock(id, order, path, source, o.optBoolean("ordered"), parseListItems(raw, text))
