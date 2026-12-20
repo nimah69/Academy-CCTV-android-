@@ -115,10 +115,10 @@ def make_block(node, topic_id: str, order_path: str, topic_title: str, labs_by_r
     if kind == "formula":
         result.update({"expression": text_without_visuals(node, "", False), "notation": node.get("data-notation")})
     elif kind == "heading":
-        result.update({"level": int(node.name[1]), "text": node.get_text(" ", strip=True),
-                       "role": "topic_title" if node.name == "h2" and node.get_text(" ", strip=True) == topic_title else "section_heading"})
+        result.update({"level": int(node.name[1]), "text": text_without_visuals(node, " ", True),
+                       "role": "topic_title" if node.name == "h2" and text_without_visuals(node, " ", True) == topic_title else "section_heading"})
     elif kind in {"paragraph", "inline_code"}:
-        result["text"] = node.get_text("", strip=False)
+        result["text"] = text_without_visuals(node, "", False)
     elif kind == "table":
         rows=[]
         for tr in node.find_all("tr"):
@@ -129,7 +129,7 @@ def make_block(node, topic_id: str, order_path: str, topic_title: str, labs_by_r
             rows.append(cells)
         result["rows"] = rows
     elif kind == "code":
-        result["code"] = node.get_text("", strip=False)
+        result["code"] = text_without_visuals(node, "", False)
         result["language"] = node.get("data-language") or node.get("class", [None])[0]
     elif kind == "list":
         result["ordered"] = node.name == "ol"
@@ -137,14 +137,14 @@ def make_block(node, topic_id: str, order_path: str, topic_title: str, labs_by_r
     elif kind in {"callout","source_text","example","tip","trap","section","note","disclosure","figure","html_fragment"}:
         label = node.find(class_="lbl", recursive=False)
         result["label"] = text_without_visuals(label, " ", True) if label else None
-        result["text"] = node.get_text(" ",strip=True)
+        result["text"] = text_without_visuals(node, " ", True)
         result["children"] = []
         child_idx=0
         for child in node.children:
             child_idx += 1
             result["children"].extend(make_blocks(child, topic_id, f"{order_path}.{child_idx}", topic_title, labs_by_ref, quizzes_by_ref, ordinals))
     else:
-        result["text"] = node.get_text(" ",strip=True)
+        result["text"] = text_without_visuals(node, " ", True)
     return result
 
 
