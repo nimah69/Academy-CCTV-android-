@@ -760,7 +760,6 @@ private fun PracticeScreen(repo: AcademyRepository) {
                 ir.cctvacademy.nativeapp.content.ContentFixtureReader.readBundle(reader.readText()).practices
             }
         }.getOrDefault(emptyList()).map { it.toPracticeItem() }
-        }
     }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item {
