@@ -47,16 +47,16 @@ fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = empt
         .semantics { contentDescription = block.source.sourceRef }
     when (block) {
         is HeadingBlock -> if (block.role != "topic_title") {
-            Text(block.text, modifier = sourceModifier, style = when (block.level) {
+            Text(BidiText.display(block.text), modifier = sourceModifier, style = when (block.level) {
                 1 -> MaterialTheme.typography.headlineSmall
                 2 -> MaterialTheme.typography.titleLarge
                 else -> MaterialTheme.typography.titleMedium
             }, fontWeight = FontWeight.Bold)
         }
-        is ParagraphBlock -> Text(block.text, modifier = sourceModifier, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Start)
-        is TextFragmentBlock -> if (block.text.isNotBlank()) Text(block.text, modifier = sourceModifier, style = MaterialTheme.typography.bodyMedium)
+        is ParagraphBlock -> Text(BidiText.display(block.text), modifier = sourceModifier, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Start)
+        is TextFragmentBlock -> if (block.text.isNotBlank()) Text(BidiText.display(block.text), modifier = sourceModifier, style = MaterialTheme.typography.bodyMedium)
         is RichTextBlock -> RichTextContent(block, sourceModifier)
-        is SourceMetadataBlock -> Text(block.text, modifier = sourceModifier, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        is SourceMetadataBlock -> Text(BidiText.display(block.text), modifier = sourceModifier, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         is InlineCodeBlock -> CodeSurface(block.code, sourceModifier, block.id)
         is CodeBlock -> CodeSurface(block.code, sourceModifier, block.id)
         is FormulaBlock -> CodeSurface(block.expression, sourceModifier, block.id)
@@ -65,18 +65,18 @@ fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = empt
         is ImagePlaceholderBlock -> Card(modifier = sourceModifier, shape = RoundedCornerShape(12.dp)) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("تصویر مبدأ در نسخه Native بارگذاری نمی‌شود", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium)
-                block.altText?.let { Text(it, fontWeight = FontWeight.SemiBold) }
-                block.caption?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+                block.altText?.let { Text(BidiText.display(it), fontWeight = FontWeight.SemiBold) }
+                block.caption?.let { Text(BidiText.display(it), style = MaterialTheme.typography.bodySmall) }
             }
         }
         is CalloutBlock -> CalloutSurface(block, sourceModifier, labs, quizzes, onQuizAnswered)
         is ListBlock -> Column(sourceModifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
             block.items.forEachIndexed { index, item ->
-                Text(if (block.ordered) "${index + 1}. $item" else "• $item", style = MaterialTheme.typography.bodyMedium)
+                Text(BidiText.display(if (block.ordered) "${index + 1}. $item" else "• $item"), style = MaterialTheme.typography.bodyMedium)
             }
         }
         is ContainerBlock -> Column(sourceModifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (block.text.isNotBlank()) Text(block.text, fontWeight = FontWeight.SemiBold)
+            if (block.text.isNotBlank()) Text(BidiText.display(block.text), fontWeight = FontWeight.SemiBold)
             NativeContentBlocks(block.children, labs = labs, quizzes = quizzes, onQuizAnswered = onQuizAnswered)
         }
         is QuizBlock -> quizzes[block.quizId]?.let { ir.cctvacademy.nativeapp.ui.NativeQuizBlock(it, onQuizAnswered) }
@@ -92,19 +92,27 @@ fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = empt
             }
         }
         is OmittedBlock -> ReferencePending(block.id, block.source.sourceRef, "بخش اجرا نشده", block.reason)
-        is UnknownHtmlBlock -> if (block.text.isNotBlank()) Text(block.text, modifier = sourceModifier, style = MaterialTheme.typography.bodyMedium)
+        is UnknownHtmlBlock -> if (block.text.isNotBlank()) Text(BidiText.display(block.text), modifier = sourceModifier, style = MaterialTheme.typography.bodyMedium)
     }
 }
 
 
 @Composable
 private fun RichTextContent(block: RichTextBlock, modifier: Modifier) {
+    val annotated = rememberRichAnnotated(block.segments)
+    Text(annotated, modifier = modifier, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Start)
+}
+
+/** Builds one annotated paragraph: Latin runs isolated for RTL, code monospaced, internal links clickable. */
+@Composable
+private fun rememberRichAnnotated(rawSegments: List<RichTextSegment>): androidx.compose.ui.text.AnnotatedString {
     val navigator = LocalInternalLinkNavigator.current
     val linkColor = MaterialTheme.colorScheme.primary
     val mutedColor = MaterialTheme.colorScheme.onSurfaceVariant
-    val annotated = remember(block.segments, navigator, linkColor, mutedColor) {
+    return remember(rawSegments, navigator, linkColor, mutedColor) {
+        val segments = BidiText.isolateSegments(rawSegments)
         buildAnnotatedString {
-            block.segments.forEach { segment ->
+            segments.forEach { segment ->
                 val href = segment.linkHref
                 when {
                     segment.isCode -> withStyle(SpanStyle(fontFamily = FontFamily.Monospace, background = Color(0x1F808080))) {
@@ -124,7 +132,6 @@ private fun RichTextContent(block: RichTextBlock, modifier: Modifier) {
             }
         }
     }
-    Text(annotated, modifier = modifier, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Start)
 }
 
 @Composable
@@ -136,13 +143,32 @@ private fun CodeSurface(value: String, modifier: Modifier, id: String) {
     }
 }
 
+/** Logical column count of a table (colspans included). */
+internal fun tableColumnCount(block: TableBlock): Int =
+    block.rows.maxOfOrNull { row -> row.sumOf { it.columnSpan.coerceAtLeast(1) } } ?: 1
+
+/** Up to four columns share the page width; five or more keep readable fixed-width columns and scroll sideways. */
+internal data class TableLayoutPolicy(val fitsScreen: Boolean, val columnWidthDp: Int)
+
+internal fun tableLayoutPolicy(columns: Int): TableLayoutPolicy =
+    if (columns <= 4) TableLayoutPolicy(true, 0) else TableLayoutPolicy(false, 128)
+
 @Composable
 private fun NativeTable(block: TableBlock, modifier: Modifier) {
-    val columns = block.rows.maxOfOrNull { row -> row.sumOf { it.columnSpan.coerceAtLeast(1) } } ?: 1
+    val columns = tableColumnCount(block)
     // Narrow tables share the available width; wide tables keep fixed columns and scroll horizontally.
-    val fitsScreen = columns <= 4
+    val policy = tableLayoutPolicy(columns)
+    val fitsScreen = policy.fitsScreen
     val scrollState = rememberScrollState()
-    Column(if (fitsScreen) modifier else modifier.horizontalScroll(scrollState), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+    if (!fitsScreen) {
+        Text(
+            "جدول عریض است؛ برای دیدن ستون‌های بیشتر به کنار بکشید.",
+            modifier = modifier.testTag("wide-table-hint"),
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+    Column(if (fitsScreen) modifier else modifier.horizontalScroll(scrollState).testTag("wide-table"), verticalArrangement = Arrangement.spacedBy(1.dp)) {
         block.rows.forEachIndexed { rowIndex, row ->
             Row(
                 (if (fitsScreen) Modifier.fillMaxWidth() else Modifier).height(IntrinsicSize.Min),
@@ -151,11 +177,11 @@ private fun NativeTable(block: TableBlock, modifier: Modifier) {
                 row.forEach { cell ->
                     val span = cell.columnSpan.coerceAtLeast(1)
                     Surface(
-                        modifier = (if (fitsScreen) Modifier.weight(span.toFloat()) else Modifier.width(128.dp * span.toFloat())).fillMaxHeight(),
+                        modifier = (if (fitsScreen) Modifier.weight(span.toFloat()) else Modifier.width(policy.columnWidthDp.dp * span.toFloat())).fillMaxHeight(),
                         color = if (cell.header) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceVariant,
                     ) {
                         Text(
-                            cell.text,
+                            BidiText.display(cell.text),
                             Modifier.padding(horizontal = 9.dp, vertical = 10.dp),
                             fontWeight = if (cell.header || rowIndex == 0) FontWeight.Bold else FontWeight.Normal,
                             style = MaterialTheme.typography.bodySmall,
@@ -180,9 +206,9 @@ private fun CalloutSurface(block: CalloutBlock, modifier: Modifier, labs: Map<St
     }
     Card(modifier = modifier, colors = CardDefaults.cardColors(containerColor = background)) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            block.label?.let { Text(it, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold) }
+            block.label?.let { Text(BidiText.display(it), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold) }
             if (block.children.isEmpty()) {
-                if (block.text.isNotBlank()) Text(block.text, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Start)
+                if (block.text.isNotBlank()) Text(BidiText.display(block.text), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Start)
             } else {
                 CalloutChildren(block.children, labs, quizzes, onQuizAnswered)
             }
@@ -216,23 +242,17 @@ private fun CalloutChildren(children: List<ContentBlock>, labs: Map<String, Acad
 @Composable
 private fun InlineRun(parts: List<ContentBlock>) {
     val first = parts.first()
-    val annotated = remember(parts) {
-        buildAnnotatedString {
-            parts.forEach { part ->
-                if (part is TextFragmentBlock) {
-                    append(part.text)
-                } else if (part is RichTextBlock) {
-                    part.segments.forEach { segment ->
-                        if (segment.isCode) {
-                            withStyle(SpanStyle(fontFamily = FontFamily.Monospace, background = Color(0x1F808080))) { append(segment.text) }
-                        } else append(segment.text)
-                    }
-                }
+    val segments = remember(parts) {
+        parts.flatMap { part ->
+            when (part) {
+                is TextFragmentBlock -> listOf(RichTextSegment(part.text, false))
+                is RichTextBlock -> part.segments
+                else -> emptyList()
             }
         }
     }
     Text(
-        annotated,
+        rememberRichAnnotated(segments),
         modifier = Modifier.fillMaxWidth().testTag("content-${first.id}").semantics { contentDescription = first.source.sourceRef },
         style = MaterialTheme.typography.bodyMedium,
         textAlign = TextAlign.Start,
@@ -270,8 +290,8 @@ private fun StaticSvg(block: DiagramBlock, modifier: Modifier) {
             } else {
                 Text("نمایش SVG ثابت ممکن نشد.", color = MaterialTheme.colorScheme.error)
             }
-            block.accessibilityLabel?.let { Text(it, style = MaterialTheme.typography.labelSmall) }
-            block.caption?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+            block.accessibilityLabel?.let { Text(BidiText.display(it), style = MaterialTheme.typography.labelSmall) }
+            block.caption?.let { Text(BidiText.display(it), style = MaterialTheme.typography.bodySmall) }
         }
     }
 }

@@ -289,7 +289,7 @@ private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: Academy
                             }
                         }
                         Spacer(Modifier.width(9.dp))
-                        Text(chapter.title, modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                        Text(ir.cctvacademy.nativeapp.content.BidiText.display(chapter.title), modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, maxLines = 3, overflow = TextOverflow.Ellipsis)
                         Icon(Icons.Default.ChevronLeft, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -325,7 +325,7 @@ private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: Academy
                 Row(Modifier.padding(15.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Default.Description, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                     Spacer(Modifier.width(12.dp))
-                    Text(appendix.title, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                    Text(ir.cctvacademy.nativeapp.content.BidiText.display(appendix.title), modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
                     Icon(Icons.Default.ChevronLeft, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
@@ -349,7 +349,7 @@ private fun ChapterScreen(number: Int, nav: androidx.navigation.NavHostControlle
         item {
             Text("آکادمی  /  فصل‌ها", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.height(8.dp))
-            Text(chapter?.title ?: "فصل $number", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text(chapter?.title ?: "فصل ${number.toPersianDigits()}", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             Text(
                 if (topics.isEmpty()) "این فصل در فهرست مرجع وجود دارد؛ محتوای آن هنوز به نمونه Native منتقل نشده است."
                 else "${visitedIds.size} از ${topics.size} موضوع نمونه مطالعه شده",
@@ -402,12 +402,12 @@ private fun ChapterScreen(number: Int, nav: androidx.navigation.NavHostControlle
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             if (isVisited) Icon(Icons.Default.Check, contentDescription = "مطالعه شده", tint = MaterialTheme.colorScheme.onTertiaryContainer)
-                            else Text(topic.learningNumber.toString(), color = MaterialTheme.colorScheme.onSecondaryContainer, fontWeight = FontWeight.Bold)
+                            else Text(topic.learningNumber.toPersianDigits(), color = MaterialTheme.colorScheme.onSecondaryContainer, fontWeight = FontWeight.Bold)
                         }
                     }
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text("موضوع ${topic.learningNumber}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
-                        Text(topic.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                        Text("موضوع ${topic.learningNumber.toPersianDigits()}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                        Text(ir.cctvacademy.nativeapp.content.BidiText.display(topic.title), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, maxLines = 3, overflow = TextOverflow.Ellipsis)
                         Text(if (isVisited) "مطالعه شده" else "برای مطالعه باز کن", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Icon(Icons.Default.ChevronLeft, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -474,7 +474,7 @@ private fun TopicScreen(id: String, repo: AcademyRepository) {
                 maxLines = 1
             )
             Text(
-                topic?.title ?: fixtureTopic?.title ?: sourceInfo?.title ?: when (id) {
+                ir.cctvacademy.nativeapp.content.BidiText.display(topic?.title ?: fixtureTopic?.title ?: sourceInfo?.title ?: when (id) {
                     "t109" -> "انواع بدنه: Dome، Bullet، Turret، Box"
                     "t381" -> "CIDR و ساب‌نت‌بندی"
                     "t14" -> "Ping"
@@ -482,7 +482,7 @@ private fun TopicScreen(id: String, repo: AcademyRepository) {
                     "t383" -> "سوئیچ و جدول MAC"
                     "t382" -> "Router و مسیریابی"
                     else -> "موضوع $id"
-                },
+                }),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
                 maxLines = 3,
@@ -501,7 +501,10 @@ private fun TopicScreen(id: String, repo: AcademyRepository) {
                         fixtureTopic.blocks,
                         labs = fixtureLabs,
                         quizzes = fixtureQuizzes,
-                        onQuizAnswered = { quiz, correct -> scope.launch { repo.recordQuiz(quiz.topicId, correct) } }
+                        onQuizAnswered = { quiz, correct ->
+                            val questionCount = fixtureQuizzes.values.count { it.topicId == quiz.topicId }
+                            scope.launch(start = kotlinx.coroutines.CoroutineStart.ATOMIC) { repo.recordQuiz(quiz.topicId, correct, questionCount) }
+                        }
                     )
                 }
             } else when (id) {
@@ -911,19 +914,19 @@ private fun PracticeCard(item: PracticeItem, repo: AcademyRepository) {
     }
     AcademyArticleSurface {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(item.title + " · " + item.type, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
-            Text(item.question, fontWeight = FontWeight.Bold)
+            Text(ir.cctvacademy.nativeapp.content.BidiText.display(item.title) + " · " + item.type, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
+            Text(ir.cctvacademy.nativeapp.content.BidiText.display(item.question), fontWeight = FontWeight.Bold)
             when(item.type) {
                 "single" -> shuffled.forEach { index ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         RadioButton(selected = selected.contains(index), onClick = { if (!checked) selected=setOf(index) }, enabled = !checked)
-                        Text(item.options[index])
+                        Text(ir.cctvacademy.nativeapp.content.BidiText.display(item.options[index]))
                     }
                 }
                 "multi" -> shuffled.forEach { index ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Checkbox(checked = selected.contains(index), onCheckedChange = { on -> if (!checked) selected=if(on) selected+index else selected-index }, enabled = !checked)
-                        Text(item.options[index])
+                        Text(ir.cctvacademy.nativeapp.content.BidiText.display(item.options[index]))
                     }
                 }
                 "numeric" -> CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
@@ -933,7 +936,7 @@ private fun PracticeCard(item: PracticeItem, repo: AcademyRepository) {
                     Text("با دکمه‌ها ترتیب را اصلاح کن:")
                     order.forEachIndexed { position, originalIndex ->
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text((position+1).toString() + ". " + item.options[originalIndex], modifier = Modifier.weight(1f), fontSize = 13.sp)
+                            Text(ir.cctvacademy.nativeapp.content.BidiText.display((position+1).toString() + ". " + item.options[originalIndex]), modifier = Modifier.weight(1f), fontSize = 13.sp)
                             Column {
                                 TextButton(onClick = { if (!checked && position>0) { val m=order.toMutableList(); val v=m.removeAt(position); m.add(position-1,v); order=m } }, enabled = !checked && position>0) { Text("↑") }
                                 TextButton(onClick = { if (!checked && position<order.lastIndex) { val m=order.toMutableList(); val v=m.removeAt(position); m.add(position+1,v); order=m } }, enabled = !checked && position<order.lastIndex) { Text("↓") }
@@ -960,9 +963,9 @@ private fun PracticeCard(item: PracticeItem, repo: AcademyRepository) {
                     Text("پاسخ قبلاً ثبت شده؛ نتیجه آن در نسخه قبلی ذخیره نشده است.", fontWeight = FontWeight.SemiBold)
                 } else {
                     Text(if(correct) "✓ پاسخ درست" else "✗ پاسخ نادرست", fontWeight = FontWeight.Bold, color = if(correct) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)
-                    Text(item.explanation)
-                    Text("خطای رایج: " + item.commonError, style = MaterialTheme.typography.bodySmall)
-                    if (item.safetyNote.isNotBlank()) Text("نکتهٔ ایمنی: " + item.safetyNote, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
+                    Text(ir.cctvacademy.nativeapp.content.BidiText.display(item.explanation))
+                    Text(ir.cctvacademy.nativeapp.content.BidiText.display("خطای رایج: " + item.commonError), style = MaterialTheme.typography.bodySmall)
+                    if (item.safetyNote.isNotBlank()) Text(ir.cctvacademy.nativeapp.content.BidiText.display("نکتهٔ ایمنی: " + item.safetyNote), style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
                 }
             }
         }

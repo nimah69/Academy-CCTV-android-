@@ -2,6 +2,7 @@ package ir.cctvacademy.nativeapp.data
 import androidx.room.*
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
+import kotlinx.coroutines.sync.withLock
 
 @Entity(tableName = "topic_progress")
 data class TopicProgress(@PrimaryKey val topicId: String, val visited: Boolean, val updatedAt: Long)
@@ -37,9 +38,20 @@ abstract class AcademyDatabase : RoomDatabase() {
 
 class AcademyRepository(private val dao: AcademyDao) {
  suspend fun markVisited(id: String) = dao.putTopic(TopicProgress(id, true, System.currentTimeMillis()))
- suspend fun recordQuiz(id: String, correct: Boolean) {
-  val old = dao.quiz(id)
-  dao.putQuiz(QuizProgress(id, (old?.correct ?: 0) + if (correct) 1 else 0, (old?.total ?: 0) + 1))
+ private val quizLock = kotlinx.coroutines.sync.Mutex()
+ /**
+  * [questionCount] is the number of quiz questions of the topic; when given, total never exceeds it (see QuizProgressPolicy).
+  * The write is not cancelled when the user leaves the screen right after answering.
+  */
+ suspend fun recordQuiz(id: String, correct: Boolean, questionCount: Int? = null) {
+  kotlinx.coroutines.withContext(kotlinx.coroutines.NonCancellable) {
+   quizLock.withLock {
+    val old = dao.quiz(id)
+    val oldCounts = old?.let { ir.cctvacademy.nativeapp.domain.QuizCounts(it.correct, it.total) }
+    val next = ir.cctvacademy.nativeapp.domain.QuizProgressPolicy.afterAnswer(oldCounts, correct, questionCount)
+    if (next != null && next != oldCounts) dao.putQuiz(QuizProgress(id, next.correct, next.total))
+   }
+  }
  }
  suspend fun quizProgress(id: String): QuizProgress? = dao.quiz(id)
  suspend fun markPracticeAnswered(id: String, correct: Boolean) {

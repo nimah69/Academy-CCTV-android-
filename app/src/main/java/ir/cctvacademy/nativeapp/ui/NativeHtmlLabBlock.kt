@@ -32,7 +32,7 @@ fun NativeHtmlLabBlock(lab: AcademyLab) {
 private fun HtmlLabCard(lab: AcademyLab, content: @Composable ColumnScope.() -> Unit) {
     Card(Modifier.fillMaxWidth().padding(vertical = 4.dp).semantics { contentDescription = lab.source.sourceRef }) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(labHeading(lab.title, lab.controls.isNotEmpty()), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text(ir.cctvacademy.nativeapp.content.BidiText.display(labHeading(lab.title, lab.controls.isNotEmpty())), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             content()
         }
     }
@@ -151,7 +151,7 @@ private fun MtuHtmlLab(lab: AcademyLab) {
 @Composable
 private fun LabResultText(result: SourceLabResult) {
     Text(
-        result.text,
+        ir.cctvacademy.nativeapp.content.BidiText.display(result.text),
         color = when (result.tone) {
             SourceLabTone.SUCCESS -> MaterialTheme.colorScheme.primary
             SourceLabTone.WARNING -> MaterialTheme.colorScheme.tertiary

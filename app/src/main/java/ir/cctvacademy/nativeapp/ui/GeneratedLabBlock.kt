@@ -34,7 +34,7 @@ fun GeneratedLabBlock(lab: ir.cctvacademy.nativeapp.content.AcademyLab) {
 private fun LabSurface(title: String, sourceRef: String, content: @Composable ColumnScope.() -> Unit) {
     Card(Modifier.fillMaxWidth().padding(vertical = 4.dp).semantics { contentDescription = sourceRef }, shape = RoundedCornerShape(14.dp)) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text(ir.cctvacademy.nativeapp.content.BidiText.display(title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             content()
         }
     }
@@ -50,12 +50,12 @@ private fun ChecklistLab(sourceRef: String, spec: ChecklistSpec, title: String) 
                 Checkbox(checked = index in checked, onCheckedChange = { on ->
                     if (on) checked.add(index) else checked.remove(index)
                 })
-                Text("${index + 1}. $item", style = MaterialTheme.typography.bodyMedium)
+                Text(ir.cctvacademy.nativeapp.content.BidiText.display("${index + 1}. $item"), style = MaterialTheme.typography.bodyMedium)
             }
         }
         if (result != null && (checked.isNotEmpty() || spec.showInitialResult || result.tone == LabResultTone.SUCCESS)) {
             Text("پیشرفت: ${result.percent}٪", style = MaterialTheme.typography.labelMedium)
-            Text(result.message, color = when (result.tone) {
+            Text(ir.cctvacademy.nativeapp.content.BidiText.display(result.message), color = when (result.tone) {
                 LabResultTone.SUCCESS -> MaterialTheme.colorScheme.primary
                 LabResultTone.WARNING -> MaterialTheme.colorScheme.tertiary
                 LabResultTone.DANGER -> MaterialTheme.colorScheme.error
@@ -71,10 +71,10 @@ private fun CardLab(sourceRef: String, title: String, count: Int) {
     LabSurface(title, sourceRef) {
         cards.forEachIndexed { index, card ->
             OutlinedButton(onClick = { selected = index }, modifier = Modifier.fillMaxWidth()) {
-                Text(card.label)
+                Text(ir.cctvacademy.nativeapp.content.BidiText.display(card.label))
             }
         }
-        cards.getOrNull(selected)?.let { Text(it.answer, style = MaterialTheme.typography.bodyMedium) }
+        cards.getOrNull(selected)?.let { Text(ir.cctvacademy.nativeapp.content.BidiText.display(it.answer), style = MaterialTheme.typography.bodyMedium) }
     }
 }
 
@@ -83,9 +83,9 @@ private fun EolLab(sourceRef: String, title: String) {
     var selected by remember(sourceRef) { mutableStateOf<String?>(null) }
     LabSurface(title, sourceRef) {
         GeneratedLabEngines.eolCases.forEach { item ->
-            OutlinedButton(onClick = { selected = item.key }, modifier = Modifier.fillMaxWidth()) { Text(item.label) }
+            OutlinedButton(onClick = { selected = item.key }, modifier = Modifier.fillMaxWidth()) { Text(ir.cctvacademy.nativeapp.content.BidiText.display(item.label)) }
         }
-        selected?.let { key -> GeneratedLabEngines.eolCase(key)?.let { Text(it.explanation, style = MaterialTheme.typography.bodyMedium) } }
+        selected?.let { key -> GeneratedLabEngines.eolCase(key)?.let { Text(ir.cctvacademy.nativeapp.content.BidiText.display(it.explanation), style = MaterialTheme.typography.bodyMedium) } }
     }
 }
 
@@ -95,7 +95,7 @@ private fun CableTesterLab(sourceRef: String, title: String) {
     val item = GeneratedLabEngines.cableTesterCase(selected)
     LabSurface(title, sourceRef) {
         GeneratedLabEngines.cableTesterCases.forEach { test ->
-            OutlinedButton(onClick = { selected = test.key }, modifier = Modifier.fillMaxWidth()) { Text(test.label) }
+            OutlinedButton(onClick = { selected = test.key }, modifier = Modifier.fillMaxWidth()) { Text(ir.cctvacademy.nativeapp.content.BidiText.display(test.label)) }
         }
         Text("فرستنده → گیرنده", fontWeight = FontWeight.SemiBold)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
@@ -106,7 +106,7 @@ private fun CableTesterLab(sourceRef: String, title: String) {
                 }
             }
         }
-        item?.let { Text(it.explanation, style = MaterialTheme.typography.bodyMedium) }
+        item?.let { Text(ir.cctvacademy.nativeapp.content.BidiText.display(it.explanation), style = MaterialTheme.typography.bodyMedium) }
         Text("نمایش ثابت؛ توالی چراغ‌ها و انیمیشن HTML عمداً اجرا نمی‌شود.", style = MaterialTheme.typography.labelSmall)
     }
 }
@@ -117,14 +117,14 @@ private fun TroubleshootingWizardLab(sourceRef: String, title: String) {
     LabSurface(title, sourceRef) {
         when (val current = node) {
             is WizardNode.Question -> {
-                Text(current.value.prompt, fontWeight = FontWeight.Bold)
+                Text(ir.cctvacademy.nativeapp.content.BidiText.display(current.value.prompt), fontWeight = FontWeight.Bold)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(onClick = { node = GeneratedLabEngines.wizardAnswer(current.value.key, true) }) { Text("بله") }
                     OutlinedButton(onClick = { node = GeneratedLabEngines.wizardAnswer(current.value.key, false) }) { Text("خیر") }
                 }
             }
             is WizardNode.Terminal -> {
-                Text(current.value.explanation, fontWeight = FontWeight.SemiBold)
+                Text(ir.cctvacademy.nativeapp.content.BidiText.display(current.value.explanation), fontWeight = FontWeight.SemiBold)
                 OutlinedButton(onClick = { node = GeneratedLabEngines.wizardNode("s") }) { Text("شروع دوباره") }
             }
             null -> Text("وضعیت این مرحله در دسترس نیست.")

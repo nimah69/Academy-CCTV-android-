@@ -48,4 +48,18 @@ class SourceHtmlLabEnginesTest {
         assertEquals(SourceLabTone.ERROR, SourceHtmlLabEngines.mtuCheck("1501", 1500).tone)
         assertEquals(SourceLabTone.ERROR, SourceHtmlLabEngines.mtuCheck("9001", 9000).tone)
     }
+
+    /** 72 cases produced by executing the source index.html Lab 33 handler in Node (tools/generate_mtu_golden.py). */
+    @Test fun mtuEngineEqualsTheSourceJavaScriptOnEveryGoldenCase() {
+        val stream = checkNotNull(javaClass.classLoader.getResourceAsStream("mtu-golden.json")) { "mtu-golden.json missing" }
+        val cases = org.json.JSONObject(stream.bufferedReader(Charsets.UTF_8).readText()).getJSONArray("cases")
+        assertEquals(72, cases.length())
+        for (i in 0 until cases.length()) {
+            val c = cases.getJSONObject(i)
+            val result = SourceHtmlLabEngines.mtuCheck(c.getString("size"), c.getInt("mtu"))
+            val label = "size='${c.getString("size")}' mtu=${c.getInt("mtu")}"
+            assertEquals(label, c.getString("text"), result.text)
+            assertEquals(label, c.getString("tone"), if (result.tone == SourceLabTone.SUCCESS) "SUCCESS" else "ERROR")
+        }
+    }
 }
