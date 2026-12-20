@@ -157,23 +157,6 @@
           "role": "topic_title"
         },
         {
-          "id": "block:t1:2c03092fe2afb623",
-          "type": "diagram",
-          "order": 5,
-          "source_path": "5",
-          "source_ref": "#t1::node[5]",
-          "source_html_id": null,
-          "classes": [
-            "topic-diagram"
-          ],
-          "raw_sha256": "2ebeeba96eb2a3fa9cffa8bdfd6d2800768aeadf0ca9c3cd483523c238b8b10f",
-          "safe_raw_html": "<figure class=\"topic-diagram\" style=\"max-width:680px;margin:1rem auto;padding:.75rem;border:1px solid var(--bd,#e2e8f0);border-radius:12px;background:var(--cr,#fff);text-align:center\"><svg aria-label=\"نمای کلی شبکهٔ دوربین\" role=\"img\" style=\"width:100%;height:auto;font-family:Vazirmatn,Tahoma,sans-serif;font-size:14px;direction:rtl\" viewbox=\"0 0 640 250\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"ar-t1\" markerheight=\"8\" markerwidth=\"8\" orient=\"auto\" refx=\"7\" refy=\"4\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"var(--mt,#566277)\"></path></marker></defs><rect fill=\"rgba(79,110,247,.18)\" height=\"44\" rx=\"9\" stroke=\"var(--pr,#4f6ef7)\" stroke-width=\"1.5\" width=\"80\" x=\"20\" y=\"20\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"60.0\" y=\"47.0\">دوربین 1</text><rect fill=\"rgba(79,110,247,.18)\" height=\"44\" rx=\"9\" stroke=\"var(--pr,#4f6ef7)\" stroke-width=\"1.5\" width=\"80\" x=\"120\" y=\"20\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"160.0\" y=\"47.0\">دوربین 2</text><rect fill=\"rgba(79,110,247,.18)\" height=\"44\" rx=\"9\" stroke=\"var(--pr,#4f6ef7)\" stroke-width=\"1.5\" width=\"80\" x=\"220\" y=\"20\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"260.0\" y=\"47.0\">دوربین 3</text><line marker-end=\"url(#ar-t1)\" stroke=\"var(--mt,#566277)\" stroke-width=\"2\" x1=\"60\" x2=\"320\" y1=\"64\" y2=\"118\"></line><line marker-end=\"url(#ar-t1)\" stroke=\"var(--mt,#566277)\" stroke-width=\"2\" x1=\"160\" x2=\"320\" y1=\"64\" y2=\"118\"></line><line marker-end=\"url(#ar-t1)\" stroke=\"var(--mt,#566277)\" stroke-width=\"2\" x1=\"260\" x2=\"320\" y1=\"64\" y2=\"118\"></line><rect fill=\"rgba(217,119,6,.2)\" height=\"48\" rx=\"9\" stroke=\"var(--wr,#d97706)\" stroke-width=\"1.5\" width=\"140\" x=\"250\" y=\"118\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"320.0\" y=\"138.0\">سوئیچ</text><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"320.0\" y=\"156.0\">(PoE)</text><line marker-end=\"url(#ar-t1)\" stroke=\"var(--mt,#566277)\" stroke-width=\"2\" x1=\"390\" x2=\"470\" y1=\"142\" y2=\"142\"></line><rect fill=\"rgba(5,150,105,.2)\" height=\"48\" rx=\"9\" stroke=\"var(--ok,#059669)\" stroke-width=\"1.5\" width=\"150\" x=\"470\" y=\"118\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"545.0\" y=\"138.0\">NVR / سرور</text><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"545.0\" y=\"156.0\">ضبط تصویر</text><line marker-end=\"url(#ar-t1)\" stroke=\"var(--mt,#566277)\" stroke-width=\"2\" x1=\"320\" x2=\"320\" y1=\"166\" y2=\"206\"></line><rect fill=\"var(--cd,#eef1f5)\" height=\"36\" rx=\"9\" stroke=\"var(--bd,#cbd5e1)\" stroke-width=\"1.5\" width=\"160\" x=\"240\" y=\"206\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"320.0\" y=\"229.0\">ایستگاه مانیتورینگ</text><line marker-end=\"url(#ar-t1)\" stroke=\"var(--mt,#566277)\" stroke-width=\"2\" x1=\"250\" x2=\"150\" y1=\"142\" y2=\"142\"></line><rect fill=\"var(--cd,#eef1f5)\" height=\"48\" rx=\"9\" stroke=\"var(--bd,#cbd5e1)\" stroke-width=\"1.5\" width=\"120\" x=\"30\" y=\"118\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"90.0\" y=\"138.0\">روتر</text><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"90.0\" y=\"156.0\">اینترنت</text><text fill=\"var(--mt,#566277)\" font-size=\"13\" text-anchor=\"middle\" x=\"95\" y=\"190\">LAN</text></svg><figcaption style=\"margin-top:.6rem;font-size:.9rem;line-height:1.8\">نمای کلی شبکهٔ دوربین: دوربین‌ها از طریق سوئیچ به NVR، مانیتورینگ و روتر وصل می‌شوند<br/><small>همهٔ اجزا از طریق شبکه با هم ارتباط دارند؛ قطعی یا ضعف شبکه یعنی قطعی تصویر.</small></figcaption></figure>",
-          "svg_markup": "<svg aria-label=\"نمای کلی شبکهٔ دوربین\" role=\"img\" style=\"width:100%;height:auto;font-family:Vazirmatn,Tahoma,sans-serif;font-size:14px;direction:rtl\" viewbox=\"0 0 640 250\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"ar-t1\" markerheight=\"8\" markerwidth=\"8\" orient=\"auto\" refx=\"7\" refy=\"4\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"var(--mt,#566277)\"></path></marker></defs><rect fill=\"rgba(79,110,247,.18)\" height=\"44\" rx=\"9\" stroke=\"var(--pr,#4f6ef7)\" stroke-width=\"1.5\" width=\"80\" x=\"20\" y=\"20\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"60.0\" y=\"47.0\">دوربین 1</text><rect fill=\"rgba(79,110,247,.18)\" height=\"44\" rx=\"9\" stroke=\"var(--pr,#4f6ef7)\" stroke-width=\"1.5\" width=\"80\" x=\"120\" y=\"20\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"160.0\" y=\"47.0\">دوربین 2</text><rect fill=\"rgba(79,110,247,.18)\" height=\"44\" rx=\"9\" stroke=\"var(--pr,#4f6ef7)\" stroke-width=\"1.5\" width=\"80\" x=\"220\" y=\"20\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"260.0\" y=\"47.0\">دوربین 3</text><line marker-end=\"url(#ar-t1)\" stroke=\"var(--mt,#566277)\" stroke-width=\"2\" x1=\"60\" x2=\"320\" y1=\"64\" y2=\"118\"></line><line marker-end=\"url(#ar-t1)\" stroke=\"var(--mt,#566277)\" stroke-width=\"2\" x1=\"160\" x2=\"320\" y1=\"64\" y2=\"118\"></line><line marker-end=\"url(#ar-t1)\" stroke=\"var(--mt,#566277)\" stroke-width=\"2\" x1=\"260\" x2=\"320\" y1=\"64\" y2=\"118\"></line><rect fill=\"rgba(217,119,6,.2)\" height=\"48\" rx=\"9\" stroke=\"var(--wr,#d97706)\" stroke-width=\"1.5\" width=\"140\" x=\"250\" y=\"118\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"320.0\" y=\"138.0\">سوئیچ</text><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"320.0\" y=\"156.0\">(PoE)</text><line marker-end=\"url(#ar-t1)\" stroke=\"var(--mt,#566277)\" stroke-width=\"2\" x1=\"390\" x2=\"470\" y1=\"142\" y2=\"142\"></line><rect fill=\"rgba(5,150,105,.2)\" height=\"48\" rx=\"9\" stroke=\"var(--ok,#059669)\" stroke-width=\"1.5\" width=\"150\" x=\"470\" y=\"118\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"545.0\" y=\"138.0\">NVR / سرور</text><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"545.0\" y=\"156.0\">ضبط تصویر</text><line marker-end=\"url(#ar-t1)\" stroke=\"var(--mt,#566277)\" stroke-width=\"2\" x1=\"320\" x2=\"320\" y1=\"166\" y2=\"206\"></line><rect fill=\"var(--cd,#eef1f5)\" height=\"36\" rx=\"9\" stroke=\"var(--bd,#cbd5e1)\" stroke-width=\"1.5\" width=\"160\" x=\"240\" y=\"206\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"320.0\" y=\"229.0\">ایستگاه مانیتورینگ</text><line marker-end=\"url(#ar-t1)\" stroke=\"var(--mt,#566277)\" stroke-width=\"2\" x1=\"250\" x2=\"150\" y1=\"142\" y2=\"142\"></line><rect fill=\"var(--cd,#eef1f5)\" height=\"48\" rx=\"9\" stroke=\"var(--bd,#cbd5e1)\" stroke-width=\"1.5\" width=\"120\" x=\"30\" y=\"118\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"90.0\" y=\"138.0\">روتر</text><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"90.0\" y=\"156.0\">اینترنت</text><text fill=\"var(--mt,#566277)\" font-size=\"13\" text-anchor=\"middle\" x=\"95\" y=\"190\">LAN</text></svg>",
-          "accessibility_label": "نمای کلی شبکهٔ دوربین",
-          "caption": "نمای کلی شبکهٔ دوربین: دوربین‌ها از طریق سوئیچ به NVR، مانیتورینگ و روتر وصل می‌شوند همهٔ اجزا از طریق شبکه با هم ارتباط دارند؛ قطعی یا ضعف شبکه یعنی قطعی تصویر.",
-          "is_animated": false
-        },
-        {
           "id": "block:t1:77d58088a1f8e55d",
           "type": "source_text",
           "order": 7,
@@ -1003,21 +986,6 @@
           "omitted_reason": "animation_and_motion_are_excluded_by_project_policy"
         },
         {
-          "id": "block:t14:5968bec8f4e8c98c",
-          "type": "paragraph",
-          "order": 3,
-          "source_path": "11.3",
-          "source_ref": "#t14::node[11.3]",
-          "source_html_id": null,
-          "classes": [
-            "cap"
-          ],
-          "raw_sha256": "821a2f8fa83b00d9008148c64234e65cba7e047b31f2cae4596d4273dadd624a",
-          "safe_raw_html": "<p class=\"cap\">Ping موفق فقط یعنی IP پاسخ می‌دهد؛ سلامت سرویس ویدئو (RTSP/HTTP) را باید جداگانه آزمایش کرد.</p>",
-          "text": "Ping موفق فقط یعنی IP پاسخ می‌دهد؛ سلامت سرویس ویدئو (RTSP/HTTP) را باید جداگانه آزمایش کرد.",
-          "origin": "motion_caption_preserved"
-        },
-        {
           "id": "block:t14:52f55d8e3414e689",
           "type": "lab_ref",
           "order": 13,
@@ -1340,23 +1308,6 @@
           "level": 2,
           "text": "انواع بدنه: Dome، Bullet، Turret، Box",
           "role": "topic_title"
-        },
-        {
-          "id": "block:t109:a23872ace43b04ac",
-          "type": "image_placeholder",
-          "order": 6,
-          "source_path": "6",
-          "source_ref": "#t109::node[6]",
-          "source_html_id": null,
-          "classes": [
-            "topic-image-reference"
-          ],
-          "raw_sha256": "f7dfe10e88d5870471f86ff72189d42be47aa0075c932199488bf4445b88ae7e",
-          "safe_raw_html": "<figure class=\"topic-image-reference\" style=\"max-width:680px;margin:1rem auto;padding:.75rem;border:1px solid var(--border-color,#455);border-radius:12px;text-align:center\"><a rel=\"noopener noreferrer\" target=\"_blank\"><img alt=\"دو دوربین مداربسته واقعی از نوع Bullet و Vandal Dome در یک نصب بیرونی\" decoding=\"async\" loading=\"lazy\" style=\"display:block;max-width:100%;max-height:420px;width:auto;height:auto;margin:auto;object-fit:contain\"/></a><figcaption style=\"margin-top:.6rem;font-size:.9rem;line-height:1.8\">مقایسه ظاهری دو فرم بدنه واقعی Bullet و Dome؛ این عکس نمونه دو نوع است و نماینده Turret یا Box نیست<br/><small>پدیدآورنده: Myotus؛ مجوز: CC BY-SA 4.0.</small><br/><a rel=\"noopener noreferrer\" target=\"_blank\">صفحه منبع و جزئیات مجوز</a></figcaption></figure>",
-          "alt_text": "دو دوربین مداربسته واقعی از نوع Bullet و Vandal Dome در یک نصب بیرونی",
-          "caption": "مقایسه ظاهری دو فرم بدنه واقعی Bullet و Dome؛ این عکس نمونه دو نوع است و نماینده Turret یا Box نیست پدیدآورنده: Myotus؛ مجوز: CC BY-SA 4.0. صفحه منبع و جزئیات مجوز",
-          "placeholder_state": "awaiting_local_asset",
-          "external_source_removed": true
         },
         {
           "id": "block:t109:246753846d8d2fad",
@@ -1913,40 +1864,6 @@
               ]
             }
           ]
-        },
-        {
-          "id": "block:t109:334e7047b117c3d5",
-          "type": "image_placeholder",
-          "order": 28,
-          "source_path": "28",
-          "source_ref": "#t109::node[28]",
-          "source_html_id": null,
-          "classes": [
-            "topic-image-reference"
-          ],
-          "raw_sha256": "06a546703409edfbe260fe2d4ec9f5c32456d3ccd7f5e9f189243a740a238a80",
-          "safe_raw_html": "<figure class=\"topic-image-reference\" style=\"max-width:680px;margin:1rem auto;padding:.75rem;border:1px solid var(--border-color,#455);border-radius:12px;text-align:center\"><a rel=\"noopener noreferrer\" target=\"_blank\"><img alt=\"دو دوربین نظارتی با محفظه گنبدی و پایه نصب بیرونی؛ نمونه واقعی بدنه Dome\" decoding=\"async\" loading=\"lazy\" style=\"display:block;max-width:100%;max-height:420px;width:auto;height:auto;margin:auto;object-fit:contain\"/></a><figcaption style=\"margin-top:.6rem;font-size:.9rem;line-height:1.8\">نمونه واقعی دوربین Dome نصب‌شده روی نمای ساختمان؛ برای شناخت محفظه گنبدی و پایه نصب. پدیدآورنده: Artechvideo؛ مجوز CC BY-SA 4.0.<br/><a rel=\"noopener noreferrer\" target=\"_blank\">صفحه منبع، مشخصات و مجوز</a> · <a rel=\"noopener noreferrer\" target=\"_blank\">متن مجوز</a></figcaption></figure>",
-          "alt_text": "دو دوربین نظارتی با محفظه گنبدی و پایه نصب بیرونی؛ نمونه واقعی بدنه Dome",
-          "caption": "نمونه واقعی دوربین Dome نصب‌شده روی نمای ساختمان؛ برای شناخت محفظه گنبدی و پایه نصب. پدیدآورنده: Artechvideo؛ مجوز CC BY-SA 4.0. صفحه منبع، مشخصات و مجوز · متن مجوز",
-          "placeholder_state": "awaiting_local_asset",
-          "external_source_removed": true
-        },
-        {
-          "id": "block:t109:068dbe353db82dc5",
-          "type": "image_placeholder",
-          "order": 30,
-          "source_path": "30",
-          "source_ref": "#t109::node[30]",
-          "source_html_id": null,
-          "classes": [
-            "topic-image-reference"
-          ],
-          "raw_sha256": "ecf8b604cc4bb2a64d9e747f0ab72737ce8d51dbe882a0cc0344b8af9656478b",
-          "safe_raw_html": "<figure class=\"topic-image-reference\" style=\"max-width:680px;margin:1rem auto;padding:.75rem;border:1px solid var(--border-color,#455);border-radius:12px;text-align:center\"><a rel=\"noopener noreferrer\" target=\"_blank\"><img alt=\"دوربین مداربسته Turret نصب‌شده در گوشه سقف با لنز و آرایه LED مادون‌قرمز\" decoding=\"async\" loading=\"lazy\" style=\"display:block;max-width:100%;max-height:420px;width:auto;height:auto;margin:auto;object-fit:contain\"/></a><figcaption style=\"margin-top:.6rem;font-size:.9rem;line-height:1.8\">نمونه نصب واقعی دوربین Turret؛ زاویه تصویر و آرایه LED پیرامون لنز قابل مشاهده است. پدیدآورنده: ADIM GÜVENLİK | CCTV/ALARM*CEO HASAN KANDALLI؛ مجوز: CC BY-SA 4.0.<br/><a rel=\"noopener noreferrer\" target=\"_blank\">صفحه منبع، مشخصات و مجوز</a> · <a rel=\"noopener noreferrer\" target=\"_blank\">متن مجوز</a></figcaption></figure>",
-          "alt_text": "دوربین مداربسته Turret نصب‌شده در گوشه سقف با لنز و آرایه LED مادون‌قرمز",
-          "caption": "نمونه نصب واقعی دوربین Turret؛ زاویه تصویر و آرایه LED پیرامون لنز قابل مشاهده است. پدیدآورنده: ADIM GÜVENLİK | CCTV/ALARM*CEO HASAN KANDALLI؛ مجوز: CC BY-SA 4.0. صفحه منبع، مشخصات و مجوز · متن مجوز",
-          "placeholder_state": "awaiting_local_asset",
-          "external_source_removed": true
         }
       ]
     },
@@ -3639,23 +3556,6 @@
           "role": "topic_title"
         },
         {
-          "id": "block:t17:05e14d249acdc7cb",
-          "type": "image_placeholder",
-          "order": 6,
-          "source_path": "6",
-          "source_ref": "#t17::node[6]",
-          "source_html_id": null,
-          "classes": [
-            "topic-image-reference"
-          ],
-          "raw_sha256": "0bff8652b34ffd46637ee66cdec8193edc83e0277d547e0ab731a22361d1620c",
-          "safe_raw_html": "<figure class=\"topic-image-reference\" style=\"max-width:680px;margin:1rem auto;padding:.75rem;border:1px solid var(--border-color,#455);border-radius:12px;text-align:center\"><a rel=\"noopener noreferrer\" target=\"_blank\"><img alt=\"عکس نزدیک کابل اترنت آبی با سوکت شفاف ۸ پین RJ45 و کنتاکت‌های فلزی\" decoding=\"async\" loading=\"lazy\" style=\"display:block;max-width:100%;max-height:420px;width:auto;height:auto;margin:auto;object-fit:contain\"/></a><figcaption style=\"margin-top:.6rem;font-size:.9rem;line-height:1.8\">نمونه واقعی رابط فیزیکی اترنت: کابل زوج‌تابیده و سوکت ۸P8C (معروف به RJ45).<br/><small>پدیدآورنده: Devcore؛ مجوز: CC0 1.0.</small><br/><a rel=\"noopener noreferrer\" target=\"_blank\">صفحه منبع و جزئیات مجوز</a></figcaption></figure>",
-          "alt_text": "عکس نزدیک کابل اترنت آبی با سوکت شفاف ۸ پین RJ45 و کنتاکت‌های فلزی",
-          "caption": "نمونه واقعی رابط فیزیکی اترنت: کابل زوج‌تابیده و سوکت ۸P8C (معروف به RJ45). پدیدآورنده: Devcore؛ مجوز: CC0 1.0. صفحه منبع و جزئیات مجوز",
-          "placeholder_state": "awaiting_local_asset",
-          "external_source_removed": true
-        },
-        {
           "id": "block:t17:ea40e97274448c91",
           "type": "source_text",
           "order": 8,
@@ -4157,23 +4057,6 @@
           "level": 2,
           "text": "لایه Data Link",
           "role": "topic_title"
-        },
-        {
-          "id": "block:t18:3a5be914531e3652",
-          "type": "diagram",
-          "order": 5,
-          "source_path": "5",
-          "source_ref": "#t18::node[5]",
-          "source_html_id": null,
-          "classes": [
-            "topic-diagram"
-          ],
-          "raw_sha256": "e2694be3eecddbe2eabfdfcd032d88b0fe47cb802370552c2b8bbe3febea9178",
-          "safe_raw_html": "<figure class=\"topic-diagram\" style=\"max-width:680px;margin:1rem auto;padding:.75rem;border:1px solid var(--bd,#e2e8f0);border-radius:12px;background:var(--cr,#fff);text-align:center\"><svg aria-label=\"Data Link\" role=\"img\" style=\"width:100%;height:auto;font-family:Vazirmatn,Tahoma,sans-serif;font-size:14px;direction:rtl\" viewbox=\"0 0 640 250\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"ar-t18\" markerheight=\"8\" markerwidth=\"8\" orient=\"auto\" refx=\"7\" refy=\"4\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"var(--mt,#566277)\"></path></marker></defs><rect fill=\"var(--cd,#eef1f5)\" height=\"40\" rx=\"9\" stroke=\"var(--bd,#cbd5e1)\" stroke-width=\"1.5\" width=\"112\" x=\"20\" y=\"25\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"76.0\" y=\"50.0\">FCS</text><rect fill=\"rgba(79,110,247,.18)\" height=\"40\" rx=\"9\" stroke=\"var(--pr,#4f6ef7)\" stroke-width=\"1.5\" width=\"112\" x=\"140\" y=\"25\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"196.0\" y=\"50.0\">داده (Payload)</text><rect fill=\"var(--cd,#eef1f5)\" height=\"40\" rx=\"9\" stroke=\"var(--bd,#cbd5e1)\" stroke-width=\"1.5\" width=\"112\" x=\"260\" y=\"25\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"316.0\" y=\"50.0\">نوع (Type)</text><rect fill=\"rgba(217,119,6,.2)\" height=\"40\" rx=\"9\" stroke=\"var(--wr,#d97706)\" stroke-width=\"1.5\" width=\"112\" x=\"380\" y=\"25\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"436.0\" y=\"50.0\">MAC مبدأ</text><rect fill=\"rgba(217,119,6,.2)\" height=\"40\" rx=\"9\" stroke=\"var(--wr,#d97706)\" stroke-width=\"1.5\" width=\"112\" x=\"500\" y=\"25\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"556.0\" y=\"50.0\">MAC مقصد</text><text fill=\"var(--mt,#566277)\" font-size=\"11\" text-anchor=\"middle\" x=\"320\" y=\"88\">فریم Ethernet (ساده‌شده؛ از راست به چپ: مقصد، مبدأ، نوع، داده، FCS)</text><rect fill=\"rgba(5,150,105,.2)\" height=\"40\" rx=\"9\" stroke=\"var(--ok,#059669)\" stroke-width=\"1.5\" width=\"130\" x=\"20\" y=\"110\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"85.0\" y=\"135.0\">جدول MAC</text><text fill=\"var(--tx,#0f172a)\" font-size=\"12\" text-anchor=\"middle\" x=\"230\" y=\"135\">MAC مبدأ ← شماره پورت</text><text fill=\"var(--tx,#0f172a)\" font-size=\"12\" text-anchor=\"middle\" x=\"480\" y=\"120\">AA:..:01  ←  پورت ۱</text><text fill=\"var(--tx,#0f172a)\" font-size=\"12\" text-anchor=\"middle\" x=\"480\" y=\"142\">AA:..:02  ←  پورت ۲</text><text fill=\"var(--mt,#566277)\" font-size=\"12\" text-anchor=\"middle\" x=\"320\" y=\"200\">مقصد شناخته‌شده: Unicast به یک پورت · ناشناخته: پخش در همان VLAN</text><text fill=\"var(--tx,#0f172a)\" font-size=\"13\" text-anchor=\"middle\" x=\"320\" y=\"226\">سوئیچ لایه ۲ با MAC کار می‌کند، نه IP</text></svg><figcaption style=\"margin-top:.6rem;font-size:.9rem;line-height:1.8\">لایهٔ Data Link: ساختار فریم Ethernet و جدول MAC سوئیچ<br/><small>مشاهدهٔ یک MAC روی چند پورت به‌تنهایی اثبات MAC تکراری نیست؛ جابه‌جایی، Loop یا پیکربندی هم می‌تواند علت باشد.</small></figcaption></figure>",
-          "svg_markup": "<svg aria-label=\"Data Link\" role=\"img\" style=\"width:100%;height:auto;font-family:Vazirmatn,Tahoma,sans-serif;font-size:14px;direction:rtl\" viewbox=\"0 0 640 250\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"ar-t18\" markerheight=\"8\" markerwidth=\"8\" orient=\"auto\" refx=\"7\" refy=\"4\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"var(--mt,#566277)\"></path></marker></defs><rect fill=\"var(--cd,#eef1f5)\" height=\"40\" rx=\"9\" stroke=\"var(--bd,#cbd5e1)\" stroke-width=\"1.5\" width=\"112\" x=\"20\" y=\"25\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"76.0\" y=\"50.0\">FCS</text><rect fill=\"rgba(79,110,247,.18)\" height=\"40\" rx=\"9\" stroke=\"var(--pr,#4f6ef7)\" stroke-width=\"1.5\" width=\"112\" x=\"140\" y=\"25\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"196.0\" y=\"50.0\">داده (Payload)</text><rect fill=\"var(--cd,#eef1f5)\" height=\"40\" rx=\"9\" stroke=\"var(--bd,#cbd5e1)\" stroke-width=\"1.5\" width=\"112\" x=\"260\" y=\"25\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"316.0\" y=\"50.0\">نوع (Type)</text><rect fill=\"rgba(217,119,6,.2)\" height=\"40\" rx=\"9\" stroke=\"var(--wr,#d97706)\" stroke-width=\"1.5\" width=\"112\" x=\"380\" y=\"25\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"436.0\" y=\"50.0\">MAC مبدأ</text><rect fill=\"rgba(217,119,6,.2)\" height=\"40\" rx=\"9\" stroke=\"var(--wr,#d97706)\" stroke-width=\"1.5\" width=\"112\" x=\"500\" y=\"25\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"556.0\" y=\"50.0\">MAC مقصد</text><text fill=\"var(--mt,#566277)\" font-size=\"11\" text-anchor=\"middle\" x=\"320\" y=\"88\">فریم Ethernet (ساده‌شده؛ از راست به چپ: مقصد، مبدأ، نوع، داده، FCS)</text><rect fill=\"rgba(5,150,105,.2)\" height=\"40\" rx=\"9\" stroke=\"var(--ok,#059669)\" stroke-width=\"1.5\" width=\"130\" x=\"20\" y=\"110\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"85.0\" y=\"135.0\">جدول MAC</text><text fill=\"var(--tx,#0f172a)\" font-size=\"12\" text-anchor=\"middle\" x=\"230\" y=\"135\">MAC مبدأ ← شماره پورت</text><text fill=\"var(--tx,#0f172a)\" font-size=\"12\" text-anchor=\"middle\" x=\"480\" y=\"120\">AA:..:01  ←  پورت ۱</text><text fill=\"var(--tx,#0f172a)\" font-size=\"12\" text-anchor=\"middle\" x=\"480\" y=\"142\">AA:..:02  ←  پورت ۲</text><text fill=\"var(--mt,#566277)\" font-size=\"12\" text-anchor=\"middle\" x=\"320\" y=\"200\">مقصد شناخته‌شده: Unicast به یک پورت · ناشناخته: پخش در همان VLAN</text><text fill=\"var(--tx,#0f172a)\" font-size=\"13\" text-anchor=\"middle\" x=\"320\" y=\"226\">سوئیچ لایه ۲ با MAC کار می‌کند، نه IP</text></svg>",
-          "accessibility_label": "Data Link",
-          "caption": "لایهٔ Data Link: ساختار فریم Ethernet و جدول MAC سوئیچ مشاهدهٔ یک MAC روی چند پورت به‌تنهایی اثبات MAC تکراری نیست؛ جابه‌جایی، Loop یا پیکربندی هم می‌تواند علت باشد.",
-          "is_animated": false
         },
         {
           "id": "block:t18:03665d542bd115bc",
@@ -5297,23 +5180,6 @@
           "role": "topic_title"
         },
         {
-          "id": "block:t20:35aa9cf4f35932cb",
-          "type": "diagram",
-          "order": 5,
-          "source_path": "5",
-          "source_ref": "#t20::node[5]",
-          "source_html_id": null,
-          "classes": [
-            "topic-diagram"
-          ],
-          "raw_sha256": "47aba68b4dbb564894214dfa8db242d83e393050c3bad9239528ed407fff6dc5",
-          "safe_raw_html": "<figure class=\"topic-diagram\" style=\"max-width:680px;margin:1rem auto;padding:.75rem;border:1px solid var(--bd,#e2e8f0);border-radius:12px;background:var(--cr,#fff);text-align:center\"><svg aria-label=\"Transport\" role=\"img\" style=\"width:100%;height:auto;font-family:Vazirmatn,Tahoma,sans-serif;font-size:14px;direction:rtl\" viewbox=\"0 0 640 220\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"ar-t20\" markerheight=\"8\" markerwidth=\"8\" orient=\"auto\" refx=\"7\" refy=\"4\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"var(--mt,#566277)\"></path></marker></defs><rect fill=\"var(--cd,#eef1f5)\" height=\"60\" rx=\"9\" stroke=\"var(--bd,#cbd5e1)\" stroke-width=\"1.5\" width=\"120\" x=\"20\" y=\"70\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"80.0\" y=\"96.0\">دوربین</text><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"80.0\" y=\"114.0\">192.168.1.20</text><line marker-end=\"url(#ar-t20)\" stroke=\"var(--mt,#566277)\" stroke-width=\"2\" x1=\"140\" x2=\"240\" y1=\"100\" y2=\"100\"></line><text fill=\"var(--mt,#566277)\" font-size=\"11\" text-anchor=\"middle\" x=\"190\" y=\"90\">TCP / UDP</text><rect fill=\"var(--cd,#eef1f5)\" height=\"160\" rx=\"9\" stroke=\"var(--bd,#cbd5e1)\" stroke-width=\"1.5\" width=\"150\" x=\"240\" y=\"20\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"315.0\" y=\"105.0\"></text><text fill=\"var(--tx,#0f172a)\" font-size=\"12\" text-anchor=\"middle\" x=\"315\" y=\"40\">میزبان مقصد (NVR)</text><rect fill=\"rgba(79,110,247,.18)\" height=\"32\" rx=\"9\" stroke=\"var(--pr,#4f6ef7)\" stroke-width=\"1.5\" width=\"118\" x=\"256\" y=\"52\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"315.0\" y=\"73.0\">پورت 80</text><rect fill=\"rgba(79,110,247,.18)\" height=\"32\" rx=\"9\" stroke=\"var(--pr,#4f6ef7)\" stroke-width=\"1.5\" width=\"118\" x=\"256\" y=\"94\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"315.0\" y=\"115.0\">پورت 443</text><rect fill=\"rgba(79,110,247,.18)\" height=\"32\" rx=\"9\" stroke=\"var(--pr,#4f6ef7)\" stroke-width=\"1.5\" width=\"118\" x=\"256\" y=\"136\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"315.0\" y=\"157.0\">پورت 554</text><text fill=\"var(--tx,#0f172a)\" font-size=\"12\" text-anchor=\"middle\" x=\"520\" y=\"80\">TCP: اتصال، توالی، ACK</text><text fill=\"var(--tx,#0f172a)\" font-size=\"12\" text-anchor=\"middle\" x=\"520\" y=\"104\">UDP: دیتاگرام بدون تضمین</text><text fill=\"var(--mt,#566277)\" font-size=\"12\" text-anchor=\"middle\" x=\"520\" y=\"140\">پورت آدرس دستگاه نیست</text></svg><figcaption style=\"margin-top:.6rem;font-size:.9rem;line-height:1.8\">لایهٔ Transport: شمارهٔ پورت سرویس را در میزبان مقصد مشخص می‌کند<br/><small>آدرس IP دستگاه را مشخص می‌کند و شمارهٔ پورت سرویس روی آن دستگاه را؛ نمونهٔ پورت‌ها از متن درس است.</small></figcaption></figure>",
-          "svg_markup": "<svg aria-label=\"Transport\" role=\"img\" style=\"width:100%;height:auto;font-family:Vazirmatn,Tahoma,sans-serif;font-size:14px;direction:rtl\" viewbox=\"0 0 640 220\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"ar-t20\" markerheight=\"8\" markerwidth=\"8\" orient=\"auto\" refx=\"7\" refy=\"4\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"var(--mt,#566277)\"></path></marker></defs><rect fill=\"var(--cd,#eef1f5)\" height=\"60\" rx=\"9\" stroke=\"var(--bd,#cbd5e1)\" stroke-width=\"1.5\" width=\"120\" x=\"20\" y=\"70\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"80.0\" y=\"96.0\">دوربین</text><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"80.0\" y=\"114.0\">192.168.1.20</text><line marker-end=\"url(#ar-t20)\" stroke=\"var(--mt,#566277)\" stroke-width=\"2\" x1=\"140\" x2=\"240\" y1=\"100\" y2=\"100\"></line><text fill=\"var(--mt,#566277)\" font-size=\"11\" text-anchor=\"middle\" x=\"190\" y=\"90\">TCP / UDP</text><rect fill=\"var(--cd,#eef1f5)\" height=\"160\" rx=\"9\" stroke=\"var(--bd,#cbd5e1)\" stroke-width=\"1.5\" width=\"150\" x=\"240\" y=\"20\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"315.0\" y=\"105.0\"></text><text fill=\"var(--tx,#0f172a)\" font-size=\"12\" text-anchor=\"middle\" x=\"315\" y=\"40\">میزبان مقصد (NVR)</text><rect fill=\"rgba(79,110,247,.18)\" height=\"32\" rx=\"9\" stroke=\"var(--pr,#4f6ef7)\" stroke-width=\"1.5\" width=\"118\" x=\"256\" y=\"52\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"315.0\" y=\"73.0\">پورت 80</text><rect fill=\"rgba(79,110,247,.18)\" height=\"32\" rx=\"9\" stroke=\"var(--pr,#4f6ef7)\" stroke-width=\"1.5\" width=\"118\" x=\"256\" y=\"94\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"315.0\" y=\"115.0\">پورت 443</text><rect fill=\"rgba(79,110,247,.18)\" height=\"32\" rx=\"9\" stroke=\"var(--pr,#4f6ef7)\" stroke-width=\"1.5\" width=\"118\" x=\"256\" y=\"136\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"315.0\" y=\"157.0\">پورت 554</text><text fill=\"var(--tx,#0f172a)\" font-size=\"12\" text-anchor=\"middle\" x=\"520\" y=\"80\">TCP: اتصال، توالی، ACK</text><text fill=\"var(--tx,#0f172a)\" font-size=\"12\" text-anchor=\"middle\" x=\"520\" y=\"104\">UDP: دیتاگرام بدون تضمین</text><text fill=\"var(--mt,#566277)\" font-size=\"12\" text-anchor=\"middle\" x=\"520\" y=\"140\">پورت آدرس دستگاه نیست</text></svg>",
-          "accessibility_label": "Transport",
-          "caption": "لایهٔ Transport: شمارهٔ پورت سرویس را در میزبان مقصد مشخص می‌کند آدرس IP دستگاه را مشخص می‌کند و شمارهٔ پورت سرویس روی آن دستگاه را؛ نمونهٔ پورت‌ها از متن درس است.",
-          "is_animated": false
-        },
-        {
           "id": "block:t20:d504bc7af989ade3",
           "type": "source_text",
           "order": 7,
@@ -5885,21 +5751,6 @@
           "omitted_reason": "animation_and_motion_are_excluded_by_project_policy"
         },
         {
-          "id": "block:t21:d00260e004d97766",
-          "type": "paragraph",
-          "order": 6,
-          "source_path": "10.6",
-          "source_ref": "#t21::node[10.6]",
-          "source_html_id": null,
-          "classes": [
-            "cap"
-          ],
-          "raw_sha256": "1b924094a74a2c41e67da3fbcb7edec2f36b134ee1adb47e3eefb8e5168c77ea",
-          "safe_raw_html": "<p class=\"cap\">TCP قبل از ارسال داده، اتصال را برقرار می‌کند (۳ مرحله).</p>",
-          "text": "TCP قبل از ارسال داده، اتصال را برقرار می‌کند (۳ مرحله).",
-          "origin": "motion_caption_preserved"
-        },
-        {
           "id": "block:t21:1ce563ebf470d379",
           "type": "callout",
           "order": 12,
@@ -6182,23 +6033,6 @@
           "level": 2,
           "text": "UDP",
           "role": "topic_title"
-        },
-        {
-          "id": "block:t22:26b9835e4921f8ab",
-          "type": "diagram",
-          "order": 5,
-          "source_path": "5",
-          "source_ref": "#t22::node[5]",
-          "source_html_id": null,
-          "classes": [
-            "topic-diagram"
-          ],
-          "raw_sha256": "90ed78738ea09b213aa322dfcf1efbc665fa40add763462038b1ecc1683d8a4c",
-          "safe_raw_html": "<figure class=\"topic-diagram\" style=\"max-width:680px;margin:1rem auto;padding:.75rem;border:1px solid var(--bd,#e2e8f0);border-radius:12px;background:var(--cr,#fff);text-align:center\"><svg aria-label=\"UDP\" role=\"img\" style=\"width:100%;height:auto;font-family:Vazirmatn,Tahoma,sans-serif;font-size:14px;direction:rtl\" viewbox=\"0 0 640 240\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"ar-t22\" markerheight=\"8\" markerwidth=\"8\" orient=\"auto\" refx=\"7\" refy=\"4\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"var(--mt,#566277)\"></path></marker></defs><text fill=\"var(--tx,#0f172a)\" font-size=\"15\" text-anchor=\"middle\" x=\"160\" y=\"22\">TCP</text><rect fill=\"var(--cd,#eef1f5)\" height=\"34\" rx=\"9\" stroke=\"var(--bd,#cbd5e1)\" stroke-width=\"1.5\" width=\"90\" x=\"20\" y=\"40\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"65.0\" y=\"62.0\">فرستنده</text><rect fill=\"var(--cd,#eef1f5)\" height=\"34\" rx=\"9\" stroke=\"var(--bd,#cbd5e1)\" stroke-width=\"1.5\" width=\"90\" x=\"210\" y=\"40\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"255.0\" y=\"62.0\">گیرنده</text><line marker-end=\"url(#ar-t22)\" stroke=\"var(--mt,#566277)\" stroke-width=\"2\" x1=\"110\" x2=\"210\" y1=\"95\" y2=\"95\"></line><line marker-end=\"url(#ar-t22)\" stroke=\"var(--ok,#059669)\" stroke-width=\"2\" x1=\"210\" x2=\"110\" y1=\"120\" y2=\"120\"></line><text fill=\"var(--mt,#566277)\" font-size=\"11\" text-anchor=\"middle\" x=\"160\" y=\"112\">ACK</text><text fill=\"var(--mt,#566277)\" font-size=\"12\" text-anchor=\"middle\" x=\"160\" y=\"150\">تأیید و ارسال مجدد (سربار بیشتر)</text><text fill=\"var(--tx,#0f172a)\" font-size=\"15\" text-anchor=\"middle\" x=\"480\" y=\"22\">UDP</text><rect fill=\"var(--cd,#eef1f5)\" height=\"34\" rx=\"9\" stroke=\"var(--bd,#cbd5e1)\" stroke-width=\"1.5\" width=\"90\" x=\"340\" y=\"40\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"385.0\" y=\"62.0\">فرستنده</text><rect fill=\"var(--cd,#eef1f5)\" height=\"34\" rx=\"9\" stroke=\"var(--bd,#cbd5e1)\" stroke-width=\"1.5\" width=\"90\" x=\"530\" y=\"40\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"575.0\" y=\"62.0\">گیرنده</text><line marker-end=\"url(#ar-t22)\" stroke=\"var(--mt,#566277)\" stroke-width=\"2\" x1=\"430\" x2=\"530\" y1=\"90\" y2=\"90\"></line><line marker-end=\"url(#ar-t22)\" stroke=\"var(--mt,#566277)\" stroke-width=\"2\" x1=\"430\" x2=\"530\" y1=\"110\" y2=\"110\"></line><line marker-end=\"url(#ar-t22)\" stroke=\"var(--er,#dc2626)\" stroke-dasharray=\"6 5\" stroke-width=\"2\" x1=\"430\" x2=\"500\" y1=\"130\" y2=\"130\"></line><text fill=\"var(--tx,#0f172a)\" font-size=\"14\" text-anchor=\"middle\" x=\"515\" y=\"140\">✕</text><text fill=\"var(--mt,#566277)\" font-size=\"12\" text-anchor=\"middle\" x=\"480\" y=\"165\">دیتاگرام مستقل؛ ارسال مجدد در خود پروتکل نیست</text><line stroke=\"var(--bd,#94a3b8)\" stroke-dasharray=\"6 5\" stroke-width=\"1\" x1=\"320\" x2=\"320\" y1=\"18\" y2=\"175\"></line><text fill=\"var(--mt,#566277)\" font-size=\"12\" text-anchor=\"middle\" x=\"320\" y=\"215\">UDP ذاتاً تأخیر کمتر تضمین نمی‌کند؛ کیفیت به کدک، بافر و شبکه هم بستگی دارد</text></svg><figcaption style=\"margin-top:.6rem;font-size:.9rem;line-height:1.8\">UDP در برابر TCP: بدون اتصال و بدون ارسال مجدد اجباری<br/><small>UDP سربار کمتری دارد و در بعضی جریان‌های بلادرنگ استفاده می‌شود، ولی گم‌شدن بسته را خودش جبران نمی‌کند.</small></figcaption></figure>",
-          "svg_markup": "<svg aria-label=\"UDP\" role=\"img\" style=\"width:100%;height:auto;font-family:Vazirmatn,Tahoma,sans-serif;font-size:14px;direction:rtl\" viewbox=\"0 0 640 240\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"ar-t22\" markerheight=\"8\" markerwidth=\"8\" orient=\"auto\" refx=\"7\" refy=\"4\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"var(--mt,#566277)\"></path></marker></defs><text fill=\"var(--tx,#0f172a)\" font-size=\"15\" text-anchor=\"middle\" x=\"160\" y=\"22\">TCP</text><rect fill=\"var(--cd,#eef1f5)\" height=\"34\" rx=\"9\" stroke=\"var(--bd,#cbd5e1)\" stroke-width=\"1.5\" width=\"90\" x=\"20\" y=\"40\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"65.0\" y=\"62.0\">فرستنده</text><rect fill=\"var(--cd,#eef1f5)\" height=\"34\" rx=\"9\" stroke=\"var(--bd,#cbd5e1)\" stroke-width=\"1.5\" width=\"90\" x=\"210\" y=\"40\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"255.0\" y=\"62.0\">گیرنده</text><line marker-end=\"url(#ar-t22)\" stroke=\"var(--mt,#566277)\" stroke-width=\"2\" x1=\"110\" x2=\"210\" y1=\"95\" y2=\"95\"></line><line marker-end=\"url(#ar-t22)\" stroke=\"var(--ok,#059669)\" stroke-width=\"2\" x1=\"210\" x2=\"110\" y1=\"120\" y2=\"120\"></line><text fill=\"var(--mt,#566277)\" font-size=\"11\" text-anchor=\"middle\" x=\"160\" y=\"112\">ACK</text><text fill=\"var(--mt,#566277)\" font-size=\"12\" text-anchor=\"middle\" x=\"160\" y=\"150\">تأیید و ارسال مجدد (سربار بیشتر)</text><text fill=\"var(--tx,#0f172a)\" font-size=\"15\" text-anchor=\"middle\" x=\"480\" y=\"22\">UDP</text><rect fill=\"var(--cd,#eef1f5)\" height=\"34\" rx=\"9\" stroke=\"var(--bd,#cbd5e1)\" stroke-width=\"1.5\" width=\"90\" x=\"340\" y=\"40\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"385.0\" y=\"62.0\">فرستنده</text><rect fill=\"var(--cd,#eef1f5)\" height=\"34\" rx=\"9\" stroke=\"var(--bd,#cbd5e1)\" stroke-width=\"1.5\" width=\"90\" x=\"530\" y=\"40\"></rect><text fill=\"var(--tx,#0f172a)\" text-anchor=\"middle\" x=\"575.0\" y=\"62.0\">گیرنده</text><line marker-end=\"url(#ar-t22)\" stroke=\"var(--mt,#566277)\" stroke-width=\"2\" x1=\"430\" x2=\"530\" y1=\"90\" y2=\"90\"></line><line marker-end=\"url(#ar-t22)\" stroke=\"var(--mt,#566277)\" stroke-width=\"2\" x1=\"430\" x2=\"530\" y1=\"110\" y2=\"110\"></line><line marker-end=\"url(#ar-t22)\" stroke=\"var(--er,#dc2626)\" stroke-dasharray=\"6 5\" stroke-width=\"2\" x1=\"430\" x2=\"500\" y1=\"130\" y2=\"130\"></line><text fill=\"var(--tx,#0f172a)\" font-size=\"14\" text-anchor=\"middle\" x=\"515\" y=\"140\">✕</text><text fill=\"var(--mt,#566277)\" font-size=\"12\" text-anchor=\"middle\" x=\"480\" y=\"165\">دیتاگرام مستقل؛ ارسال مجدد در خود پروتکل نیست</text><line stroke=\"var(--bd,#94a3b8)\" stroke-dasharray=\"6 5\" stroke-width=\"1\" x1=\"320\" x2=\"320\" y1=\"18\" y2=\"175\"></line><text fill=\"var(--mt,#566277)\" font-size=\"12\" text-anchor=\"middle\" x=\"320\" y=\"215\">UDP ذاتاً تأخیر کمتر تضمین نمی‌کند؛ کیفیت به کدک، بافر و شبکه هم بستگی دارد</text></svg>",
-          "accessibility_label": "UDP",
-          "caption": "UDP در برابر TCP: بدون اتصال و بدون ارسال مجدد اجباری UDP سربار کمتری دارد و در بعضی جریان‌های بلادرنگ استفاده می‌شود، ولی گم‌شدن بسته را خودش جبران نمی‌کند.",
-          "is_animated": false
         },
         {
           "id": "block:t22:92b65ddfa745dfbb",
@@ -6660,21 +6494,6 @@
           "source_html_id": null,
           "raw_sha256": "7a4af59a7a1352bd5a77337dc2e1599abea4b7c090959f39ca9ddc01e7ace90f",
           "omitted_reason": "animation_and_motion_are_excluded_by_project_policy"
-        },
-        {
-          "id": "block:t23:89aa1222bf2cc810",
-          "type": "paragraph",
-          "order": 3,
-          "source_path": "10.3",
-          "source_ref": "#t23::node[10.3]",
-          "source_html_id": null,
-          "classes": [
-            "cap"
-          ],
-          "raw_sha256": "a9651cda6229f3e952ea6d1171649ac1646fca880c5085a10bdc82f4692451b5",
-          "safe_raw_html": "<p class=\"cap\">TCP از تأیید دریافت، پنجره ارسال و ارسال مجدد برای تحویل مرتب داده استفاده می‌کند؛ لازم نیست پس از هر قطعه داده تا ACK بعدی متوقف شود. UDP سازوکار تحویل و ترتیب را تضمین نمی‌کند؛ مناسب‌بودن هرکدام به نیاز برنامه و وضعیت شبکه بستگی دارد.</p>",
-          "text": "TCP از تأیید دریافت، پنجره ارسال و ارسال مجدد برای تحویل مرتب داده استفاده می‌کند؛ لازم نیست پس از هر قطعه داده تا ACK بعدی متوقف شود. UDP سازوکار تحویل و ترتیب را تضمین نمی‌کند؛ مناسب‌بودن هرکدام به نیاز برنامه و وضعیت شبکه بستگی دارد.",
-          "origin": "motion_caption_preserved"
         },
         {
           "id": "block:t23:0dfbe46195b4ecdf",
@@ -7780,21 +7599,6 @@
           "omitted_reason": "animation_and_motion_are_excluded_by_project_policy"
         },
         {
-          "id": "block:t33:149aded6d3cbf696",
-          "type": "paragraph",
-          "order": 3,
-          "source_path": "10.3",
-          "source_ref": "#t33::node[10.3]",
-          "source_html_id": null,
-          "classes": [
-            "cap"
-          ],
-          "raw_sha256": "481e47ccce5744da9a647c9c73a4754b29d7080c7252c7803c9e8b1939fe6828",
-          "safe_raw_html": "<p class=\"cap\">بستهٔ بزرگ‌تر از MTU مسیر یا قطعه‌قطعه می‌شود، یا اگر بیت DF فعال باشد رد می‌شود؛ اندازهٔ MTU باید در کل مسیر هماهنگ باشد.</p>",
-          "text": "بستهٔ بزرگ‌تر از MTU مسیر یا قطعه‌قطعه می‌شود، یا اگر بیت DF فعال باشد رد می‌شود؛ اندازهٔ MTU باید در کل مسیر هماهنگ باشد.",
-          "origin": "motion_caption_preserved"
-        },
-        {
           "id": "block:t33:76369d5db6ea3500",
           "type": "trap",
           "order": 12,
@@ -8486,8 +8290,6 @@
         0,
         "آدرس"
       ],
-      "spot_svg": null,
-      "spot_zones": [],
       "uninterpreted_source_fields": {}
     },
     {
@@ -8508,29 +8310,6 @@
       "common_error": "بافته را با رسانای وسط اشتباه می‌گیرند. اگر این دو به هم برسند سیگنال اتصال کوتاه می‌شود.",
       "safety_note": "",
       "numeric_rule": null,
-      "spot_svg": "<svg aria-label=\"مقطع کابل کواکسیال با چهار بخش A تا D\" role=\"img\" viewbox=\"0 0 326 150\" xmlns=\"http://www.w3.org/2000/svg\"><g aria-label=\"بخش A\" class=\"pq-hot\" data-k=\"A\" role=\"button\" tabindex=\"0\"><rect fill=\"#374151\" height=\"80\" rx=\"6\" width=\"96\" x=\"14\" y=\"30\"></rect><rect class=\"hit\" height=\"84\" rx=\"7\" width=\"100\" x=\"12\" y=\"28\"></rect></g><g aria-label=\"بخش B\" class=\"pq-hot\" data-k=\"B\" role=\"button\" tabindex=\"0\"><rect fill=\"#cbd5e1\" height=\"56\" width=\"70\" x=\"110\" y=\"42\"></rect><line stroke=\"#64748b\" stroke-width=\"1.5\" x1=\"110\" x2=\"180\" y1=\"50\" y2=\"50\"></line><line stroke=\"#64748b\" stroke-width=\"1.5\" x1=\"110\" x2=\"180\" y1=\"60\" y2=\"60\"></line><line stroke=\"#64748b\" stroke-width=\"1.5\" x1=\"110\" x2=\"180\" y1=\"70\" y2=\"70\"></line><line stroke=\"#64748b\" stroke-width=\"1.5\" x1=\"110\" x2=\"180\" y1=\"80\" y2=\"80\"></line><line stroke=\"#64748b\" stroke-width=\"1.5\" x1=\"110\" x2=\"180\" y1=\"90\" y2=\"90\"></line><rect class=\"hit\" height=\"60\" width=\"74\" x=\"108\" y=\"40\"></rect></g><g aria-label=\"بخش C\" class=\"pq-hot\" data-k=\"C\" role=\"button\" tabindex=\"0\"><rect fill=\"#f8fafc\" height=\"36\" stroke=\"#94a3b8\" width=\"70\" x=\"180\" y=\"52\"></rect><rect class=\"hit\" height=\"40\" width=\"74\" x=\"178\" y=\"50\"></rect></g><g aria-label=\"بخش D\" class=\"pq-hot\" data-k=\"D\" role=\"button\" tabindex=\"0\"><rect fill=\"#b45309\" height=\"12\" rx=\"3\" width=\"62\" x=\"250\" y=\"64\"></rect><rect class=\"hit\" height=\"24\" width=\"66\" x=\"248\" y=\"58\"></rect></g><text class=\"\" style=\"direction:ltr;unicode-bidi:isolate;font-size:15px;\" text-anchor=\"middle\" x=\"62\" y=\"138\">A</text><text class=\"\" style=\"direction:ltr;unicode-bidi:isolate;font-size:15px;\" text-anchor=\"middle\" x=\"145\" y=\"138\">B</text><text class=\"\" style=\"direction:ltr;unicode-bidi:isolate;font-size:15px;\" text-anchor=\"middle\" x=\"215\" y=\"138\">C</text><text class=\"\" style=\"direction:ltr;unicode-bidi:isolate;font-size:15px;\" text-anchor=\"middle\" x=\"281\" y=\"138\">D</text></svg>",
-      "spot_zones": [
-        {
-          "key": "A",
-          "label": "بخش A",
-          "source_order": 1
-        },
-        {
-          "key": "B",
-          "label": "بخش B",
-          "source_order": 2
-        },
-        {
-          "key": "C",
-          "label": "بخش C",
-          "source_order": 3
-        },
-        {
-          "key": "D",
-          "label": "بخش D",
-          "source_order": 4
-        }
-      ],
       "uninterpreted_source_fields": {
         "ga": ""
       }
@@ -8558,8 +8337,6 @@
       "common_error": "Access فقط یک VLAN را عبور می‌دهد.",
       "safety_note": "",
       "numeric_rule": null,
-      "spot_svg": null,
-      "spot_zones": [],
       "uninterpreted_source_fields": {}
     },
     {
@@ -8585,8 +8362,6 @@
       "common_error": "اشتباه محاسباتی ۸٪ یا نادیده‌گرفتن Loss.",
       "safety_note": "",
       "numeric_rule": null,
-      "spot_svg": null,
-      "spot_zones": [],
       "uninterpreted_source_fields": {}
     },
     {
@@ -8612,8 +8387,6 @@
       "common_error": "فقط به میانگین Ping نگاه‌کردن.",
       "safety_note": "",
       "numeric_rule": null,
-      "spot_svg": null,
-      "spot_zones": [],
       "uninterpreted_source_fields": {}
     },
     {
@@ -8639,8 +8412,6 @@
       "common_error": "فرض اینکه HTTP در شبکهٔ داخلی همیشه بی‌خطر است.",
       "safety_note": "",
       "numeric_rule": null,
-      "spot_svg": null,
-      "spot_zones": [],
       "uninterpreted_source_fields": {}
     },
     {
@@ -8666,8 +8437,6 @@
       "common_error": "مقدار واقعی هر برند ممکن است عوض شده باشد؛ دیتاشیت یا تنظیمات را ببین.",
       "safety_note": "",
       "numeric_rule": null,
-      "spot_svg": null,
-      "spot_zones": [],
       "uninterpreted_source_fields": {}
     },
     {
@@ -8693,8 +8462,6 @@
       "common_error": "مخلوط‌کردن RTSP، SSH و FTP با وب.",
       "safety_note": "",
       "numeric_rule": null,
-      "spot_svg": null,
-      "spot_zones": [],
       "uninterpreted_source_fields": {}
     },
     {
@@ -8725,8 +8492,6 @@
       "common_error": "فرض اینکه رمز قوی برای باز‌گذاشتن پورت کافی است.",
       "safety_note": "",
       "numeric_rule": null,
-      "spot_svg": null,
-      "spot_zones": [],
       "uninterpreted_source_fields": {}
     },
     {
@@ -8752,8 +8517,6 @@
       "common_error": "تصور اینکه QoS لینک را سریع‌تر می‌کند.",
       "safety_note": "",
       "numeric_rule": null,
-      "spot_svg": null,
-      "spot_zones": [],
       "uninterpreted_source_fields": {}
     },
     {
@@ -8779,8 +8542,6 @@
       "common_error": "پیشنهاد افزایش رزولوشن که بار را بیشتر می‌کند.",
       "safety_note": "",
       "numeric_rule": null,
-      "spot_svg": null,
-      "spot_zones": [],
       "uninterpreted_source_fields": {}
     },
     {
@@ -8806,8 +8567,6 @@
       "common_error": "نسبت‌دادن مشکل به کابل با وجود Ping موفق.",
       "safety_note": "",
       "numeric_rule": null,
-      "spot_svg": null,
-      "spot_zones": [],
       "uninterpreted_source_fields": {}
     },
     {
@@ -8831,8 +8590,6 @@
         0.1,
         "درصد"
       ],
-      "spot_svg": null,
-      "spot_zones": [],
       "uninterpreted_source_fields": {}
     }
   ],
@@ -9244,6 +9001,7 @@
   "internal_references": [],
   "omission_policy": {
     "motion": "animation/SVG/title omitted from Native fixture; educational <p> captions inside it are preserved as paragraph blocks; original raw block hash retained",
-    "images": "external src/href removed; caption and alt retained as local placeholder metadata"
+    "images": "external src/href removed; caption and alt retained as local placeholder metadata",
+    "visual_media": "Images, diagrams, SVG markup and their captions/alt/accessibility descriptions are excluded from Native fixtures; source HTML hashes remain unchanged."
   }
 }

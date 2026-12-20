@@ -60,7 +60,7 @@
     "block": {
       "type": "object", "required": ["id", "type", "order", "source_path", "source_ref", "source_html_id", "raw_sha256"],
       "properties": {
-        "id": {"type": "string"}, "type": {"enum": ["source_metadata", "heading", "paragraph", "text_fragment", "table", "code", "inline_code", "formula", "callout", "source_text", "example", "tip", "trap", "section", "note", "list", "diagram", "image_placeholder", "quiz_ref", "practice_ref", "lab_ref", "motion_omitted", "disclosure", "figure", "html_fragment"]},
+        "id": {"type": "string"}, "type": {"enum": ["source_metadata", "heading", "paragraph", "text_fragment", "table", "code", "inline_code", "formula", "callout", "source_text", "example", "tip", "trap", "section", "note", "list", "quiz_ref", "practice_ref", "lab_ref", "motion_omitted", "disclosure", "figure", "html_fragment"]},
         "order": {"type": "integer", "minimum": 1}, "source_path": {"type": "string"}, "source_ref": {"type": "string"},
         "source_html_id": {"type": ["string", "null"]}, "raw_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
         "safe_raw_html": {"type": "string"}, "text": {"type": "string"}, "children": {"type": "array", "items": {"$ref": "#/$defs/block"}},
@@ -89,7 +89,7 @@
         "type": {"enum": ["single", "multi", "numeric", "order", "spot"]}, "title": {"type": "string"}, "prompt": {"type": "string"},
         "options": {"type": ["array", "null"]}, "answer": {"type": ["integer", "number", "string", "array"]},
         "explanation": {"type": "string"}, "common_error": {"type": "string"}, "safety_note": {"type": "string"},
-        "numeric_rule": {"type": ["array", "number", "integer", "null"]}, "spot_svg": {"type": ["string", "null"]}, "spot_zones": {"type": "array"},
+        "numeric_rule": {"type": ["array", "number", "integer", "null"]},
         "uninterpreted_source_fields": {"type": "object"}
       }, "additionalProperties": true
     },

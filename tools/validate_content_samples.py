@@ -57,8 +57,6 @@ def main():
             assert not re.search(r"(?i)\b(?:src|href|srcset|poster)\s*=\s*['\"]https?://",safe), (t["native_id"],b["source_path"])
             if b["type"]=="motion_omitted":
                 assert "omitted_reason" in b and "safe_raw_html" not in b
-            if b["type"]=="image_placeholder":
-                assert b["external_source_removed"] is True and "placeholder_state" in b
     q_src={q["source_ref"]:q for q in source["quizzes"]}
     q_ids={q["native_id"] for q in fixture["quizzes"]}
     assert len(q_ids)==len(fixture["quizzes"])
@@ -101,10 +99,7 @@ def main():
             assert isinstance(p["numeric_rule"],list) and len(p["numeric_rule"])==2
             assert isinstance(p["answer"],(int,float))
         if p["type"]=="spot":
-            assert p["spot_svg"] and len(p["spot_zones"])>0
-            assert p["answer"] in [z["key"] for z in p["spot_zones"]]
-            assert not re.search(r"(?i)\b(?:src|href|srcset|poster)\s*=\s*['\"]https?://",p["spot_svg"])
-            assert not re.search(r"(?i)\banimate(?:Transform|Motion)?\b|@keyframes|animation\s*:",p["spot_svg"])
+            assert "spot_svg" not in p and "spot_zones" not in p
     for t in fixture_topics:
         for b in walk(t["blocks"]):
             if b["type"]=="quiz_ref": assert b["native_ref_id"] in q_ids
@@ -126,6 +121,8 @@ def main():
     print("PASS quiz IDs/options/answer indexes and topic links")
     print("PASS lab IDs/all three categories/control counts/script dependencies/source refs")
     print("PASS numeric and spot practice mapping, answers and hotspot keys")
-    print("PASS no external image/link URL attributes in shipped sample snapshots")
+    assert all(b["type"] not in {"diagram","image_placeholder","figure"} for t in fixture_topics for b in walk(t["blocks"]))
+    assert all("spot_svg" not in p and "spot_zones" not in p for p in fixture["practices"])
+    print("PASS all image/diagram/SVG blocks and visual descriptions are excluded from Native fixtures")
     print("SUMMARY",json.dumps({"topics":len(fixture["topics"]),"blocks":sum(len(t['blocks']) for t in fixture['topics']),"quizzes":len(fixture['quizzes']),"practices":len(fixture['practices']),"labs":len(fixture['labs'])},ensure_ascii=False))
 if __name__=="__main__": main()

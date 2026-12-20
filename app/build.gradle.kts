@@ -35,7 +35,6 @@ dependencies {
  implementation("androidx.room:room-ktx:2.6.1")
  ksp("androidx.room:room-compiler:2.6.1")
  implementation("androidx.datastore:datastore-preferences:1.1.1")
- implementation("com.caverock:androidsvg-aar:1.4")
  testImplementation("junit:junit:4.13.2")
  testImplementation("org.json:json:20240303")
  androidTestImplementation(platform("androidx.compose:compose-bom:2024.12.01"))

@@ -59,14 +59,6 @@ class ContentFixtureReaderTest {
         assertTrue(code.any { it.contains("0.0.0.0/0") })
     }
 
-    @Test fun loadsActualStaticSvgAndDoesNotTreatMotionAsStatic() {
-        val diagrams = flatten(topics.getValue("t1").blocks).filterIsInstance<DiagramBlock>()
-        assertTrue("t1 has an audited static SVG diagram", diagrams.isNotEmpty())
-        assertFalse(diagrams.first().animated)
-        assertTrue(diagrams.first().svgMarkup.startsWith("<svg"))
-        assertTrue(flatten(topics.getValue("t109").blocks).filterIsInstance<OmittedBlock>().isNotEmpty())
-    }
-
     @Test fun parsesRealQuizQuestionsAndCorrectIndexes() {
         val fixture = File("src/main/assets/content-samples-v1.json").readText(Charsets.UTF_8)
         val quizzes = ContentFixtureReader.readQuizzes(fixture)
@@ -116,17 +108,11 @@ class ContentFixtureReaderTest {
             )
         }
     }
-    @Test fun preservesEducationalCaptionFromInsideOmittedMotion() {
+    @Test fun omitsVisualCaptionsInsideMotionBlocks() {
         val blocks = topics.getValue("t14").blocks
         val motionIndex = blocks.indexOfFirst { it is OmittedBlock }
         assertTrue("t14 must still omit the animation", motionIndex >= 0)
-        val caption = blocks[motionIndex + 1]
-        assertEquals("#t14::node[11.3]", caption.source.sourceRef)
-        // data-class toString carries paragraph text or rich-text segment text.
-        val text = caption.toString()
-        assertTrue("caption text must be kept", text.contains("سلامت سرویس"))
-        // Animation title is presentation only and must not leak back as content.
-        assertFalse(flatten(blocks).any { it !is OmittedBlock && it.source.sourceRef.endsWith("node[11.1]") })
+        assertTrue("no visual caption should remain after motion", blocks.drop(motionIndex + 1).none { it.source.sourceRef.startsWith(blocks[motionIndex].source.sourceRef + ".") })
     }
 
     @Test fun keepsSourceReferencesOnCalloutsAndNestedBlocks() {
@@ -164,15 +150,14 @@ class ContentFixtureReaderTest {
         }
     }
 
-    @Test fun chapter3KeepsEveryTableDiagramQuizAndLabOfTheSource() {
+    @Test fun chapter3KeepsTablesQuizzesAndLabsWithoutVisualMedia() {
         val all = chapter3.flatMap { flatten(topics.getValue(it).blocks) }
         assertEquals(2, all.count { it is TableBlock })
-        assertEquals(3, all.count { it is DiagramBlock })      // t18, t20, t22 static SVG
+        assertFalse(all.any { it::class.simpleName == "DiagramBlock" })
         assertEquals(6, all.count { it is OmittedBlock })      // only the 6 motion animations
-        assertEquals(1, all.count { it is ImagePlaceholderBlock }) // t17 external photo -> offline placeholder
+        assertFalse(all.any { it::class.simpleName == "ImagePlaceholderBlock" })
         assertEquals(16, all.count { it is QuizBlock })
         assertEquals(3, all.count { it is LabBlock })
-        assertTrue(all.filterIsInstance<DiagramBlock>().none { it.animated })
         // every quiz/lab reference resolves to a real fixture record
         val quizzes = ContentFixtureReader.readQuizzes(File("src/main/assets/content-samples-v1.json").readText(Charsets.UTF_8))
         val labs = ContentFixtureReader.readLabs(File("src/main/assets/content-samples-v1.json").readText(Charsets.UTF_8))

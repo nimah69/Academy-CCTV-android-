@@ -1,7 +1,5 @@
 package ir.cctvacademy.nativeapp.content
 
-import android.graphics.drawable.PictureDrawable
-import android.widget.ImageView
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
@@ -24,8 +22,6 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.viewinterop.AndroidView
-import com.caverock.androidsvg.SVG
 
 /** Native Compose renderer for source-derived content blocks. The input list is rendered in source order. */
 @Composable
@@ -57,14 +53,6 @@ fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = empt
         is CodeBlock -> CodeSurface(block.code, sourceModifier, block.id)
         is FormulaBlock -> CodeSurface(block.expression, sourceModifier, block.id)
         is TableBlock -> NativeTable(block, sourceModifier)
-        is DiagramBlock -> StaticSvg(block, sourceModifier)
-        is ImagePlaceholderBlock -> Card(modifier = sourceModifier, shape = RoundedCornerShape(12.dp)) {
-            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text("تصویر مبدأ در نسخه Native بارگذاری نمی‌شود", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium)
-                block.altText?.let { Text(it, fontWeight = FontWeight.SemiBold) }
-                block.caption?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
-            }
-        }
         is CalloutBlock -> CalloutSurface(block, sourceModifier, labs, quizzes, onQuizAnswered)
         is ListBlock -> Column(sourceModifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
             block.items.forEachIndexed { index, item ->
@@ -219,43 +207,6 @@ private fun InlineRun(parts: List<ContentBlock>) {
         style = MaterialTheme.typography.bodyMedium,
         textAlign = TextAlign.Start,
     )
-}
-
-@Composable
-private fun StaticSvg(block: DiagramBlock, modifier: Modifier) {
-    val drawable = remember(block.svgMarkup) {
-        runCatching {
-            val normalized = block.svgMarkup
-                .replace("viewbox=", "viewBox=")
-                .replace("markerheight=", "markerHeight=")
-                .replace("markerwidth=", "markerWidth=")
-                .replace("refx=", "refX=")
-                .replace("refy=", "refY=")
-                .replace(Regex("var\\(--[^,]+,([^)]+)\\)")) { match -> match.groupValues[1] }
-            PictureDrawable(SVG.getFromString(normalized).renderToPicture())
-        }.getOrNull()
-    }
-    Card(modifier = modifier, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
-        Column(Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            if (drawable != null) {
-                AndroidView(
-                    factory = { context ->
-                        ImageView(context).apply {
-                            adjustViewBounds = true
-                            scaleType = ImageView.ScaleType.FIT_CENTER
-                            setLayerType(android.view.View.LAYER_TYPE_SOFTWARE, null)
-                            setImageDrawable(drawable)
-                        }
-                    },
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 120.dp, max = 260.dp).testTag("svg-${block.id}")
-                )
-            } else {
-                Text("نمایش SVG ثابت ممکن نشد.", color = MaterialTheme.colorScheme.error)
-            }
-            block.accessibilityLabel?.let { Text(it, style = MaterialTheme.typography.labelSmall) }
-            block.caption?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
-        }
-    }
 }
 
 @Composable

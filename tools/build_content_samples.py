@@ -41,13 +41,13 @@ def node_kind(node: Tag) -> str:
     if node.name == "p": return "paragraph"
     if node.name == "table": return "table"
     if node.name == "math" or classes.intersection({"formula", "equation", "math-block"}): return "formula"
-    if node.name == "img": return "image_placeholder"
-    if node.name == "svg": return "diagram"
+    if node.name == "img": return "visual_omitted"
+    if node.name == "svg": return "visual_omitted"
     if node.name in {"pre"}: return "code"
     if node.name == "code": return "inline_code"
     if node.name in {"ul", "ol"}: return "list"
-    if node.name == "figure" and "topic-diagram" in classes: return "diagram"
-    if node.name == "figure" and "topic-image-reference" in classes: return "image_placeholder"
+    if node.name == "figure" and ("topic-diagram" in classes or node.find(["img","svg"])): return "visual_omitted"
+    if node.name == "figure" and "topic-image-reference" in classes: return "visual_omitted"
     if node.name == "div":
         for cls, kind in [("exercise","quiz_ref"),("lab","lab_ref"),("example","example"),("tip","tip"),("trap","trap"),("why","callout"),("alert","callout"),("warning","callout"),("info","callout"),("pdf","source_text"),("sec","section"),("part-note","note"),("motion","motion_omitted")]:
             if cls in classes: return kind
@@ -68,6 +68,7 @@ def make_block(node, topic_id: str, order_path: str, topic_title: str, labs_by_r
                 "text": value, "raw_sha256": raw_hash, "safe_raw_html": value}
     if not isinstance(node, Tag): return None
     kind = node_kind(node)
+    if kind == "visual_omitted": return None
     raw_original = str(node)
     raw_hash = sha(raw_original)
     result = {"id": f"block:{topic_id}:{sha(order_path+'|'+raw_hash)[:16]}", "type": kind, "order": int(order_path.split(".")[-1]), "source_path": order_path,
@@ -146,32 +147,10 @@ def make_block(node, topic_id: str, order_path: str, topic_title: str, labs_by_r
     return result
 
 
-def motion_captions(node: Tag, topic_id: str, order_path: str, topic_title: str, labs_by_ref: dict, quizzes_by_ref: dict, ordinals: dict):
-    """Educational prose inside an omitted motion block (e.g. <p class="cap">) is content, not animation.
-
-    Only the animation itself (title label, SVG, controls) is dropped. Every direct <p> child of the
-    motion container becomes a normal native paragraph block, with its real node path preserved.
-    """
-    out = []
-    idx = 0
-    for child in node.children:
-        idx += 1
-        if isinstance(child, Tag) and child.name == "p" and child.get_text("", strip=True):
-            blk = make_block(child, topic_id, f"{order_path}.{idx}", topic_title, labs_by_ref, quizzes_by_ref, ordinals)
-            if blk is not None:
-                blk["origin"] = "motion_caption_preserved"
-                out.append(blk)
-    return out
-
-
 def make_blocks(child, topic_id, order_path, topic_title, labs_by_ref, quizzes_by_ref, ordinals):
-    blk = make_block(child, topic_id, order_path, topic_title, labs_by_ref, quizzes_by_ref, ordinals)
-    if blk is None:
-        return []
-    res = [blk]
-    if blk["type"] == "motion_omitted":
-        res += motion_captions(child, topic_id, order_path, topic_title, labs_by_ref, quizzes_by_ref, ordinals)
-    return res
+    """Visual media and associated captions are intentionally excluded."""
+    block = make_block(child, topic_id, order_path, topic_title, labs_by_ref, quizzes_by_ref, ordinals)
+    return [block] if block is not None else []
 
 
 def main():
@@ -212,11 +191,7 @@ def main():
              "bank_number":p["bank"], "level":p["l"], "type":p["y"], "title":p["h"], "prompt":p["q"],
              "options":p["o"], "answer":p["a"], "explanation":p["w"], "common_error":p["x"],
              "safety_note":p["s"], "numeric_rule":p["e"] if p["y"]=="numeric" else None,
-             "spot_svg":clean_html(BeautifulSoup(p["g"],"html.parser")) if p.get("g") else None, "spot_zones":[], "uninterpreted_source_fields":{k:p[k] for k in ("ga",) if k in p}}
-        if p["y"]=="spot" and p.get("g"):
-            svg=BeautifulSoup(p["g"],"html.parser")
-            row["spot_zones"]=[{"key":g.get("data-k"),"label":g.get("aria-label"),"source_order":i}
-                               for i,g in enumerate(svg.select("[data-k]"),1)]
+             "uninterpreted_source_fields":{k:p[k] for k in ("ga",) if k in p}}
         sample_practices.append(row)
     selected_quizzes=[]
     for q in d["quizzes"]:
@@ -272,7 +247,7 @@ def main():
       "fixture_scope":{"topic_ids":topic_ids,"practice_ids":practice_ids,**({"chapters":chapter_scope} if chapter_scope else {}),"extra_lab_source_refs":sorted(EXTRA_LAB_REFS),"note":"Samples only; not a course import."},
       "chapter_groups":chapter_rows,"topics":sample_topics,"appendices":[],"quizzes":selected_quizzes,"practices":sample_practices,"labs":selected_labs,
       "scenarios":[],"internal_references":[],
-      "omission_policy":{"motion":"animation/SVG/title omitted from Native fixture; educational <p> captions inside it are preserved as paragraph blocks; original raw block hash retained","images":"external src/href removed; caption and alt retained as local placeholder metadata"}}
+      "omission_policy":{"motion":"animation and visual captions are omitted from Native fixture","visual_media":"all image, diagram, SVG and associated caption/alt/accessibility text are omitted; source hashes remain for audit"}}
     Path(args.output).parent.mkdir(parents=True,exist_ok=True)
     Path(args.output).write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({"output":args.output,"topics":len(sample_topics),"blocks":sum(len(t['blocks']) for t in sample_topics),

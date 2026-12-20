@@ -119,18 +119,6 @@ data class ListBlock(
     override val source: SourceTrace, val ordered: Boolean, val items: List<String>,
 ) : ContentBlock
 
-data class DiagramBlock(
-    override val id: String, override val order: Int, override val sourcePath: String,
-    override val source: SourceTrace, val svgMarkup: String, val accessibilityLabel: String?,
-    val caption: String?, val animated: Boolean = false,
-) : ContentBlock
-
-data class ImagePlaceholderBlock(
-    override val id: String, override val order: Int, override val sourcePath: String,
-    override val source: SourceTrace, val altText: String?, val caption: String?,
-    val assetState: String = "awaiting_local_asset",
-) : ContentBlock
-
 data class QuizBlock(
     override val id: String, override val order: Int, override val sourcePath: String,
     override val source: SourceTrace, val quizId: String,
@@ -177,14 +165,12 @@ sealed interface PracticeAnswer {
     data class Ordered(val optionIndexes: List<Int>) : PracticeAnswer
     data class Spot(val zoneKey: String) : PracticeAnswer
 }
-data class SpotZone(val key: String, val label: String?, val sourceOrder: Int)
 data class AcademyPractice(
     val id: String, val source: SourceTrace, val sourcePracticeId: String,
     val sourceTopicLearningNumber: Int, val topicId: String?, val bankNumber: Int,
     val level: Int, val type: PracticeType, val title: String, val prompt: String,
     val options: List<String>, val answer: PracticeAnswer, val explanation: String,
-    val commonError: String, val safetyNote: String?, val spotSvg: String? = null,
-    val spotZones: List<SpotZone> = emptyList(),
+    val commonError: String, val safetyNote: String?,
     /** Source-only fields not yet interpreted by a renderer stay losslessly traceable. */
     val uninterpretedSourceFields: Map<String, String> = emptyMap(),
 )

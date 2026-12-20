@@ -177,17 +177,7 @@ object ContentFixtureReader {
             "table" -> TableBlock(id, order, path, source, parseTable(raw))
             "code" -> CodeBlock(id, order, path, source, o.optString("code", text), o.optString("language").takeIf { it.isNotBlank() })
             "formula" -> FormulaBlock(id, order, path, source, o.optString("expression", text), o.optString("notation").takeIf { it.isNotBlank() })
-            "diagram" -> {
-                val svg = Regex("<svg\\b[\\s\\S]*?</svg>", RegexOption.IGNORE_CASE).find(raw)?.value.orEmpty()
-                val safeStatic = svg.isNotBlank() &&
-                    !o.optBoolean("is_animated") && !Regex("<(script|animate|animateTransform|set|foreignObject|image)\\b|\\bhref\\s*=|url\\s*\\(\\s*(?!#)", RegexOption.IGNORE_CASE).containsMatchIn(svg)
-                if (safeStatic) DiagramBlock(id, order, path, source, svg, o.optString("accessibility_label").takeIf { it.isNotBlank() }, o.optString("caption").takeIf { it.isNotBlank() }, false)
-                else OmittedBlock(id, order, path, source, "SVG is not a self-contained static diagram")
-            }
-            "image_placeholder" -> ImagePlaceholderBlock(id, order, path, source, o.optString("alt_text").takeIf { it.isNotBlank() }, o.optString("caption").takeIf { it.isNotBlank() }, o.optString("placeholder_state", "external_source_removed"))
-            "quiz_ref" -> QuizBlock(id, order, path, source, o.optString("native_ref_id", ""))
-            "practice_ref" -> PracticeBlock(id, order, path, source, o.optString("native_ref_id", ""))
-            "lab_ref" -> LabBlock(id, order, path, source, o.optString("native_ref_id", ""))
+            "diagram", "image_placeholder" -> OmittedBlock(id, order, path, source, "Visual media is excluded from Native content")
             "motion_omitted" -> OmittedBlock(id, order, path, source, o.optString("omitted_reason", "Motion is disabled by native policy"))
             "list" -> ListBlock(id, order, path, source, o.optBoolean("ordered"), parseListItems(raw, text))
             "callout", "trap", "example", "section", "note", "disclosure" -> {
