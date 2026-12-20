@@ -261,7 +261,7 @@ class ContentFixtureReaderTest {
         assertEquals("group:nav-09", topics.getValue("t109").chapterGroupId)
     }
 
-    private val chapter3 = listOf("t16", "t17", "t18", "t19", "t20", "t21", "t22", "t23", "t24", "t33")
+
 
     @Test fun parsesTypedAppendixPortRegistryAndExactSourceReferences() {
         val json = """{"appendices":[{
