@@ -14,10 +14,13 @@ import ir.cctvacademy.nativeapp.content.AcademyQuiz
 
 /** Single-answer quiz renderer matching the HTML exercise's one-answer-per-page-session behavior. */
 @Composable
-fun NativeQuizBlock(quiz: AcademyQuiz, onAnswered: (AcademyQuiz, Boolean) -> Unit) {
+fun NativeQuizBlock(quiz: AcademyQuiz, savedAnswer: Boolean?, answerLoaded: Boolean, onAnswered: (AcademyQuiz, Boolean) -> Unit) {
     var selected by rememberSaveable(quiz.id) { mutableIntStateOf(-1) }
     var answered by rememberSaveable(quiz.id) { mutableStateOf(false) }
-    val correct = selected in quiz.correctOptionIndexes
+    LaunchedEffect(quiz.id, answerLoaded, savedAnswer) {
+        if (answerLoaded && savedAnswer != null) { answered = true; selected = -2 }
+    }
+    val correct = if (selected == -2) savedAnswer == true else selected in quiz.correctOptionIndexes
     Card(
         Modifier.fillMaxWidth().semantics { contentDescription = quiz.source.sourceRef },
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
@@ -35,7 +38,7 @@ fun NativeQuizBlock(quiz: AcademyQuiz, onAnswered: (AcademyQuiz, Boolean) -> Uni
                     answered = true
                     onAnswered(quiz, correct)
                 }
-            }, enabled = !answered && selected >= 0) { Text("ثبت پاسخ") }
+            }, enabled = answerLoaded && !answered && selected >= 0) { Text("ثبت پاسخ") }
             if (answered) {
                 Text(if (correct) "✓ درست" else "✗ نادرست", color = if (correct) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold)
                 Text(quiz.explanation, style = MaterialTheme.typography.bodySmall)
