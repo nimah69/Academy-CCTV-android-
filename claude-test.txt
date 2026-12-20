@@ -1,1 +1,2 @@
 Claude read/write test
+Second write test: 2026-12-20 (update of existing file via MCP)
