@@ -130,6 +130,18 @@ class ContentFixtureReaderTest {
         assertTrue(callouts.any { it.style == CalloutStyle.TRAP })
     }
 
+    @Test fun chapterGroupsKeepStableIdsSeparateFromTitles() {
+        val groups = ContentFixtureReader.readChapterGroups(fixture)
+        assertEquals(listOf("group:nav-01", "group:nav-03", "group:nav-09"), groups.map { it.id })
+        assertEquals("فصل ۳ — مدل OSI و پروتکل‌های لایه‌ها", groups[1].title)
+        assertEquals(listOf("t16", "t17", "t18", "t19", "t20", "t21", "t22", "t23", "t24", "t33"), groups[1].topicIds)
+
+        val topics = ContentFixtureReader.readTopics(fixture)
+        assertEquals("group:nav-01", topics.getValue("t1").chapterGroupId)
+        assertEquals("group:nav-03", topics.getValue("t16").chapterGroupId)
+        assertEquals("group:nav-09", topics.getValue("t109").chapterGroupId)
+    }
+
     private val chapter3 = listOf("t16", "t17", "t18", "t19", "t20", "t21", "t22", "t23", "t24", "t33")
 
     @Test fun chapter3IsMigratedCompletelyInSourceOrder() {
