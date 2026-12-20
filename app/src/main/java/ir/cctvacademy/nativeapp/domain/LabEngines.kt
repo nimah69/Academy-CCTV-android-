@@ -62,3 +62,43 @@ fun validatePractice(item:PracticeItem,selected:Set<Int> = emptySet(),numericInp
  "spot" -> spot==item.spotAnswer
  else -> false
 }
+
+/** Adapts the audited source model to the existing native practice interaction model. */
+fun ir.cctvacademy.nativeapp.content.AcademyPractice.toPracticeItem(): PracticeItem {
+    val type: String
+    val answerIndices: List<Int>
+    val numericAnswer: Double?
+    val tolerance: Double
+    val unit: String
+    val spotAnswer: String?
+    when (val sourceAnswer = answer) {
+        is ir.cctvacademy.nativeapp.content.PracticeAnswer.Single -> {
+            type = "single"; answerIndices = listOf(sourceAnswer.optionIndex)
+            numericAnswer = null; tolerance = 0.0; unit = ""; spotAnswer = null
+        }
+        is ir.cctvacademy.nativeapp.content.PracticeAnswer.Multiple -> {
+            type = "multi"; answerIndices = sourceAnswer.optionIndexes
+            numericAnswer = null; tolerance = 0.0; unit = ""; spotAnswer = null
+        }
+        is ir.cctvacademy.nativeapp.content.PracticeAnswer.Numeric -> {
+            type = "numeric"; answerIndices = emptyList()
+            numericAnswer = sourceAnswer.value; tolerance = sourceAnswer.tolerance
+            unit = sourceAnswer.unit.orEmpty(); spotAnswer = null
+        }
+        is ir.cctvacademy.nativeapp.content.PracticeAnswer.Ordered -> {
+            type = "order"; answerIndices = sourceAnswer.optionIndexes
+            numericAnswer = null; tolerance = 0.0; unit = ""; spotAnswer = null
+        }
+        is ir.cctvacademy.nativeapp.content.PracticeAnswer.Spot -> {
+            type = "spot"; answerIndices = emptyList()
+            numericAnswer = null; tolerance = 0.0; unit = ""; spotAnswer = sourceAnswer.zoneKey
+        }
+    }
+    return PracticeItem(
+        id = id, topicNumber = sourceTopicLearningNumber, type = type,
+        title = title, question = prompt, options = options,
+        answerIndices = answerIndices, numericAnswer = numericAnswer,
+        tolerance = tolerance, unit = unit, spotAnswer = spotAnswer,
+        explanation = explanation, commonError = commonError,
+    )
+}
