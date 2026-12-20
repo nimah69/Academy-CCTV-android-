@@ -759,52 +759,7 @@ private fun PracticeScreen(repo: AcademyRepository) {
             context.assets.open("content-samples-v1.json").bufferedReader(Charsets.UTF_8).use { reader ->
                 ir.cctvacademy.nativeapp.content.ContentFixtureReader.readBundle(reader.readText()).practices
             }
-        }.getOrDefault(emptyList()).map { source ->
-            val answer = source.answer
-            val type: String
-            val answerIndices: List<Int>
-            val numericAnswer: Double?
-            val tolerance: Double
-            val unit: String
-            val spotAnswer: String?
-            when (answer) {
-                is ir.cctvacademy.nativeapp.content.PracticeAnswer.Single -> {
-                    type = "single"; answerIndices = listOf(answer.optionIndex)
-                    numericAnswer = null; tolerance = 0.0; unit = ""; spotAnswer = null
-                }
-                is ir.cctvacademy.nativeapp.content.PracticeAnswer.Multiple -> {
-                    type = "multi"; answerIndices = answer.optionIndexes
-                    numericAnswer = null; tolerance = 0.0; unit = ""; spotAnswer = null
-                }
-                is ir.cctvacademy.nativeapp.content.PracticeAnswer.Numeric -> {
-                    type = "numeric"; answerIndices = emptyList()
-                    numericAnswer = answer.value; tolerance = answer.tolerance
-                    unit = answer.unit.orEmpty(); spotAnswer = null
-                }
-                is ir.cctvacademy.nativeapp.content.PracticeAnswer.Ordered -> {
-                    type = "order"; answerIndices = answer.optionIndexes
-                    numericAnswer = null; tolerance = 0.0; unit = ""; spotAnswer = null
-                }
-                is ir.cctvacademy.nativeapp.content.PracticeAnswer.Spot -> {
-                    type = "spot"; answerIndices = emptyList()
-                    numericAnswer = null; tolerance = 0.0; unit = ""; spotAnswer = answer.zoneKey
-                }
-            }
-            PracticeItem(
-                id = source.id,
-                topicNumber = source.sourceTopicLearningNumber,
-                type = type,
-                title = source.title,
-                question = source.prompt,
-                options = source.options,
-                answerIndices = answerIndices,
-                numericAnswer = numericAnswer,
-                tolerance = tolerance,
-                unit = unit,
-                spotAnswer = spotAnswer,
-                explanation = source.explanation,
-                commonError = source.commonError,
-            )
+        }.getOrDefault(emptyList()).map { it.toPracticeItem() }
         }
     }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
