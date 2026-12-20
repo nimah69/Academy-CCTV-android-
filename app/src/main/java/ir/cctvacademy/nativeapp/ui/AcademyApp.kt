@@ -485,7 +485,7 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
                             label = { Text(label) })
                     }
                 }
-                Text("نمایش \${filteredPorts.size} از \${appendix.ports.size} پورت",
+                Text("نمایش ${filteredPorts.size} از ${appendix.ports.size} پورت",
                     style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                 if (filteredPorts.isEmpty()) {
                     Text("نتیجه‌ای پیدا نشد.", modifier = Modifier.fillMaxWidth().padding(vertical = 18.dp),
@@ -500,10 +500,10 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
                                     Text(port.port, style = MaterialTheme.typography.titleSmall,
                                         color = MaterialTheme.colorScheme.primary)
                                 }
-                                Text("پروتکل: \${port.protocol}  •  \${appendix.portCategories[port.category] ?: port.category}",
+                                Text("پروتکل: ${port.protocol}  •  ${appendix.portCategories[port.category] ?: port.category}",
                                     style = MaterialTheme.typography.labelMedium)
                                 Text(port.description, style = MaterialTheme.typography.bodyMedium)
-                                Text("ریسک امنیتی: \${port.risk}", style = MaterialTheme.typography.bodySmall,
+                                Text("ریسک امنیتی: ${port.risk}", style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.error)
                             }
                         }
@@ -514,17 +514,17 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
                 when (reference.kind) {
                     "internal" -> {
                         if (reference.targetExists && reference.targetId != null) {
-                            TextButton(onClick = { nav.navigate("topic/\${reference.targetId}") }) {
+                            TextButton(onClick = { nav.navigate("topic/${reference.targetId}") }) {
                                 Text(reference.label)
                             }
                         } else {
-                            Text("\${reference.label} — مقصد در منبع موجود نیست.",
+                            Text("${reference.label} — مقصد در منبع موجود نیست.",
                                 color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                     "external" -> TextButton(onClick = {
                         runCatching { uriHandler.openUri(reference.href) }
-                    }) { Text("مرجع رسمی: \${reference.label}") }
+                    }) { Text("مرجع رسمی: ${reference.label}") }
                 }
             }
         }
