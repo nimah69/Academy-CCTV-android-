@@ -64,7 +64,10 @@ class ContentFixtureReaderTest {
     @Test fun parsesRealQuizQuestionsAndCorrectIndexes() {
         val fixture = File("src/main/assets/content-samples-v1.json").readText(Charsets.UTF_8)
         val quizzes = ContentFixtureReader.readQuizzes(fixture)
-        assertEquals(7, quizzes.size)
+        // 7 quizzes of the four audited sample topics + 16 of chapter 3 (t16-t24, t33).
+        assertEquals(7, quizzes.values.count { it.topicId in setOf("t1", "t14", "t109", "t382") })
+        assertEquals(16, quizzes.values.count { it.topicId in chapter3 })
+        assertEquals(23, quizzes.size)
         val router = quizzes.getValue("quiz:1f51f3638b7ae504")
         assertEquals("t1", router.topicId)
         assertEquals(listOf(1), router.correctOptionIndexes)
