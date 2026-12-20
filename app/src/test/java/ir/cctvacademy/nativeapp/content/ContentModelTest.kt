@@ -33,10 +33,8 @@ class ContentModelTest {
         assertNotEquals(topic.id, topic.learningNumber.toString())
     }
 
-    @Test fun spotAnswerIsKeyedBySourceZoneNotByVisualGuess() {
-        val zones = listOf(SpotZone("A", "بخش A", 1), SpotZone("B", "بخش B", 2),
-            SpotZone("C", "بخش C", 3), SpotZone("D", "بخش D", 4))
+    @Test fun spotAnswerPreservesTheSourceZoneKey() {
         val answer = PracticeAnswer.Spot("D")
-        assertTrue(zones.any { it.key == answer.zoneKey })
+        assertEquals("D", answer.zoneKey)
     }
 }
