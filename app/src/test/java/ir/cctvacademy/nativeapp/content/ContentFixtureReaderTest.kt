@@ -124,6 +124,28 @@ class ContentFixtureReaderTest {
         assertEquals("t12", practice.topicId)
     }
 
+    @Test fun readsStandaloneAppendixObjectWithoutRequiringFullBundle() {
+        val json = """{
+            "native_id":"appendix:apB",
+            "source_html_id":"apB",
+            "source_ref":"#apB",
+            "title":"جدول پورت‌ها",
+            "display_label":"پیوست B",
+            "display_order":2,
+            "blocks":[],
+            "ports":[{"port":"443","service":"HTTPS","desc":"Encrypted web","cat":"web","proto":"TCP","risk":"Expose only when required"}],
+            "references":[{"kind":"external","href":"https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml","label":"IANA"}],
+            "port_categories":{"web":"وب"}
+        }"""
+        val appendix = ContentFixtureReader.readAppendix(json)
+        assertNotNull(appendix)
+        assertEquals("apB", appendix!!.sourceHtmlId)
+        assertEquals(1, appendix.ports.size)
+        assertEquals("443", appendix.ports.single().port)
+        assertEquals("وب", appendix.portCategories["web"])
+        assertEquals("https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml", appendix.references.single().href)
+    }
+
     @Test fun parsesAppendicesAndTheirNestedContentFromSourceShapedFixture() {
         val json = """{"appendices":[{
             "native_id":"appendix:apA",
