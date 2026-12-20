@@ -1,9 +1,6 @@
 package ir.cctvacademy.nativeapp.ui
 
-import android.graphics.drawable.PictureDrawable
-import android.widget.ImageView
 import androidx.compose.foundation.*
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -29,8 +26,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.nativeCanvas
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
@@ -40,11 +35,9 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.viewinterop.AndroidView
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import androidx.navigation.compose.*
-import com.caverock.androidsvg.SVG
 import ir.cctvacademy.nativeapp.data.*
 import ir.cctvacademy.nativeapp.domain.*
 import kotlinx.coroutines.launch
@@ -505,12 +498,6 @@ private fun SimpleTopic(title: String, body: String, pageTitle: String? = null) 
 }
 
 
-private const val cameraSvg = """<svg viewBox="0 0 460 140" xmlns="http://www.w3.org/2000/svg">
-<g><ellipse cx="60" cy="70" fill="#eef1ff" rx="30" ry="25" stroke="#4f6ef7" stroke-width="2"/><text fill="#4f6ef7" font-family="Tahoma" font-size="11" font-weight="800" text-anchor="middle" x="60" y="115">Dome</text></g>
-<g><rect fill="#ecfdf5" height="30" rx="15" stroke="#059669" stroke-width="2" width="70" x="150" y="55"/><circle cx="155" cy="70" fill="#059669" r="6"/><text fill="#059669" font-family="Tahoma" font-size="11" font-weight="800" text-anchor="middle" x="185" y="115">Bullet</text></g>
-<g><ellipse cx="320" cy="65" fill="#fdf6e3" rx="25" ry="20" stroke="#d4a72c" stroke-width="2"/><circle cx="320" cy="65" fill="#d4a72c" r="8"/><text fill="#8a6d1a" font-family="Tahoma" font-size="11" font-weight="800" text-anchor="middle" x="320" y="115">Turret</text></g>
-<g><rect fill="#fef2f2" height="30" rx="4" stroke="#dc2626" stroke-width="2" width="60" x="380" y="55"/><rect fill="#dc2626" height="20" rx="2" width="15" x="385" y="60"/><text fill="#dc2626" font-family="Tahoma" font-size="11" font-weight="800" text-anchor="middle" x="410" y="115">Box</text></g></svg>"""
-
 @Composable
 private fun Topic109Screen(repo: AcademyRepository, pageTitle: String?) {
     val scope = rememberCoroutineScope()
@@ -525,9 +512,7 @@ private fun Topic109Screen(repo: AcademyRepository, pageTitle: String?) {
     }
     AcademyArticleColumn {
         AcademyArticleBody(articleText)
-        OfflineImagePanel("Bullet و Vandal Dome", "مقایسه دو فرم بدنه واقعی Bullet و Dome؛ این نمونه نماینده Turret یا Box نیست. نمایش تصویر خارجی در نسخه Native غیرفعال است.")
         CameraBodyTable()
-        SvgPanel(cameraSvg)
         BodyTypeLab()
         AcademyArticleSurface {
             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -550,47 +535,6 @@ private fun Topic109Screen(repo: AcademyRepository, pageTitle: String?) {
                 }
             }
         }
-        OfflineImagePanel("نمونه بدنه Dome", "نمونه HTML: دوربین Dome نصب‌شده روی نمای ساختمان؛ نمایش تصویر خارجی در نسخه Native غیرفعال است.")
-        OfflineImagePanel("نمونه بدنه Turret", "نمونه HTML: دوربین Turret نصب‌شده در گوشه سقف؛ نمایش تصویر خارجی در نسخه Native غیرفعال است.")
-    }
-}
-
-@Composable
-private fun OfflineImagePanel(title: String, description: String) {
-    AcademyArticleSurface(Modifier.fillMaxWidth()) {
-        Column(
-            Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant).padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Box(
-                Modifier.fillMaxWidth().height(150.dp).background(MaterialTheme.colorScheme.surface),
-                contentAlignment = Alignment.Center
-            ) {
-                Text("فضای تصویر · در نسخه Native غیرفعال", style = MaterialTheme.typography.bodySmall)
-            }
-            Text("جایگاه تصویر · نمایش آفلاین", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-            Text(description, style = MaterialTheme.typography.bodySmall)
-        }
-    }
-}
-
-@Composable
-private fun SvgPanel(svg: String) {
-    AcademyArticleSurface(Modifier.fillMaxWidth()) {
-        AndroidView(
-            factory = { context ->
-                ImageView(context).apply {
-                    adjustViewBounds = true
-                    scaleType = ImageView.ScaleType.FIT_CENTER
-                    setLayerType(android.view.View.LAYER_TYPE_SOFTWARE, null)
-                    val clean = svg.replace("viewbox=", "viewBox=")
-                    runCatching { PictureDrawable(SVG.getFromString(clean).renderToPicture()) }
-                        .onSuccess { setImageDrawable(it) }
-                }
-            },
-            modifier = Modifier.fillMaxWidth().height(150.dp).testTag("camera-svg")
-        )
     }
 }
 
@@ -881,11 +825,7 @@ private fun PracticeCard(item: PracticeItem, repo: AcademyRepository) {
                         }
                     }
                 }
-                "spot" -> {
-                    Text("بخش موردنظر را روی مقطع کابل انتخاب کن:")
-                    CoaxDiagram(item.spotSvg, spot) { if (!checked) spot=it }
-                    Text("انتخاب: " + (spot ?: "هیچ‌کدام"))
-                }
+                "spot" -> Text("Spot exercise disabled until an educational image is added.")
             }
             Button(onClick = {
                 if (!checked) {
@@ -894,7 +834,7 @@ private fun PracticeCard(item: PracticeItem, repo: AcademyRepository) {
                     savedProgress=PracticeProgress(item.id,true,correct)
                     scope.launch { repo.markPracticeAnswered(item.id,correct) }
                 }
-            }, enabled = progressLoaded && !checked && when(item.type) { "single" -> selected.isNotEmpty(); "multi" -> selected.isNotEmpty(); "numeric" -> numeric.isNotBlank(); "order" -> true; "spot" -> spot!=null; else -> false }) { Text("بررسی پاسخ") }
+            }, enabled = progressLoaded && !checked && when(item.type) { "single" -> selected.isNotEmpty(); "multi" -> selected.isNotEmpty(); "numeric" -> numeric.isNotBlank(); "order" -> true; "spot" -> false; else -> false }) { Text("بررسی پاسخ") }
             if (checked) {
                 if (savedProgress?.correct == null) {
                     Text("پاسخ قبلاً ثبت شده؛ نتیجه آن در نسخه قبلی ذخیره نشده است.", fontWeight = FontWeight.SemiBold)
@@ -908,40 +848,3 @@ private fun PracticeCard(item: PracticeItem, repo: AcademyRepository) {
     }
 }
 
-@Composable
-private fun CoaxDiagram(svg: String?, selected: String?, onSelect: (String) -> Unit) {
-    val geometry = remember(svg) { svg?.let { parseSpotSvgGeometry(it) } }
-    val picture = remember(svg) {
-        svg?.let { source ->
-            runCatching { SVG.getFromString(source).renderToPicture(326, 150) }.getOrNull()
-        }
-    }
-    if (svg == null || geometry == null || picture == null) {
-        Text("نقشهٔ ناحیه‌ها در دادهٔ این تمرین موجود نیست.")
-        return
-    }
-    Canvas(
-        Modifier.fillMaxWidth().height(150.dp).pointerInput(geometry) {
-            detectTapGestures { point ->
-                hitTestSpotSvg(geometry, point.x, point.y, size.width.toFloat(), size.height.toFloat())?.let(onSelect)
-            }
-        }
-    ) {
-        drawContext.canvas.nativeCanvas.drawPicture(
-            picture,
-            android.graphics.RectF(0f, 0f, size.width, size.height)
-        )
-        val bounds = geometry.zones.firstOrNull { it.key == selected }?.bounds
-        if (bounds != null) {
-            val scale = minOf(size.width / geometry.viewBox.width, size.height / geometry.viewBox.height)
-            val offsetX = (size.width - geometry.viewBox.width * scale) / 2f
-            val offsetY = (size.height - geometry.viewBox.height * scale) / 2f
-            drawRect(
-                color = Color(0xFF1976D2),
-                topLeft = androidx.compose.ui.geometry.Offset(offsetX + bounds.x * scale, offsetY + bounds.y * scale),
-                size = androidx.compose.ui.geometry.Size(bounds.width * scale, bounds.height * scale),
-                style = androidx.compose.ui.graphics.drawscope.Stroke(width = 3.dp.toPx())
-            )
-        }
-    }
-}
