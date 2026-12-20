@@ -25,9 +25,9 @@ import androidx.compose.ui.unit.dp
 
 /** Native Compose renderer for source-derived content blocks. The input list is rendered in source order. */
 @Composable
-fun NativeContentBlocks(blocks: List<ContentBlock>, modifier: Modifier = Modifier, labs: Map<String, AcademyLab> = emptyMap(), quizzes: Map<String, AcademyQuiz> = emptyMap(), onQuizAnswered: (AcademyQuiz, Boolean) -> Unit = { _, _ -> }) {
+fun NativeContentBlocks(blocks: List<ContentBlock>, modifier: Modifier = Modifier, labs: Map<String, AcademyLab> = emptyMap(), quizzes: Map<String, AcademyQuiz> = emptyMap(), quizResults: Map<String, Boolean> = emptyMap(), quizResultsLoaded: Boolean = true, quizResults: Map<String, Boolean> = emptyMap(), quizResultsLoaded: Boolean = true, onQuizAnswered: (AcademyQuiz, Boolean) -> Unit = { _, _ -> }) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        blocks.filterNot { it is OmittedBlock }.forEach { block -> NativeContentBlock(block, labs, quizzes, onQuizAnswered) }
+        blocks.filterNot { it is OmittedBlock }.forEach { block -> NativeContentBlock(block, labs, quizzes, quizResults, quizResultsLoaded, onQuizAnswered) }
     }
 }
 
@@ -53,7 +53,7 @@ fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = empt
         is CodeBlock -> CodeSurface(block.code, sourceModifier, block.id)
         is FormulaBlock -> CodeSurface(block.expression, sourceModifier, block.id)
         is TableBlock -> NativeTable(block, sourceModifier)
-        is CalloutBlock -> CalloutSurface(block, sourceModifier, labs, quizzes, onQuizAnswered)
+        is CalloutBlock -> CalloutSurface(block, sourceModifier, labs, quizzes, quizResults, quizResultsLoaded, onQuizAnswered)
         is ListBlock -> Column(sourceModifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
             block.items.forEachIndexed { index, item ->
                 Text(if (block.ordered) "${index + 1}. $item" else "• $item", style = MaterialTheme.typography.bodyMedium)
@@ -61,9 +61,9 @@ fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = empt
         }
         is ContainerBlock -> Column(sourceModifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (block.text.isNotBlank()) Text(block.text, fontWeight = FontWeight.SemiBold)
-            NativeContentBlocks(block.children, labs = labs, quizzes = quizzes, onQuizAnswered = onQuizAnswered)
+            NativeContentBlocks(block.children, labs = labs, quizzes = quizzes, quizResults = quizResults, quizResultsLoaded = quizResultsLoaded, onQuizAnswered = onQuizAnswered)
         }
-        is QuizBlock -> quizzes[block.quizId]?.let { ir.cctvacademy.nativeapp.ui.NativeQuizBlock(it, onQuizAnswered) }
+        is QuizBlock -> quizzes[block.quizId]?.let { ir.cctvacademy.nativeapp.ui.NativeQuizBlock(it, quizResults[it.id], quizResultsLoaded, onQuizAnswered) }
             ?: ReferencePending(block.id, block.source.sourceRef, "آزمون مرجع", "داده این آزمون در Fixture موجود نیست.")
         is PracticeBlock -> ReferencePending(block.id, block.source.sourceRef, "تمرین مرجع", "موتور تمرین Native این رفرنس هنوز مهاجرت نشده است.")
         is LabBlock -> {
@@ -141,7 +141,7 @@ private fun NativeTable(block: TableBlock, modifier: Modifier) {
 }
 
 @Composable
-private fun CalloutSurface(block: CalloutBlock, modifier: Modifier, labs: Map<String, AcademyLab>, quizzes: Map<String, AcademyQuiz>, onQuizAnswered: (AcademyQuiz, Boolean) -> Unit) {
+private fun CalloutSurface(block: CalloutBlock, modifier: Modifier, labs: Map<String, AcademyLab>, quizzes: Map<String, AcademyQuiz>, quizResults: Map<String, Boolean>, quizResultsLoaded: Boolean, onQuizAnswered: (AcademyQuiz, Boolean) -> Unit) {
     val background = when (block.style) {
         CalloutStyle.ALERT, CalloutStyle.TRAP -> MaterialTheme.colorScheme.errorContainer
         CalloutStyle.TIP -> MaterialTheme.colorScheme.tertiaryContainer
@@ -154,7 +154,7 @@ private fun CalloutSurface(block: CalloutBlock, modifier: Modifier, labs: Map<St
             if (block.children.isEmpty()) {
                 if (block.text.isNotBlank()) Text(block.text, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Start)
             } else {
-                CalloutChildren(block.children, labs, quizzes, onQuizAnswered)
+                CalloutChildren(block.children, labs, quizzes, quizResults, quizResultsLoaded, onQuizAnswered)
             }
         }
     }
@@ -173,12 +173,12 @@ private fun groupInlineRuns(blocks: List<ContentBlock>): List<List<ContentBlock>
 
 /** Consecutive inline pieces of one source paragraph (text, links, code) are shown as a single wrapped paragraph. */
 @Composable
-private fun CalloutChildren(children: List<ContentBlock>, labs: Map<String, AcademyLab>, quizzes: Map<String, AcademyQuiz>, onQuizAnswered: (AcademyQuiz, Boolean) -> Unit) {
+private fun CalloutChildren(children: List<ContentBlock>, labs: Map<String, AcademyLab>, quizzes: Map<String, AcademyQuiz>, quizResults: Map<String, Boolean>, quizResultsLoaded: Boolean, onQuizAnswered: (AcademyQuiz, Boolean) -> Unit) {
     val groups = remember(children) { groupInlineRuns(children.filterNot { it is OmittedBlock }) }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         groups.forEach { group ->
             if (group.size > 1) InlineRun(group)
-            else NativeContentBlock(group.first(), labs, quizzes, onQuizAnswered)
+            else NativeContentBlock(group.first(), labs, quizzes, quizResults, quizResultsLoaded, onQuizAnswered)
         }
     }
 }
