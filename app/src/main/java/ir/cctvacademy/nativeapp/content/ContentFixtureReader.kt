@@ -401,6 +401,11 @@ object ContentFixtureReader {
             "html_fragment" -> {
                 if (Regex("<script\\b", RegexOption.IGNORE_CASE).containsMatchIn(raw)) {
                     OmittedBlock(id, order, path, source, "Source JavaScript is recorded but never evaluated in the renderer")
+                } else if (children.isNotEmpty()) {
+                    // Generic source wrappers can contain real nested blocks (for example,
+                    // Appendix B's overflow-x divs around tables). Keep the child tree instead
+                    // of flattening the wrapper to rich text and silently losing those blocks.
+                    ContainerBlock(id, order, path, source, "html_fragment", "", children)
                 } else {
                     val pre = Regex("<pre\\b[^>]*>([\\s\\S]*?)</pre>", RegexOption.IGNORE_CASE).find(raw)
                     val formula = Regex("<math\\b[^>]*>([\\s\\S]*?)</math>", RegexOption.IGNORE_CASE).find(raw)
