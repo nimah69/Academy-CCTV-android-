@@ -1,7 +1,7 @@
 name: Android prototype CI
 on:
   push:
-    branches: [prototype/native-compose-phase1]
+    branches: [prototype/native-compose-phase1, feature/chapter-03-interactions-bidi]
   workflow_dispatch:
 
 concurrency:
