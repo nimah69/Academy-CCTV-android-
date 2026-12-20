@@ -231,7 +231,7 @@ object ContentFixtureReader {
     }
 
     private val richTokenPattern = Regex(
-        "<code\\b[^>]*>([\\s\\S]*?)</code>|<a\\b[^>]*?\\bhref=\"(#[^\"]*)\"[^>]*>([\\s\\S]*?)</a>",
+        "<code\\b[^>]*>([\\s\\S]*?)</code>|<a\\b[^>]*?\\bhref\\s*=\\s*([\"'])(#[^\"']+)\\2[^>]*>([\\s\\S]*?)</a>",
         RegexOption.IGNORE_CASE,
     )
 
@@ -247,9 +247,9 @@ object ContentFixtureReader {
                 if (before.isNotBlank()) segments += RichTextSegment(before, false)
                 else if (segments.isNotEmpty() && before.isNotEmpty()) segments += RichTextSegment(" ", false)
             }
-            val href = match.groups[2]?.value
+            val href = match.groups[3]?.value
             if (href != null) {
-                val label = stripTagsPreservingSpaces(match.groupValues[3])
+                val label = stripTagsPreservingSpaces(match.groupValues[4])
                 if (label.isNotBlank()) segments += RichTextSegment(label, false, href)
             } else {
                 val code = stripTagsPreservingSpaces(match.groupValues[1])
