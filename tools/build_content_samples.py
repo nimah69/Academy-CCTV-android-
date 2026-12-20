@@ -246,9 +246,9 @@ def main():
     for appendix_idx, child in enumerate(appendix_soup.contents,1):
         appendix_blocks.extend(make_blocks(child,"apB",str(appendix_idx),appendix["title"],labs_by_ref,quizzes_by_ref,appendix_ordinals))
     port_script=next(sc["source"] for sc in d["scripts"] if "function renderPorts" in sc["source"])
-    port_array=re.search(r"var\\s+PORTS\\s*=\\s*(\\[.*?\\])\\s*;",port_script,re.S)
+    port_array=re.search(r"var\s+PORTS\s*=\s*(\[.*?\])\s*;",port_script,re.S)
     if not port_array: raise ValueError("Could not locate source PORTS array")
-    port_objects=re.findall(r"\\{([^{}]*)\\}",port_array.group(1),re.S)
+    port_objects=re.findall(r"\{([^{}]*)\}",port_array.group(1),re.S)
     ports=[]
     for obj in port_objects:
         fields={}
