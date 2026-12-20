@@ -274,7 +274,7 @@ private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: Academy
             val chapterNumber = chapter.first
             val chapterTitle = chapter.second
             val chapterTopics = if (chapter.third.isNotEmpty()) chapter.third.mapNotNull { id -> sourceTopics.firstOrNull { it.id == id }?.id } else SeedData.topics.filter { it.chapter == chapterNumber }.map { it.id }
-            val completed = chapterTopics.count { it.id in visitedIds }
+            val completed = chapterTopics.count { it in visitedIds }
             val chapterProgress = if (chapterTopics.isEmpty()) 0f else completed.toFloat() / chapterTopics.size
             Surface(
                 modifier = Modifier.fillMaxWidth().clickable { nav.navigate("chapter/" + chapterNumber) },
