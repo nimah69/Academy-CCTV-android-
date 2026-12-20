@@ -252,8 +252,8 @@ def main():
     ports=[]
     for obj in port_objects:
         fields={}
-        for match in re.finditer(r"([A-Za-z_][A-Za-z0-9_]*)\\s*:\\s*('(?:\\\\.|[^'])*')",obj,re.S):
-            fields[match.group(1)]=json.loads('"'+match.group(2)[1:-1].replace('\\\\','\\\\\\\\').replace('"','\\\\"')+'"')
+        for match in re.finditer(r"([A-Za-z_][A-Za-z0-9_]*)\s*:\s*('(?:\\.|[^'])*')",obj,re.S):
+            fields[match.group(1)]=json.loads('"'+match.group(2)[1:-1].replace('\\','\\\\').replace('"','\\"')+'"')
         if fields:
             required={"port","service","desc","cat","proto","risk"}
             if set(fields)!=required: raise ValueError(f"Unexpected PORTS record fields: {set(fields)}")
