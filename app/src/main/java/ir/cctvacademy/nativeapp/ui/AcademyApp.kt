@@ -126,7 +126,7 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
                     ChapterScreen(it.arguments?.getInt("number") ?: 1, nav, repo)
                 }
                 composable("topic/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) {
-                    TopicScreen(it.arguments?.getString("id") ?: "t109", repo)
+                    TopicScreen(it.arguments?.getString("id") ?: "t109", repo, nav)
                 }
                 composable("appendix/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) {
                     AppendixScreen(it.arguments?.getString("id") ?: "apA")
@@ -416,7 +416,7 @@ private fun AppendixScreen(id: String) {
 }
 
 @Composable
-private fun TopicScreen(id: String, repo: AcademyRepository) {
+private fun TopicScreen(id: String, repo: AcademyRepository, nav: androidx.navigation.NavHostController) {
     LaunchedEffect(id) { repo.markVisited(id) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -444,6 +444,28 @@ private fun TopicScreen(id: String, repo: AcademyRepository) {
     val fixtureTopic = fixtureTopics[id]
     val topic = SeedData.topics.firstOrNull { it.id == id }
     val chapter = topic?.let { item -> SeedData.chapters.firstOrNull { it.number == item.chapter } }
+
+    // Internal links: resolved against the loaded fixture topics, so every chapter shares this behaviour.
+    // Returning with Back restores the previous reading position because the scroll state below is saveable
+    // and the previous topic stays on the navigation back stack.
+    var missingLinkTarget by remember(id) { mutableStateOf<String?>(null) }
+    val onNavigate: (String) -> Unit = { rawTarget ->
+        val resolution = ir.cctvacademy.nativeapp.content.InternalLinkResolver.resolve(rawTarget, fixtureTopics.keys)
+        if (resolution is ir.cctvacademy.nativeapp.content.LinkResolution.Topic) {
+            if (resolution.topicId != id) nav.navigate("topic/" + resolution.topicId)
+        } else if (resolution is ir.cctvacademy.nativeapp.content.LinkResolution.Missing) {
+            missingLinkTarget = resolution.target
+        }
+    }
+    missingLinkTarget?.let { target ->
+        AlertDialog(
+            onDismissRequest = { missingLinkTarget = null },
+            confirmButton = { TextButton(onClick = { missingLinkTarget = null }) { Text("بستن") } },
+            title = { Text("مقصد ارجاع در دسترس نیست") },
+            text = { Text("مقصد این ارجاع ($target) هنوز در نسخه Native منتقل نشده است. محتوای فعلی بدون تغییر باقی می‌ماند.") },
+        )
+    }
+
     Column(Modifier.fillMaxSize()) {
         Column(
             Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 6.dp),
@@ -483,7 +505,8 @@ private fun TopicScreen(id: String, repo: AcademyRepository) {
                         fixtureTopic.blocks,
                         labs = fixtureLabs,
                         quizzes = fixtureQuizzes,
-                        onQuizAnswered = { quiz, correct -> scope.launch { repo.recordQuiz(quiz.topicId, correct) } }
+                        onQuizAnswered = { quiz, correct -> scope.launch { repo.recordQuiz(quiz.topicId, correct) } },
+                        onNavigate = onNavigate
                     )
                 }
             } else when (id) {
