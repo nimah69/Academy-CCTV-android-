@@ -513,7 +513,10 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
             appendix.references.forEach { reference ->
                 when (reference.kind) {
                     "internal" -> {
-                        if (reference.targetExists && reference.targetId != null) {
+                        val targetAvailable = reference.targetExists && reference.targetId != null &&
+                            (bundle?.topics?.containsKey(reference.targetId) == true ||
+                                SeedData.topics.any { it.id == reference.targetId })
+                        if (targetAvailable) {
                             TextButton(onClick = { nav.navigate("topic/${reference.targetId}") }) {
                                 Text(reference.label)
                             }
