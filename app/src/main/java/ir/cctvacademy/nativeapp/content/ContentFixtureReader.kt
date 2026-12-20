@@ -5,6 +5,24 @@ import org.json.JSONObject
 
 /** Reads the audited, sanitized sample fixture. It never evaluates source JavaScript or loads URLs. */
 object ContentFixtureReader {
+    /** Loads every currently supported fixture section through one shared parsing boundary. */
+    fun readBundle(json: String): ContentBundle {
+        val root = JSONObject(json)
+        val source = root.optJSONObject("source") ?: JSONObject()
+        return ContentBundle(
+            schemaVersion = root.optInt("schema_version"),
+            sourceHtmlSha256 = source.optString("sha256"),
+            chapterGroups = readChapterGroups(json),
+            topics = readTopics(json).values.toList(),
+            appendices = readAppendices(json).values.toList(),
+            quizzes = readQuizzes(json).values.toList(),
+            practices = readPractices(json).values.toList(),
+            labs = readLabs(json).values.toList(),
+            scenarios = readScenarios(json).values.toList(),
+            internalReferences = readInternalReferences(json),
+        )
+    }
+
     fun readTopics(json: String): Map<String, AcademyTopic> {
         val root = JSONObject(json)
         val groups = root.optJSONArray("chapter_groups") ?: JSONArray()
