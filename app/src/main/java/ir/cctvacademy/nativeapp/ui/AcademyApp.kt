@@ -413,27 +413,16 @@ private fun TopicScreen(id: String, repo: AcademyRepository) {
     LaunchedEffect(id) { repo.markVisited(id) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val fixtureTopics = remember(context) {
+    val contentBundle = remember(context) {
         runCatching {
             context.assets.open("content-samples-v1.json").bufferedReader(Charsets.UTF_8).use {
-                ir.cctvacademy.nativeapp.content.ContentFixtureReader.readTopics(it.readText())
+                ir.cctvacademy.nativeapp.content.ContentFixtureReader.readBundle(it.readText())
             }
-        }.getOrDefault(emptyMap())
+        }.getOrNull()
     }
-    val fixtureLabs = remember(context) {
-        runCatching {
-            context.assets.open("content-samples-v1.json").bufferedReader(Charsets.UTF_8).use {
-                ir.cctvacademy.nativeapp.content.ContentFixtureReader.readLabs(it.readText())
-            }
-        }.getOrDefault(emptyMap())
-    }
-    val fixtureQuizzes = remember(context) {
-        runCatching {
-            context.assets.open("content-samples-v1.json").bufferedReader(Charsets.UTF_8).use {
-                ir.cctvacademy.nativeapp.content.ContentFixtureReader.readQuizzes(it.readText())
-            }
-        }.getOrDefault(emptyMap())
-    }
+    val fixtureTopics = contentBundle?.topics?.associateBy { it.id }.orEmpty()
+    val fixtureLabs = contentBundle?.labs?.associateBy { it.source.sourceRef }.orEmpty()
+    val fixtureQuizzes = contentBundle?.quizzes?.associateBy { it.id }.orEmpty()
     val fixtureTopic = fixtureTopics[id]
     val topic = SeedData.topics.firstOrNull { it.id == id }
     val chapter = topic?.let { item -> SeedData.chapters.firstOrNull { it.number == item.chapter } }
