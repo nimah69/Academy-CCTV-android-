@@ -417,7 +417,14 @@ object ContentFixtureReader {
                     }
                 }
             }
-            else -> UnknownHtmlBlock(id, order, path, source, type, classes(o.optJSONArray("classes")), text.ifBlank { stripTags(raw) })
+            else -> {
+                // Preserve supported descendants inside unrecognized source wrappers.
+                if (children.isNotEmpty()) {
+                    ContainerBlock(id, order, path, source, type, text, children)
+                } else {
+                    UnknownHtmlBlock(id, order, path, source, type, classes(o.optJSONArray("classes")), text.ifBlank { stripTags(raw) })
+                }
+            }
         }
     }
 
