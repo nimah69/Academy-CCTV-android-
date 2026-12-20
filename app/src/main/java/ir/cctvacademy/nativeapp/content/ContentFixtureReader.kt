@@ -192,6 +192,10 @@ object ContentFixtureReader {
         }
     }
 
+    /** Reads one independently packaged appendix object (for large, separately audited assets). */
+    fun readAppendix(json: String): AcademyAppendix? =
+        readAppendices("""{"appendices":[$json]}""").values.firstOrNull()
+
     fun readAppendices(json: String): Map<String, AcademyAppendix> {
         val array = JSONObject(json).optJSONArray("appendices") ?: JSONArray()
         return buildMap {
