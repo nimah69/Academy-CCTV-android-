@@ -9000,8 +9000,8 @@
   "scenarios": [],
   "internal_references": [],
   "omission_policy": {
-    "motion": "animation/SVG/title omitted from Native fixture; educational <p> captions inside it are preserved as paragraph blocks; original raw block hash retained",
-    "images": "external src/href removed; caption and alt retained as local placeholder metadata",
-    "visual_media": "Images, diagrams, SVG markup and their captions/alt/accessibility descriptions are excluded from Native fixtures; source HTML hashes remain unchanged."
+    "motion": "Animation, SVG markup, image-like titles and visual descriptions are excluded from Native fixtures; source fragment hashes remain for traceability.",
+    "images": "Image files, captions, alt text, accessibility descriptions and placeholder descriptions are excluded from Native fixtures.",
+    "visual_media": "Images, diagrams, SVG markup and all descriptions that explain those visual assets are excluded; source HTML hashes remain unchanged."
   }
 }
