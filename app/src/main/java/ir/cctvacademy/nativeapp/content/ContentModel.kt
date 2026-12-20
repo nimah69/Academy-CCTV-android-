@@ -240,7 +240,7 @@ fun stableBlockId(topicHtmlId: String, sourcePath: String, rawHtmlSha256: String
 }
 
 /** A source practice-bank item rendered by the generic practice screen; [item] feeds the existing PracticeCard. */
-data class AcademyPractice(
+data class PracticeEntry(
     val item: ir.cctvacademy.nativeapp.domain.PracticeItem,
     val source: SourceTrace,
     val sourceTopicHtmlId: String?,

@@ -34,7 +34,7 @@ object ContentFixtureReader {
     }
 
     /** Practice-bank items in source order. Unsupported/ill-formed rows are skipped, never invented. */
-    fun readPractices(json: String): List<AcademyPractice> {
+    fun readPractices(json: String): List<PracticeEntry> {
         val array = JSONObject(json).optJSONArray("practices") ?: JSONArray()
         return buildList {
             for (i in 0 until array.length()) {
@@ -66,7 +66,7 @@ object ContentFixtureReader {
                     spotSvg = if (type == "spot" && !o.isNull("spot_svg")) o.optString("spot_svg").takeIf { it.isNotBlank() } else null,
                     safetyNote = o.optString("safety_note"),
                 )
-                add(AcademyPractice(
+                add(PracticeEntry(
                     item = item,
                     source = SourceTrace(
                         sourceRef = o.optString("source_ref"),
