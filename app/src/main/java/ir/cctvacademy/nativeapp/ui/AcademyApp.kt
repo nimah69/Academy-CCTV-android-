@@ -122,7 +122,7 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
                     TopicScreen(it.arguments?.getString("id") ?: "t109", repo)
                 }
                 composable("appendix/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) {
-                    AppendixScreen(it.arguments?.getString("id") ?: "apA")
+                    AppendixScreen(it.arguments?.getString("id") ?: "apA", nav)
                 }
             }
         }
@@ -441,12 +441,93 @@ private fun ChapterScreen(number: Int, nav: androidx.navigation.NavHostControlle
 }
 
 @Composable
-private fun AppendixScreen(id: String) {
-    val item = SeedData.appendices.firstOrNull { it.id == id }
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(item?.title ?: id, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-        Text("شناسه مرجع HTML: " + id)
-        Text("مسیر ناوبری پیوست در نمونه فعال است. محتوای کامل پیوست‌ها در این مرحله مهاجرت نشده است؛ نسخه HTML مرجع بدون تغییر نگهداری می‌شود.")
+private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostController) {
+    val context = LocalContext.current
+    val bundle = remember(context) {
+        runCatching {
+            context.assets.open("content-samples-v1.json").bufferedReader(Charsets.UTF_8).use {
+                ir.cctvacademy.nativeapp.content.ContentFixtureReader.readBundle(it.readText())
+            }
+        }.getOrNull()
+    }
+    val appendix = bundle?.appendices?.firstOrNull { it.sourceHtmlId == id }
+    var query by remember(id) { mutableStateOf("") }
+    var selectedCategory by remember(id) { mutableStateOf<String?>(null) }
+    val filteredPorts = remember(appendix?.ports, query, selectedCategory) {
+        ir.cctvacademy.nativeapp.content.filterAcademyPorts(appendix?.ports.orEmpty(), query, selectedCategory)
+    }
+    val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Text(appendix?.title ?: SeedData.appendices.firstOrNull { it.id == id }?.title ?: id,
+            style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+        Text("شناسه مرجع HTML: $id", style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (appendix == null) {
+            Text("محتوای این پیوست هنوز به Native منتقل نشده است؛ محتوای مرجع حفظ شده است.")
+        } else {
+            ir.cctvacademy.nativeapp.content.NativeContentBlocks(appendix.blocks)
+            if (appendix.ports.isNotEmpty()) {
+                HorizontalDivider()
+                Text("فهرست پورت‌ها", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                OutlinedTextField(
+                    value = query, onValueChange = { query = it }, modifier = Modifier.fillMaxWidth(),
+                    label = { Text("جست‌وجو در پورت، سرویس، کاربرد، پروتکل و ریسک") },
+                    singleLine = true
+                )
+                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterChip(selectedCategory == null, { selectedCategory = null }, label = { Text("همه") })
+                    appendix.portCategories.forEach { (key, label) ->
+                        FilterChip(selectedCategory == key, { selectedCategory = if (selectedCategory == key) null else key },
+                            label = { Text(label) })
+                    }
+                }
+                Text("نمایش \${filteredPorts.size} از \${appendix.ports.size} پورت",
+                    style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                if (filteredPorts.isEmpty()) {
+                    Text("نتیجه‌ای پیدا نشد.", modifier = Modifier.fillMaxWidth().padding(vertical = 18.dp),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                } else {
+                    filteredPorts.forEach { port ->
+                        Card(Modifier.fillMaxWidth()) {
+                            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically) {
+                                    Text(port.service, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                                    Text(port.port, style = MaterialTheme.typography.titleSmall,
+                                        color = MaterialTheme.colorScheme.primary)
+                                }
+                                Text("پروتکل: \${port.protocol}  •  \${appendix.portCategories[port.category] ?: port.category}",
+                                    style = MaterialTheme.typography.labelMedium)
+                                Text(port.description, style = MaterialTheme.typography.bodyMedium)
+                                Text("ریسک امنیتی: \${port.risk}", style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.error)
+                            }
+                        }
+                    }
+                }
+            }
+            appendix.references.forEach { reference ->
+                when (reference.kind) {
+                    "internal" -> {
+                        if (reference.targetExists && reference.targetId != null) {
+                            TextButton(onClick = { nav.navigate("topic/\${reference.targetId}") }) {
+                                Text(reference.label)
+                            }
+                        } else {
+                            Text("\${reference.label} — مقصد در منبع موجود نیست.",
+                                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                    "external" -> TextButton(onClick = {
+                        runCatching { uriHandler.openUri(reference.href) }
+                    }) { Text("مرجع رسمی: \${reference.label}") }
+                }
+            }
+        }
     }
 }
 
