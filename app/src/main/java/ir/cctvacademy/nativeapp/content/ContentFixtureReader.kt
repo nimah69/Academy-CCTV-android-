@@ -182,9 +182,19 @@ object ContentFixtureReader {
         }
     }
 
+    /**
+     * Inline elements that need their own styling: `<code>` and internal links `<a href="#target">`.
+     * Groups: 1 = code body; 2 = href quote; 3 = link target (without "#"); 4 = link label.
+     * Anchors without an internal href (external links are removed by the fixture sanitizer) are not matched
+     * and are flattened to plain text exactly as before.
+     */
+    private val richInlinePattern = Regex(
+        "<code\\b[^>]*>([\\s\\S]*?)</code>|<a\\b[^>]*?\\bhref\\s*=\\s*([\"'])#([^\"']*)\\2[^>]*>([\\s\\S]*?)</a>",
+        RegexOption.IGNORE_CASE,
+    )
+
     private fun parseRichText(id: String, order: Int, path: String, source: SourceTrace, raw: String): ContentBlock? {
-        val codePattern = Regex("<code\\b[^>]*>([\\s\\S]*?)</code>", RegexOption.IGNORE_CASE)
-        val matches = codePattern.findAll(raw).toList()
+        val matches = richInlinePattern.findAll(raw).toList()
         if (matches.isEmpty()) return null
         val segments = mutableListOf<RichTextSegment>()
         var cursor = 0
@@ -193,8 +203,14 @@ object ContentFixtureReader {
                 val before = stripTagsPreservingSpaces(raw.substring(cursor, match.range.first))
                 if (before.isNotBlank()) segments += RichTextSegment(before, false)
             }
-            val code = stripTagsPreservingSpaces(match.groupValues[1])
-            if (code.isNotBlank()) segments += RichTextSegment(code, true)
+            if (match.groups[1] != null) {
+                val code = stripTagsPreservingSpaces(match.groupValues[1])
+                if (code.isNotBlank()) segments += RichTextSegment(code, true)
+            } else {
+                val label = stripTagsPreservingSpaces(match.groupValues[4])
+                val target = match.groupValues[3].trim().takeIf { it.isNotBlank() }
+                if (label.isNotBlank()) segments += RichTextSegment(label, false, target)
+            }
             cursor = match.range.last + 1
         }
         if (cursor < raw.length) {
