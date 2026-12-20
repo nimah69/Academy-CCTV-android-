@@ -5,6 +5,8 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import ir.cctvacademy.nativeapp.domain.toPracticeItem
+import ir.cctvacademy.nativeapp.domain.validatePractice
 
 class ContentBundleTest {
     @Test
@@ -51,4 +53,29 @@ class ContentBundleTest {
         assertTrue(quizRefs.all { quizzesById.containsKey(it.quizId) })
         assertFalse(labRefs.any { ref -> labsBySourceRef.values.none { it.id == ref.labId } })
     }
+    @Test
+    fun auditedPracticesAdaptToNativeCardsAndPreserveAllAnswerTypes() {
+        val json = File("src/main/assets/content-samples-v1.json").readText(Charsets.UTF_8)
+        val practices = ContentFixtureReader.readBundle(json).practices
+        val cards = practices.map { it.toPracticeItem() }
+
+        assertEquals(practices.size, cards.size)
+        assertEquals(practices.map { it.id }, cards.map { it.id })
+        assertEquals(setOf("single", "multi", "numeric", "order", "spot"), cards.map { it.type }.toSet())
+
+        practices.zip(cards).forEach { (source, card) ->
+            assertEquals(source.title, card.title)
+            assertEquals(source.prompt, card.question)
+            assertEquals(source.options, card.options)
+            val accepted = when (val answer = source.answer) {
+                is PracticeAnswer.Single -> validatePractice(card, selected = setOf(answer.optionIndex))
+                is PracticeAnswer.Multiple -> validatePractice(card, selected = answer.optionIndexes.toSet())
+                is PracticeAnswer.Numeric -> validatePractice(card, numericInput = answer.value.toString())
+                is PracticeAnswer.Ordered -> validatePractice(card, order = answer.optionIndexes)
+                is PracticeAnswer.Spot -> validatePractice(card, spot = answer.zoneKey)
+            }
+            assertTrue("Native answer mapping failed for ${source.id}", accepted)
+        }
+    }
+
 }
