@@ -25,14 +25,14 @@ import androidx.compose.ui.unit.dp
 
 /** Native Compose renderer for source-derived content blocks. The input list is rendered in source order. */
 @Composable
-fun NativeContentBlocks(blocks: List<ContentBlock>, modifier: Modifier = Modifier, labs: Map<String, AcademyLab> = emptyMap(), quizzes: Map<String, AcademyQuiz> = emptyMap(), quizResults: Map<String, Boolean> = emptyMap(), quizResultsLoaded: Boolean = true, quizResults: Map<String, Boolean> = emptyMap(), quizResultsLoaded: Boolean = true, onQuizAnswered: (AcademyQuiz, Boolean) -> Unit = { _, _ -> }) {
+fun NativeContentBlocks(blocks: List<ContentBlock>, modifier: Modifier = Modifier, labs: Map<String, AcademyLab> = emptyMap(), quizzes: Map<String, AcademyQuiz> = emptyMap(), quizResults: Map<String, Boolean> = emptyMap(), quizResultsLoaded: Boolean = true, onQuizAnswered: (AcademyQuiz, Boolean) -> Unit = { _, _ -> }) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         blocks.filterNot { it is OmittedBlock }.forEach { block -> NativeContentBlock(block, labs, quizzes, quizResults, quizResultsLoaded, onQuizAnswered) }
     }
 }
 
 @Composable
-fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = emptyMap(), quizzes: Map<String, AcademyQuiz> = emptyMap(), onQuizAnswered: (AcademyQuiz, Boolean) -> Unit = { _, _ -> }) {
+fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = emptyMap(), quizzes: Map<String, AcademyQuiz> = emptyMap(), quizResults: Map<String, Boolean> = emptyMap(), quizResultsLoaded: Boolean = true, onQuizAnswered: (AcademyQuiz, Boolean) -> Unit = { _, _ -> }) {
     val sourceModifier = Modifier
         .fillMaxWidth()
         .testTag("content-${block.id}")
