@@ -133,7 +133,7 @@ class ContentFixtureReaderTest {
         assertEquals("apB", appendix!!.sourceHtmlId)
         assertEquals(33, appendix.ports.size)
         assertEquals(5, appendix.portCategories.size)
-        assertEquals(3, appendix.blocks.filterIsInstance<TableBlock>().size)
+        assertEquals(3, flatten(appendix.blocks).filterIsInstance<TableBlock>().size)
         assertEquals("#t352", appendix.references.first { it.kind == "internal" }.href)
         assertEquals("https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml",
             appendix.references.first { it.kind == "external" }.href)
