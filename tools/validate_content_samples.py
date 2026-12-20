@@ -100,6 +100,35 @@ def main():
             assert isinstance(p["answer"],(int,float))
         if p["type"]=="spot":
             assert "spot_svg" not in p and "spot_zones" not in p
+    # Appendix B completeness: preserve all three source tables and all 33 typed IANA/CCTV rows.
+    source_apb=next(a for a in source["appendices"] if a["html_id"]=="apB")
+    fixture_apb=next(a for a in fixture["appendices"] if a["source_html_id"]=="apB")
+    assert fixture_apb["native_id"]=="appendix:apB"
+    assert fixture_apb["source_ref"]=="#apB"
+    assert fixture_apb["title"]==source_apb["title"]
+    assert fixture_apb["source_content_html_sha256"]==sha(source_apb["content_html"])
+    source_apb_soup=BeautifulSoup(source_apb["content_html"],"html.parser")
+    assert len(source_apb_soup.find_all("table"))==3
+    assert sum(1 for b in walk(fixture_apb["blocks"]) if b["type"]=="table")==3
+    assert all(not re.search(r"(?i)\b(?:src|href|srcset|poster)\s*=\s*['\"]https?://",b.get("safe_raw_html","")) for b in walk(fixture_apb["blocks"]))
+    port_script=next(sc["source"] for sc in source["scripts"] if "function renderPorts" in sc["source"])
+    port_array=re.search(r"var\s+PORTS\s*=\s*(\[.*?\])\s*;",port_script,re.S)
+    assert port_array
+    port_objects=re.findall(r"\{([^{}]*)\}",port_array.group(1),re.S)
+    source_ports=[]
+    for obj in port_objects:
+        fields={}
+        for match in re.finditer(r"([A-Za-z_][A-Za-z0-9_]*)\s*:\s*('(?:\\.|[^'])*')",obj,re.S):
+            fields[match.group(1)]=json.loads('"'+match.group(2)[1:-1].replace('\\','\\\\').replace('"','\\"')+'"')
+        if fields: source_ports.append(fields)
+    assert len(source_ports)==33
+    assert fixture_apb["ports"]==source_ports
+    assert {p["cat"] for p in source_ports}=={"web","remote","stream","infra","vendor"}
+    assert fixture_apb["references"][0]["href"]=="#t352"
+    assert fixture_apb["references"][0]["target_id"]=="t352"
+    assert fixture_apb["references"][0]["target_exists"] is True
+    assert fixture_apb["references"][1]["href"]=="https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml"
+    assert fixture_apb["port_categories"]=={"web":"وب","remote":"دسترسی از راه دور","stream":"استریم","infra":"زیرساخت","vendor":"اختصاصی سازنده"}
     for t in fixture_topics:
         for b in walk(t["blocks"]):
             if b["type"]=="quiz_ref": assert b["native_ref_id"] in q_ids
