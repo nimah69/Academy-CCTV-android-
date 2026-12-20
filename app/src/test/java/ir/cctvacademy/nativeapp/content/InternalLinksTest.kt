@@ -78,8 +78,11 @@ class InternalLinksTest {
         fun collect(arr: org.json.JSONArray) {
             for (i in 0 until arr.length()) {
                 val o = arr.getJSONObject(i)
-                if (o.optString("safe_raw_html").contains("href=\"#")) sourceText[o.getString("id")] = o.optString("text")
-                o.optJSONArray("children")?.let(::collect)
+                val kids = o.optJSONArray("children") ?: org.json.JSONArray()
+                val childHasAnchor = (0 until kids.length()).any { kids.getJSONObject(it).optString("safe_raw_html").contains("href=\"#") }
+                // the owner of an anchor is the innermost block whose own HTML holds it (containers repeat their children's HTML)
+                if (o.optString("safe_raw_html").contains("href=\"#") && !childHasAnchor) sourceText[o.getString("id")] = o.optString("text")
+                if (kids.length() > 0) collect(kids)
             }
         }
         val ts = root.getJSONArray("topics")
