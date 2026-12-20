@@ -23,8 +23,10 @@
       "t33"
     ],
     "practice_ids": [
+      "p3-1",
+      "p5-2",
       "p7-3",
-      "p331-702",
+      "p12-7",
       "p31-19",
       "p34-20",
       "p35-21",
@@ -35,7 +37,8 @@
       "p32-630",
       "p32-631",
       "p33-632",
-      "p34-634"
+      "p34-634",
+      "p331-702"
     ],
     "chapters": [
       {
@@ -8466,6 +8469,65 @@
   ],
   "practices": [
     {
+      "native_id": "practice:p3-1",
+      "source_html_id": null,
+      "source_ref": "practice-bank:1/items/p3-1",
+      "source_practice_id": "p3-1",
+      "source_topic_learning_number": 3,
+      "source_topic_html_id": "t3",
+      "bank_number": 1,
+      "level": 1,
+      "type": "single",
+      "title": "تشخیص IPv4 معتبر",
+      "prompt": "کدام آدرس می‌تواند IPv4 معتبر برای یک دوربین باشد؟",
+      "options": [
+        "192.168.1.20",
+        "192.168.1.256",
+        "192.168.1.20.5",
+        "192.168.1.-20"
+      ],
+      "answer": 0,
+      "explanation": "IPv4 چهار بخش دارد و هر بخش بین ۰ تا ۲۵۵ است.",
+      "common_error": "۲۵۶ از بازه بیرون است؛ پنج بخش یا علامت منفی هم معتبر نیست.",
+      "safety_note": "",
+      "numeric_rule": null,
+      "spot_svg": null,
+      "spot_zones": [],
+      "uninterpreted_source_fields": {}
+    },
+    {
+      "native_id": "practice:p5-2",
+      "source_html_id": null,
+      "source_ref": "practice-bank:1/items/p5-2",
+      "source_practice_id": "p5-2",
+      "source_topic_learning_number": 5,
+      "source_topic_html_id": "t5",
+      "bank_number": 1,
+      "level": 1,
+      "type": "multi",
+      "title": "تشخیص بازهٔ Private",
+      "prompt": "کدام آدرس‌ها در بازهٔ خصوصی (Private) هستند؟ (چند پاسخ)",
+      "options": [
+        "10.4.2.9",
+        "172.20.5.7",
+        "172.32.1.1",
+        "192.168.50.3",
+        "8.8.8.8"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "بازه‌های خصوصی: 10.0.0.0/8، 172.16.0.0 تا 172.31.255.255 و 192.168.0.0/16.",
+      "common_error": "172.32.x.x خارج از بازهٔ خصوصی ۱۷۲ است و 8.8.8.8 آدرس عمومی است.",
+      "safety_note": "",
+      "numeric_rule": null,
+      "spot_svg": null,
+      "spot_zones": [],
+      "uninterpreted_source_fields": {}
+    },
+    {
       "native_id": "practice:p7-3",
       "source_html_id": null,
       "source_ref": "practice-bank:1/items/p7-3",
@@ -8491,49 +8553,38 @@
       "uninterpreted_source_fields": {}
     },
     {
-      "native_id": "practice:p331-702",
+      "native_id": "practice:p12-7",
       "source_html_id": null,
-      "source_ref": "practice-bank:8/items/p331-702",
-      "source_practice_id": "p331-702",
-      "source_topic_learning_number": 331,
-      "source_topic_html_id": "t330",
-      "bank_number": 8,
-      "level": 1,
-      "type": "spot",
-      "title": "شناخت اجزای کواکسیال",
-      "prompt": "روی بخشی بزن که سیگنال تصویر را روی رسانای وسط حمل می‌کند.",
-      "options": [],
-      "answer": "D",
-      "explanation": "سیگنال ویدئو روی رسانای مرکزی (D) حرکت می‌کند؛ بافته یا braid (B) مسیر برگشت/شیلد است، دی‌الکتریک (C) عایق وسط است و A روکش بیرونی.",
-      "common_error": "بافته را با رسانای وسط اشتباه می‌گیرند. اگر این دو به هم برسند سیگنال اتصال کوتاه می‌شود.",
+      "source_ref": "practice-bank:1/items/p12-7",
+      "source_practice_id": "p12-7",
+      "source_topic_learning_number": 12,
+      "source_topic_html_id": "t11",
+      "bank_number": 1,
+      "level": 2,
+      "type": "order",
+      "title": "برنامه‌ریزی IP ثابت",
+      "prompt": "مراحل برنامه‌ریزی IP ثابت دوربین‌ها را مرتب کن.",
+      "options": [
+        "تعیین زیرشبکه و بازهٔ جداگانه برای دوربین‌ها",
+        "ثبت جدول IP، MAC و محل نصب هر دوربین",
+        "تنظیم IP یکتا روی هر دوربین",
+        "Ping هر دوربین و ثبت نتیجه",
+        "کنترل arp -a و ثبت نهایی در مستندات"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "explanation": "اول برنامه و جدول، بعد تنظیم، بعد تست و ثبت؛ این ترتیب IP تکراری را کم می‌کند.",
+      "common_error": "تنظیم بدون جدول باعث IP تکراری و گم‌شدن سابقه می‌شود.",
       "safety_note": "",
       "numeric_rule": null,
-      "spot_svg": "<svg aria-label=\"مقطع کابل کواکسیال با چهار بخش A تا D\" role=\"img\" viewbox=\"0 0 326 150\" xmlns=\"http://www.w3.org/2000/svg\"><g aria-label=\"بخش A\" class=\"pq-hot\" data-k=\"A\" role=\"button\" tabindex=\"0\"><rect fill=\"#374151\" height=\"80\" rx=\"6\" width=\"96\" x=\"14\" y=\"30\"></rect><rect class=\"hit\" height=\"84\" rx=\"7\" width=\"100\" x=\"12\" y=\"28\"></rect></g><g aria-label=\"بخش B\" class=\"pq-hot\" data-k=\"B\" role=\"button\" tabindex=\"0\"><rect fill=\"#cbd5e1\" height=\"56\" width=\"70\" x=\"110\" y=\"42\"></rect><line stroke=\"#64748b\" stroke-width=\"1.5\" x1=\"110\" x2=\"180\" y1=\"50\" y2=\"50\"></line><line stroke=\"#64748b\" stroke-width=\"1.5\" x1=\"110\" x2=\"180\" y1=\"60\" y2=\"60\"></line><line stroke=\"#64748b\" stroke-width=\"1.5\" x1=\"110\" x2=\"180\" y1=\"70\" y2=\"70\"></line><line stroke=\"#64748b\" stroke-width=\"1.5\" x1=\"110\" x2=\"180\" y1=\"80\" y2=\"80\"></line><line stroke=\"#64748b\" stroke-width=\"1.5\" x1=\"110\" x2=\"180\" y1=\"90\" y2=\"90\"></line><rect class=\"hit\" height=\"60\" width=\"74\" x=\"108\" y=\"40\"></rect></g><g aria-label=\"بخش C\" class=\"pq-hot\" data-k=\"C\" role=\"button\" tabindex=\"0\"><rect fill=\"#f8fafc\" height=\"36\" stroke=\"#94a3b8\" width=\"70\" x=\"180\" y=\"52\"></rect><rect class=\"hit\" height=\"40\" width=\"74\" x=\"178\" y=\"50\"></rect></g><g aria-label=\"بخش D\" class=\"pq-hot\" data-k=\"D\" role=\"button\" tabindex=\"0\"><rect fill=\"#b45309\" height=\"12\" rx=\"3\" width=\"62\" x=\"250\" y=\"64\"></rect><rect class=\"hit\" height=\"24\" width=\"66\" x=\"248\" y=\"58\"></rect></g><text class=\"\" style=\"direction:ltr;unicode-bidi:isolate;font-size:15px;\" text-anchor=\"middle\" x=\"62\" y=\"138\">A</text><text class=\"\" style=\"direction:ltr;unicode-bidi:isolate;font-size:15px;\" text-anchor=\"middle\" x=\"145\" y=\"138\">B</text><text class=\"\" style=\"direction:ltr;unicode-bidi:isolate;font-size:15px;\" text-anchor=\"middle\" x=\"215\" y=\"138\">C</text><text class=\"\" style=\"direction:ltr;unicode-bidi:isolate;font-size:15px;\" text-anchor=\"middle\" x=\"281\" y=\"138\">D</text></svg>",
-      "spot_zones": [
-        {
-          "key": "A",
-          "label": "بخش A",
-          "source_order": 1
-        },
-        {
-          "key": "B",
-          "label": "بخش B",
-          "source_order": 2
-        },
-        {
-          "key": "C",
-          "label": "بخش C",
-          "source_order": 3
-        },
-        {
-          "key": "D",
-          "label": "بخش D",
-          "source_order": 4
-        }
-      ],
-      "uninterpreted_source_fields": {
-        "ga": ""
-      }
+      "spot_svg": null,
+      "spot_zones": [],
+      "uninterpreted_source_fields": {}
     },
     {
       "native_id": "practice:p31-19",
@@ -8834,6 +8885,51 @@
       "spot_svg": null,
       "spot_zones": [],
       "uninterpreted_source_fields": {}
+    },
+    {
+      "native_id": "practice:p331-702",
+      "source_html_id": null,
+      "source_ref": "practice-bank:8/items/p331-702",
+      "source_practice_id": "p331-702",
+      "source_topic_learning_number": 331,
+      "source_topic_html_id": "t330",
+      "bank_number": 8,
+      "level": 1,
+      "type": "spot",
+      "title": "شناخت اجزای کواکسیال",
+      "prompt": "روی بخشی بزن که سیگنال تصویر را روی رسانای وسط حمل می‌کند.",
+      "options": [],
+      "answer": "D",
+      "explanation": "سیگنال ویدئو روی رسانای مرکزی (D) حرکت می‌کند؛ بافته یا braid (B) مسیر برگشت/شیلد است، دی‌الکتریک (C) عایق وسط است و A روکش بیرونی.",
+      "common_error": "بافته را با رسانای وسط اشتباه می‌گیرند. اگر این دو به هم برسند سیگنال اتصال کوتاه می‌شود.",
+      "safety_note": "",
+      "numeric_rule": null,
+      "spot_svg": "<svg aria-label=\"مقطع کابل کواکسیال با چهار بخش A تا D\" role=\"img\" viewbox=\"0 0 326 150\" xmlns=\"http://www.w3.org/2000/svg\"><g aria-label=\"بخش A\" class=\"pq-hot\" data-k=\"A\" role=\"button\" tabindex=\"0\"><rect fill=\"#374151\" height=\"80\" rx=\"6\" width=\"96\" x=\"14\" y=\"30\"></rect><rect class=\"hit\" height=\"84\" rx=\"7\" width=\"100\" x=\"12\" y=\"28\"></rect></g><g aria-label=\"بخش B\" class=\"pq-hot\" data-k=\"B\" role=\"button\" tabindex=\"0\"><rect fill=\"#cbd5e1\" height=\"56\" width=\"70\" x=\"110\" y=\"42\"></rect><line stroke=\"#64748b\" stroke-width=\"1.5\" x1=\"110\" x2=\"180\" y1=\"50\" y2=\"50\"></line><line stroke=\"#64748b\" stroke-width=\"1.5\" x1=\"110\" x2=\"180\" y1=\"60\" y2=\"60\"></line><line stroke=\"#64748b\" stroke-width=\"1.5\" x1=\"110\" x2=\"180\" y1=\"70\" y2=\"70\"></line><line stroke=\"#64748b\" stroke-width=\"1.5\" x1=\"110\" x2=\"180\" y1=\"80\" y2=\"80\"></line><line stroke=\"#64748b\" stroke-width=\"1.5\" x1=\"110\" x2=\"180\" y1=\"90\" y2=\"90\"></line><rect class=\"hit\" height=\"60\" width=\"74\" x=\"108\" y=\"40\"></rect></g><g aria-label=\"بخش C\" class=\"pq-hot\" data-k=\"C\" role=\"button\" tabindex=\"0\"><rect fill=\"#f8fafc\" height=\"36\" stroke=\"#94a3b8\" width=\"70\" x=\"180\" y=\"52\"></rect><rect class=\"hit\" height=\"40\" width=\"74\" x=\"178\" y=\"50\"></rect></g><g aria-label=\"بخش D\" class=\"pq-hot\" data-k=\"D\" role=\"button\" tabindex=\"0\"><rect fill=\"#b45309\" height=\"12\" rx=\"3\" width=\"62\" x=\"250\" y=\"64\"></rect><rect class=\"hit\" height=\"24\" width=\"66\" x=\"248\" y=\"58\"></rect></g><text class=\"\" style=\"direction:ltr;unicode-bidi:isolate;font-size:15px;\" text-anchor=\"middle\" x=\"62\" y=\"138\">A</text><text class=\"\" style=\"direction:ltr;unicode-bidi:isolate;font-size:15px;\" text-anchor=\"middle\" x=\"145\" y=\"138\">B</text><text class=\"\" style=\"direction:ltr;unicode-bidi:isolate;font-size:15px;\" text-anchor=\"middle\" x=\"215\" y=\"138\">C</text><text class=\"\" style=\"direction:ltr;unicode-bidi:isolate;font-size:15px;\" text-anchor=\"middle\" x=\"281\" y=\"138\">D</text></svg>",
+      "spot_zones": [
+        {
+          "key": "A",
+          "label": "بخش A",
+          "source_order": 1
+        },
+        {
+          "key": "B",
+          "label": "بخش B",
+          "source_order": 2
+        },
+        {
+          "key": "C",
+          "label": "بخش C",
+          "source_order": 3
+        },
+        {
+          "key": "D",
+          "label": "بخش D",
+          "source_order": 4
+        }
+      ],
+      "uninterpreted_source_fields": {
+        "ga": ""
+      }
     }
   ],
   "labs": [

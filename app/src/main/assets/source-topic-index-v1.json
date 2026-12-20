@@ -1,0 +1,2734 @@
+{
+ "schema_version": 1,
+ "source_sha256": "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039",
+ "topics": [
+  {
+   "id": "t1",
+   "chapter": 1,
+   "learning_number": 1,
+   "display_label": "فصل ۱ · موضوع ۱",
+   "title": "شبکه چیست + چرا کارشناس CCTV باید شبکه بداند"
+  },
+  {
+   "id": "t2",
+   "chapter": 1,
+   "learning_number": 2,
+   "display_label": "فصل ۱ · موضوع ۲",
+   "title": "LAN و WAN"
+  },
+  {
+   "id": "t3",
+   "chapter": 1,
+   "learning_number": 3,
+   "display_label": "فصل ۱ · موضوع ۳",
+   "title": "IP Address و IPv4"
+  },
+  {
+   "id": "t4",
+   "chapter": 1,
+   "learning_number": 19,
+   "display_label": "فصل ۱ · موضوع ۱۹",
+   "title": "IPv6"
+  },
+  {
+   "id": "t5",
+   "chapter": 1,
+   "learning_number": 5,
+   "display_label": "فصل ۱ · موضوع ۵",
+   "title": "Private IP — آدرس‌های خصوصی"
+  },
+  {
+   "id": "t6",
+   "chapter": 1,
+   "learning_number": 6,
+   "display_label": "فصل ۱ · موضوع ۶",
+   "title": "Public IP — آدرس‌های عمومی"
+  },
+  {
+   "id": "t7",
+   "chapter": 1,
+   "learning_number": 7,
+   "display_label": "فصل ۱ · موضوع ۷",
+   "title": "Subnet Mask"
+  },
+  {
+   "id": "t8",
+   "chapter": 1,
+   "learning_number": 9,
+   "display_label": "فصل ۱ · موضوع ۹",
+   "title": "Default Gateway"
+  },
+  {
+   "id": "t9",
+   "chapter": 1,
+   "learning_number": 11,
+   "display_label": "فصل ۱ · موضوع ۱۱",
+   "title": "DNS"
+  },
+  {
+   "id": "t10",
+   "chapter": 1,
+   "learning_number": 4,
+   "display_label": "فصل ۱ · موضوع ۴",
+   "title": "MAC Address و تفاوت با IP"
+  },
+  {
+   "id": "t11",
+   "chapter": 1,
+   "learning_number": 12,
+   "display_label": "فصل ۱ · موضوع ۱۲",
+   "title": "DHCP"
+  },
+  {
+   "id": "t12",
+   "chapter": 1,
+   "learning_number": 13,
+   "display_label": "فصل ۱ · موضوع ۱۳",
+   "title": "IP ثابت برای دوربین یا DHCP؟"
+  },
+  {
+   "id": "t13",
+   "chapter": 1,
+   "learning_number": 16,
+   "display_label": "فصل ۱ · موضوع ۱۶",
+   "title": "ARP"
+  },
+  {
+   "id": "t14",
+   "chapter": 1,
+   "learning_number": 17,
+   "display_label": "فصل ۱ · موضوع ۱۷",
+   "title": "Ping"
+  },
+  {
+   "id": "t15",
+   "chapter": 1,
+   "learning_number": 18,
+   "display_label": "فصل ۱ · موضوع ۱۸",
+   "title": "عیب‌یابی: Ping موفق، ولی تصویر در NVR نیست — ۱۲ مورد"
+  },
+  {
+   "id": "t16",
+   "chapter": 3,
+   "learning_number": 31,
+   "display_label": "فصل ۳ · موضوع ۳۱",
+   "title": "مدل OSI — هفت لایه"
+  },
+  {
+   "id": "t17",
+   "chapter": 3,
+   "learning_number": 32,
+   "display_label": "فصل ۳ · موضوع ۳۲",
+   "title": "لایه Physical"
+  },
+  {
+   "id": "t18",
+   "chapter": 3,
+   "learning_number": 33,
+   "display_label": "فصل ۳ · موضوع ۳۳",
+   "title": "لایه Data Link"
+  },
+  {
+   "id": "t19",
+   "chapter": 3,
+   "learning_number": 34,
+   "display_label": "فصل ۳ · موضوع ۳۴",
+   "title": "لایه Network"
+  },
+  {
+   "id": "t20",
+   "chapter": 3,
+   "learning_number": 35,
+   "display_label": "فصل ۳ · موضوع ۳۵",
+   "title": "لایه Transport"
+  },
+  {
+   "id": "t21",
+   "chapter": 3,
+   "learning_number": 36,
+   "display_label": "فصل ۳ · موضوع ۳۶",
+   "title": "TCP"
+  },
+  {
+   "id": "t22",
+   "chapter": 3,
+   "learning_number": 37,
+   "display_label": "فصل ۳ · موضوع ۳۷",
+   "title": "UDP"
+  },
+  {
+   "id": "t23",
+   "chapter": 3,
+   "learning_number": 38,
+   "display_label": "فصل ۳ · موضوع ۳۸",
+   "title": "تفاوت TCP و UDP"
+  },
+  {
+   "id": "t24",
+   "chapter": 3,
+   "learning_number": 39,
+   "display_label": "فصل ۳ · موضوع ۳۹",
+   "title": "Unicast، Multicast، Broadcast و IGMP"
+  },
+  {
+   "id": "t25",
+   "chapter": 4,
+   "learning_number": 41,
+   "display_label": "فصل ۴ · موضوع ۴۱",
+   "title": "Switch و Uplink"
+  },
+  {
+   "id": "t26",
+   "chapter": 4,
+   "learning_number": 43,
+   "display_label": "فصل ۴ · موضوع ۴۳",
+   "title": "PoE — Power over Ethernet"
+  },
+  {
+   "id": "t27",
+   "chapter": 4,
+   "learning_number": 44,
+   "display_label": "فصل ۴ · موضوع ۴۴",
+   "title": "استانداردهای PoE"
+  },
+  {
+   "id": "t28",
+   "chapter": 4,
+   "learning_number": 45,
+   "display_label": "فصل ۴ · موضوع ۴۵",
+   "title": "PoE Budget"
+  },
+  {
+   "id": "t29",
+   "chapter": 4,
+   "learning_number": 46,
+   "display_label": "فصل ۴ · موضوع ۴۶",
+   "title": "VLAN"
+  },
+  {
+   "id": "t30",
+   "chapter": 4,
+   "learning_number": 47,
+   "display_label": "فصل ۴ · موضوع ۴۷",
+   "title": "چرا VLAN به‌تنهایی امنیت کامل نیست"
+  },
+  {
+   "id": "t31",
+   "chapter": 4,
+   "learning_number": 48,
+   "display_label": "فصل ۴ · موضوع ۴۸",
+   "title": "Trunk و Access Port"
+  },
+  {
+   "id": "t32",
+   "chapter": 5,
+   "learning_number": 54,
+   "display_label": "فصل ۵ · موضوع ۵۴",
+   "title": "QoS"
+  },
+  {
+   "id": "t33",
+   "chapter": 3,
+   "learning_number": 40,
+   "display_label": "فصل ۳ · موضوع ۴۰",
+   "title": "MTU"
+  },
+  {
+   "id": "t34",
+   "chapter": 5,
+   "learning_number": 55,
+   "display_label": "فصل ۵ · موضوع ۵۵",
+   "title": "Packet Loss"
+  },
+  {
+   "id": "t35",
+   "chapter": 5,
+   "learning_number": 56,
+   "display_label": "فصل ۵ · موضوع ۵۶",
+   "title": "Latency"
+  },
+  {
+   "id": "t36",
+   "chapter": 5,
+   "learning_number": 57,
+   "display_label": "فصل ۵ · موضوع ۵۷",
+   "title": "Jitter"
+  },
+  {
+   "id": "t37",
+   "chapter": 5,
+   "learning_number": 58,
+   "display_label": "فصل ۵ · موضوع ۵۸",
+   "title": "HTTP و HTTPS"
+  },
+  {
+   "id": "t38",
+   "chapter": 5,
+   "learning_number": 59,
+   "display_label": "فصل ۵ · موضوع ۵۹",
+   "title": "SSH و SFTP"
+  },
+  {
+   "id": "t39",
+   "chapter": 5,
+   "learning_number": 60,
+   "display_label": "فصل ۵ · موضوع ۶۰",
+   "title": "SNMP"
+  },
+  {
+   "id": "t40",
+   "chapter": 5,
+   "learning_number": 61,
+   "display_label": "فصل ۵ · موضوع ۶۱",
+   "title": "پورت‌های مهم در CCTV"
+  },
+  {
+   "id": "t41",
+   "chapter": 6,
+   "learning_number": 62,
+   "display_label": "فصل ۶ · موضوع ۶۲",
+   "title": "مدل CIA — سه اصل اصلی امنیت اطلاعات"
+  },
+  {
+   "id": "t42",
+   "chapter": 6,
+   "learning_number": 63,
+   "display_label": "فصل ۶ · موضوع ۶۳",
+   "title": "Confidentiality — محرمانگی"
+  },
+  {
+   "id": "t43",
+   "chapter": 6,
+   "learning_number": 64,
+   "display_label": "فصل ۶ · موضوع ۶۴",
+   "title": "Integrity — یکپارچگی"
+  },
+  {
+   "id": "t44",
+   "chapter": 6,
+   "learning_number": 65,
+   "display_label": "فصل ۶ · موضوع ۶۵",
+   "title": "Availability — دسترس‌پذیری"
+  },
+  {
+   "id": "t45",
+   "chapter": 6,
+   "learning_number": 66,
+   "display_label": "فصل ۶ · موضوع ۶۶",
+   "title": "Authentication — احراز هویت"
+  },
+  {
+   "id": "t46",
+   "chapter": 6,
+   "learning_number": 67,
+   "display_label": "فصل ۶ · موضوع ۶۷",
+   "title": "Authorization — مجوز دسترسی"
+  },
+  {
+   "id": "t47",
+   "chapter": 6,
+   "learning_number": 68,
+   "display_label": "فصل ۶ · موضوع ۶۸",
+   "title": "Least Privilege — اصل حداقل دسترسی"
+  },
+  {
+   "id": "t48",
+   "chapter": 6,
+   "learning_number": 69,
+   "display_label": "فصل ۶ · موضوع ۶۹",
+   "title": "MFA — احراز هویت چندعاملی"
+  },
+  {
+   "id": "t49",
+   "chapter": 6,
+   "learning_number": 75,
+   "display_label": "فصل ۶ · موضوع ۷۵",
+   "title": "Firewall"
+  },
+  {
+   "id": "t50",
+   "chapter": 6,
+   "learning_number": 76,
+   "display_label": "فصل ۶ · موضوع ۷۶",
+   "title": "IDS — سیستم تشخیص نفوذ"
+  },
+  {
+   "id": "t51",
+   "chapter": 6,
+   "learning_number": 77,
+   "display_label": "فصل ۶ · موضوع ۷۷",
+   "title": "IPS — سیستم جلوگیری از نفوذ"
+  },
+  {
+   "id": "t52",
+   "chapter": 6,
+   "learning_number": 78,
+   "display_label": "فصل ۶ · موضوع ۷۸",
+   "title": "VPN — شبکه خصوصی مجازی"
+  },
+  {
+   "id": "t53",
+   "chapter": 6,
+   "learning_number": 79,
+   "display_label": "فصل ۶ · موضوع ۷۹",
+   "title": "Port Forwarding و خطرات آن"
+  },
+  {
+   "id": "t54",
+   "chapter": 6,
+   "learning_number": 80,
+   "display_label": "فصل ۶ · موضوع ۸۰",
+   "title": "چک‌لیست امن‌سازی CCTV — پاسخ ۱۲ مرحله‌ای PDF"
+  },
+  {
+   "id": "t55",
+   "chapter": 2,
+   "learning_number": 20,
+   "display_label": "فصل ۲ · موضوع ۲۰",
+   "title": "سیستم نظارت تصویری چیست + اجزای آن"
+  },
+  {
+   "id": "t56",
+   "chapter": 2,
+   "learning_number": 21,
+   "display_label": "فصل ۲ · موضوع ۲۱",
+   "title": "دوربین IP چیست"
+  },
+  {
+   "id": "t57",
+   "chapter": 2,
+   "learning_number": 22,
+   "display_label": "فصل ۲ · موضوع ۲۲",
+   "title": "تفاوت دوربین IP و Analog"
+  },
+  {
+   "id": "t58",
+   "chapter": 2,
+   "learning_number": 23,
+   "display_label": "فصل ۲ · موضوع ۲۳",
+   "title": "DVR — Digital Video Recorder"
+  },
+  {
+   "id": "t59",
+   "chapter": 2,
+   "learning_number": 24,
+   "display_label": "فصل ۲ · موضوع ۲۴",
+   "title": "NVR — Network Video Recorder"
+  },
+  {
+   "id": "t60",
+   "chapter": 2,
+   "learning_number": 25,
+   "display_label": "فصل ۲ · موضوع ۲۵",
+   "title": "XVR — ضبط‌کننده ترکیبی"
+  },
+  {
+   "id": "t61",
+   "chapter": 2,
+   "learning_number": 26,
+   "display_label": "فصل ۲ · موضوع ۲۶",
+   "title": "تفاوت DVR، NVR و XVR"
+  },
+  {
+   "id": "t62",
+   "chapter": 2,
+   "learning_number": 27,
+   "display_label": "فصل ۲ · موضوع ۲۷",
+   "title": "VMS — Video Management System"
+  },
+  {
+   "id": "t63",
+   "chapter": 2,
+   "learning_number": 28,
+   "display_label": "فصل ۲ · موضوع ۲۸",
+   "title": "تفاوت NVR و VMS"
+  },
+  {
+   "id": "t64",
+   "chapter": 2,
+   "learning_number": 29,
+   "display_label": "فصل ۲ · موضوع ۲۹",
+   "title": "ONVIF — تعریف و هدف"
+  },
+  {
+   "id": "t65",
+   "chapter": 2,
+   "learning_number": 30,
+   "display_label": "فصل ۲ · موضوع ۳۰",
+   "title": "ONVIF — محدودیت سازگاری"
+  },
+  {
+   "id": "t66",
+   "chapter": 7,
+   "learning_number": 81,
+   "display_label": "فصل ۷ · موضوع ۸۱",
+   "title": "Sensor (CMOS/CCD)"
+  },
+  {
+   "id": "t67",
+   "chapter": 7,
+   "learning_number": 82,
+   "display_label": "فصل ۷ · موضوع ۸۲",
+   "title": "Megapixel"
+  },
+  {
+   "id": "t68",
+   "chapter": 7,
+   "learning_number": 83,
+   "display_label": "فصل ۷ · موضوع ۸۳",
+   "title": "آیا مگاپیکسل بیشتر همیشه به معنی تصویر بهتر است؟"
+  },
+  {
+   "id": "t69",
+   "chapter": 7,
+   "learning_number": 84,
+   "display_label": "فصل ۷ · موضوع ۸۴",
+   "title": "FPS — Frames Per Second"
+  },
+  {
+   "id": "t70",
+   "chapter": 7,
+   "learning_number": 85,
+   "display_label": "فصل ۷ · موضوع ۸۵",
+   "title": "آیا FPS بالاتر همیشه بهتر است؟"
+  },
+  {
+   "id": "t71",
+   "chapter": 7,
+   "learning_number": 88,
+   "display_label": "فصل ۷ · موضوع ۸۸",
+   "title": "Bitrate"
+  },
+  {
+   "id": "t72",
+   "chapter": 7,
+   "learning_number": 89,
+   "display_label": "فصل ۷ · موضوع ۸۹",
+   "title": "CBR — Constant Bit Rate"
+  },
+  {
+   "id": "t73",
+   "chapter": 7,
+   "learning_number": 90,
+   "display_label": "فصل ۷ · موضوع ۹۰",
+   "title": "VBR — Variable Bit Rate"
+  },
+  {
+   "id": "t74",
+   "chapter": 7,
+   "learning_number": 91,
+   "display_label": "فصل ۷ · موضوع ۹۱",
+   "title": "H.264"
+  },
+  {
+   "id": "t75",
+   "chapter": 7,
+   "learning_number": 92,
+   "display_label": "فصل ۷ · موضوع ۹۲",
+   "title": "H.265 (HEVC)"
+  },
+  {
+   "id": "t76",
+   "chapter": 7,
+   "learning_number": 93,
+   "display_label": "فصل ۷ · موضوع ۹۳",
+   "title": "تفاوت H.264 و H.265"
+  },
+  {
+   "id": "t77",
+   "chapter": 7,
+   "learning_number": 86,
+   "display_label": "فصل ۷ · موضوع ۸۶",
+   "title": "Codec"
+  },
+  {
+   "id": "t78",
+   "chapter": 7,
+   "learning_number": 87,
+   "display_label": "فصل ۷ · موضوع ۸۷",
+   "title": "I-Frame و P-Frame (ساختار GOP)"
+  },
+  {
+   "id": "t79",
+   "chapter": 8,
+   "learning_number": 94,
+   "display_label": "فصل ۸ · موضوع ۹۴",
+   "title": "Lens — لنز دوربین"
+  },
+  {
+   "id": "t80",
+   "chapter": 8,
+   "learning_number": 95,
+   "display_label": "فصل ۸ · موضوع ۹۵",
+   "title": "Focal Length — فاصله کانونی"
+  },
+  {
+   "id": "t81",
+   "chapter": 8,
+   "learning_number": 97,
+   "display_label": "فصل ۸ · موضوع ۹۷",
+   "title": "لنز Wide"
+  },
+  {
+   "id": "t82",
+   "chapter": 8,
+   "learning_number": 98,
+   "display_label": "فصل ۸ · موضوع ۹۸",
+   "title": "لنز Telephoto"
+  },
+  {
+   "id": "t83",
+   "chapter": 8,
+   "learning_number": 99,
+   "display_label": "فصل ۸ · موضوع ۹۹",
+   "title": "لنز Varifocal"
+  },
+  {
+   "id": "t84",
+   "chapter": 8,
+   "learning_number": 100,
+   "display_label": "فصل ۸ · موضوع ۱۰۰",
+   "title": "لنز Fixed"
+  },
+  {
+   "id": "t85",
+   "chapter": 8,
+   "learning_number": 96,
+   "display_label": "فصل ۸ · موضوع ۹۶",
+   "title": "FOV — Field of View"
+  },
+  {
+   "id": "t86",
+   "chapter": 8,
+   "learning_number": 108,
+   "display_label": "فصل ۸ · موضوع ۱۰۸",
+   "title": "WDR — Wide Dynamic Range"
+  },
+  {
+   "id": "t87",
+   "chapter": 8,
+   "learning_number": 109,
+   "display_label": "فصل ۸ · موضوع ۱۰۹",
+   "title": "True WDR"
+  },
+  {
+   "id": "t88",
+   "chapter": 8,
+   "learning_number": 110,
+   "display_label": "فصل ۸ · موضوع ۱۱۰",
+   "title": "BLC — Backlight Compensation"
+  },
+  {
+   "id": "t89",
+   "chapter": 8,
+   "learning_number": 111,
+   "display_label": "فصل ۸ · موضوع ۱۱۱",
+   "title": "HLC — Highlight Compensation"
+  },
+  {
+   "id": "t90",
+   "chapter": 8,
+   "learning_number": 112,
+   "display_label": "فصل ۸ · موضوع ۱۱۲",
+   "title": "تفاوت WDR، BLC و HLC"
+  },
+  {
+   "id": "t91",
+   "chapter": 8,
+   "learning_number": 115,
+   "display_label": "فصل ۸ · موضوع ۱۱۵",
+   "title": "IR — Infrared"
+  },
+  {
+   "id": "t92",
+   "chapter": 8,
+   "learning_number": 116,
+   "display_label": "فصل ۸ · موضوع ۱۱۶",
+   "title": "Night Vision — دید در شب"
+  },
+  {
+   "id": "t93",
+   "chapter": 8,
+   "learning_number": 117,
+   "display_label": "فصل ۸ · موضوع ۱۱۷",
+   "title": "ICR — IR Cut Filter"
+  },
+  {
+   "id": "t94",
+   "chapter": 8,
+   "learning_number": 118,
+   "display_label": "فصل ۸ · موضوع ۱۱۸",
+   "title": "دوربین Day/Night"
+  },
+  {
+   "id": "t95",
+   "chapter": 8,
+   "learning_number": 119,
+   "display_label": "فصل ۸ · موضوع ۱۱۹",
+   "title": "چرا تصویر دوربین در شب سیاه و سفید می‌شود؟"
+  },
+  {
+   "id": "t96",
+   "chapter": 8,
+   "learning_number": 120,
+   "display_label": "فصل ۸ · موضوع ۱۲۰",
+   "title": "IR Range"
+  },
+  {
+   "id": "t97",
+   "chapter": 8,
+   "learning_number": 121,
+   "display_label": "فصل ۸ · موضوع ۱۲۱",
+   "title": "آیا IR 50m در همه شرایط ۵۰ متر می‌دهد؟"
+  },
+  {
+   "id": "t98",
+   "chapter": 8,
+   "learning_number": 122,
+   "display_label": "فصل ۸ · موضوع ۱۲۲",
+   "title": "Smart IR"
+  },
+  {
+   "id": "t99",
+   "chapter": 8,
+   "learning_number": 123,
+   "display_label": "فصل ۸ · موضوع ۱۲۳",
+   "title": "چرا چهره فرد نزدیک دوربین در شب سفید می‌شود؟"
+  },
+  {
+   "id": "t100",
+   "chapter": 8,
+   "learning_number": 102,
+   "display_label": "فصل ۸ · موضوع ۱۰۲",
+   "title": "Exposure — نوردهی"
+  },
+  {
+   "id": "t101",
+   "chapter": 8,
+   "learning_number": 104,
+   "display_label": "فصل ۸ · موضوع ۱۰۴",
+   "title": "Gain"
+  },
+  {
+   "id": "t102",
+   "chapter": 8,
+   "learning_number": 105,
+   "display_label": "فصل ۸ · موضوع ۱۰۵",
+   "title": "Noise — نویز"
+  },
+  {
+   "id": "t103",
+   "chapter": 8,
+   "learning_number": 103,
+   "display_label": "فصل ۸ · موضوع ۱۰۳",
+   "title": "Shutter Speed"
+  },
+  {
+   "id": "t104",
+   "chapter": 8,
+   "learning_number": 107,
+   "display_label": "فصل ۸ · موضوع ۱۰۷",
+   "title": "Motion Blur"
+  },
+  {
+   "id": "t105",
+   "chapter": 8,
+   "learning_number": 106,
+   "display_label": "فصل ۸ · موضوع ۱۰۶",
+   "title": "DNR — Digital Noise Reduction"
+  },
+  {
+   "id": "t106",
+   "chapter": 8,
+   "learning_number": 113,
+   "display_label": "فصل ۸ · موضوع ۱۱۳",
+   "title": "Defog"
+  },
+  {
+   "id": "t107",
+   "chapter": 8,
+   "learning_number": 114,
+   "display_label": "فصل ۸ · موضوع ۱۱۴",
+   "title": "EIS — Electronic Image Stabilization"
+  },
+  {
+   "id": "t108",
+   "chapter": 8,
+   "learning_number": 101,
+   "display_label": "فصل ۸ · موضوع ۱۰۱",
+   "title": "Digital Zoom و Optical Zoom"
+  },
+  {
+   "id": "t109",
+   "chapter": 9,
+   "learning_number": 124,
+   "display_label": "فصل ۹ · موضوع ۱۲۴",
+   "title": "انواع بدنه: Dome، Bullet، Turret، Box"
+  },
+  {
+   "id": "t110",
+   "chapter": 9,
+   "learning_number": 125,
+   "display_label": "فصل ۹ · موضوع ۱۲۵",
+   "title": "PTZ — Pan, Tilt, Zoom"
+  },
+  {
+   "id": "t111",
+   "chapter": 9,
+   "learning_number": 126,
+   "display_label": "فصل ۹ · موضوع ۱۲۶",
+   "title": "کاربرد دوربین PTZ"
+  },
+  {
+   "id": "t112",
+   "chapter": 9,
+   "learning_number": 127,
+   "display_label": "فصل ۹ · موضوع ۱۲۷",
+   "title": "آیا PTZ جایگزین کامل دوربین‌های ثابت است؟"
+  },
+  {
+   "id": "t113",
+   "chapter": 9,
+   "learning_number": 128,
+   "display_label": "فصل ۹ · موضوع ۱۲۸",
+   "title": "Fisheye — دوربین چشم‌ماهی"
+  },
+  {
+   "id": "t114",
+   "chapter": 9,
+   "learning_number": 129,
+   "display_label": "فصل ۹ · موضوع ۱۲۹",
+   "title": "دوربین حرارتی و LPR/ANPR"
+  },
+  {
+   "id": "t115",
+   "chapter": 14,
+   "learning_number": 204,
+   "display_label": "فصل ۱۴ · موضوع ۲۰۴",
+   "title": "طراحی سیستم نظارت تصویری از کجا شروع می‌شود؟"
+  },
+  {
+   "id": "t116",
+   "chapter": 14,
+   "learning_number": 205,
+   "display_label": "فصل ۱۴ · موضوع ۲۰۵",
+   "title": "اولین سؤال در طراحی دوربین چیست؟"
+  },
+  {
+   "id": "t117",
+   "chapter": 14,
+   "learning_number": 206,
+   "display_label": "فصل ۱۴ · موضوع ۲۰۶",
+   "title": "چرا تعیین هدف دوربین مهم است؟"
+  },
+  {
+   "id": "t118",
+   "chapter": 14,
+   "learning_number": 207,
+   "display_label": "فصل ۱۴ · موضوع ۲۰۷",
+   "title": "نقاط حساس در یک محیط"
+  },
+  {
+   "id": "t119",
+   "chapter": 14,
+   "learning_number": 208,
+   "display_label": "فصل ۱۴ · موضوع ۲۰۸",
+   "title": "آیا باید تمام محیط را با یک نوع دوربین پوشش داد؟"
+  },
+  {
+   "id": "t120",
+   "chapter": 14,
+   "learning_number": 209,
+   "display_label": "فصل ۱۴ · موضوع ۲۰۹",
+   "title": "Camera Coverage"
+  },
+  {
+   "id": "t121",
+   "chapter": 14,
+   "learning_number": 210,
+   "display_label": "فصل ۱۴ · موضوع ۲۱۰",
+   "title": "Overlap — همپوشانی دوربین‌ها"
+  },
+  {
+   "id": "t122",
+   "chapter": 14,
+   "learning_number": 211,
+   "display_label": "فصل ۱۴ · موضوع ۲۱۱",
+   "title": "آیا همپوشانی دوربین‌ها همیشه ضروری است؟"
+  },
+  {
+   "id": "t123",
+   "chapter": 14,
+   "learning_number": 212,
+   "display_label": "فصل ۱۴ · موضوع ۲۱۲",
+   "title": "Redundancy — افزونگی"
+  },
+  {
+   "id": "t124",
+   "chapter": 14,
+   "learning_number": 213,
+   "display_label": "فصل ۱۴ · موضوع ۲۱۳",
+   "title": "Single Point of Failure (SPOF)"
+  },
+  {
+   "id": "t125",
+   "chapter": 14,
+   "learning_number": 214,
+   "display_label": "فصل ۱۴ · موضوع ۲۱۴",
+   "title": "چگونه Single Point of Failure را کاهش می‌دهیم؟"
+  },
+  {
+   "id": "t126",
+   "chapter": 10,
+   "learning_number": 130,
+   "display_label": "فصل ۱۰ · موضوع ۱۳۰",
+   "title": "Uplink"
+  },
+  {
+   "id": "t127",
+   "chapter": 10,
+   "learning_number": 131,
+   "display_label": "فصل ۱۰ · موضوع ۱۳۱",
+   "title": "چرا ظرفیت Uplink مهم است؟"
+  },
+  {
+   "id": "t128",
+   "chapter": 10,
+   "learning_number": 132,
+   "display_label": "فصل ۱۰ · موضوع ۱۳۲",
+   "title": "آیا یک Switch گیگابیتی همیشه برای دوربین‌ها کافی است؟"
+  },
+  {
+   "id": "t129",
+   "chapter": 10,
+   "learning_number": 133,
+   "display_label": "فصل ۱۰ · موضوع ۱۳۳",
+   "title": "Bandwidth"
+  },
+  {
+   "id": "t130",
+   "chapter": 10,
+   "learning_number": 134,
+   "display_label": "فصل ۱۰ · موضوع ۱۳۴",
+   "title": "چگونه پهنای باند مورد نیاز دوربین‌ها را محاسبه می‌کنیم؟"
+  },
+  {
+   "id": "t131",
+   "chapter": 10,
+   "learning_number": 135,
+   "display_label": "فصل ۱۰ · موضوع ۱۳۵",
+   "title": "مثال: ۳۲ دوربین ۶ Mbps"
+  },
+  {
+   "id": "t132",
+   "chapter": 10,
+   "learning_number": 136,
+   "display_label": "فصل ۱۰ · موضوع ۱۳۶",
+   "title": "چرا نباید دقیقاً به اندازه مجموع Bitrate، ظرفیت انتخاب شود؟"
+  },
+  {
+   "id": "t133",
+   "chapter": 10,
+   "learning_number": 137,
+   "display_label": "فصل ۱۰ · موضوع ۱۳۷",
+   "title": "Packet Loss در CCTV"
+  },
+  {
+   "id": "t134",
+   "chapter": 10,
+   "learning_number": 138,
+   "display_label": "فصل ۱۰ · موضوع ۱۳۸",
+   "title": "Latency در CCTV"
+  },
+  {
+   "id": "t135",
+   "chapter": 10,
+   "learning_number": 139,
+   "display_label": "فصل ۱۰ · موضوع ۱۳۹",
+   "title": "Jitter در CCTV"
+  },
+  {
+   "id": "t136",
+   "chapter": 10,
+   "learning_number": 140,
+   "display_label": "فصل ۱۰ · موضوع ۱۴۰",
+   "title": "چه عواملی باعث قطع یا ناپایداری تصویر دوربین IP می‌شوند؟"
+  },
+  {
+   "id": "t137",
+   "chapter": 1,
+   "learning_number": 14,
+   "display_label": "فصل ۱ · موضوع ۱۴",
+   "title": "IP Conflict"
+  },
+  {
+   "id": "t138",
+   "chapter": 1,
+   "learning_number": 15,
+   "display_label": "فصل ۱ · موضوع ۱۵",
+   "title": "چگونه IP Conflict را تشخیص می‌دهیم؟"
+  },
+  {
+   "id": "t139",
+   "chapter": 4,
+   "learning_number": 49,
+   "display_label": "فصل ۴ · موضوع ۴۹",
+   "title": "Network Loop"
+  },
+  {
+   "id": "t140",
+   "chapter": 4,
+   "learning_number": 50,
+   "display_label": "فصل ۴ · موضوع ۵۰",
+   "title": "Broadcast Storm"
+  },
+  {
+   "id": "t141",
+   "chapter": 4,
+   "learning_number": 51,
+   "display_label": "فصل ۴ · موضوع ۵۱",
+   "title": "STP و RSTP — جلوگیری از Loop"
+  },
+  {
+   "id": "t142",
+   "chapter": 4,
+   "learning_number": 52,
+   "display_label": "فصل ۴ · موضوع ۵۲",
+   "title": "STP — Spanning Tree Protocol"
+  },
+  {
+   "id": "t143",
+   "chapter": 4,
+   "learning_number": 53,
+   "display_label": "فصل ۴ · موضوع ۵۳",
+   "title": "چرا STP در شبکه بزرگ CCTV اهمیت دارد؟"
+  },
+  {
+   "id": "t144",
+   "chapter": 11,
+   "learning_number": 141,
+   "display_label": "فصل ۱۱ · موضوع ۱۴۱",
+   "title": "کابل شبکه مناسب: Cat5e، Cat6، Cat6A"
+  },
+  {
+   "id": "t145",
+   "chapter": 11,
+   "learning_number": 142,
+   "display_label": "فصل ۱۱ · موضوع ۱۴۲",
+   "title": "حداکثر طول معمول لینک مسی Ethernet"
+  },
+  {
+   "id": "t146",
+   "chapter": 11,
+   "learning_number": 143,
+   "display_label": "فصل ۱۱ · موضوع ۱۴۳",
+   "title": "اگر فاصله دوربین تا Switch بیش از ۱۰۰ متر باشد چه می‌کنیم؟"
+  },
+  {
+   "id": "t147",
+   "chapter": 11,
+   "learning_number": 144,
+   "display_label": "فصل ۱۱ · موضوع ۱۴۴",
+   "title": "فیبر نوری چیست؟"
+  },
+  {
+   "id": "t148",
+   "chapter": 11,
+   "learning_number": 145,
+   "display_label": "فصل ۱۱ · موضوع ۱۴۵",
+   "title": "Multi Mode و Single Mode"
+  },
+  {
+   "id": "t149",
+   "chapter": 11,
+   "learning_number": 146,
+   "display_label": "فصل ۱۱ · موضوع ۱۴۶",
+   "title": "آیا می‌توان برق دوربین را از فیبر منتقل کرد؟"
+  },
+  {
+   "id": "t150",
+   "chapter": 11,
+   "learning_number": 147,
+   "display_label": "فصل ۱۱ · موضوع ۱۴۷",
+   "title": "PoE Extender"
+  },
+  {
+   "id": "t151",
+   "chapter": 11,
+   "learning_number": 148,
+   "display_label": "فصل ۱۱ · موضوع ۱۴۸",
+   "title": "Patch Panel"
+  },
+  {
+   "id": "t152",
+   "chapter": 11,
+   "learning_number": 149,
+   "display_label": "فصل ۱۱ · موضوع ۱۴۹",
+   "title": "Rack"
+  },
+  {
+   "id": "t153",
+   "chapter": 11,
+   "learning_number": 150,
+   "display_label": "فصل ۱۱ · موضوع ۱۵۰",
+   "title": "PDU — Power Distribution Unit"
+  },
+  {
+   "id": "t154",
+   "chapter": 11,
+   "learning_number": 151,
+   "display_label": "فصل ۱۱ · موضوع ۱۵۱",
+   "title": "چرا کابل‌کشی CCTV باید استاندارد و مستندسازی شود؟"
+  },
+  {
+   "id": "t155",
+   "chapter": 11,
+   "learning_number": 152,
+   "display_label": "فصل ۱۱ · موضوع ۱۵۲",
+   "title": "Labeling"
+  },
+  {
+   "id": "t156",
+   "chapter": 11,
+   "learning_number": 153,
+   "display_label": "فصل ۱۱ · موضوع ۱۵۳",
+   "title": "چرا مستندسازی شبکه اهمیت دارد؟"
+  },
+  {
+   "id": "t157",
+   "chapter": 12,
+   "learning_number": 160,
+   "display_label": "فصل ۱۲ · موضوع ۱۶۰",
+   "title": "Storage چیست؟"
+  },
+  {
+   "id": "t158",
+   "chapter": 12,
+   "learning_number": 161,
+   "display_label": "فصل ۱۲ · موضوع ۱۶۱",
+   "title": "چه عواملی حجم Storage مورد نیاز را تعیین می‌کنند؟"
+  },
+  {
+   "id": "t159",
+   "chapter": 12,
+   "learning_number": 162,
+   "display_label": "فصل ۱۲ · موضوع ۱۶۲",
+   "title": "رابطه تقریبی محاسبه Storage"
+  },
+  {
+   "id": "t160",
+   "chapter": 12,
+   "learning_number": 163,
+   "display_label": "فصل ۱۲ · موضوع ۱۶۳",
+   "title": "مثال: یک دوربین ۴Mbps، ۳۰ روز"
+  },
+  {
+   "id": "t161",
+   "chapter": 12,
+   "learning_number": 164,
+   "display_label": "فصل ۱۲ · موضوع ۱۶۴",
+   "title": "مثال: ۱۰ دوربین ۴Mbps، ۳۰ روز"
+  },
+  {
+   "id": "t162",
+   "chapter": 12,
+   "learning_number": 165,
+   "display_label": "فصل ۱۲ · موضوع ۱۶۵",
+   "title": "آیا محاسبه Storage همیشه دقیق است؟"
+  },
+  {
+   "id": "t163",
+   "chapter": 12,
+   "learning_number": 166,
+   "display_label": "فصل ۱۲ · موضوع ۱۶۶",
+   "title": "Continuous Recording"
+  },
+  {
+   "id": "t164",
+   "chapter": 12,
+   "learning_number": 167,
+   "display_label": "فصل ۱۲ · موضوع ۱۶۷",
+   "title": "Motion Recording"
+  },
+  {
+   "id": "t165",
+   "chapter": 12,
+   "learning_number": 168,
+   "display_label": "فصل ۱۲ · موضوع ۱۶۸",
+   "title": "آیا Motion Recording همیشه بهتر است؟"
+  },
+  {
+   "id": "t166",
+   "chapter": 12,
+   "learning_number": 169,
+   "display_label": "فصل ۱۲ · موضوع ۱۶۹",
+   "title": "Pre-Recording"
+  },
+  {
+   "id": "t167",
+   "chapter": 12,
+   "learning_number": 170,
+   "display_label": "فصل ۱۲ · موضوع ۱۷۰",
+   "title": "Post-Recording"
+  },
+  {
+   "id": "t168",
+   "chapter": 12,
+   "learning_number": 173,
+   "display_label": "فصل ۱۲ · موضوع ۱۷۳",
+   "title": "RAID چیست؟"
+  },
+  {
+   "id": "t169",
+   "chapter": 12,
+   "learning_number": 174,
+   "display_label": "فصل ۱۲ · موضوع ۱۷۴",
+   "title": "آیا RAID جایگزین Backup است؟ (بخش سوم)"
+  },
+  {
+   "id": "t170",
+   "chapter": 12,
+   "learning_number": 175,
+   "display_label": "فصل ۱۲ · موضوع ۱۷۵",
+   "title": "RAID 0"
+  },
+  {
+   "id": "t171",
+   "chapter": 12,
+   "learning_number": 176,
+   "display_label": "فصل ۱۲ · موضوع ۱۷۶",
+   "title": "RAID 1"
+  },
+  {
+   "id": "t172",
+   "chapter": 12,
+   "learning_number": 177,
+   "display_label": "فصل ۱۲ · موضوع ۱۷۷",
+   "title": "RAID 5"
+  },
+  {
+   "id": "t173",
+   "chapter": 12,
+   "learning_number": 178,
+   "display_label": "فصل ۱۲ · موضوع ۱۷۸",
+   "title": "RAID 6"
+  },
+  {
+   "id": "t174",
+   "chapter": 12,
+   "learning_number": 179,
+   "display_label": "فصل ۱۲ · موضوع ۱۷۹",
+   "title": "RAID 10"
+  },
+  {
+   "id": "t175",
+   "chapter": 12,
+   "learning_number": 180,
+   "display_label": "فصل ۱۲ · موضوع ۱۸۰",
+   "title": "NAS"
+  },
+  {
+   "id": "t176",
+   "chapter": 12,
+   "learning_number": 181,
+   "display_label": "فصل ۱۲ · موضوع ۱۸۱",
+   "title": "SAN — Storage Area Network"
+  },
+  {
+   "id": "t177",
+   "chapter": 12,
+   "learning_number": 182,
+   "display_label": "فصل ۱۲ · موضوع ۱۸۲",
+   "title": "تفاوت NAS و SAN"
+  },
+  {
+   "id": "t178",
+   "chapter": 12,
+   "learning_number": 183,
+   "display_label": "فصل ۱۲ · موضوع ۱۸۳",
+   "title": "چرا HDD مخصوص Surveillance اهمیت دارد؟"
+  },
+  {
+   "id": "t179",
+   "chapter": 13,
+   "learning_number": 190,
+   "display_label": "فصل ۱۳ · موضوع ۱۹۰",
+   "title": "UPS چیست؟"
+  },
+  {
+   "id": "t180",
+   "chapter": 13,
+   "learning_number": 191,
+   "display_label": "فصل ۱۳ · موضوع ۱۹۱",
+   "title": "چرا UPS برای CCTV مهم است؟"
+  },
+  {
+   "id": "t181",
+   "chapter": 13,
+   "learning_number": 192,
+   "display_label": "فصل ۱۳ · موضوع ۱۹۲",
+   "title": "آیا UPS فقط برای NVR لازم است؟"
+  },
+  {
+   "id": "t182",
+   "chapter": 13,
+   "learning_number": 193,
+   "display_label": "فصل ۱۳ · موضوع ۱۹۳",
+   "title": "اگر دوربین PoE باشد و NVR روی UPS باشد، سیستم کار می‌کند؟"
+  },
+  {
+   "id": "t183",
+   "chapter": 13,
+   "learning_number": 194,
+   "display_label": "فصل ۱۳ · موضوع ۱۹۴",
+   "title": "زنجیره برق CCTV"
+  },
+  {
+   "id": "t184",
+   "chapter": 13,
+   "learning_number": 195,
+   "display_label": "فصل ۱۳ · موضوع ۱۹۵",
+   "title": "چرا ظرفیت UPS باید محاسبه شود؟"
+  },
+  {
+   "id": "t185",
+   "chapter": 13,
+   "learning_number": 196,
+   "display_label": "فصل ۱۳ · موضوع ۱۹۶",
+   "title": "Failover"
+  },
+  {
+   "id": "t186",
+   "chapter": 13,
+   "learning_number": 197,
+   "display_label": "فصل ۱۳ · موضوع ۱۹۷",
+   "title": "مثال Failover در CCTV"
+  },
+  {
+   "id": "t187",
+   "chapter": 13,
+   "learning_number": 198,
+   "display_label": "فصل ۱۳ · موضوع ۱۹۸",
+   "title": "Health Monitoring"
+  },
+  {
+   "id": "t188",
+   "chapter": 13,
+   "learning_number": 199,
+   "display_label": "فصل ۱۳ · موضوع ۱۹۹",
+   "title": "چرا Monitoring برای CCTV مهم است؟"
+  },
+  {
+   "id": "t189",
+   "chapter": 13,
+   "learning_number": 200,
+   "display_label": "فصل ۱۳ · موضوع ۲۰۰",
+   "title": "NTP — Network Time Protocol"
+  },
+  {
+   "id": "t190",
+   "chapter": 13,
+   "learning_number": 201,
+   "display_label": "فصل ۱۳ · موضوع ۲۰۱",
+   "title": "چرا زمان صحیح در CCTV بسیار مهم است؟"
+  },
+  {
+   "id": "t191",
+   "chapter": 13,
+   "learning_number": 202,
+   "display_label": "فصل ۱۳ · موضوع ۲۰۲",
+   "title": "اگر ساعت دوربین با NVR اختلاف داشته باشد چه مشکلی ایجاد می‌شود؟"
+  },
+  {
+   "id": "t192",
+   "chapter": 13,
+   "learning_number": 203,
+   "display_label": "فصل ۱۳ · موضوع ۲۰۳",
+   "title": "Time Drift"
+  },
+  {
+   "id": "t193",
+   "chapter": 12,
+   "learning_number": 171,
+   "display_label": "فصل ۱۲ · موضوع ۱۷۱",
+   "title": "Storage Retention"
+  },
+  {
+   "id": "t194",
+   "chapter": 12,
+   "learning_number": 172,
+   "display_label": "فصل ۱۲ · موضوع ۱۷۲",
+   "title": "آیا تعیین Retention فقط به ظرفیت هارد بستگی دارد؟"
+  },
+  {
+   "id": "t195",
+   "chapter": 15,
+   "learning_number": 215,
+   "display_label": "فصل ۱۵ · موضوع ۲۱۵",
+   "title": "امنیت فیزیکی چیست؟"
+  },
+  {
+   "id": "t196",
+   "chapter": 15,
+   "learning_number": 216,
+   "display_label": "فصل ۱۵ · موضوع ۲۱۶",
+   "title": "هدف امنیت فیزیکی در سیستم نظارت تصویری"
+  },
+  {
+   "id": "t197",
+   "chapter": 15,
+   "learning_number": 217,
+   "display_label": "فصل ۱۵ · موضوع ۲۱۷",
+   "title": "چرا امنیت فیزیکی و امنیت سایبری به یکدیگر مرتبط هستند؟"
+  },
+  {
+   "id": "t198",
+   "chapter": 15,
+   "learning_number": 218,
+   "display_label": "فصل ۱۵ · موضوع ۲۱۸",
+   "title": "مهم‌ترین تهدیدهای فیزیکی برای دوربین"
+  },
+  {
+   "id": "t199",
+   "chapter": 15,
+   "learning_number": 219,
+   "display_label": "فصل ۱۵ · موضوع ۲۱۹",
+   "title": "اصل دفاع در عمق (Defense in Depth)"
+  },
+  {
+   "id": "t200",
+   "chapter": 15,
+   "learning_number": 220,
+   "display_label": "فصل ۱۵ · موضوع ۲۲۰",
+   "title": "Tamper Detection"
+  },
+  {
+   "id": "t201",
+   "chapter": 15,
+   "learning_number": 221,
+   "display_label": "فصل ۱۵ · موضوع ۲۲۱",
+   "title": "اگر فردی دوربین را به سمت دیگری بچرخاند چه راهکاری داریم؟"
+  },
+  {
+   "id": "t202",
+   "chapter": 15,
+   "learning_number": 222,
+   "display_label": "فصل ۱۵ · موضوع ۲۲۲",
+   "title": "آیا Tamper Detection جایگزین امنیت فیزیکی است؟"
+  },
+  {
+   "id": "t203",
+   "chapter": 15,
+   "learning_number": 223,
+   "display_label": "فصل ۱۵ · موضوع ۲۲۳",
+   "title": "حفاظت کابل دوربین در برابر خرابکاری"
+  },
+  {
+   "id": "t204",
+   "chapter": 15,
+   "learning_number": 224,
+   "display_label": "فصل ۱۵ · موضوع ۲۲۴",
+   "title": "آیا کابل شبکه دوربین باید در معرض دید باشد؟"
+  },
+  {
+   "id": "t205",
+   "chapter": 15,
+   "learning_number": 225,
+   "display_label": "فصل ۱۵ · موضوع ۲۲۵",
+   "title": "چرا رک باید قفل داشته باشد؟"
+  },
+  {
+   "id": "t206",
+   "chapter": 15,
+   "learning_number": 226,
+   "display_label": "فصل ۱۵ · موضوع ۲۲۶",
+   "title": "Access Control"
+  },
+  {
+   "id": "t207",
+   "chapter": 15,
+   "learning_number": 227,
+   "display_label": "فصل ۱۵ · موضوع ۲۲۷",
+   "title": "انواع کنترل دسترسی فیزیکی"
+  },
+  {
+   "id": "t208",
+   "chapter": 15,
+   "learning_number": 228,
+   "display_label": "فصل ۱۵ · موضوع ۲۲۸",
+   "title": "اصل Least Privilege در کنترل دسترسی فیزیکی"
+  },
+  {
+   "id": "t209",
+   "chapter": 15,
+   "learning_number": 229,
+   "display_label": "فصل ۱۵ · موضوع ۲۲۹",
+   "title": "Visitor Management"
+  },
+  {
+   "id": "t210",
+   "chapter": 15,
+   "learning_number": 230,
+   "display_label": "فصل ۱۵ · موضوع ۲۳۰",
+   "title": "چرا ثبت ورود و خروج مهم است؟"
+  },
+  {
+   "id": "t211",
+   "chapter": 15,
+   "learning_number": 231,
+   "display_label": "فصل ۱۵ · موضوع ۲۳۱",
+   "title": "Mantrap"
+  },
+  {
+   "id": "t212",
+   "chapter": 15,
+   "learning_number": 232,
+   "display_label": "فصل ۱۵ · موضوع ۲۳۲",
+   "title": "Anti-Tailgating"
+  },
+  {
+   "id": "t213",
+   "chapter": 15,
+   "learning_number": 233,
+   "display_label": "فصل ۱۵ · موضوع ۲۳۳",
+   "title": "Single Point of Failure (تکمیلی)"
+  },
+  {
+   "id": "t214",
+   "chapter": 15,
+   "learning_number": 234,
+   "display_label": "فصل ۱۵ · موضوع ۲۳۴",
+   "title": "رک امن"
+  },
+  {
+   "id": "t215",
+   "chapter": 15,
+   "learning_number": 235,
+   "display_label": "فصل ۱۵ · موضوع ۲۳۵",
+   "title": "اتاق مانیتورینگ چیست؟"
+  },
+  {
+   "id": "t216",
+   "chapter": 15,
+   "learning_number": 236,
+   "display_label": "فصل ۱۵ · موضوع ۲۳۶",
+   "title": "ویژگی‌های مهم اتاق مانیتورینگ"
+  },
+  {
+   "id": "t217",
+   "chapter": 15,
+   "learning_number": 237,
+   "display_label": "فصل ۱۵ · موضوع ۲۳۷",
+   "title": "آیا همه افراد باید اجازه ورود به اتاق مانیتورینگ داشته باشند؟"
+  },
+  {
+   "id": "t218",
+   "chapter": 15,
+   "learning_number": 238,
+   "display_label": "فصل ۱۵ · موضوع ۲۳۸",
+   "title": "چرا مانیتورهای اتاق کنترل باید به شکل مناسب قرار بگیرند؟"
+  },
+  {
+   "id": "t219",
+   "chapter": 15,
+   "learning_number": 239,
+   "display_label": "فصل ۱۵ · موضوع ۲۳۹",
+   "title": "آیا اتاق مانیتورینگ باید فقط به یک اپراتور وابسته باشد؟"
+  },
+  {
+   "id": "t220",
+   "chapter": 16,
+   "learning_number": 240,
+   "display_label": "فصل ۱۶ · موضوع ۲۴۰",
+   "title": "Environmental Monitoring"
+  },
+  {
+   "id": "t221",
+   "chapter": 16,
+   "learning_number": 241,
+   "display_label": "فصل ۱۶ · موضوع ۲۴۱",
+   "title": "چرا دمای بالا برای تجهیزات شبکه و Storage خطرناک است؟"
+  },
+  {
+   "id": "t222",
+   "chapter": 16,
+   "learning_number": 242,
+   "display_label": "فصل ۱۶ · موضوع ۲۴۲",
+   "title": "چرا رطوبت مهم است؟"
+  },
+  {
+   "id": "t223",
+   "chapter": 16,
+   "learning_number": 243,
+   "display_label": "فصل ۱۶ · موضوع ۲۴۳",
+   "title": "HVAC"
+  },
+  {
+   "id": "t224",
+   "chapter": 16,
+   "learning_number": 244,
+   "display_label": "فصل ۱۶ · موضوع ۲۴۴",
+   "title": "CRAC و CRAH"
+  },
+  {
+   "id": "t225",
+   "chapter": 16,
+   "learning_number": 245,
+   "display_label": "فصل ۱۶ · موضوع ۲۴۵",
+   "title": "Cold Aisle و Hot Aisle"
+  },
+  {
+   "id": "t226",
+   "chapter": 16,
+   "learning_number": 247,
+   "display_label": "فصل ۱۶ · موضوع ۲۴۷",
+   "title": "Fire Detection — تشخیص حریق"
+  },
+  {
+   "id": "t227",
+   "chapter": 16,
+   "learning_number": 248,
+   "display_label": "فصل ۱۶ · موضوع ۲۴۸",
+   "title": "Fire Suppression — اطفای حریق"
+  },
+  {
+   "id": "t228",
+   "chapter": 16,
+   "learning_number": 249,
+   "display_label": "فصل ۱۶ · موضوع ۲۴۹",
+   "title": "آیا برای اتاق تجهیزات فقط از کپسول آتش‌نشانی معمولی استفاده می‌شود؟"
+  },
+  {
+   "id": "t229",
+   "chapter": 16,
+   "learning_number": 250,
+   "display_label": "فصل ۱۶ · موضوع ۲۵۰",
+   "title": "چرا آب برای تجهیزات الکتریکی مشکل‌ساز است؟"
+  },
+  {
+   "id": "t230",
+   "chapter": 16,
+   "learning_number": 251,
+   "display_label": "فصل ۱۶ · موضوع ۲۵۱",
+   "title": "UPS چه نقشی در امنیت فیزیکی دارد؟"
+  },
+  {
+   "id": "t231",
+   "chapter": 16,
+   "learning_number": 252,
+   "display_label": "فصل ۱۶ · موضوع ۲۵۲",
+   "title": "Generator — مولد برق اضطراری"
+  },
+  {
+   "id": "t232",
+   "chapter": 16,
+   "learning_number": 253,
+   "display_label": "فصل ۱۶ · موضوع ۲۵۳",
+   "title": "تفاوت UPS و Generator"
+  },
+  {
+   "id": "t233",
+   "chapter": 16,
+   "learning_number": 254,
+   "display_label": "فصل ۱۶ · موضوع ۲۵۴",
+   "title": "Surge Protection — SPD"
+  },
+  {
+   "id": "t234",
+   "chapter": 16,
+   "learning_number": 255,
+   "display_label": "فصل ۱۶ · موضوع ۲۵۵",
+   "title": "ارت (Earthing)"
+  },
+  {
+   "id": "t235",
+   "chapter": 16,
+   "learning_number": 256,
+   "display_label": "فصل ۱۶ · موضوع ۲۵۶",
+   "title": "آیا ارت جایگزین UPS است؟"
+  },
+  {
+   "id": "t236",
+   "chapter": 16,
+   "learning_number": 257,
+   "display_label": "فصل ۱۶ · موضوع ۲۵۷",
+   "title": "IP Rating"
+  },
+  {
+   "id": "t237",
+   "chapter": 16,
+   "learning_number": 258,
+   "display_label": "فصل ۱۶ · موضوع ۲۵۸",
+   "title": "IK Rating"
+  },
+  {
+   "id": "t238",
+   "chapter": 16,
+   "learning_number": 259,
+   "display_label": "فصل ۱۶ · موضوع ۲۵۹",
+   "title": "Camera Housing"
+  },
+  {
+   "id": "t239",
+   "chapter": 16,
+   "learning_number": 260,
+   "display_label": "فصل ۱۶ · موضوع ۲۶۰",
+   "title": "چک‌لیست نهایی امنیت فیزیکی"
+  },
+  {
+   "id": "t240",
+   "chapter": 17,
+   "learning_number": 261,
+   "display_label": "فصل ۱۷ · موضوع ۲۶۱",
+   "title": "چرا استفاده از Password پیش‌فرض خطرناک است؟"
+  },
+  {
+   "id": "t241",
+   "chapter": 17,
+   "learning_number": 262,
+   "display_label": "فصل ۱۷ · موضوع ۲۶۲",
+   "title": "Password مناسب چه ویژگی‌هایی دارد؟"
+  },
+  {
+   "id": "t242",
+   "chapter": 17,
+   "learning_number": 263,
+   "display_label": "فصل ۱۷ · موضوع ۲۶۳",
+   "title": "Password Manager"
+  },
+  {
+   "id": "t243",
+   "chapter": 17,
+   "learning_number": 264,
+   "display_label": "فصل ۱۷ · موضوع ۲۶۴",
+   "title": "چرا نباید یک Password را برای همه دوربین‌ها استفاده کرد؟"
+  },
+  {
+   "id": "t244",
+   "chapter": 17,
+   "learning_number": 265,
+   "display_label": "فصل ۱۷ · موضوع ۲۶۵",
+   "title": "Account Management"
+  },
+  {
+   "id": "t245",
+   "chapter": 17,
+   "learning_number": 266,
+   "display_label": "فصل ۱۷ · موضوع ۲۶۶",
+   "title": "چرا حساب کاربری فردی بهتر از حساب مشترک است؟"
+  },
+  {
+   "id": "t246",
+   "chapter": 17,
+   "learning_number": 267,
+   "display_label": "فصل ۱۷ · موضوع ۲۶۷",
+   "title": "Accountability"
+  },
+  {
+   "id": "t247",
+   "chapter": 17,
+   "learning_number": 268,
+   "display_label": "فصل ۱۷ · موضوع ۲۶۸",
+   "title": "RBAC — Role-Based Access Control"
+  },
+  {
+   "id": "t248",
+   "chapter": 17,
+   "learning_number": 269,
+   "display_label": "فصل ۱۷ · موضوع ۲۶۹",
+   "title": "Administrator"
+  },
+  {
+   "id": "t249",
+   "chapter": 17,
+   "learning_number": 270,
+   "display_label": "فصل ۱۷ · موضوع ۲۷۰",
+   "title": "Operator"
+  },
+  {
+   "id": "t250",
+   "chapter": 17,
+   "learning_number": 271,
+   "display_label": "فصل ۱۷ · موضوع ۲۷۱",
+   "title": "Viewer"
+  },
+  {
+   "id": "t251",
+   "chapter": 17,
+   "learning_number": 272,
+   "display_label": "فصل ۱۷ · موضوع ۲۷۲",
+   "title": "Firmware"
+  },
+  {
+   "id": "t252",
+   "chapter": 17,
+   "learning_number": 273,
+   "display_label": "فصل ۱۷ · موضوع ۲۷۳",
+   "title": "چرا Firmware Update مهم است؟"
+  },
+  {
+   "id": "t253",
+   "chapter": 17,
+   "learning_number": 274,
+   "display_label": "فصل ۱۷ · موضوع ۲۷۴",
+   "title": "آیا باید هر Firmware جدید را بدون بررسی نصب کرد؟"
+  },
+  {
+   "id": "t254",
+   "chapter": 17,
+   "learning_number": 275,
+   "display_label": "فصل ۱۷ · موضوع ۲۷۵",
+   "title": "Patch Management"
+  },
+  {
+   "id": "t255",
+   "chapter": 17,
+   "learning_number": 276,
+   "display_label": "فصل ۱۷ · موضوع ۲۷۶",
+   "title": "چرا Firmware غیررسمی خطرناک است؟"
+  },
+  {
+   "id": "t256",
+   "chapter": 17,
+   "learning_number": 277,
+   "display_label": "فصل ۱۷ · موضوع ۲۷۷",
+   "title": "Secure Configuration"
+  },
+  {
+   "id": "t257",
+   "chapter": 17,
+   "learning_number": 278,
+   "display_label": "فصل ۱۷ · موضوع ۲۷۸",
+   "title": "Attack Surface"
+  },
+  {
+   "id": "t258",
+   "chapter": 17,
+   "learning_number": 279,
+   "display_label": "فصل ۱۷ · موضوع ۲۷۹",
+   "title": "چگونه Attack Surface دوربین را کاهش می‌دهیم؟"
+  },
+  {
+   "id": "t259",
+   "chapter": 17,
+   "learning_number": 280,
+   "display_label": "فصل ۱۷ · موضوع ۲۸۰",
+   "title": "UPnP"
+  },
+  {
+   "id": "t260",
+   "chapter": 17,
+   "learning_number": 281,
+   "display_label": "فصل ۱۷ · موضوع ۲۸۱",
+   "title": "Port Forwarding"
+  },
+  {
+   "id": "t261",
+   "chapter": 17,
+   "learning_number": 282,
+   "display_label": "فصل ۱۷ · موضوع ۲۸۲",
+   "title": "چرا نباید دوربین را مستقیم روی اینترنت قرار داد؟"
+  },
+  {
+   "id": "t262",
+   "chapter": 17,
+   "learning_number": 283,
+   "display_label": "فصل ۱۷ · موضوع ۲۸۳",
+   "title": "اولین کار پس از نصب دوربین IP"
+  },
+  {
+   "id": "t263",
+   "chapter": 17,
+   "learning_number": 284,
+   "display_label": "فصل ۱۷ · موضوع ۲۸۴",
+   "title": "Hardening NVR — ۱۱ قدم اساسی"
+  },
+  {
+   "id": "t264",
+   "chapter": 17,
+   "learning_number": 285,
+   "display_label": "فصل ۱۷ · موضوع ۲۸۵",
+   "title": "پاسخ کلاسیک مصاحبه — چطور CCTV را امن می‌کنید؟"
+  },
+  {
+   "id": "t265",
+   "chapter": 18,
+   "learning_number": 295,
+   "display_label": "فصل ۱۸ · موضوع ۲۹۵",
+   "title": "TLS"
+  },
+  {
+   "id": "t266",
+   "chapter": 18,
+   "learning_number": 296,
+   "display_label": "فصل ۱۸ · موضوع ۲۹۶",
+   "title": "SSL"
+  },
+  {
+   "id": "t267",
+   "chapter": 18,
+   "learning_number": 286,
+   "display_label": "فصل ۱۸ · موضوع ۲۸۶",
+   "title": "Hash"
+  },
+  {
+   "id": "t268",
+   "chapter": 18,
+   "learning_number": 287,
+   "display_label": "فصل ۱۸ · موضوع ۲۸۷",
+   "title": "Hash vs Encryption"
+  },
+  {
+   "id": "t269",
+   "chapter": 18,
+   "learning_number": 288,
+   "display_label": "فصل ۱۸ · موضوع ۲۸۸",
+   "title": "MD5، SHA-1، SHA-256"
+  },
+  {
+   "id": "t270",
+   "chapter": 18,
+   "learning_number": 292,
+   "display_label": "فصل ۱۸ · موضوع ۲۹۲",
+   "title": "AES"
+  },
+  {
+   "id": "t271",
+   "chapter": 18,
+   "learning_number": 289,
+   "display_label": "فصل ۱۸ · موضوع ۲۸۹",
+   "title": "Symmetric Encryption — رمزنگاری متقارن"
+  },
+  {
+   "id": "t272",
+   "chapter": 18,
+   "learning_number": 290,
+   "display_label": "فصل ۱۸ · موضوع ۲۹۰",
+   "title": "Asymmetric Encryption — رمزنگاری نامتقارن"
+  },
+  {
+   "id": "t273",
+   "chapter": 18,
+   "learning_number": 293,
+   "display_label": "فصل ۱۸ · موضوع ۲۹۳",
+   "title": "AES-256"
+  },
+  {
+   "id": "t274",
+   "chapter": 18,
+   "learning_number": 291,
+   "display_label": "فصل ۱۸ · موضوع ۲۹۱",
+   "title": "تفاوت Symmetric و Asymmetric"
+  },
+  {
+   "id": "t275",
+   "chapter": 18,
+   "learning_number": 294,
+   "display_label": "فصل ۱۸ · موضوع ۲۹۴",
+   "title": "Certificate — گواهی دیجیتال"
+  },
+  {
+   "id": "t276",
+   "chapter": 18,
+   "learning_number": 297,
+   "display_label": "فصل ۱۸ · موضوع ۲۹۷",
+   "title": "Logging"
+  },
+  {
+   "id": "t277",
+   "chapter": 18,
+   "learning_number": 298,
+   "display_label": "فصل ۱۸ · موضوع ۲۹۸",
+   "title": "چرا Log مهم است؟"
+  },
+  {
+   "id": "t278",
+   "chapter": 18,
+   "learning_number": 299,
+   "display_label": "فصل ۱۸ · موضوع ۲۹۹",
+   "title": "SIEM"
+  },
+  {
+   "id": "t279",
+   "chapter": 18,
+   "learning_number": 300,
+   "display_label": "فصل ۱۸ · موضوع ۳۰۰",
+   "title": "آیا هر CCTV به SIEM نیاز دارد؟"
+  },
+  {
+   "id": "t280",
+   "chapter": 12,
+   "learning_number": 184,
+   "display_label": "فصل ۱۲ · موضوع ۱۸۴",
+   "title": "Backup"
+  },
+  {
+   "id": "t281",
+   "chapter": 12,
+   "learning_number": 185,
+   "display_label": "فصل ۱۲ · موضوع ۱۸۵",
+   "title": "آیا RAID جایگزین Backup است؟ (بخش ششم)"
+  },
+  {
+   "id": "t282",
+   "chapter": 12,
+   "learning_number": 186,
+   "display_label": "فصل ۱۲ · موضوع ۱۸۶",
+   "title": "Disaster Recovery"
+  },
+  {
+   "id": "t283",
+   "chapter": 12,
+   "learning_number": 187,
+   "display_label": "فصل ۱۲ · موضوع ۱۸۷",
+   "title": "RPO — Recovery Point Objective"
+  },
+  {
+   "id": "t284",
+   "chapter": 12,
+   "learning_number": 188,
+   "display_label": "فصل ۱۲ · موضوع ۱۸۸",
+   "title": "RTO — Recovery Time Objective"
+  },
+  {
+   "id": "t285",
+   "chapter": 12,
+   "learning_number": 189,
+   "display_label": "فصل ۱۲ · موضوع ۱۸۹",
+   "title": "تفاوت RPO و RTO"
+  },
+  {
+   "id": "t286",
+   "chapter": 6,
+   "learning_number": 73,
+   "display_label": "فصل ۶ · موضوع ۷۳",
+   "title": "Risk — ریسک"
+  },
+  {
+   "id": "t287",
+   "chapter": 6,
+   "learning_number": 71,
+   "display_label": "فصل ۶ · موضوع ۷۱",
+   "title": "Threat — تهدید"
+  },
+  {
+   "id": "t288",
+   "chapter": 6,
+   "learning_number": 72,
+   "display_label": "فصل ۶ · موضوع ۷۲",
+   "title": "Vulnerability — آسیب‌پذیری"
+  },
+  {
+   "id": "t289",
+   "chapter": 6,
+   "learning_number": 70,
+   "display_label": "فصل ۶ · موضوع ۷۰",
+   "title": "Asset — دارایی"
+  },
+  {
+   "id": "t290",
+   "chapter": 6,
+   "learning_number": 74,
+   "display_label": "فصل ۶ · موضوع ۷۴",
+   "title": "Control — اقدام کنترلی"
+  },
+  {
+   "id": "t291",
+   "chapter": 19,
+   "learning_number": 301,
+   "display_label": "فصل ۱۹ · موضوع ۳۰۱",
+   "title": "ISO/IEC 27001"
+  },
+  {
+   "id": "t292",
+   "chapter": 19,
+   "learning_number": 302,
+   "display_label": "فصل ۱۹ · موضوع ۳۰۲",
+   "title": "ISO 22301"
+  },
+  {
+   "id": "t293",
+   "chapter": 16,
+   "learning_number": 246,
+   "display_label": "فصل ۱۶ · موضوع ۲۴۶",
+   "title": "TIA-942 و استانداردهای دیتاسنتر"
+  },
+  {
+   "id": "t294",
+   "chapter": 19,
+   "learning_number": 303,
+   "display_label": "فصل ۱۹ · موضوع ۳۰۳",
+   "title": "عیب‌یابی گام‌به‌گام + مصاحبه + چک‌لیست"
+  },
+  {
+   "id": "t295",
+   "chapter": 20,
+   "learning_number": 304,
+   "display_label": "فصل ۲۰ · موضوع ۳۰۴",
+   "title": "ابزار عمومی نصب"
+  },
+  {
+   "id": "t296",
+   "chapter": 20,
+   "learning_number": 305,
+   "display_label": "فصل ۲۰ · موضوع ۳۰۵",
+   "title": "ابزار کابل و شبکه"
+  },
+  {
+   "id": "t297",
+   "chapter": 20,
+   "learning_number": 306,
+   "display_label": "فصل ۲۰ · موضوع ۳۰۶",
+   "title": "ابزار تست و تنظیم دوربین"
+  },
+  {
+   "id": "t298",
+   "chapter": 20,
+   "learning_number": 307,
+   "display_label": "فصل ۲۰ · موضوع ۳۰۷",
+   "title": "انواع دوربین برای نصاب"
+  },
+  {
+   "id": "t299",
+   "chapter": 20,
+   "learning_number": 308,
+   "display_label": "فصل ۲۰ · موضوع ۳۰۸",
+   "title": "انواع سوئیچ"
+  },
+  {
+   "id": "t300",
+   "chapter": 20,
+   "learning_number": 309,
+   "display_label": "فصل ۲۰ · موضوع ۳۰۹",
+   "title": "انواع رک"
+  },
+  {
+   "id": "t301",
+   "chapter": 20,
+   "learning_number": 310,
+   "display_label": "فصل ۲۰ · موضوع ۳۱۰",
+   "title": "انواع کابل"
+  },
+  {
+   "id": "t302",
+   "chapter": 23,
+   "learning_number": 347,
+   "display_label": "فصل ۲۳ · موضوع ۳۴۷",
+   "title": "اجزای دزدگیر"
+  },
+  {
+   "id": "t303",
+   "chapter": 23,
+   "learning_number": 348,
+   "display_label": "فصل ۲۳ · موضوع ۳۴۸",
+   "title": "زون‌بندی و سیم‌کشی دزدگیر"
+  },
+  {
+   "id": "t304",
+   "chapter": 20,
+   "learning_number": 311,
+   "display_label": "فصل ۲۰ · موضوع ۳۱۱",
+   "title": "لوازم نصب و تغذیه"
+  },
+  {
+   "id": "t305",
+   "chapter": 11,
+   "learning_number": 154,
+   "display_label": "فصل ۱۱ · موضوع ۱۵۴",
+   "title": "ترتیب رنگ‌ها: T568A و T568B"
+  },
+  {
+   "id": "t306",
+   "chapter": 20,
+   "learning_number": 312,
+   "display_label": "فصل ۲۰ · موضوع ۳۱۲",
+   "title": "ایمنی کار نصاب"
+  },
+  {
+   "id": "t307",
+   "chapter": 20,
+   "learning_number": 313,
+   "display_label": "فصل ۲۰ · موضوع ۳۱۳",
+   "title": "چک‌لیست کیف تکنسین"
+  },
+  {
+   "id": "t308",
+   "chapter": 20,
+   "learning_number": 314,
+   "display_label": "فصل ۲۰ · موضوع ۳۱۴",
+   "title": "مقایسه‌ی انواع کابل"
+  },
+  {
+   "id": "t309",
+   "chapter": 20,
+   "learning_number": 315,
+   "display_label": "فصل ۲۰ · موضوع ۳۱۵",
+   "title": "آزمایشگاه: Budget PoE و منبع تغذیه"
+  },
+  {
+   "id": "t310",
+   "chapter": 11,
+   "learning_number": 155,
+   "display_label": "فصل ۱۱ · موضوع ۱۵۵",
+   "title": "مراحل کابل‌کشی"
+  },
+  {
+   "id": "t311",
+   "chapter": 11,
+   "learning_number": 156,
+   "display_label": "فصل ۱۱ · موضوع ۱۵۶",
+   "title": "مراحل سر‌زدن RJ45 قدم‌به‌قدم"
+  },
+  {
+   "id": "t312",
+   "chapter": 11,
+   "learning_number": 157,
+   "display_label": "فصل ۱۱ · موضوع ۱۵۷",
+   "title": "پانچ Keystone و Patch Panel"
+  },
+  {
+   "id": "t313",
+   "chapter": 11,
+   "learning_number": 158,
+   "display_label": "فصل ۱۱ · موضوع ۱۵۸",
+   "title": "انواع کانکتور و فیش"
+  },
+  {
+   "id": "t314",
+   "chapter": 20,
+   "learning_number": 316,
+   "display_label": "فصل ۲۰ · موضوع ۳۱۶",
+   "title": "اتصال BNC و DC"
+  },
+  {
+   "id": "t315",
+   "chapter": 23,
+   "learning_number": 349,
+   "display_label": "فصل ۲۳ · موضوع ۳۴۹",
+   "title": "اتصالات و ترمینال‌های دزدگیر"
+  },
+  {
+   "id": "t316",
+   "chapter": 20,
+   "learning_number": 317,
+   "display_label": "فصل ۲۰ · موضوع ۳۱۷",
+   "title": "تست و عیب‌یابی کابل"
+  },
+  {
+   "id": "t317",
+   "chapter": 21,
+   "learning_number": 318,
+   "display_label": "فصل ۲۱ · موضوع ۳۱۸",
+   "title": "مسیر کار تکنسین: از بازدید تا تحویل"
+  },
+  {
+   "id": "t318",
+   "chapter": 21,
+   "learning_number": 319,
+   "display_label": "فصل ۲۱ · موضوع ۳۱۹",
+   "title": "مولتی‌متر: ولتاژ، پیوستگی و مقاومت"
+  },
+  {
+   "id": "t319",
+   "chapter": 21,
+   "learning_number": 320,
+   "display_label": "فصل ۲۱ · موضوع ۳۲۰",
+   "title": "کابل‌تستر، Toner و Certifier: هر کدام چه می‌گویند؟"
+  },
+  {
+   "id": "t320",
+   "chapter": 21,
+   "learning_number": 321,
+   "display_label": "فصل ۲۱ · موضوع ۳۲۱",
+   "title": "ابزار فیبر نوری برای تازه‌کار"
+  },
+  {
+   "id": "t321",
+   "chapter": 21,
+   "learning_number": 322,
+   "display_label": "فصل ۲۱ · موضوع ۳۲۲",
+   "title": "ابزارهای لپ‌تاپ برای تکنسین"
+  },
+  {
+   "id": "t322",
+   "chapter": 21,
+   "learning_number": 323,
+   "display_label": "فصل ۲۱ · موضوع ۳۲۳",
+   "title": "اندازه‌گیری تصویر: میدان دید، PPM و DORI"
+  },
+  {
+   "id": "t323",
+   "chapter": 21,
+   "learning_number": 324,
+   "display_label": "فصل ۲۱ · موضوع ۳۲۴",
+   "title": "برچسب‌زنی و مستندسازی میدانی"
+  },
+  {
+   "id": "t324",
+   "chapter": 21,
+   "learning_number": 325,
+   "display_label": "فصل ۲۱ · موضوع ۳۲۵",
+   "title": "عیب‌یابی میدانی با ابزار: دوربین تصویر ندارد"
+  },
+  {
+   "id": "t325",
+   "chapter": 22,
+   "learning_number": 326,
+   "display_label": "فصل ۲۲ · موضوع ۳۲۶",
+   "title": "ساختار سامانه دوربین آنالوگ و مسیر تصویر"
+  },
+  {
+   "id": "t326",
+   "chapter": 22,
+   "learning_number": 327,
+   "display_label": "فصل ۲۲ · موضوع ۳۲۷",
+   "title": "CVBS و HD-over-Coax؛ تفاوت نسل‌ها"
+  },
+  {
+   "id": "t327",
+   "chapter": 22,
+   "learning_number": 328,
+   "display_label": "فصل ۲۲ · موضوع ۳۲۸",
+   "title": "مقایسه AHD، HD-TVI و HD-CVI"
+  },
+  {
+   "id": "t328",
+   "chapter": 22,
+   "learning_number": 329,
+   "display_label": "فصل ۲۲ · موضوع ۳۲۹",
+   "title": "انتخاب دوربین آنالوگ، لنز و بدنه"
+  },
+  {
+   "id": "t329",
+   "chapter": 22,
+   "learning_number": 330,
+   "display_label": "فصل ۲۲ · موضوع ۳۳۰",
+   "title": "انتخاب DVR و XVR برای سامانه آنالوگ"
+  },
+  {
+   "id": "t330",
+   "chapter": 22,
+   "learning_number": 331,
+   "display_label": "فصل ۲۲ · موضوع ۳۳۱",
+   "title": "کابل کواکسیال RG59 و RG6 در CCTV"
+  },
+  {
+   "id": "t331",
+   "chapter": 22,
+   "learning_number": 332,
+   "display_label": "فصل ۲۲ · موضوع ۳۳۲",
+   "title": "ساخت و نصب BNC و انتخاب Video Balun"
+  },
+  {
+   "id": "t332",
+   "chapter": 22,
+   "learning_number": 333,
+   "display_label": "فصل ۲۲ · موضوع ۳۳۳",
+   "title": "کابل‌کشی کواکسیال، مسیر و اتصال زمین"
+  },
+  {
+   "id": "t333",
+   "chapter": 22,
+   "learning_number": 334,
+   "display_label": "فصل ۲۲ · موضوع ۳۳۴",
+   "title": "محاسبه منبع تغذیه و افت ولتاژ دوربین"
+  },
+  {
+   "id": "t334",
+   "chapter": 22,
+   "learning_number": 335,
+   "display_label": "فصل ۲۲ · موضوع ۳۳۵",
+   "title": "جانمایی و نصب فیزیکی دوربین آنالوگ"
+  },
+  {
+   "id": "t335",
+   "chapter": 22,
+   "learning_number": 336,
+   "display_label": "فصل ۲۲ · موضوع ۳۳۶",
+   "title": "راه‌اندازی اولیه DVR و تنظیم ورودی تصویر"
+  },
+  {
+   "id": "t336",
+   "chapter": 22,
+   "learning_number": 337,
+   "display_label": "فصل ۲۲ · موضوع ۳۳۷",
+   "title": "منوی OSD و کنترل UTC روی کواکسیال"
+  },
+  {
+   "id": "t337",
+   "chapter": 22,
+   "learning_number": 338,
+   "display_label": "فصل ۲۲ · موضوع ۳۳۸",
+   "title": "تنظیم نور، رنگ، WDR و دید در شب"
+  },
+  {
+   "id": "t338",
+   "chapter": 22,
+   "learning_number": 339,
+   "display_label": "فصل ۲۲ · موضوع ۳۳۹",
+   "title": "فوکوس و لنز"
+  },
+  {
+   "id": "t339",
+   "chapter": 22,
+   "learning_number": 340,
+   "display_label": "فصل ۲۲ · موضوع ۳۴۰",
+   "title": "ضبط، زمان‌بندی و بازپخش DVR"
+  },
+  {
+   "id": "t340",
+   "chapter": 22,
+   "learning_number": 341,
+   "display_label": "فصل ۲۲ · موضوع ۳۴۱",
+   "title": "عیب‌یابی تصویر سیاه و NO VIDEO"
+  },
+  {
+   "id": "t341",
+   "chapter": 22,
+   "learning_number": 342,
+   "display_label": "فصل ۲۲ · موضوع ۳۴۲",
+   "title": "عیب‌یابی نویز و خطوط تصویر"
+  },
+  {
+   "id": "t342",
+   "chapter": 22,
+   "learning_number": 343,
+   "display_label": "فصل ۲۲ · موضوع ۳۴۳",
+   "title": "ابزار تست دوربین آنالوگ"
+  },
+  {
+   "id": "t343",
+   "chapter": 22,
+   "learning_number": 344,
+   "display_label": "فصل ۲۲ · موضوع ۳۴۴",
+   "title": "PTZ آنالوگ، RS-485 و کنترل حرکت"
+  },
+  {
+   "id": "t344",
+   "chapter": 22,
+   "learning_number": 345,
+   "display_label": "فصل ۲۲ · موضوع ۳۴۵",
+   "title": "بازرسی و تحویل سامانه آنالوگ"
+  },
+  {
+   "id": "t345",
+   "chapter": 22,
+   "learning_number": 346,
+   "display_label": "فصل ۲۲ · موضوع ۳۴۶",
+   "title": "ارتقای سامانه آنالوگ به XVR یا IP"
+  },
+  {
+   "id": "t346",
+   "chapter": 24,
+   "learning_number": 350,
+   "display_label": "فصل ۲۴ · موضوع ۳۵۰",
+   "title": "شناخت معماری دوربین سیم‌کارتی و انواع سامانه سلولی"
+  },
+  {
+   "id": "t347",
+   "chapter": 24,
+   "learning_number": 351,
+   "display_label": "فصل ۲۴ · موضوع ۳۵۱",
+   "title": "شبکه سلولی، LTE/4G، 5G و سازگاری سیم‌کارت"
+  },
+  {
+   "id": "t348",
+   "chapter": 24,
+   "learning_number": 352,
+   "display_label": "فصل ۲۴ · موضوع ۳۵۲",
+   "title": "انتخاب، فعال‌سازی و تنظیم SIM و APN"
+  },
+  {
+   "id": "t349",
+   "chapter": 24,
+   "learning_number": 353,
+   "display_label": "فصل ۲۴ · موضوع ۳۵۳",
+   "title": "بازدید رادیویی، آنتن و سنجش کیفیت سیگنال"
+  },
+  {
+   "id": "t350",
+   "chapter": 24,
+   "learning_number": 354,
+   "display_label": "فصل ۲۴ · موضوع ۳۵۴",
+   "title": "طراحی برق، باتری و سامانه خورشیدی"
+  },
+  {
+   "id": "t351",
+   "chapter": 24,
+   "learning_number": 355,
+   "display_label": "فصل ۲۴ · موضوع ۳۵۵",
+   "title": "محاسبه مصرف اینترنت و انتخاب بسته داده"
+  },
+  {
+   "id": "t352",
+   "chapter": 24,
+   "learning_number": 356,
+   "display_label": "فصل ۲۴ · موضوع ۳۵۶",
+   "title": "CGNAT، IP عمومی و روش‌های دسترسی از راه دور"
+  },
+  {
+   "id": "t353",
+   "chapter": 24,
+   "learning_number": 357,
+   "display_label": "فصل ۲۴ · موضوع ۳۵۷",
+   "title": "راه‌اندازی اولیه، اپلیکیشن و اتصال به پلتفرم"
+  },
+  {
+   "id": "t354",
+   "chapter": 24,
+   "learning_number": 358,
+   "display_label": "فصل ۲۴ · موضوع ۳۵۸",
+   "title": "ضبط محلی، کارت حافظه، ابر و مدیریت رخداد"
+  },
+  {
+   "id": "t355",
+   "chapter": 24,
+   "learning_number": 359,
+   "display_label": "فصل ۲۴ · موضوع ۳۵۹",
+   "title": "انتخاب محل، نصب فیزیکی و حفاظت محیطی"
+  },
+  {
+   "id": "t356",
+   "chapter": 24,
+   "learning_number": 360,
+   "display_label": "فصل ۲۴ · موضوع ۳۶۰",
+   "title": "عیب‌یابی مرحله‌ای دوربین سیم‌کارتی"
+  },
+  {
+   "id": "t357",
+   "chapter": 24,
+   "learning_number": 361,
+   "display_label": "فصل ۲۴ · موضوع ۳۶۱",
+   "title": "امنیت سایبری، حریم خصوصی، نگهداری و تحویل"
+  },
+  {
+   "id": "t358",
+   "chapter": 24,
+   "learning_number": 362,
+   "display_label": "فصل ۲۴ · موضوع ۳۶۲",
+   "title": "طراحی شبکه محلی چنددوربینه پشت روتر سلولی"
+  },
+  {
+   "id": "t359",
+   "chapter": 24,
+   "learning_number": 363,
+   "display_label": "فصل ۲۴ · موضوع ۳۶۳",
+   "title": "آزمون مصرف داده و ظرفیت واقعی ارتباط سلولی"
+  },
+  {
+   "id": "t360",
+   "chapter": 24,
+   "learning_number": 364,
+   "display_label": "فصل ۲۴ · موضوع ۳۶۴",
+   "title": "راه‌اندازی، آزمون پذیرش و تحویل سامانه سیم‌کارتی"
+  },
+  {
+   "id": "t361",
+   "chapter": 24,
+   "learning_number": 365,
+   "display_label": "فصل ۲۴ · موضوع ۳۶۵",
+   "title": "عیب‌یابی لایه‌ای از برق تا تصویر راه دور"
+  },
+  {
+   "id": "t362",
+   "chapter": 24,
+   "learning_number": 366,
+   "display_label": "فصل ۲۴ · موضوع ۳۶۶",
+   "title": "امنیت حساب، مالکیت دستگاه و حریم خصوصی"
+  },
+  {
+   "id": "t363",
+   "chapter": 24,
+   "learning_number": 367,
+   "display_label": "فصل ۲۴ · موضوع ۳۶۷",
+   "title": "نگهداری دوره‌ای و طراحی پروژه یکپارچه"
+  },
+  {
+   "id": "t364",
+   "chapter": 27,
+   "learning_number": null,
+   "display_label": "فصل ۲۷ · تمرین‌های عملی · دستهٔ ۱ (مبانی شبکه تا نظارت تصویری)",
+   "title": "تمرین‌های مهارتی شبکه، PoE، امنیت و انتخاب تجهیز"
+  },
+  {
+   "id": "t365",
+   "chapter": 27,
+   "learning_number": null,
+   "display_label": "فصل ۲۷ · تمرین‌های عملی · دستهٔ ۲ (کدک، لنز، طراحی، پهنای باند و پایداری لینک)",
+   "title": "تمرین‌های مهارتی تصویر، لنز، نور، طراحی پوشش و پهنای باند"
+  },
+  {
+   "id": "t366",
+   "chapter": 27,
+   "learning_number": null,
+   "display_label": "فصل ۲۷ · تمرین‌های عملی · دستهٔ ۳ (دوربین‌های آنالوگ)",
+   "title": "تمرین‌های مهارتی دوربین آنالوگ، BNC، کابل، تغذیه، DVR/XVR و عیب‌یابی"
+  },
+  {
+   "id": "t367",
+   "chapter": 27,
+   "learning_number": null,
+   "display_label": "فصل ۲۷ · تمرین‌های عملی · دستهٔ ۴ (ابزار، کابل‌کشی، PoE و عیب‌یابی)",
+   "title": "تمرین‌های مهارتی ابزار، کابل‌کشی، سرزدن، تست کابل، PoE و عیب‌یابی میدانی"
+  },
+  {
+   "id": "t368",
+   "chapter": 27,
+   "learning_number": null,
+   "display_label": "فصل ۲۷ · تمرین‌های عملی · دستهٔ ۵ (Loop/STP، فیبر، ذخیره‌سازی، RAID، UPS و امنیت فیزیکی)",
+   "title": "تمرین‌های مهارتی فاصله و فیبر، رک، محاسبهٔ Storage و RAID، UPS، NTP و امنیت فیزیکی"
+  },
+  {
+   "id": "t369",
+   "chapter": 27,
+   "learning_number": null,
+   "display_label": "فصل ۲۷ · تمرین‌های عملی · دستهٔ ۶ (امنیت فیزیکی، برق، امنیت دستگاه، رمزنگاری، ریسک و سیم‌کارت)",
+   "title": "تمرین‌های مهارتی امنیت فیزیکی، برق و محافظت، امنیت دستگاه و سیستم‌های سیم‌کارتی"
+  },
+  {
+   "id": "t370",
+   "chapter": 27,
+   "learning_number": null,
+   "display_label": "فصل ۲۷ · تمرین‌های عملی · دستهٔ ۷ (تعمیق موضوع‌های کم‌عمق)",
+   "title": "تعمیق مهارت‌های عیب‌یابی، BNC/DC، RJ45/Keystone، تستر، PoE و شبکه"
+  },
+  {
+   "id": "t371",
+   "chapter": 27,
+   "learning_number": null,
+   "display_label": "فصل ۲۷ · تمرین‌های عملی · دستهٔ ۸ (تمرین‌های تصویری SVG)",
+   "title": "تمرین‌های تصویری: شماتیک، تشخیص و محاسبه روی شکل"
+  },
+  {
+   "id": "t372",
+   "chapter": 25,
+   "learning_number": 368,
+   "display_label": "فصل ۲۵ · موضوع ۳۶۸",
+   "title": "پیداکردن و فعال‌سازی امن دوربین IP جدید"
+  },
+  {
+   "id": "t373",
+   "chapter": 25,
+   "learning_number": 369,
+   "display_label": "فصل ۲۵ · موضوع ۳۶۹",
+   "title": "Main Stream و Sub Stream — کدام برای چه کاری؟"
+  },
+  {
+   "id": "t374",
+   "chapter": 25,
+   "learning_number": 370,
+   "display_label": "فصل ۲۵ · موضوع ۳۷۰",
+   "title": "RTSP — آدرس جریان، تست با VLC و افزودن دوربین"
+  },
+  {
+   "id": "t375",
+   "chapter": 25,
+   "learning_number": 371,
+   "display_label": "فصل ۲۵ · موضوع ۳۷۱",
+   "title": "تشخیص حرکت، Line Crossing و کاهش آلارم کاذب"
+  },
+  {
+   "id": "t376",
+   "chapter": 26,
+   "learning_number": 372,
+   "display_label": "فصل ۲۶ · موضوع ۳۷۲",
+   "title": "تنظیم نوع سیگنال کانال‌های DVR/XVR در عمل"
+  },
+  {
+   "id": "t377",
+   "chapter": 26,
+   "learning_number": 373,
+   "display_label": "فصل ۲۶ · موضوع ۳۷۳",
+   "title": "تعویض نوع سیگنال دوربین چندفرمتی (AHD/TVI/CVI/CVBS)"
+  },
+  {
+   "id": "t378",
+   "chapter": 26,
+   "learning_number": 374,
+   "display_label": "فصل ۲۶ · موضوع ۳۷۴",
+   "title": "دسترسی از راه دور به DVR/XVR با موبایل (P2P)"
+  },
+  {
+   "id": "t379",
+   "chapter": 26,
+   "learning_number": 375,
+   "display_label": "فصل ۲۶ · موضوع ۳۷۵",
+   "title": "تشخیص حرکت و آلارم در DVR/XVR"
+  },
+  {
+   "id": "t380",
+   "chapter": 11,
+   "learning_number": 159,
+   "display_label": "فصل ۱۱ · موضوع ۱۵۹",
+   "title": "Wi-Fi در CCTV: بریج بی‌سیم، ظرفیت واقعی و امنیت WPA2/WPA3"
+  },
+  {
+   "id": "t381",
+   "chapter": 1,
+   "learning_number": 8,
+   "display_label": "فصل ۱ · موضوع ۸",
+   "title": "CIDR و ساب‌نت‌بندی: محاسبه شبکه، Broadcast و تعداد میزبان"
+  },
+  {
+   "id": "t382",
+   "chapter": 1,
+   "learning_number": 10,
+   "display_label": "فصل ۱ · موضوع ۱۰",
+   "title": "Router و مسیریابی: چگونه بسته از شبکهٔ دوربین به شبکهٔ دیگر می‌رسد"
+  },
+  {
+   "id": "t383",
+   "chapter": 4,
+   "learning_number": 42,
+   "display_label": "فصل ۴ · موضوع ۴۲",
+   "title": "سوئیچ مدیریتی و غیرمدیریتی و جدول MAC"
+  }
+ ],
+ "appendices": [
+  {
+   "id": "apA",
+   "title": "واژه‌نامه جامع اصطلاحات CCTV و شبکه",
+   "display_label": "پیوست الف"
+  },
+  {
+   "id": "apB",
+   "title": "جدول پورت‌های IANA و پرکاربرد در CCTV",
+   "display_label": "پیوست ب"
+  },
+  {
+   "id": "apC",
+   "title": "فرم‌ها و چک‌لیست‌های قابل چاپ",
+   "display_label": "پیوست ج"
+  },
+  {
+   "id": "apD",
+   "title": "کیف پول جیبی تکنسین — مرجع سریع میدانی",
+   "display_label": "پیوست د"
+  },
+  {
+   "id": "apE",
+   "title": "چالش‌های اجرایی و عملیاتی پروژه‌های آنالوگ و IP",
+   "display_label": "پیوست ه"
+  },
+  {
+   "id": "apF",
+   "title": "مقایسه برندهای رایج CCTV و شبکه",
+   "display_label": "پیوست و"
+  },
+  {
+   "id": "apG",
+   "title": "۱۸ سناریوی متنوع — تمرین طراحی پروژه",
+   "display_label": "پیوست ز"
+  },
+  {
+   "id": "apH",
+   "title": "سؤال‌های مصاحبه با پاسخ‌های کوتاه",
+   "display_label": "پیوست ح"
+  },
+  {
+   "id": "apI",
+   "title": "قالب پاسخ مصاحبه: جمله‌های آماده و الگوی ۹مرحله‌ای عیب‌یابی",
+   "display_label": "پیوست ط"
+  }
+ ]
+}

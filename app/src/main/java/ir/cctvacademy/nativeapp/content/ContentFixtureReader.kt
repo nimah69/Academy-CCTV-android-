@@ -33,6 +33,54 @@ object ContentFixtureReader {
         }
     }
 
+    /** Practice-bank items in source order. Unsupported/ill-formed rows are skipped, never invented. */
+    fun readPractices(json: String): List<AcademyPractice> {
+        val array = JSONObject(json).optJSONArray("practices") ?: JSONArray()
+        return buildList {
+            for (i in 0 until array.length()) {
+                val o = array.optJSONObject(i) ?: continue
+                val id = o.optString("source_practice_id").takeIf { it.isNotBlank() } ?: continue
+                val type = o.optString("type")
+                val options = o.optJSONArray("options")?.let { a -> List(a.length()) { a.optString(it) } }.orEmpty()
+                val answer = o.opt("answer")
+                val indices = when (answer) {
+                    is Int -> listOf(answer)
+                    is JSONArray -> List(answer.length()) { answer.optInt(it) }
+                    else -> emptyList()
+                }
+                val rule = o.optJSONArray("numeric_rule")
+                val item = ir.cctvacademy.nativeapp.domain.PracticeItem(
+                    id = id,
+                    topicNumber = o.optInt("source_topic_learning_number"),
+                    type = type,
+                    title = o.optString("title"),
+                    question = o.optString("prompt"),
+                    options = options,
+                    answerIndices = if (type == "single" || type == "multi" || type == "order") indices else emptyList(),
+                    numericAnswer = if (type == "numeric" && answer is Number) answer.toDouble() else null,
+                    tolerance = if (type == "numeric") rule?.optDouble(0, 0.0) ?: 0.0 else 0.0,
+                    unit = if (type == "numeric") rule?.optString(1).orEmpty() else "",
+                    spotAnswer = if (type == "spot") answer as? String else null,
+                    explanation = o.optString("explanation"),
+                    commonError = o.optString("common_error"),
+                    spotSvg = if (type == "spot" && !o.isNull("spot_svg")) o.optString("spot_svg").takeIf { it.isNotBlank() } else null,
+                    safetyNote = o.optString("safety_note"),
+                )
+                add(AcademyPractice(
+                    item = item,
+                    source = SourceTrace(
+                        sourceRef = o.optString("source_ref"),
+                        sourceHtmlId = null,
+                        rawHtmlSha256 = null,
+                    ),
+                    sourceTopicHtmlId = o.optString("source_topic_html_id").takeIf { it.isNotBlank() && it != "null" },
+                    bank = o.optInt("bank_number"),
+                    level = o.optInt("level"),
+                ))
+            }
+        }
+    }
+
     fun readQuizzes(json: String): Map<String, AcademyQuiz> {
         val array = JSONObject(json).optJSONArray("quizzes") ?: JSONArray()
         return buildMap {
@@ -182,19 +230,31 @@ object ContentFixtureReader {
         }
     }
 
+    private val richTokenPattern = Regex(
+        "<code\\b[^>]*>([\\s\\S]*?)</code>|<a\\b[^>]*?\\bhref=\"(#[^\"]*)\"[^>]*>([\\s\\S]*?)</a>",
+        RegexOption.IGNORE_CASE,
+    )
+
     private fun parseRichText(id: String, order: Int, path: String, source: SourceTrace, raw: String): ContentBlock? {
-        val codePattern = Regex("<code\\b[^>]*>([\\s\\S]*?)</code>", RegexOption.IGNORE_CASE)
-        val matches = codePattern.findAll(raw).toList()
+        val matches = richTokenPattern.findAll(raw).toList()
         if (matches.isEmpty()) return null
         val segments = mutableListOf<RichTextSegment>()
         var cursor = 0
         matches.forEach { match ->
             if (match.range.first > cursor) {
                 val before = stripTagsPreservingSpaces(raw.substring(cursor, match.range.first))
+                // A whitespace-only gap between two inline tokens (for example two links) is a real word separator.
                 if (before.isNotBlank()) segments += RichTextSegment(before, false)
+                else if (segments.isNotEmpty() && before.isNotEmpty()) segments += RichTextSegment(" ", false)
             }
-            val code = stripTagsPreservingSpaces(match.groupValues[1])
-            if (code.isNotBlank()) segments += RichTextSegment(code, true)
+            val href = match.groups[2]?.value
+            if (href != null) {
+                val label = stripTagsPreservingSpaces(match.groupValues[3])
+                if (label.isNotBlank()) segments += RichTextSegment(label, false, href)
+            } else {
+                val code = stripTagsPreservingSpaces(match.groupValues[1])
+                if (code.isNotBlank()) segments += RichTextSegment(code, true)
+            }
             cursor = match.range.last + 1
         }
         if (cursor < raw.length) {

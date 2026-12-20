@@ -19,7 +19,11 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.style.TextAlign
@@ -95,14 +99,28 @@ fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = empt
 
 @Composable
 private fun RichTextContent(block: RichTextBlock, modifier: Modifier) {
-    val annotated = remember(block.segments) {
+    val navigator = LocalInternalLinkNavigator.current
+    val linkColor = MaterialTheme.colorScheme.primary
+    val mutedColor = MaterialTheme.colorScheme.onSurfaceVariant
+    val annotated = remember(block.segments, navigator, linkColor, mutedColor) {
         buildAnnotatedString {
             block.segments.forEach { segment ->
-                if (segment.isCode) {
-                    withStyle(SpanStyle(fontFamily = FontFamily.Monospace, background = Color(0x1F808080))) {
+                val href = segment.linkHref
+                when {
+                    segment.isCode -> withStyle(SpanStyle(fontFamily = FontFamily.Monospace, background = Color(0x1F808080))) {
                         append(segment.text)
                     }
-                } else append(segment.text)
+                    href != null && navigator != null && navigator.resolve(href).route != null -> withLink(
+                        LinkAnnotation.Clickable(
+                            tag = href,
+                            styles = TextLinkStyles(SpanStyle(color = linkColor, textDecoration = TextDecoration.Underline)),
+                            linkInteractionListener = { navigator.open(href) },
+                        )
+                    ) { append(segment.text) }
+                    // Invalid / unresolvable target: shown as controlled, non-clickable text.
+                    href != null -> withStyle(SpanStyle(color = mutedColor)) { append(segment.text) }
+                    else -> append(segment.text)
+                }
             }
         }
     }

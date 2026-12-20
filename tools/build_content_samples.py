@@ -12,7 +12,9 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 
 EXPECTED_HTML_SHA = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039"
 TOPIC_IDS = ["t1", "t14", "t109", "t382"]
-PRACTICE_IDS = ["p7-3", "p331-702"]
+# p3-1 / p5-2 / p12-7 were hand-copied into the app's SeedData in an earlier prototype; they are real source
+# items, so they now come from the generated fixture like every other practice (single source of truth).
+PRACTICE_IDS = ["p3-1", "p5-2", "p7-3", "p12-7", "p331-702"]
 EXTRA_LAB_REFS = {"#t15 .lab[1]", "#t34 .lab[1]"}
 
 
@@ -192,6 +194,9 @@ def main():
         nums = {t["learning_number"] for t in d["topics"] if t["html_id"] in ch["topic_ids"]}
         for pr in d["practices"]:
             if pr["t"] in nums and pr["id"] not in practice_ids: practice_ids.append(pr["id"])
+    # Practices are always emitted in the order of source-index.json (the order of the source practice banks).
+    source_pos = {pr["id"]: i for i, pr in enumerate(d["practices"])}
+    practice_ids.sort(key=lambda pid: source_pos[pid])
     topics={t["html_id"]:t for t in d["topics"]}
     quizzes_by_ref={}
     for q in d["quizzes"]:

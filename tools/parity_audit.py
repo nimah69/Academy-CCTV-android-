@@ -197,7 +197,11 @@ def layer_b(src, idx, fx):
             fail(f"B4 practice {fp['source_practice_id']}: not in source-index")
             continue
         same = (norm(fp["prompt"]) == norm(sp["q"]) and norm(fp["explanation"]) == norm(sp["w"])
-                and norm(fp["title"]) == norm(sp["h"]))
+                and norm(fp["title"]) == norm(sp["h"])
+                and [norm(x) for x in (fp["options"] or [])] == [norm(x) for x in (sp["o"] or [])]
+                and fp["answer"] == sp["a"]
+                and norm(fp["common_error"]) == norm(sp["x"]) and norm(fp["safety_note"]) == norm(sp["s"])
+                and fp["level"] == sp["l"] and fp["type"] == sp["y"])
         (info if same else fail)(f"B4 practice {fp['source_practice_id']}: {'identical' if same else 'DIFFERS'} (type {fp['type']})")
 
     for fl in fx["labs"]:
@@ -208,6 +212,30 @@ def layer_b(src, idx, fx):
         same = (norm(fl["title"]) == norm(sl["title"]) and fl["category"] == sl["category"]
                 and list(fl["control_ids"]) == list(sl["control_ids"]))
         (info if same else fail)(f"B5 lab {fl['source_ref']}: {'identical' if same else 'DIFFERS'} ({fl['category']})")
+
+
+def practice_shapes(idx):
+    """A9: every one of the source practices has the shape the native practice engine supports."""
+    bad, kinds = [], Counter()
+    for p in idx["practices"]:
+        y, o, a = p["y"], p.get("o") or [], p["a"]
+        kinds[y] += 1
+        if y == "single":
+            ok = isinstance(a, int) and 0 <= a < len(o) >= 2
+        elif y == "multi":
+            ok = isinstance(a, list) and a and all(isinstance(i, int) and 0 <= i < len(o) for i in a) and len(set(a)) == len(a)
+        elif y == "order":
+            ok = isinstance(a, list) and sorted(a) == list(range(len(o))) and len(o) >= 2
+        elif y == "numeric":
+            ok = isinstance(a, (int, float)) and isinstance(p["e"], list) and len(p["e"]) == 2 and isinstance(p["e"][0], (int, float)) and p["e"][0] >= 0
+        elif y == "spot":
+            keys = re.findall(r'data-k="([^"]+)"', p.get("g") or "")
+            ok = bool(keys) and a in keys
+        else:
+            ok = False
+        if not ok:
+            bad.append(p["id"])
+    (fail if bad else info)(f"A9 practice shapes supported by native engine: {dict(kinds)} unsupported={bad[:8]}")
 
 
 # ---------------------------------------------------------------- Layer C
@@ -380,6 +408,7 @@ def main():
     idx = json.load(open(args.index, encoding="utf-8"))
     fx = json.load(open(args.fixture, encoding="utf-8"))
     layer_a(src, idx, raw)
+    practice_shapes(idx)
     layer_b(src, idx, fx)
     layer_c(idx, fx)
     for label, bucket in (("PASS/INFO", INFO), ("WARN", WARNS), ("FAIL", FAILS)):

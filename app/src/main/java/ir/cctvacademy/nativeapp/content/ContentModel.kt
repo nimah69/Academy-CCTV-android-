@@ -72,7 +72,8 @@ data class TextFragmentBlock(
     override val source: SourceTrace, val text: String,
 ) : ContentBlock
 
-data class RichTextSegment(val text: String, val isCode: Boolean)
+/** [linkHref] is the raw source anchor (for example "#t18"); resolution to a target happens at render time. */
+data class RichTextSegment(val text: String, val isCode: Boolean, val linkHref: String? = null)
 data class RichTextBlock(
     override val id: String, override val order: Int, override val sourcePath: String,
     override val source: SourceTrace, val segments: List<RichTextSegment>,
@@ -237,3 +238,12 @@ fun stableBlockId(topicHtmlId: String, sourcePath: String, rawHtmlSha256: String
     require(topicHtmlId.isNotBlank() && sourcePath.isNotBlank() && rawHtmlSha256.matches(Regex("[a-f0-9]{64}")))
     return "block:$topicHtmlId:${sha256Prefix16("$sourcePath|$rawHtmlSha256")}"
 }
+
+/** A source practice-bank item rendered by the generic practice screen; [item] feeds the existing PracticeCard. */
+data class AcademyPractice(
+    val item: ir.cctvacademy.nativeapp.domain.PracticeItem,
+    val source: SourceTrace,
+    val sourceTopicHtmlId: String?,
+    val bank: Int,
+    val level: Int,
+)

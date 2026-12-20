@@ -45,6 +45,10 @@ import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import androidx.navigation.compose.*
 import com.caverock.androidsvg.SVG
+import ir.cctvacademy.nativeapp.content.InternalLinkNavigator
+import ir.cctvacademy.nativeapp.content.LocalInternalLinkNavigator
+import ir.cctvacademy.nativeapp.content.SourceNavigationIndex
+import ir.cctvacademy.nativeapp.content.SourceTopicInfo
 import ir.cctvacademy.nativeapp.data.*
 import ir.cctvacademy.nativeapp.domain.*
 import kotlinx.coroutines.launch
@@ -57,6 +61,12 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
     val backStackEntry by nav.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route.orEmpty()
     val rootTag = if (LocalLayoutDirection.current == LayoutDirection.Rtl) "academy-root-rtl" else "academy-root-ltr"
+    val appContext = LocalContext.current
+    val linkNavigator = remember(appContext, nav) {
+        InternalLinkNavigator(loadSourceNavigationIndex(appContext)) { route ->
+            nav.navigate(route) { launchSingleTop = true }
+        }
+    }
 
     CompositionLocalProvider(LocalRippleConfiguration provides null) {
         Scaffold(
@@ -118,6 +128,7 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
                 }
             }
         ) { padding ->
+            CompositionLocalProvider(LocalInternalLinkNavigator provides linkNavigator) {
             NavHost(navController = nav, startDestination = "home", modifier = Modifier.padding(padding).imePadding()) {
                 composable("home") { HomeScreen(nav, repo) }
                 composable("practice") { PracticeScreen(repo) }
@@ -131,6 +142,7 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
                 composable("appendix/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) {
                     AppendixScreen(it.arguments?.getString("id") ?: "apA")
                 }
+            }
             }
         }
     }
@@ -405,6 +417,11 @@ private fun ChapterScreen(number: Int, nav: androidx.navigation.NavHostControlle
     }
 }
 
+private fun loadSourceNavigationIndex(context: android.content.Context): SourceNavigationIndex =
+    runCatching {
+        context.assets.open("source-topic-index-v1.json").bufferedReader(Charsets.UTF_8).use { SourceNavigationIndex.parse(it.readText()) }
+    }.getOrDefault(SourceNavigationIndex.EMPTY)
+
 @Composable
 private fun AppendixScreen(id: String) {
     val item = SeedData.appendices.firstOrNull { it.id == id }
@@ -442,6 +459,7 @@ private fun TopicScreen(id: String, repo: AcademyRepository) {
         }.getOrDefault(emptyMap())
     }
     val fixtureTopic = fixtureTopics[id]
+    val sourceInfo = LocalInternalLinkNavigator.current?.index?.topics?.get(id)
     val topic = SeedData.topics.firstOrNull { it.id == id }
     val chapter = topic?.let { item -> SeedData.chapters.firstOrNull { it.number == item.chapter } }
     Column(Modifier.fillMaxSize()) {
@@ -456,7 +474,7 @@ private fun TopicScreen(id: String, repo: AcademyRepository) {
                 maxLines = 1
             )
             Text(
-                topic?.title ?: fixtureTopic?.title ?: when (id) {
+                topic?.title ?: fixtureTopic?.title ?: sourceInfo?.title ?: when (id) {
                     "t109" -> "انواع بدنه: Dome، Bullet، Turret، Box"
                     "t381" -> "CIDR و ساب‌نت‌بندی"
                     "t14" -> "Ping"
@@ -490,8 +508,23 @@ private fun TopicScreen(id: String, repo: AcademyRepository) {
                 "t381" -> SubnetTopicScreen(topic?.title)
                 "t15" -> ChecklistTopicScreen()
                 "t383" -> MacTopicScreen(topic?.title)
-                else -> SimpleTopic("موضوع " + id, "این موضوع در فهرست نمونه موجود نیست.")
+                else -> TopicNotMigrated(id, sourceInfo)
             }
+        }
+    }
+}
+
+/** Controlled destination for a valid source topic that has not been migrated yet (or an unknown id). */
+@Composable
+private fun TopicNotMigrated(id: String, info: SourceTopicInfo?) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        if (info != null) {
+            Text("این موضوع در منبع وجود دارد ولی هنوز به نسخه Native مهاجرت نشده است.", style = MaterialTheme.typography.bodyLarge)
+            Text(listOfNotNull(info.displayLabel.takeIf { it.isNotBlank() }, info.chapter?.let { "فصل $it" }).joinToString(" · "), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("شناسه مرجع: $id", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        } else {
+            Text("این مقصد در منبع آکادمی پیدا نشد.", style = MaterialTheme.typography.bodyLarge)
+            Text("شناسه مرجع: $id", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
@@ -820,13 +853,40 @@ private fun LabsScreen() {
 
 @Composable
 private fun PracticeScreen(repo: AcademyRepository) {
+    val context = LocalContext.current
+    val navigator = LocalInternalLinkNavigator.current
+    // Single source of truth: the generated content fixture (no hand-written duplicates).
+    val practices = remember(context) {
+        runCatching {
+            context.assets.open("content-samples-v1.json").bufferedReader(Charsets.UTF_8).use {
+                ir.cctvacademy.nativeapp.content.ContentFixtureReader.readPractices(it.readText())
+            }
+        }.getOrDefault(emptyList())
+    }
+    val groups = remember(practices, navigator) { groupPracticesByChapter(practices, navigator?.index) }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item {
-            Text("تمرین‌های نمونه", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-            Text("پنج قالب تعاملی برای سنجش مهارت‌های شبکه و CCTV", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("تمرین‌ها", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text("${practices.size} تمرین از بانک تمرین منبع؛ فقط تمرین‌های فصل‌های مهاجرت‌شده نمایش داده می‌شوند", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        items(SeedData.practices) { item -> PracticeCard(item, repo) }
+        groups.forEach { (chapter, items) ->
+            item(key = "chapter-$chapter") {
+                Text(chapter?.let { c -> SeedData.chapters.firstOrNull { it.number == c }?.title ?: "فصل $c" } ?: "سایر",
+                    style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
+            }
+            items(items, key = { it.item.id }) { practice -> PracticeCard(practice.item, repo) }
+        }
     }
+}
+
+/** Groups practices by the chapter of their source topic, preserving source order inside and between chapters. */
+internal fun groupPracticesByChapter(
+    practices: List<ir.cctvacademy.nativeapp.content.AcademyPractice>,
+    index: SourceNavigationIndex?,
+): List<Pair<Int?, List<ir.cctvacademy.nativeapp.content.AcademyPractice>>> {
+    val chapterOf = { p: ir.cctvacademy.nativeapp.content.AcademyPractice -> p.sourceTopicHtmlId?.let { index?.topics?.get(it)?.chapter } }
+    val order = practices.map(chapterOf).distinct().sortedWith(compareBy<Int?>(nullsLast()) { it })
+    return order.map { ch -> ch to practices.filter { chapterOf(it) == ch } }
 }
 
 @Composable
@@ -882,7 +942,7 @@ private fun PracticeCard(item: PracticeItem, repo: AcademyRepository) {
                     }
                 }
                 "spot" -> {
-                    Text("بخش موردنظر را روی مقطع کابل انتخاب کن:")
+                    Text("بخش موردنظر را روی تصویر انتخاب کن:")
                     CoaxDiagram(item.spotSvg, spot) { if (!checked) spot=it }
                     Text("انتخاب: " + (spot ?: "هیچ‌کدام"))
                 }
@@ -902,6 +962,7 @@ private fun PracticeCard(item: PracticeItem, repo: AcademyRepository) {
                     Text(if(correct) "✓ پاسخ درست" else "✗ پاسخ نادرست", fontWeight = FontWeight.Bold, color = if(correct) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)
                     Text(item.explanation)
                     Text("خطای رایج: " + item.commonError, style = MaterialTheme.typography.bodySmall)
+                    if (item.safetyNote.isNotBlank()) Text("نکتهٔ ایمنی: " + item.safetyNote, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
