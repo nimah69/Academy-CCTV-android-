@@ -301,6 +301,44 @@ class ContentFixtureReaderTest {
         }
     }
 
+    @Test fun parsesTypedAppendixPortRegistryAndExactSourceReferences() {
+        val json = """{"appendices":[{
+            "native_id":"appendix:apB","source_html_id":"apB","source_ref":"#apB",
+            "title":"جدول پورت‌ها","display_label":"پیوست ب","display_order":2,
+            "blocks":[],"ports":[
+                {"port":"22","service":"SSH","desc":"مدیریت امن از راه دور","cat":"remote","proto":"TCP","risk":"متوسط"},
+                {"port":"554","service":"RTSP","desc":"استریم ویدئو","cat":"stream","proto":"TCP/UDP","risk":"متغیر"}
+            ],
+            "references":[
+                {"kind":"internal","href":"#t352","target_id":"t352","label":"موضوع ۳۵۶","target_exists":true},
+                {"kind":"external","href":"https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml","label":"IANA"}
+            ],
+            "port_categories":{"remote":"دسترسی از راه دور","stream":"استریم"}
+        }]}"""
+        val appendix = ContentFixtureReader.readAppendices(json).getValue("appendix:apB")
+        assertEquals(2, appendix.ports.size)
+        assertEquals("SSH", appendix.ports.first().service)
+        assertEquals("remote", appendix.ports.first().category)
+        assertEquals("TCP/UDP", appendix.ports.last().protocol)
+        assertEquals("#t352", appendix.references.first().href)
+        assertEquals("t352", appendix.references.first().targetId)
+        assertTrue(appendix.references.first().targetExists)
+        assertEquals("https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml",
+            appendix.references.last().href)
+    }
+
+    @Test fun filtersPortRowsByCombinedCategoryAndSearchAndReturnsNoMatches() {
+        val ports = listOf(
+            AcademyPort("22","SSH","مدیریت امن از راه دور","remote","TCP","متوسط"),
+            AcademyPort("554","RTSP","استریم ویدئو","stream","TCP/UDP","متغیر"),
+            AcademyPort("443","HTTPS","وب امن","web","TCP","متوسط"),
+        )
+        assertEquals(listOf("SSH"), filterAcademyPorts(ports, "مدیریت", "remote").map { it.service })
+        assertEquals(listOf("RTSP"), filterAcademyPorts(ports, "554", null).map { it.service })
+        assertTrue(filterAcademyPorts(ports, "ناموجود", null).isEmpty())
+        assertTrue(filterAcademyPorts(ports, "https", "remote").isEmpty())
+    }
+
     private fun findNestedTable(blocks: List<ContentBlock>): TableBlock? =
         blocks.firstNotNullOfOrNull { block ->
             when (block) {
