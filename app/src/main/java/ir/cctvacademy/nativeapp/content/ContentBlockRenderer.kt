@@ -8,6 +8,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.snapshots.SnapshotStateMap
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.mutableStateOf
@@ -26,6 +29,12 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+
+/** Optional screen-level store of checklist states (block id -> checked), so a form card can be printed as filled in. */
+val LocalChecklistStates = compositionLocalOf<SnapshotStateMap<String, Boolean>?> { null }
+
+/** When provided, every `form-card` shows a print action that calls it (the source prints one card per button). */
+val LocalFormCardPrinter = compositionLocalOf<((ContainerBlock) -> Unit)?> { null }
 
 /** Native Compose renderer for source-derived content blocks. The input list is rendered in source order. */
 @Composable
@@ -58,7 +67,9 @@ fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = empt
         is FormulaBlock -> CodeSurface(block.expression, sourceModifier, block.id)
         is TableBlock -> NativeTable(block, sourceModifier)
         is ChecklistBlock -> {
+            val checklistStates = LocalChecklistStates.current
             var checked by rememberSaveable(block.id) { mutableStateOf(block.initiallyChecked) }
+            LaunchedEffect(block.id, checked) { checklistStates?.put(block.id, checked) }
             Row(sourceModifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Checkbox(checked = checked, onCheckedChange = { checked = it })
                 Text(block.text, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
@@ -76,6 +87,10 @@ fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = empt
                     Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         if (block.text.isNotBlank()) Text(block.text, fontWeight = FontWeight.SemiBold)
                         NativeContentBlocks(block.children, labs = labs, quizzes = quizzes, quizResults = quizResults, quizResultsLoaded = quizResultsLoaded, onQuizAnswered = onQuizAnswered)
+                        val printFormCard = LocalFormCardPrinter.current
+                        if (printFormCard != null) {
+                            TextButton(onClick = { printFormCard(block) }, modifier = Modifier.testTag("print-${block.id}")) { Text("🖨 چاپ") }
+                        }
                     }
                 }
             } else {

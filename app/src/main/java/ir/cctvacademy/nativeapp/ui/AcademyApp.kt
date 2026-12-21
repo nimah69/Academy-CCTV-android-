@@ -494,6 +494,20 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
         ir.cctvacademy.nativeapp.content.filterAcademyPorts(appendix?.ports.orEmpty(), query, selectedCategory)
     }
     val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+    val checklistStates = remember(id) { mutableStateMapOf<String, Boolean>() }
+    val printFormCard = remember(context, checklistStates) {
+        { card: ir.cctvacademy.nativeapp.content.ContainerBlock ->
+            // Prints only this card (as the source "چاپ" button does); falls back to sharing its text if printing is unavailable.
+            if (!FormCardPrinter.print(context, card, checklistStates.toMap())) {
+                val intent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                    type = "text/plain"
+                    putExtra(android.content.Intent.EXTRA_SUBJECT, ir.cctvacademy.nativeapp.content.FormCardPrintHtml.title(card))
+                    putExtra(android.content.Intent.EXTRA_TEXT, appendixPlainText(listOf(card)))
+                }
+                context.startActivity(android.content.Intent.createChooser(intent, "اشتراک‌گذاری / چاپ فرم"))
+            }
+        }
+    }
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -513,6 +527,10 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
                 context.startActivity(android.content.Intent.createChooser(intent, "اشتراک‌گذاری / چاپ پیوست"))
             }) { Text("اشتراک‌گذاری یا چاپ") }
         }
+        CompositionLocalProvider(
+            ir.cctvacademy.nativeapp.content.LocalChecklistStates provides checklistStates,
+            ir.cctvacademy.nativeapp.content.LocalFormCardPrinter provides printFormCard,
+        ) {
         if (appendix == null) {
             Text("محتوای این پیوست هنوز به Native منتقل نشده است؛ محتوای مرجع حفظ شده است.")
         } else {
@@ -585,6 +603,7 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
                     }) { Text("مرجع رسمی: ${reference.label}") }
                 }
             }
+        }
         }
     }
 }

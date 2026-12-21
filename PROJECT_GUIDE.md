@@ -222,7 +222,7 @@
 - CI Run `50756791668` روی همین HEAD با نتیجه `success` پایان یافت: https://github.com/nimah69/Academy-CCTV-android-/actions/runs/50756791668
 - نگاشت واقعی در `AcademyApp.kt` شامل `"apC" to "appendix-c-native"` است و `AppendixScreen` از `PackagedAppendixLoader` برای بارگذاری آن استفاده می‌کند.
 - ابزار `tools/validate_appendix_c.py` به CI متصل شده و تست JVM نیز Asset واقعی را از مسیر assets بارگذاری و تعداد کارت/چک‌لیست/جدول و حالت اولیه unchecked را بررسی می‌کند. نتیجه CI این تغییر هنوز در انتظار است.
-- شکاف عملکردی باقی‌مانده: پنج دکمه چاپ مجزای منبع هنوز معادل بومی ندارند؛ گزینه فعلی share/print کل پیوست است.
+- شکاف عملکردی باقی‌مانده: پنج دکمه چاپ مجزای منبع هنوز معادل بومی ندارند؛ گزینه فعلی share/print کل پیوست است. (به‌روزرسانی: در بخش ۱۴ بسته شد؛ در انتظار CI.)
 - تست روی دستگاه یا Emulator انجام نشده است؛ CI سبز جایگزین بررسی بصری RTL و تعامل لمسی نیست.
 
 ### گزارش تغییرات تکمیلی
@@ -230,3 +230,18 @@
 | تاریخ (UTC) | مدل/مجری | تغییر یا کار | فایل‌ها/محدوده | آزمون و نتیجه | Commit |
 |---|---|---|---|---|---|
 | 2026-12-21 | ChatGPT | ثبت موفقیت CI برای Asset واقعی Appendix C و تثبیت Snapshot زنده | Asset `appendix-c-native.json.gz`، نگاشت `AcademyApp.kt` | CI Run `50756791668` موفق؛ تست‌های دستگاه اجرا نشده | `89b16c7297d87a96c8bd0a651bc051b27bdf6fc0` |
+
+## 14) Snapshot پس از پیاده‌سازی چاپ مجزای فرم‌های پیوست C — 2026-12-21 (Claude)
+
+- شاخه: `prototype/native-compose-phase1`؛ HEAD پایه پیش از این کار: `81fda1ce202b5a3cb08f143c01e2fa3078cedb34`.
+- CI روی `81fda1c`: طبق گزارش ChatGPT، Run `50758867540` (شماره ۲۳۷) با نتیجه success و SHA برابر `81fda1c` پایان یافته است. Claude این را مستقل راستی‌آزمایی نکرد (ابزار GitHub این نشست به Actions دسترسی ندارد).
+- یافتهٔ مهم منبع (با `index.html` هم‌هش بررسی شد): فقط ۵ کارت از ۲۱ کارت پیوست ج دکمهٔ چاپ مستقیم دارند، اما اسکریپت `#fix2js` به همهٔ `form-card`ها دکمهٔ چاپ اضافه می‌کند و هر دکمه فقط همان کارت را (با وضعیت فعلی چک‌باکس‌ها) چاپ می‌کند. رفتار مؤثر منبع = چاپ مجزا برای هر ۲۱ کارت؛ فقط ۵ مورد نبود.
+- پیاده‌سازی: `FormCardPrintHtml.kt` (ساخت HTML ایستای RTL برای یک کارت)، `FormCardPrinter.kt` (سرویس چاپ سیستم‌عامل با WebView خارج از صفحه، فقط به‌عنوان رندرر چاپ؛ JavaScript/فایل/شبکه غیرفعال)، `LocalChecklistStates` و `LocalFormCardPrinter` در `ContentBlockRenderer.kt`، اتصال در `AppendixScreen`. دکمهٔ «🖨 چاپ» برای هر form-card در همهٔ پیوست‌های دارای form-card (از جمله بعداً apD) ظاهر می‌شود. در صورت ناتوانی چاپ، متن همان کارت به اشتراک گذاشته می‌شود.
+- آزمون افزوده‌شده (JVM، روی Asset واقعی): `FormCardPrintHtmlTest` — ۲۱ کارت، ۷۰ چک‌باکس، ۱۸ جدول، نبود script/منبع خارجی، چاپ فقط کارت درخواستی، چاپ چک‌باکس در وضعیت فعلی، escape و rowspan/colspan.
+- اجرا نشده: هیچ build/test محلی (محیط بدون Android SDK و شبکهٔ Gradle)؛ نتیجهٔ CI برای commit این کار هنوز نامشخص است. دیالوگ چاپ، شکل‌گیری فارسی/RTL در PDF و شکست صفحه روی دستگاه بررسی نشده است.
+- مورد باز: چک‌باکس‌ها بین خروج و بازگشت به صفحه ذخیره نمی‌شوند (منبع نیز persistence ندارد)؛ `LocalChecklistStates` از `rememberSaveable` همگام می‌شود.
+
+| تاریخ (UTC) | مدل/مجری | تغییر یا کار | فایل‌ها/محدوده | آزمون و نتیجه | Commit |
+|---|---|---|---|---|---|
+| 2026-12-21 | ChatGPT | افزودن Asset Appendix C از وب GitHub؛ تست Asset/Reader؛ سخت‌تر کردن assertionها | `appendix-c-native.json.gz`, `ContentFixtureReaderTest.kt`, `tools/validate_appendix_c.py` | CI Run `50758867540` success روی `81fda1c` (طبق گزارش ChatGPT، راستی‌آزمایی مستقل نشده) | `89b16c7`, `c815ae6`, `81fda1c` |
+| 2026-12-21 | Claude | چاپ مجزای هر form-card در پیوست C (و سایر پیوست‌های دارای form-card)؛ تست JVM؛ به‌روزرسانی مستندات | `FormCardPrintHtml.kt`, `FormCardPrinter.kt`, `ContentBlockRenderer.kt`, `AcademyApp.kt`, `FormCardPrintHtmlTest.kt`, `docs/APPENDIX_MIGRATION_AUDIT.md`, `PROJECT_GUIDE.md` | هیچ آزمون محلی اجرا نشد؛ CI در انتظار | این commit (HEAD شاخه پس از ثبت) |
