@@ -452,7 +452,6 @@ private fun appendixDisplayLabel(id: String): String {
     return labels[id] ?: "پیوست"
 }
 
-@Composable
 private fun appendixPlainText(blocks: List<ir.cctvacademy.nativeapp.content.ContentBlock>): String =
     blocks.joinToString("\n\n") { block ->
         when (block) {
@@ -474,6 +473,7 @@ private fun appendixPlainText(blocks: List<ir.cctvacademy.nativeapp.content.Cont
         }
     }
 
+@Composable
 private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostController) {
     val context = LocalContext.current
     val bundle = remember(context) {
