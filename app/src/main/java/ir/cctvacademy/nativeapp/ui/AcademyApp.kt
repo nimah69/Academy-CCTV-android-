@@ -453,6 +453,27 @@ private fun appendixDisplayLabel(id: String): String {
 }
 
 @Composable
+private fun appendixPlainText(blocks: List<ir.cctvacademy.nativeapp.content.ContentBlock>): String =
+    blocks.joinToString("\n\n") { block ->
+        when (block) {
+            is ir.cctvacademy.nativeapp.content.HeadingBlock -> block.text
+            is ir.cctvacademy.nativeapp.content.ParagraphBlock -> block.text
+            is ir.cctvacademy.nativeapp.content.TextFragmentBlock -> block.text
+            is ir.cctvacademy.nativeapp.content.ChecklistBlock -> "☐ " + block.text
+            is ir.cctvacademy.nativeapp.content.TableBlock -> block.rows.joinToString("\n") { row -> row.joinToString(" | ") { it.text } }
+            is ir.cctvacademy.nativeapp.content.CalloutBlock -> listOfNotNull(block.label, block.text, appendixPlainText(block.children)).filter { it.isNotBlank() }.joinToString("\n")
+            is ir.cctvacademy.nativeapp.content.ContainerBlock -> listOf(block.text, appendixPlainText(block.children)).filter { it.isNotBlank() }.joinToString("\n")
+            is ir.cctvacademy.nativeapp.content.ListBlock -> block.items.joinToString("\n")
+            is ir.cctvacademy.nativeapp.content.RichTextBlock -> block.segments.joinToString("") { it.text }
+            is ir.cctvacademy.nativeapp.content.CodeBlock -> block.code
+            is ir.cctvacademy.nativeapp.content.InlineCodeBlock -> block.code
+            is ir.cctvacademy.nativeapp.content.FormulaBlock -> block.expression
+            is ir.cctvacademy.nativeapp.content.SourceMetadataBlock -> block.text
+            is ir.cctvacademy.nativeapp.content.UnknownHtmlBlock -> block.text
+            else -> ""
+        }
+    }
+
 private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostController) {
     val context = LocalContext.current
     val bundle = remember(context) {
