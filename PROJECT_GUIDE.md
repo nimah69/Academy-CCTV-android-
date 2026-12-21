@@ -245,3 +245,16 @@
 |---|---|---|---|---|---|
 | 2026-12-21 | ChatGPT | افزودن Asset Appendix C از وب GitHub؛ تست Asset/Reader؛ سخت‌تر کردن assertionها | `appendix-c-native.json.gz`, `ContentFixtureReaderTest.kt`, `tools/validate_appendix_c.py` | CI Run `50758867540` success روی `81fda1c` (طبق گزارش ChatGPT، راستی‌آزمایی مستقل نشده) | `89b16c7`, `c815ae6`, `81fda1c` |
 | 2026-12-21 | Claude | چاپ مجزای هر form-card در پیوست C (و سایر پیوست‌های دارای form-card)؛ تست JVM؛ به‌روزرسانی مستندات | `FormCardPrintHtml.kt`, `FormCardPrinter.kt`, `ContentBlockRenderer.kt`, `AcademyApp.kt`, `FormCardPrintHtmlTest.kt`, `docs/APPENDIX_MIGRATION_AUDIT.md`, `PROJECT_GUIDE.md` | هیچ آزمون محلی اجرا نشد؛ CI سبز طبق گزارش کاربر (Run ندیده شد) | این commit (HEAD شاخه پس از ثبت) |
+
+## 15) Snapshot پس از مهاجرت پیوست F — 2026-12-21 (Claude)
+
+- شاخه: `prototype/native-compose-phase1`؛ HEAD پایه: `466fb00b95f681cb3afefe5acd57f3bed2c11426`. CI سبز برای `a49468c` طبق گزارش کاربر ثبت شده بود.
+- پیوست F («مقایسه برندهای رایج CCTV و شبکه»): ۶ جدول (۴۰/۳۰/۱۴/۲۴/۴۵/۱۲ سلول)، ۸ عنوان، ۱۲ مورد لیست، ۳ کادر info؛ بدون اسکریپت، لینک، تصویر یا SVG. ساخت Asset با `tools/build_appendix_static.py` (برای پیوست‌های ایستا، با بررسی هش `index.html`). تطبیق مستقل با HTML منبع: جدول‌ها سلول‌به‌سلول برابر، ۱۲ مورد لیست برابر، همهٔ کلمات منبع در Asset هست.
+- اعتبارسنجی: `tools/validate_appendix_f.py` (به CI اضافه شد) و `AppendixFAssetTest` (JVM). نگاشت `apF` در `AppendixScreen` افزوده شد.
+- اجرا نشده: build/test محلی Gradle (محیط بدون Android SDK)؛ فقط اعتبارسنج Python اجرا و موفق بود. CI برای commit این کار و نمایش روی دستگاه (اسکرول جدول‌های عریض، RTL) هنوز بررسی نشده است.
+- تذکر: Asset پیوست C با این سازنده تولید نشده (قالب سلول/چک‌لیست متفاوت)؛ سازنده برای بازتولید C استفاده نشد.
+- مورد بعدی پیشنهادی: apD (کیف پول جیبی؛ ۶ جدول، ۴ دکمهٔ چاپ به‌علاوهٔ چاپ مجزای form-card که اکنون فعال است، ۲ لینک خارجی).
+
+| تاریخ (UTC) | مدل/مجری | تغییر یا کار | فایل‌ها/محدوده | آزمون و نتیجه | Commit |
+|---|---|---|---|---|---|
+| 2026-12-21 | Claude | مهاجرت بومی پیوست F؛ سازندهٔ عمومی پیوست‌های ایستا؛ اعتبارسنج CI و تست JVM | `appendix-f-native.json.gz`, `tools/build_appendix_static.py`, `tools/validate_appendix_f.py`, `AppendixFAssetTest.kt`, `AcademyApp.kt`, `android.yml`, `docs/APPENDIX_MIGRATION_AUDIT.md` | اعتبارسنج Python محلی OK؛ Gradle/JVM محلی اجرا نشد؛ CI در انتظار | این commit (HEAD شاخه پس از ثبت) |
