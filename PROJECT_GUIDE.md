@@ -92,21 +92,17 @@
 
 ### Git
 - شاخه مجاز موجود است: `prototype/native-compose-phase1`.
-- HEAD فعلی پس از اصلاح سازگاری متادیتای جدول و افزودن تست: `87dc7e0bd1f8a4611221305c2eef8701fbca5fd7` (`Test both supported table cell metadata formats`، زمان `2026-12-21T07:45:14Z`).
-- Commit اصلاح Parser: `9cc2eaf37c0caea546947fbcee67ea6afc60531b` (`Support both native table cell metadata formats`).
-- درخت شاخه در بررسی زنده کامل دریافت شد؛ `index.html` و `source-index.json` در مخزن Git نیستند و از فایل‌های مرجع بارگذاری‌شده در پروژه برای ممیزی خوانده شدند.
-- `PROJECT_GUIDE.md` پیش از ثبت این گزارش SHA `826ea9ce59501d030f36d20cb8d62fab074e6edb` داشت.
-- شاخه پیش‌فرض مخزن `main` است؛ این موضوع هیچ مجوزی برای توسعه روی آن ایجاد نمی‌کند.
-- هر commit بعدی فقط با fast-forward و شرط تطبیق HEAD روی همین شاخه ثبت می‌شود.
+- HEAD فعلی: `81de84a18a095c58baf725def7d8d9c0bfb2fab6` (`Migrate Appendix D into native packaged content`، زمان `2026-12-21T12:57:56Z`).
+- والد مستقیم commit فعلی: `a8458d66aef96d3e9ed2b8567238ec073767a23e`.
+- شاخه `main` تغییر نکرده است؛ هیچ PR یا Merge انجام نشده است.
+- `index.html` و `source-index.json` در مخزن Git نیستند و از فایل‌های مرجع پروژه استفاده می‌شوند؛ SHA-256 هر دو با مقادیر مرجع این سند تطبیق دارد.
+- آخرین درخت فایل‌ها و HEAD از GitHub API بررسی شد؛ تغییرات پیوست D روی همان HEAD و با شرط expected SHA ثبت شد.
 
 ### CI
-- CI Run `50753269179` برای HEAD قبلی `e5b984d...` با شکست پایان یافت: Compile و `assembleDebug` موفق، اما JVM tests با 1 شکست از 73 تست متوقف شد. تست شکست‌خورده `rendersActualNestedTableStructureFromT109` در `ContentFixtureReaderTest.kt:48` بود.
-- علت ریشه‌ای بررسی شد: fixtureهای Topic از کلیدهای `kind`, `colspan`, `rowspan` استفاده می‌کنند، اما Parser فقط `header`, `column_span`, `row_span` را می‌خواند؛ بنابراین سلول سربرگ به‌عنوان data تشخیص داده می‌شد.
-- اصلاح Parser در commit `9cc2eaf...` هر دو قالب را می‌پذیرد. تست مستقل پوشش هر دو قالب در commit `87dc7e0...` اضافه شد.
-- اجرای خودکار Run `50753885494` که روی commit میانی `9cc2eaf...` صف شده بود، پس از push commit تست لغو شد؛ بنابراین هنوز نتیجه CI برای HEAD فعلی وجود ندارد.
-- آخرین CI موفق تأییدشده قبل از این تغییرات: Run `50743861183` برای HEAD `69cb8a88...`.
-- Workflow شبیه‌ساز Android provision نمی‌کند؛ Instrumentation tests اجرا نشده‌اند.
-- موفقیت CI تأیید چیدمان بصری، RTL یا رفتار لمسی روی گوشی نیست.
+- آخرین اجرای تأییدشده پیش از پیوست D: Run `50801024110`، شماره 260، برای commit `a8458d6` با نتیجه `success`.
+- اجرای CI برای commit پیوست D: Run `50805725622`، شماره 261؛ هنگام ثبت این گزارش در وضعیت `queued` بود و نتیجه تست‌ها هنوز تأیید نشده است.
+- Workflow شبیه‌ساز Android provision نمی‌کند؛ Instrumentation tests و بررسی واقعی چاپ/RTL روی گوشی اجرا نشده‌اند.
+- اعتبارسنجی محلی Python برای asset پیوست D موفق شد: ۸ کارت، ۶ جدول با ابعاد مورد انتظار و ۲ مرجع خارجی.
 
 لینک‌ها:
 - مخزن: https://github.com/nimah69/Academy-CCTV-android-
@@ -319,7 +315,8 @@
 
 | تاریخ (UTC) | مدل/مجری | تغییر یا کار | فایل‌ها/محدوده | آزمون و نتیجه | Commit |
 |---|---|---|---|---|---|
-| 2026-12-21 | ChatGPT | افزودن شمارنده تعداد برای فرم‌های IP، آنالوگ، ثبت عیب و Chain of Custody و تولید ردیف در خروجی چاپ | فایل‌های Kotlin چاپ/Compose، تست JVM، ممیزی و راهنما | تست‌های JVM افزوده شد؛ تست محلی اجرا نشد؛ CI و چاپ واقعی روی گوشی هنوز تأیید نشده | در انتظار SHA نهایی |
+| 2026-12-21 | ChatGPT | افزودن شمارنده تعداد برای فرم‌های IP، آنالوگ، ثبت عیب و Chain of Custody و تولید ردیف در خروجی چاپ | فایل‌های Kotlin چاپ/Compose، تست JVM، ممیزی و راهنما | CI Run 260 موفق؛ چاپ واقعی روی گوشی هنوز تأیید نشده | `a8458d66aef96d3e9ed2b8567238ec073767a23e` |
+| 2026-12-21 | ChatGPT | مهاجرت پیوست D به محتوای بسته‌بندی‌شده Native | asset پیوست D، loader map، تست JVM، builder/validator، ممیزی و راهنما | اعتبارسنجی Python موفق؛ CI Run 261 در انتظار | `81de84a18a095c58baf725def7d8d9c0bfb2fab6` |
 
 
 ### گزارش تغییرات تکمیلی — پیوست D (2026-12-21)
