@@ -373,3 +373,16 @@
 | تاریخ (UTC) | مدل/مجری | تغییر یا کار | فایل‌ها/محدوده | آزمون و نتیجه | Commit |
 |---|---|---|---|---|---|
 | 2026-12-21 | ChatGPT | فعال‌سازی تست‌های پذیرش Compose روی شبیه‌ساز Android API 35 در CI | `.github/workflows/android.yml`, `PROJECT_GUIDE.md` | Workflow برای connectedDebugAndroidTest پیکربندی شد؛ نتیجهٔ اجرا در انتظار بررسی است | `fcdf3e234bcadf35102abb638a3238461c6642ea` |
+
+
+## 23) تثبیت سیستم‌عامل Runner برای تست Emulator — 2026-12-21
+
+- اجرای CI شمارهٔ 285 روی Runner با تصویر Ubuntu 26.04 شکست خورد؛ مرحلهٔ Emulator پیش از اجرای Gradle با `Timeout waiting for emulator to boot` و نبودن دستگاه `emulator-5554` خاتمه یافت.
+- تمام مراحل پیش از Emulator از جمله compile، assemble، JVM tests، lint و build موفق بودند؛ این اجرا هیچ نتیجه‌ای دربارهٔ تست UI ارائه نمی‌دهد.
+- برای حذف تغییرات ناخواستهٔ محیط `ubuntu-latest`، Runner به `ubuntu-24.04` ثابت شد.
+- Commit تثبیت Runner: `3d39ab37adf804a2aaf6a8e1ca33288730e80235`.
+- اجرای CI پس از این اصلاح باید جداگانه بررسی شود؛ تا قبل از نتیجهٔ موفق، تست instrumentation تأییدشده محسوب نمی‌شود.
+
+| تاریخ (UTC) | مدل/مجری | تغییر یا کار | فایل‌ها/محدوده | آزمون و نتیجه | Commit |
+|---|---|---|---|---|---|
+| 2026-12-21 | ChatGPT | تثبیت GitHub Actions runner روی Ubuntu 24.04 برای رفع ناپایداری بوت Emulator | `.github/workflows/android.yml`, `PROJECT_GUIDE.md` | CI قبلی روی Ubuntu 26.04 در boot emulator timeout شد؛ اجرای اصلاح‌شده در انتظار نتیجه است | `3d39ab37adf804a2aaf6a8e1ca33288730e80235` |
