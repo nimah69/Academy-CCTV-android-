@@ -70,9 +70,20 @@ fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = empt
                 Text(if (block.ordered) "${index + 1}. $item" else "• $item", style = MaterialTheme.typography.bodyMedium)
             }
         }
-        is ContainerBlock -> Column(sourceModifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (block.text.isNotBlank()) Text(block.text, fontWeight = FontWeight.SemiBold)
-            NativeContentBlocks(block.children, labs = labs, quizzes = quizzes, quizResults = quizResults, quizResultsLoaded = quizResultsLoaded, onQuizAnswered = onQuizAnswered)
+        is ContainerBlock -> {
+            if (block.kind == "form-card") {
+                Card(modifier = sourceModifier, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+                    Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        if (block.text.isNotBlank()) Text(block.text, fontWeight = FontWeight.SemiBold)
+                        NativeContentBlocks(block.children, labs = labs, quizzes = quizzes, quizResults = quizResults, quizResultsLoaded = quizResultsLoaded, onQuizAnswered = onQuizAnswered)
+                    }
+                }
+            } else {
+                Column(sourceModifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (block.text.isNotBlank()) Text(block.text, fontWeight = FontWeight.SemiBold)
+                    NativeContentBlocks(block.children, labs = labs, quizzes = quizzes, quizResults = quizResults, quizResultsLoaded = quizResultsLoaded, onQuizAnswered = onQuizAnswered)
+                }
+            }
         }
         is QuizBlock -> quizzes[block.quizId]?.let { ir.cctvacademy.nativeapp.ui.NativeQuizBlock(it, quizResults[it.id], quizResultsLoaded, onQuizAnswered) }
             ?: ReferencePending(block.id, block.source.sourceRef, "آزمون مرجع", "داده این آزمون در Fixture موجود نیست.")

@@ -407,4 +407,40 @@ class ContentFixtureReaderTest {
                 else -> emptyList()
             }
         }
+
+    @Test fun parsesStructuredTableCellsAndFormCardContainers() {
+        val json = """{
+            "native_id":"appendix:apC",
+            "source_html_id":"apC",
+            "source_ref":"#apC",
+            "title":"Appendix C",
+            "display_label":"پیوست ج",
+            "display_order":3,
+            "source_content_html_sha256":"f75276c810da4b6a9275303bf4b97590268ebc5f2887faef0cb01b398c52adac",
+            "blocks":[{
+                "id":"card-1","type":"container","kind":"form-card","order":1,
+                "source_path":"1","source_ref":"#apC::card[1]","raw_sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "children":[
+                    {"id":"check-1","type":"checklist","order":1,"source_path":"1.1","source_ref":"#apC::card[1]/check[1]","text":"بازبینی کابل","checked":false},
+                    {"id":"table-1","type":"table","order":2,"source_path":"1.2","source_ref":"#apC::card[1]/table[1]","rows":[
+                        [{"text":"عنوان","header":true,"column_span":1,"row_span":1},{"text":"مقدار","header":true,"column_span":1,"row_span":1}],
+                        [{"text":"IP","header":true,"column_span":1,"row_span":1},{"text":"192.0.2.10","header":false,"column_span":1,"row_span":1}]
+                    ]}
+                ]
+            }]
+        }"""
+        val appendix = ContentFixtureReader.readAppendix(json)
+        assertNotNull(appendix)
+        val card = appendix!!.blocks.single() as ContainerBlock
+        assertEquals("form-card", card.kind)
+        val children = card.children
+        assertFalse((children[0] as ChecklistBlock).initiallyChecked)
+        val table = children[1] as TableBlock
+        assertEquals(2, table.rows.size)
+        assertTrue(table.rows[0].all { it.header })
+        assertTrue(table.rows[1][0].header)
+        assertFalse(table.rows[1][1].header)
+        assertEquals("192.0.2.10", table.rows[1][1].text)
+    }
+
 }

@@ -396,7 +396,7 @@ object ContentFixtureReader {
             "paragraph", "source_text" -> parseRichText(id, order, path, source, raw) ?: ParagraphBlock(id, order, path, source, text)
             "source_metadata" -> SourceMetadataBlock(id, order, path, source, text)
             "text_fragment" -> parseRichText(id, order, path, source, raw) ?: TextFragmentBlock(id, order, path, source, text)
-            "table" -> TableBlock(id, order, path, source, parseTable(raw))
+            "table" -> TableBlock(id, order, path, source, parseTableJson(o.optJSONArray("rows")) ?: parseTable(raw))
             "checklist" -> ChecklistBlock(id, order, path, source, text, o.optBoolean("checked", false))
             "code" -> CodeBlock(id, order, path, source, o.optString("code", text), o.optString("language").takeIf { it.isNotBlank() })
             "formula" -> FormulaBlock(id, order, path, source, o.optString("expression", text), o.optString("notation").takeIf { it.isNotBlank() })
@@ -487,6 +487,25 @@ object ContentFixtureReader {
 
     private fun classes(array: JSONArray?): List<String> =
         if (array == null) emptyList() else (0 until array.length()).map { array.optString(it) }
+
+    /** Reads the compact, source-derived table representation used by packaged appendices. */
+    private fun parseTableJson(array: JSONArray?): List<List<TableCell>>? {
+        if (array == null) return null
+        val rows = (0 until array.length()).mapNotNull { rowIndex ->
+            val row = array.optJSONArray(rowIndex) ?: return@mapNotNull null
+            val cells = (0 until row.length()).mapNotNull { cellIndex ->
+                val cell = row.optJSONObject(cellIndex) ?: return@mapNotNull null
+                TableCell(
+                    text = cell.optString("text"),
+                    header = cell.optBoolean("header", false),
+                    columnSpan = cell.optInt("column_span", 1).coerceAtLeast(1),
+                    rowSpan = cell.optInt("row_span", 1).coerceAtLeast(1),
+                )
+            }
+            cells.takeIf { it.isNotEmpty() }
+        }
+        return rows.takeIf { it.isNotEmpty() }
+    }
 
     private fun parseTable(raw: String): List<List<TableCell>> {
         val rows = Regex("<tr\\b[^>]*>([\\s\\S]*?)</tr>", RegexOption.IGNORE_CASE)
