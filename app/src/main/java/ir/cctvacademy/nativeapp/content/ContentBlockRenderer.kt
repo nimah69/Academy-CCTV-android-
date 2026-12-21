@@ -107,7 +107,8 @@ fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = empt
                                 supportingText = { Text("تعداد موردنظر برای خروجی چاپ (۱ تا ${printControl.maxValue})") },
                                 singleLine = true,
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                                isError = printCount.toIntOrNull()?.let { it !in 1..printControl.maxValue } ?: true
+                                isError = printCount.map { ch -> if (ch in '۰'..'۹') ('0'.code + (ch - '۰')).toChar() else ch }.joinToString("")
+                                    .toIntOrNull()?.let { it !in 1..printControl.maxValue } ?: true
                             )
                         }
                         if (block.text.isNotBlank()) {
@@ -132,9 +133,11 @@ fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = empt
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                                 FilledTonalButton(
                                     onClick = {
-                                        val count = printControl?.let { printCount.toIntOrNull()?.coerceIn(1, it.maxValue) ?: it.defaultValue }
+                                        val parsed = printCount.map { ch -> if (ch in '۰'..'۹') ('0'.code + (ch - '۰')).toChar() else ch }.joinToString("").toIntOrNull()
+                                        val count = printControl?.let { parsed?.coerceIn(1, it.maxValue) ?: it.defaultValue }
                                         printFormCard(block, if (printControl != null && count != null) mapOf(printControl.key to count) else emptyMap())
                                     },
+                                    enabled = printControl == null || printCount.map { ch -> if (ch in '۰'..'۹') ('0'.code + (ch - '۰')).toChar() else ch }.joinToString("").toIntOrNull()?.let { it in 1..printControl.maxValue } == true,
                                     modifier = Modifier.testTag("print-${block.id}"),
                                     shape = RoundedCornerShape(10.dp)
                                 ) { Text("🖨 چاپ این فرم") }
