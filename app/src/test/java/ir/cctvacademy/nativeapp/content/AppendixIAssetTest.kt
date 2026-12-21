@@ -33,7 +33,7 @@ class AppendixIAssetTest {
         assertEquals(10, tables.single().rows.size)
         assertTrue(tables.single().rows.all { it.size == 3 })
         assertTrue(tables.single().rows.first().all { it.header })
-        assertTrue(all.any { it is CalloutBlock && it.text.contains("۲۰ دوربین هم‌زمان قطع شدند") })
+        assertTrue(all.filterIsInstance<CalloutBlock>().any { "${it.label.orEmpty()} ${it.text}".contains("۲۰ دوربین هم‌زمان قطع شدند") })
     }
     @Test fun retainsInternalTargetsWithoutRemoteOrExecutableMarkup() {
         assertEquals(listOf("t294","apH"), appendix.references.map { it.targetId })
