@@ -376,6 +376,19 @@ class ContentFixtureReaderTest {
         assertTrue(filterAcademyPorts(ports, "https", "remote").isEmpty())
     }
 
+
+    @Test fun parsesAppendixChecklistItemsWithStableIdsAndUncheckedInitialState() {
+        val json = """{"appendices":[{"native_id":"appendix:apC","source_html_id":"apC","source_ref":"#apC","title":"فرم‌ها","blocks":[
+            {"id":"check-1","type":"checklist","order":1,"source_path":"1.1","source_ref":"#apC","source_html_id":"apC","raw_sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","text":"بررسی ایمنی","checked":false},
+            {"id":"check-2","type":"checklist","order":2,"source_path":"1.2","source_ref":"#apC","source_html_id":"apC","raw_sha256":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","text":"کنترل ابزار"}
+        ]}]}"""
+        val appendix = ContentFixtureReader.readAppendices(json).getValue("appendix:apC")
+        val items = appendix.blocks.filterIsInstance<ChecklistBlock>()
+        assertEquals(listOf("check-1", "check-2"), items.map { it.id })
+        assertEquals(listOf("بررسی ایمنی", "کنترل ابزار"), items.map { it.text })
+        assertTrue(items.none { it.initiallyChecked })
+    }
+
     private fun findNestedTable(blocks: List<ContentBlock>): TableBlock? =
         blocks.firstNotNullOfOrNull { block ->
             when (block) {
