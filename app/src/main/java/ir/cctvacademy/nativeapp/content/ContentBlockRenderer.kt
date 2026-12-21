@@ -83,13 +83,39 @@ fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = empt
         }
         is ContainerBlock -> {
             if (block.kind == "form-card") {
-                Card(modifier = sourceModifier, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
-                    Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        if (block.text.isNotBlank()) Text(block.text, fontWeight = FontWeight.SemiBold)
+                Card(
+                    modifier = sourceModifier,
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+                ) {
+                    Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        if (block.text.isNotBlank()) {
+                            Surface(
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(10.dp),
+                                color = MaterialTheme.colorScheme.primaryContainer
+                            ) {
+                                Text(
+                                    block.text,
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 11.dp),
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                        }
                         NativeContentBlocks(block.children, labs = labs, quizzes = quizzes, quizResults = quizResults, quizResultsLoaded = quizResultsLoaded, onQuizAnswered = onQuizAnswered)
                         val printFormCard = LocalFormCardPrinter.current
                         if (printFormCard != null) {
-                            TextButton(onClick = { printFormCard(block) }, modifier = Modifier.testTag("print-${block.id}")) { Text("🖨 چاپ") }
+                            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                                FilledTonalButton(
+                                    onClick = { printFormCard(block) },
+                                    modifier = Modifier.testTag("print-${block.id}"),
+                                    shape = RoundedCornerShape(10.dp)
+                                ) { Text("🖨 چاپ این فرم") }
+                            }
                         }
                     }
                 }
