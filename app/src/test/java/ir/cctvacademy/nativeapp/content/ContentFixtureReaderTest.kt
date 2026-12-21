@@ -51,6 +51,20 @@ class ContentFixtureReaderTest {
         assertEquals(5, table.rows.size)
     }
 
+    @Test fun parsesBothSupportedTableCellMetadataShapes() {
+        val json = """{"topics":[{"native_id":"table-test","blocks":[{"type":"table","rows":[[
+            {"kind":"header","text":"Legacy header","colspan":2,"rowspan":3},
+            {"header":true,"text":"Appendix header","column_span":4,"row_span":5}
+        ]]}]}]}"""
+        val table = ContentFixtureReader.readTopics(json).getValue("table-test").blocks.single() as TableBlock
+        assertTrue(table.rows[0][0].header)
+        assertEquals(2, table.rows[0][0].columnSpan)
+        assertEquals(3, table.rows[0][0].rowSpan)
+        assertTrue(table.rows[0][1].header)
+        assertEquals(4, table.rows[0][1].columnSpan)
+        assertEquals(5, table.rows[0][1].rowSpan)
+    }
+
     @Test fun preservesInlineCodeFromRealRouterLessonInReadingOrder() {
         val rich = flatten(topics.getValue("t382").blocks).filterIsInstance<RichTextBlock>()
         assertTrue("The source contains inline code spans", rich.isNotEmpty())
