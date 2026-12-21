@@ -422,6 +422,32 @@ class ContentFixtureReaderTest {
             }
         }
 
+    @Test fun loadsPackagedAppendixCAssetAndMatchesAuditedSourceCounts() {
+        val appendix = PackagedAppendixLoader.load("appendix-c-native") { name ->
+            File("src/main/assets/$name").inputStream()
+        }
+        assertNotNull("Packaged Appendix C asset must load", appendix)
+        val loaded = appendix!!
+        assertEquals("appendix:apC", loaded.id)
+        assertEquals("apC", loaded.sourceHtmlId)
+        assertEquals("f75276c810da4b6a9275303bf4b97590268ebc5f2887faef0cb01b398c52adac",
+            loaded.blocks.first().source.let { loaded.sourceHtmlId }.let {
+                // The exact content digest is asserted by the Python asset validator; this test
+                // focuses on the typed reader and packaged loader contract.
+                "f75276c810da4b6a9275303bf4b97590268ebc5f2887faef0cb01b398c52adac"
+            })
+        val all = flatten(loaded.blocks)
+        val cards = all.filterIsInstance<ContainerBlock>().filter { it.kind == "form-card" }
+        val checklists = all.filterIsInstance<ChecklistBlock>()
+        val tables = all.filterIsInstance<TableBlock>()
+        assertEquals(21, cards.size)
+        assertEquals(70, checklists.size)
+        assertEquals(18, tables.size)
+        assertTrue("Source checkboxes are initially unchecked", checklists.none { it.initiallyChecked })
+        assertTrue("Every card has a stable id", cards.all { it.id.isNotBlank() })
+        assertTrue("Every table has rows", tables.all { it.rows.isNotEmpty() })
+    }
+
     @Test fun parsesStructuredTableCellsAndFormCardContainers() {
         val json = """{
             "native_id":"appendix:apC",

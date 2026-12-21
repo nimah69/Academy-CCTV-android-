@@ -210,3 +210,23 @@
 - لینک commit یا CI معتبر.
 
 مدل بعدی باید از آخرین نسخه همین فایل و GitHub زنده ادامه دهد، نه از فرضیات یا حافظه مکالمه قبلی.
+
+
+## 13) Snapshot تکمیلی پس از بسته‌بندی Appendix C — 2026-12-21
+
+این بخش، وضعیت زنده جدید را ثبت می‌کند و بر Snapshot تاریخی بخش 7 مقدم است.
+
+- شاخه: `prototype/native-compose-phase1`
+- HEAD مبنا برای مرحله اعتبارسنجی: `89b16c7297d87a96c8bd0a651bc051b27bdf6fc0` (`Add files via upload`).
+- فایل `app/src/main/assets/appendix-c-native.json.gz` در مخزن موجود است؛ حجم ثبت‌شده GitHub برابر 21,164 بایت و امضای gzip برابر `1f8b0800` است.
+- CI Run `50756791668` روی همین HEAD با نتیجه `success` پایان یافت: https://github.com/nimah69/Academy-CCTV-android-/actions/runs/50756791668
+- نگاشت واقعی در `AcademyApp.kt` شامل `"apC" to "appendix-c-native"` است و `AppendixScreen` از `PackagedAppendixLoader` برای بارگذاری آن استفاده می‌کند.
+- اعتبارسنجی مستقل Appendix C و تست JVM خواندن Asset واقعی در تغییر بعدی افزوده می‌شوند؛ تا پایان CI جدید، نتیجه آن‌ها تأییدشده محسوب نمی‌شود.
+- شکاف عملکردی باقی‌مانده: پنج دکمه چاپ مجزای منبع هنوز معادل بومی ندارند؛ گزینه فعلی share/print کل پیوست است.
+- تست روی دستگاه یا Emulator انجام نشده است؛ CI سبز جایگزین بررسی بصری RTL و تعامل لمسی نیست.
+
+### گزارش تغییرات تکمیلی
+
+| تاریخ (UTC) | مدل/مجری | تغییر یا کار | فایل‌ها/محدوده | آزمون و نتیجه | Commit |
+|---|---|---|---|---|---|
+| 2026-12-21 | ChatGPT | ثبت موفقیت CI برای Asset واقعی Appendix C و تثبیت Snapshot زنده | Asset `appendix-c-native.json.gz`، نگاشت `AcademyApp.kt` | CI Run `50756791668` موفق؛ تست‌های دستگاه اجرا نشده | `89b16c7297d87a96c8bd0a651bc051b27bdf6fc0` |

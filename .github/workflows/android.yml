@@ -33,6 +33,9 @@ jobs:
       - name: Validate packaged Native Appendix A asset
         run: python tools/validate_appendix_a.py --asset app/src/main/assets/appendix-a-native.json.gz
 
+      - name: Validate packaged Native Appendix C asset
+        run: python tools/validate_appendix_c.py --asset app/src/main/assets/appendix-c-native.json.gz
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
