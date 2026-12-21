@@ -9,6 +9,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -53,6 +55,13 @@ fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = empt
         is CodeBlock -> CodeSurface(block.code, sourceModifier, block.id)
         is FormulaBlock -> CodeSurface(block.expression, sourceModifier, block.id)
         is TableBlock -> NativeTable(block, sourceModifier)
+        is ChecklistBlock -> {
+            var checked by rememberSaveable(block.id) { mutableStateOf(block.initiallyChecked) }
+            Row(sourceModifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Checkbox(checked = checked, onCheckedChange = { checked = it })
+                Text(block.text, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+            }
+        }
         is CalloutBlock -> CalloutSurface(block, sourceModifier, labs, quizzes, quizResults, quizResultsLoaded, onQuizAnswered)
         is ListBlock -> Column(sourceModifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
             block.items.forEachIndexed { index, item ->
