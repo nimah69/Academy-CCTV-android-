@@ -99,8 +99,16 @@ jobs:
           grep -F "sdkVersion:'26'" "$RUNNER_TEMP/apk-badging.txt"
           cp "$RUNNER_TEMP/apk-badging.txt" app/build/outputs/apk/debug/apk-metadata.txt
 
-      - name: Instrumentation tests not run (no emulator provisioned)
-        run: echo "::notice title=Instrumentation tests::NOT RUN - this workflow does not provision an Android emulator."
+      - name: Run Android instrumentation tests on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: gradle --no-daemon :app:connectedDebugAndroidTest
 
       - name: Upload debug APK artifact
         uses: actions/upload-artifact@v4
