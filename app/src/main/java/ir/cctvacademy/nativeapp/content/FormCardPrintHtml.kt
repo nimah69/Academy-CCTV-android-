@@ -17,6 +17,8 @@ object FormCardPrintHtml {
             append(card.text).append(' ')
             fun visit(blocks: List<ContentBlock>) {
                 blocks.forEach { block -> when (block) {
+                    is HeadingBlock -> append(block.text).append(' ')
+                    is ParagraphBlock -> append(block.text).append(' ')
                     is TableBlock -> block.rows.flatten().forEach { append(it.text).append(' ') }
                     is ContainerBlock -> visit(block.children)
                     is CalloutBlock -> visit(block.children)
