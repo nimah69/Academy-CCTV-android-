@@ -20,6 +20,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
@@ -34,7 +36,7 @@ import androidx.compose.ui.unit.dp
 val LocalChecklistStates = compositionLocalOf<SnapshotStateMap<String, Boolean>?> { null }
 
 /** When provided, every `form-card` shows a print action that calls it (the source prints one card per button). */
-val LocalFormCardPrinter = compositionLocalOf<((ContainerBlock) -> Unit)?> { null }
+val LocalFormCardPrinter = compositionLocalOf<((ContainerBlock, Map<String, Int>) -> Unit)?> { null }
 
 /** Native Compose renderer for source-derived content blocks. The input list is rendered in source order. */
 @Composable
@@ -83,6 +85,10 @@ fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = empt
         }
         is ContainerBlock -> {
             if (block.kind == "form-card") {
+                val printControl = FormCardPrintHtml.controlFor(block)
+                var printCount by rememberSaveable(block.id, printControl?.key) {
+                    mutableStateOf(printControl?.defaultValue?.toString().orEmpty())
+                }
                 Card(
                     modifier = sourceModifier,
                     shape = RoundedCornerShape(16.dp),
@@ -90,6 +96,20 @@ fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = empt
                     elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
                 ) {
                     Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        if (printControl != null) {
+                            OutlinedTextField(
+                                value = printCount,
+                                onValueChange = { value ->
+                                    if (value.length <= 3 && value.all(Char::isDigit)) printCount = value
+                                },
+                                modifier = Modifier.fillMaxWidth().testTag("print-count-${block.id}"),
+                                label = { Text(printControl.label) },
+                                supportingText = { Text("تعداد موردنظر برای خروجی چاپ (۱ تا ${printControl.maxValue})") },
+                                singleLine = true,
+                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                                isError = printCount.toIntOrNull()?.let { it !in 1..printControl.maxValue } ?: true
+                            )
+                        }
                         if (block.text.isNotBlank()) {
                             Surface(
                                 modifier = Modifier.fillMaxWidth(),
@@ -111,7 +131,7 @@ fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = empt
                             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                                 FilledTonalButton(
-                                    onClick = { printFormCard(block) },
+                                    onClick = {\n                                        val count = printControl?.let { printCount.toIntOrNull()?.coerceIn(1, it.maxValue) ?: it.defaultValue }\n                                        printFormCard(block, if (printControl != null && count != null) mapOf(printControl.key to count) else emptyMap())\n                                    },
                                     modifier = Modifier.testTag("print-${block.id}"),
                                     shape = RoundedCornerShape(10.dp)
                                 ) { Text("🖨 چاپ این فرم") }
