@@ -114,6 +114,7 @@ class PrototypeAcceptanceTest {
         assertEquals(PracticeProgress("p5-2", true, false), secondDb.academyDao().practice("p5-2"))
         secondDb.close()
         context.deleteDatabase(name)
+        Unit // JUnit 4 test methods must return void.
     }
 
     @Test

@@ -400,3 +400,17 @@
 | تاریخ (UTC) | مدل/مجری | تغییر یا کار | فایل‌ها/محدوده | آزمون و نتیجه | Commit |
 |---|---|---|---|---|---|
 | 2026-12-22 | ChatGPT | فعال‌سازی KVM و fallback کنترل‌شدهٔ TCG برای Emulator CI | `.github/workflows/android.yml`, `PROJECT_GUIDE.md` | علت از لاگ Run 287 استخراج شد؛ اصلاح Workflow ثبت شد؛ اجرای CI جدید باید بوت Emulator و instrumentation را تأیید کند | در انتظار commit |
+
+
+## 25) اصلاح امضای تست پذیرش Room در Android Instrumentation — 2026-12-22
+
+- CI Run شمارهٔ 288 (شناسهٔ `50895990462`) نشان داد Emulator با موفقیت بالا آمده و دستور `:app:connectedDebugAndroidTest` واقعاً اجرا شده است.
+- شکست دیگر مربوط به زیرساخت Emulator نیست؛ JUnit کلاس `PrototypeAcceptanceTest` را به‌علت امضای نامعتبر رد کرد: `Method roomProgressSurvivesDatabaseReopen() should be void`.
+- علت کد: تست با expression body به `runBlocking { ... }` ختم می‌شد و آخرین عبارت آن `context.deleteDatabase(name)` با نوع بازگشتی Boolean بود؛ در نتیجه تابع تست به‌جای Unit/void، Boolean برمی‌گرداند.
+- اصلاح حداقلی: افزودن عبارت نهایی `Unit` به بلوک `runBlocking` تا متد JUnit امضای void داشته باشد؛ منطق آزمون Room و پاک‌سازی دیتابیس تغییر نکرده است.
+- نتیجهٔ Run 288: همهٔ مراحل validation، compile، APK build، JVM tests، lint و package metadata موفق؛ Emulator boot موفق؛ تست‌های پذیرش به علت initializationError قبل از اجرای بدنهٔ تست‌ها متوقف شدند. Artifact آپلود نشد.
+- اجرای بعدی باید تأیید کند که JUnit کلاس را می‌پذیرد و شش تست پذیرش را اجرا می‌کند؛ نتیجه هنوز تأیید نشده است.
+
+| تاریخ (UTC) | مدل/مجری | تغییر یا کار | فایل‌ها/محدوده | آزمون و نتیجه | Commit |
+|---|---|---|---|---|---|
+| 2026-12-22 | ChatGPT | اصلاح نوع بازگشتی تست Room برای سازگاری با JUnit 4 | `PrototypeAcceptanceTest.kt`, `PROJECT_GUIDE.md` | علت از لاگ Run 288 قطعی شد؛ عبارت `Unit` افزوده شد؛ CI بعدی باید نتیجه را تأیید کند | در انتظار commit |
