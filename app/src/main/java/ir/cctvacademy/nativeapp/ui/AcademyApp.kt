@@ -103,6 +103,7 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
                         label = { Text("تمرین") }
                     )
                     NavigationBarItem(
+                        modifier = Modifier.testTag("nav-labs"),
                         selected = currentRoute == "labs",
                         onClick = { nav.navigate("labs") { launchSingleTop = true } },
                         icon = { Icon(Icons.Default.Science, contentDescription = null) },

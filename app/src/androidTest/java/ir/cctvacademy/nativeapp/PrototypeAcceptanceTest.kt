@@ -14,6 +14,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.waitUntil
 import androidx.test.core.app.ApplicationProvider
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.room.Room
@@ -38,7 +39,7 @@ class PrototypeAcceptanceTest {
     fun opensHomeChapterRealLessonAndQuiz() {
         compose.onNodeWithText("آکادمی CCTV").assertIsDisplayed()
         compose.onNodeWithTag("academy-root-rtl").assertIsDisplayed()
-        compose.onNodeWithText("فصل 9 — انواع دوربین و PTZ").performScrollTo().performClick()
+        compose.onNodeWithText("فصل ۹ — انواع دوربین و PTZ").performScrollTo().performClick()
         compose.onAllNodesWithText("انواع بدنه: Dome، Bullet، Turret، Box").assertCountEquals(1)
         compose.onNodeWithText("انواع بدنه: Dome، Bullet، Turret، Box").assertIsDisplayed()
         compose.onNodeWithText("Bullet و Vandal Dome").performScrollTo().assertIsDisplayed()
@@ -50,22 +51,22 @@ class PrototypeAcceptanceTest {
     }
 
     @Test
-    fun displaysAllFivePracticeTypes() {
+    fun displaysImportedPracticeSamples() {
         compose.onNodeWithText("تمرین").performClick()
         listOf(
-            "تشخیص IPv4 معتبر · single",
-            "تشخیص بازهٔ Private · multi",
             "محاسبهٔ میزبان‌های Subnet · numeric",
-            "برنامه‌ریزی IP ثابت · order",
-            "شناخت اجزای کواکسیال · spot"
+            "شناخت اجزای کواکسیال · spot",
+            "Access یا Trunk · single",
+            "پورت‌های بسته‌ماندنی · multi"
         ).forEach { label ->
             compose.onNodeWithText(label).performScrollTo().assertIsDisplayed()
         }
+        compose.onNodeWithText("۱۳ تمرین بارگذاری‌شده از محتوای ممیزی‌شده").assertIsDisplayed()
     }
 
     @Test
     fun subnetPingMacAndChecklistWorkOnDevice() {
-        compose.onNodeWithText("آزمایشگاه").performClick()
+        compose.onNodeWithTag("nav-labs").performClick()
         compose.onNodeWithText("محاسبه").performScrollTo().performClick()
         compose.onNodeWithText("Network: 192.168.10.64", substring = true).assertIsDisplayed()
 
@@ -88,8 +89,10 @@ class PrototypeAcceptanceTest {
         )
         runBlocking { SettingsRepository(context).setDarkMode(false) }
         compose.onNodeWithContentDescription("تغییر پوسته").performClick()
+        waitUntil(5_000) { runBlocking { SettingsRepository(context).darkMode.first() } }
         assertTrue(runBlocking { SettingsRepository(context).darkMode.first() })
         compose.onNodeWithContentDescription("تغییر پوسته").performClick()
+        waitUntil(5_000) { !runBlocking { SettingsRepository(context).darkMode.first() } }
         assertFalse(runBlocking { SettingsRepository(context).darkMode.first() })
     }
 
@@ -123,6 +126,6 @@ class PrototypeAcceptanceTest {
         val widthDp = context.resources.displayMetrics.widthPixels / context.resources.displayMetrics.density
         assertTrue("Expected a compact phone viewport, got $widthDp dp", widthDp <= 430f)
         compose.onNodeWithText("آکادمی CCTV").assertIsDisplayed()
-        compose.onNodeWithText("فصل‌ها · ۲۷ فصل").assertIsDisplayed()
+        compose.onNodeWithText("فصل‌ها · 27 فصل").assertIsDisplayed()
     }
 }
