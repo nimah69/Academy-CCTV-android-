@@ -327,3 +327,17 @@
 - Builder و validator اختصاصی افزوده شدند؛ اعتبارسنجی Python محلی موفق بود.
 - تست JVM خواندن Asset و حفظ جدول‌ها/ارجاعات افزوده شد؛ نتیجه Gradle CI این commit هنوز باید بررسی شود.
 - HEAD مبنای این تغییر: `a8458d66aef96d3e9ed2b8567238ec073767a23e`. شاخه مجاز: `prototype/native-compose-phase1`. شاخه `main` تغییر نکرده است.
+
+
+## 20) تأیید CI پیوست D و تحویل APK — 2026-12-21
+
+- HEAD شاخه `prototype/native-compose-phase1` در زمان بررسی: `1d59cb939b2a7bf862f8225da51bf0f366fb6327`؛ شاخه `main` تغییر نکرده است.
+- GitHub Actions Run شمارهٔ ۲۶۳، شناسهٔ `50805845085` برای همین SHA با نتیجهٔ `success` تکمیل شد.
+- مراحل موفق شامل validatorهای محتوای A/C/F/D، کامپایل Kotlin و KSP، ساخت Debug APK، تست JVM، Android Lint، Build کامل، بررسی metadata و بارگذاری Artifact بود. Instrumentation tests به‌علت نبود emulator اجرا نشدند.
+- Artifact شمارهٔ `17440706741` با نام `cctv-academy-native-debug-apk` دریافت و ZIP آن استخراج شد. APK با شناسهٔ `ir.cctvacademy.nativeapp`، نسخهٔ `0.1.0-prototype`، minSdk 26 و targetSdk 35 بررسی شد؛ اندازه 18,163,609 بایت و SHA-256 برابر `5f417248bb6e623eba1b4767d932e9be669a85765ec311a6ec9ef2ee71cffbc1` است.
+- نصب، اجرای تعاملی، RTL و چاپ PDF روی گوشی واقعی هنوز تأیید نشده‌اند.
+- ممیزی پیوست ط (شناسه DOM برابر `apI`) نیز انجام شد؛ جزئیات و طرح مهاجرت در `docs/APPENDIX_MIGRATION_AUDIT.md`، بخش «Appendix ط / apI source audit» ثبت شده است. در این مرحله هیچ پیاده‌سازی برای آن آغاز نشده است.
+
+| تاریخ (UTC) | مدل/مجری | تغییر یا کار | فایل‌ها/محدوده | آزمون و نتیجه | Commit |
+|---|---|---|---|---|---|
+| 2026-12-21 | ChatGPT | ثبت نتیجه قطعی CI Run 263، مشخصات و هش APK و ممیزی پیوست ط | `PROJECT_GUIDE.md`, `docs/APPENDIX_MIGRATION_AUDIT.md` | CI 263 success؛ APK Artifact دریافت و metadata/hash بررسی شد؛ پیوست ط فقط ممیزی شد | این Commit |
