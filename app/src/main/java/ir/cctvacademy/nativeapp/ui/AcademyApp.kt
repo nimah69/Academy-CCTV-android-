@@ -497,9 +497,9 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
     val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
     val checklistStates = remember(id) { mutableStateMapOf<String, Boolean>() }
     val printFormCard = remember(context, checklistStates) {
-        { card: ir.cctvacademy.nativeapp.content.ContainerBlock ->
-            // Prints only this card (as the source "چاپ" button does); falls back to sharing its text if printing is unavailable.
-            if (!FormCardPrinter.print(context, card, checklistStates.toMap())) {
+        { card: ir.cctvacademy.nativeapp.content.ContainerBlock, counts: Map<String, Int> ->
+            // Prints only this card, applying its local quantity settings to the generated print document.
+            if (!FormCardPrinter.print(context, card, checklistStates.toMap(), counts)) {
                 val intent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
                     type = "text/plain"
                     putExtra(android.content.Intent.EXTRA_SUBJECT, ir.cctvacademy.nativeapp.content.FormCardPrintHtml.title(card))
