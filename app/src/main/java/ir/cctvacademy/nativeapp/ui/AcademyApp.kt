@@ -481,6 +481,17 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
             style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         Text("شناسه مرجع HTML: $id", style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (appendix != null) {
+            TextButton(onClick = {
+                val text = appendix.title + "\\n\\n" + appendixPlainText(appendix.blocks)
+                val intent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                    type = "text/plain"
+                    putExtra(android.content.Intent.EXTRA_SUBJECT, appendix.title)
+                    putExtra(android.content.Intent.EXTRA_TEXT, text)
+                }
+                context.startActivity(android.content.Intent.createChooser(intent, "اشتراک‌گذاری / چاپ پیوست"))
+            }) { Text("اشتراک‌گذاری یا چاپ") }
+        }
         if (appendix == null) {
             Text("محتوای این پیوست هنوز به Native منتقل نشده است؛ محتوای مرجع حفظ شده است.")
         } else {
