@@ -83,4 +83,65 @@ class FormCardPrintHtmlTest {
         assertTrue(html.contains("<td rowspan=\"2\">&lt;b&gt;x&lt;/b&gt;</td>"))
         assertFalse(html.contains("<b>x</b>"))
     }
+
+    @Test fun ipCameraQuantityExpandsRowsAndKeepsFixedNetworkDevices() {
+        val trace = SourceTrace("#ip")
+        val card = ContainerBlock("ip", 1, "1", trace, "form-card", "۲. جدول آدرس‌دهی IP", listOf(
+            TableBlock("ip-table", 1, "1.1", trace, listOf(
+                listOf(TableCell("دستگاه", true), TableCell("IP", true)),
+                listOf(TableCell("دوربین ۱", false), TableCell("192.168.10.___", false)),
+                listOf(TableCell("دوربین ۲", false), TableCell("192.168.10.___", false)),
+                listOf(TableCell("دوربین ۳", false), TableCell("192.168.10.___", false)),
+                listOf(TableCell("دوربین ۴", false), TableCell("192.168.10.___", false)),
+                listOf(TableCell("سوئیچ", false), TableCell("192.168.99.___", false)),
+                listOf(TableCell("NVR", false), TableCell("192.168.30.___", false)),
+            ))
+        ))
+        assertEquals("cameraCount", FormCardPrintHtml.controlFor(card)?.key)
+        val html = FormCardPrintHtml.build(card, counts = mapOf("cameraCount" to 10))
+        for (i in 1..10) assertTrue("camera $i must be printed", html.contains("دوربین ${i.toPersianTestDigits()}"))
+        assertFalse(html.contains("دوربین ۱۱"))
+        assertTrue(html.contains("سوئیچ"))
+        assertTrue(html.contains("NVR"))
+    }
+
+    @Test fun analogCameraQuantityUpdatesBothTables() {
+        val trace = SourceTrace("#analog")
+        fun cameraTable(id: String) = TableBlock(id, 1, "1", trace, listOf(
+            listOf(TableCell("شناسه دوربین", true), TableCell("مقدار", true)),
+        ) + (1..8).map { listOf(TableCell("CAM-$it", false), TableCell("", false)) })
+        val card = ContainerBlock("analog", 1, "1", trace, "form-card",
+            "۶. فرم بازدید و شناسنامه هر دوربین آنالوگ", listOf(cameraTable("a"), cameraTable("b")))
+        val html = FormCardPrintHtml.build(card, counts = mapOf("cameraCount" to 12))
+        assertEquals(2, count(html, "CAM-12"))
+        assertEquals(2, count(html, "CAM-1</td>"))
+        assertFalse(html.contains("CAM-13"))
+    }
+
+    @Test fun faultAndCustodyFormsExposeIndependentRowControls() {
+        val trace = SourceTrace("#rows")
+        val fault = ContainerBlock("fault", 1, "1", trace, "form-card", "۱۰. فرم ثبت عیب و آزمون", listOf(
+            TableBlock("fault-table", 1, "1.1", trace, listOf(
+                listOf(TableCell("کانال/دوربین", true), TableCell("نشانه", true)),
+                listOf(TableCell("", false), TableCell("", false)),
+                listOf(TableCell("", false), TableCell("", false)),
+            ))
+        ))
+        assertEquals("recordRows", FormCardPrintHtml.controlFor(fault)?.key)
+        val faultHtml = FormCardPrintHtml.build(fault, counts = mapOf("recordRows" to 9))
+        assertEquals(10, count(faultHtml, "<tr>"))
+        val custody = ContainerBlock("custody", 1, "1", trace, "form-card", "۵. فرم Chain of Custody", listOf(
+            TableBlock("events", 1, "1.1", trace, listOf(
+                listOf(TableCell("زمان و منطقه", true), TableCell("از / به", true)),
+                listOf(TableCell("", false), TableCell("", false)),
+            ))
+        ))
+        assertEquals("handoffRows", FormCardPrintHtml.controlFor(custody)?.key)
+        assertEquals(7, count(FormCardPrintHtml.build(custody, counts = mapOf("handoffRows" to 6)), "<tr>"))
+    }
+
+    private fun Int.toPersianTestDigits(): String = toString().map { ch ->
+        if (ch in '0'..'9') ('۰'.code + (ch - '0')).toChar() else ch
+    }.joinToString("")
+
 }
