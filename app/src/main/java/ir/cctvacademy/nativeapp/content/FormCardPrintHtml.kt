@@ -33,7 +33,9 @@ object FormCardPrintHtml {
         return buildString {
             append("<!DOCTYPE html>\n<html lang=\"fa\" dir=\"rtl\"><head><meta charset=\"utf-8\">")
             append("<title>").append(esc(title(card))).append("</title><style>").append(STYLE).append("</style></head><body>\n")
+            append("<main class=\"sheet\"><header class=\"brand\"><span class=\"brand-mark\">CCTV</span><span>آکادمی نظارت تصویری و امنیت</span><span class=\"doc-kind\">فرم عملیاتی</span></header><div class=\"rule\"></div>")
             append(body)
+            append("<footer>آکادمی CCTV <span>فرم ثبت و ارزیابی</span></footer></main>")
             append("</body></html>")
         }
     }
@@ -139,14 +141,25 @@ object FormCardPrintHtml {
         }
     }
 
-    private const val STYLE = "body{font-family:sans-serif;font-size:12pt;line-height:1.7;color:#000;margin:0}" +
-        "h1{font-size:16pt;margin:0 0 10pt}h2,h3,h4{font-size:13pt;margin:10pt 0 4pt}p{margin:4pt 0}" +
-        ".chk{display:flex;align-items:flex-start;gap:8pt;margin:4pt 0;break-inside:avoid}" +
-        ".box{flex:none;width:11pt;height:11pt;border:1.4pt solid #000;margin-top:4pt;-webkit-print-color-adjust:exact}" +
-        ".box.on{background:#000}" +
-        "table{border-collapse:collapse;width:100%;margin:6pt 0}th,td{border:1pt solid #000;padding:4pt 6pt;text-align:start;vertical-align:top}" +
-        "th{background:#e6e6e6;-webkit-print-color-adjust:exact}tr{break-inside:avoid}" +
-        ".callout{border:1pt solid #555;padding:6pt 8pt;margin:6pt 0;break-inside:avoid}" +
+    private const val STYLE = "@page{size:A4;margin:12mm}" +
+        "*{box-sizing:border-box}body{font-family:sans-serif;font-size:10.5pt;line-height:1.75;color:#17212b;margin:0;background:#fff}" +
+        ".sheet{position:relative;min-height:273mm;border:1.2pt solid #9aa8b5;padding:10mm 11mm 16mm;background:#fff}" +
+        ".brand{display:flex;align-items:center;gap:8pt;color:#263f55;font-size:9pt;font-weight:bold}" +
+        ".brand-mark{display:inline-block;background:#203d55;color:#fff;padding:4pt 7pt;border-radius:3pt;letter-spacing:.5pt}" +
+        ".doc-kind{margin-inline-start:auto;color:#66798a;font-weight:normal}" +
+        ".rule{height:2pt;background:#b58a4b;margin:8pt 0 12pt}" +
+        "h1{font-size:15pt;line-height:1.6;color:#173b56;margin:0 0 12pt;padding:0 0 7pt;border-bottom:1pt solid #d5dde4}" +
+        "h2,h3,h4{font-size:12pt;color:#234a66;margin:11pt 0 5pt;break-after:avoid}p{margin:5pt 0}" +
+        ".chk{display:flex;align-items:flex-start;gap:8pt;margin:5pt 0;break-inside:avoid;color:#263746}" +
+        ".box{flex:none;width:11pt;height:11pt;border:1.3pt solid #43596b;border-radius:2pt;margin-top:4pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}" +
+        ".box.on{background:#234a66;box-shadow:inset 0 0 0 2pt #fff}" +
+        "table{border-collapse:collapse;width:100%;margin:9pt 0;border:1pt solid #8797a5;font-size:9.5pt}" +
+        "th,td{border:0.7pt solid #aeb9c2;padding:6pt 7pt;text-align:start;vertical-align:top}" +
+        "th{background:#eaf0f4;color:#203d55;font-weight:bold;-webkit-print-color-adjust:exact;print-color-adjust:exact}" +
+        "tr:nth-child(even) td{background:#f8fafb;-webkit-print-color-adjust:exact;print-color-adjust:exact}tr{break-inside:avoid}" +
+        ".callout{border:1pt solid #c5d0d8;border-inline-start:3pt solid #b58a4b;background:#f7f9fa;padding:7pt 9pt;margin:8pt 0;break-inside:avoid}" +
         "pre{direction:ltr;text-align:left;white-space:pre-wrap;font-family:monospace}code{font-family:monospace;direction:ltr;unicode-bidi:embed}" +
-        ".meta{font-size:9pt;color:#444}"
+        ".meta{font-size:8.5pt;color:#66798a}.sheet footer{position:absolute;bottom:5mm;inset-inline:11mm;border-top:.7pt solid #d5dde4;padding-top:4pt;color:#71808d;font-size:8pt;display:flex;justify-content:space-between}" +
+        "ul,ol{padding-inline-start:22pt}li{margin:3pt 0}pre,table,.callout{break-inside:avoid}" +
+        "@media screen{body{padding:12px;background:#eef2f5}.sheet{max-width:186mm;margin:auto;box-shadow:0 2px 12px #20304022}}"
 }
