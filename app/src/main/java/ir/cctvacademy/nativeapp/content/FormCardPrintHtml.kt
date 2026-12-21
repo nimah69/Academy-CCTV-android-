@@ -8,7 +8,32 @@ package ir.cctvacademy.nativeapp.content
  * The page contains no scripts, no external resources and no images; it is only used as input for the system print
  * service, so the app itself remains fully native.
  */
+data class FormPrintControl(val key: String, val label: String, val defaultValue: Int, val maxValue: Int = 100)
+
 object FormCardPrintHtml {
+    /** Detects only forms with verified repeated rows. */
+    fun controlFor(card: ContainerBlock): FormPrintControl? {
+        val content = buildString {
+            append(card.text).append(' ')
+            fun visit(blocks: List<ContentBlock>) {
+                blocks.forEach { block -> when (block) {
+                    is TableBlock -> block.rows.flatten().forEach { append(it.text).append(' ') }
+                    is ContainerBlock -> visit(block.children)
+                    is CalloutBlock -> visit(block.children)
+                    else -> Unit
+                } }
+            }
+            visit(card.children)
+        }
+        return when {
+            content.contains("جدول آدرس‌دهی IP") -> FormPrintControl("cameraCount", "تعداد دوربین", 4)
+            content.contains("فرم بازدید و شناسنامه هر دوربین آنالوگ") -> FormPrintControl("cameraCount", "تعداد دوربین", 8)
+            content.contains("فرم ثبت عیب و آزمون") -> FormPrintControl("recordRows", "تعداد ردیف‌های ثبت عیب", 6)
+            content.contains("Chain of Custody") -> FormPrintControl("handoffRows", "تعداد ردیف‌های زنجیره تحویل", 3)
+            else -> null
+        }
+    }
+
     /** Title used for the print job: the card's own text or its first heading/paragraph. */
     fun title(card: ContainerBlock): String {
         if (card.text.isNotBlank()) return card.text.trim()
@@ -20,25 +45,72 @@ object FormCardPrintHtml {
         }.ifBlank { "فرم" }
     }
 
-    fun build(card: ContainerBlock, checked: Map<String, Boolean> = emptyMap()): String {
+    fun build(card: ContainerBlock, checked: Map<String, Boolean> = emptyMap(), counts: Map<String, Int> = emptyMap()): String {
+        val adjusted = applyPrintCounts(card, counts)
         val body = StringBuilder()
-        val children = card.children.filterNot { it is OmittedBlock }
+        val children = adjusted.children.filterNot { it is OmittedBlock }
         var titleFromChildren = false
-        if (card.text.isNotBlank()) {
-            body.append("<h1>").append(esc(card.text.trim())).append("</h1>\n")
+        if (adjusted.text.isNotBlank()) {
+            body.append("<h1>").append(esc(adjusted.text.trim())).append("</h1>\n")
         } else {
             titleFromChildren = children.firstOrNull() is HeadingBlock || children.firstOrNull() is ParagraphBlock
         }
         renderBlocks(children, checked, body, titleFromChildren)
         return buildString {
             append("<!DOCTYPE html>\n<html lang=\"fa\" dir=\"rtl\"><head><meta charset=\"utf-8\">")
-            append("<title>").append(esc(title(card))).append("</title><style>").append(STYLE).append("</style></head><body>\n")
+            append("<title>").append(esc(title(adjusted))).append("</title><style>").append(STYLE).append("</style></head><body>\n")
             append("<main class=\"sheet\"><header class=\"brand\"><span class=\"brand-mark\">CCTV</span><span>آکادمی نظارت تصویری و امنیت</span><span class=\"doc-kind\">فرم عملیاتی</span></header><div class=\"rule\"></div>")
             append(body)
             append("<footer>آکادمی CCTV <span>فرم ثبت و ارزیابی</span></footer></main>")
             append("</body></html>")
         }
     }
+
+    private fun applyPrintCounts(card: ContainerBlock, counts: Map<String, Int>): ContainerBlock {
+        fun rowsFor(table: TableBlock): List<List<TableCell>> {
+            val rows = table.rows
+            if (rows.size < 2) return rows
+            val cameraRows = rows.drop(1).filter { it.firstOrNull()?.text?.startsWith("دوربین ") == true }
+            val camRows = rows.drop(1).filter { it.firstOrNull()?.text?.matches(Regex("CAM-[0-9]+")) == true }
+            val faultTable = rows.firstOrNull()?.firstOrNull()?.text?.contains("کانال/دوربین") == true
+            val handoffTable = rows.firstOrNull()?.any { it.text.contains("زمان و منطقه") } == true
+            return when {
+                cameraRows.isNotEmpty() && counts["cameraCount"] != null -> {
+                    val template = cameraRows.first()
+                    val fixedRows = rows.drop(1).filterNot { it in cameraRows }
+                    listOf(rows.first()) + (1..counts.getValue("cameraCount")).map { number ->
+                        template.mapIndexed { index, cell -> if (index == 0) cell.copy(text = "دوربین ${number.toPersianDigits()}") else cell }
+                    } + fixedRows
+                }
+                camRows.isNotEmpty() && counts["cameraCount"] != null -> {
+                    val template = camRows.first()
+                    listOf(rows.first()) + (1..counts.getValue("cameraCount")).map { number ->
+                        template.mapIndexed { index, cell -> if (index == 0) cell.copy(text = "CAM-$number") else cell }
+                    }
+                }
+                faultTable && counts["recordRows"] != null -> {
+                    val template = rows[1]
+                    listOf(rows.first()) + List(counts.getValue("recordRows")) { template }
+                }
+                handoffTable && counts["handoffRows"] != null -> {
+                    val template = rows[1]
+                    listOf(rows.first()) + List(counts.getValue("handoffRows")) { template }
+                }
+                else -> rows
+            }
+        }
+        fun transform(block: ContentBlock): ContentBlock = when (block) {
+            is TableBlock -> block.copy(rows = rowsFor(block))
+            is ContainerBlock -> block.copy(children = block.children.map(::transform))
+            is CalloutBlock -> block.copy(children = block.children.map(::transform))
+            else -> block
+        }
+        return card.copy(children = card.children.map(::transform))
+    }
+
+    private fun Int.toPersianDigits(): String = toString().map { ch ->
+        if (ch in '0'..'9') ('۰'.code + (ch - '0')).toChar() else ch
+    }.joinToString("")
 
     private fun renderBlocks(blocks: List<ContentBlock>, checked: Map<String, Boolean>, out: StringBuilder, firstIsTitle: Boolean) {
         var index = 0
