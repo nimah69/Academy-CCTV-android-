@@ -22,10 +22,10 @@ object FormCardPrinter {
     private var pending: WebView? = null
 
     /** Returns false when printing could not be started (the caller can fall back to sharing the text). */
-    fun print(context: Context, card: ContainerBlock, checked: Map<String, Boolean>): Boolean {
+    fun print(context: Context, card: ContainerBlock, checked: Map<String, Boolean>, counts: Map<String, Int> = emptyMap()): Boolean {
         val activity = context.findActivity() ?: return false
         return runCatching {
-            val html = FormCardPrintHtml.build(card, checked)
+            val html = FormCardPrintHtml.build(card, checked, counts)
             val jobName = FormCardPrintHtml.title(card)
             val web = WebView(activity)
             web.settings.apply {
