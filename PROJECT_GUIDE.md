@@ -92,25 +92,27 @@
 
 ### Git
 - شاخه مجاز موجود است: `prototype/native-compose-phase1`.
-- HEAD در زمان ثبت این Snapshot: `ff4abb9cb64e81b3e4174b3587eaafbf0e24e71b`.
-- پیام آخرین commit: `Fix Compose annotations in appendix screen`.
-- زمان commit: `2026-12-21T06:02:44Z`.
+- HEAD مبنای این به‌روزرسانی مستندات، پیش از ثبت commit حاضر: `aac9c36d35daa8c67e3af7846b12ef47724fe39d`.
+- پیام commit مبنا: `Record shared guide creation commit`؛ زمان: `2026-12-21T06:24:06Z`.
+- درخت شاخه در بررسی زنده 89 فایل داشت؛ درخت کامل و بدون truncation دریافت شد.
+- `PROJECT_GUIDE.md` در ریشه وجود دارد؛ SHA فایل پیش از این به‌روزرسانی: `b8ec32caeddfac4fa681985eb8624529b033fa33`.
 - شاخه پیش‌فرض مخزن `main` است؛ این موضوع هیچ مجوزی برای توسعه روی آن ایجاد نمی‌کند.
-- تعداد فایل‌های درخت شاخه در بررسی: 88؛ درخت کامل و بدون truncation دریافت شد.
-- در زمان بررسی، فایل `PROJECT_GUIDE.md` در ریشه وجود نداشت؛ این سند برای ایجاد نقطه هماهنگی مشترک افزوده می‌شود.
+- commit مستندات حاضر فقط با fast-forward و شرط تطبیق HEAD روی همین شاخه ثبت می‌شود.
 
 ### CI
-- آخرین اجرای مشاهده‌شده برای HEAD بالا: Run ID `50739813356`.
-- نتیجه: `success`، پایان `2026-12-21T06:11:20Z`.
-- شامل اعتبارسنجی Fixture و Schema، اعتبارسنجی Appendix A، کامپایل Kotlin/KSP، ساخت Debug APK، تست JVM، Android Lint و build کامل.
-- Workflow برای Emulator پیکربندی نشده؛ Android instrumentation tests اجرا نشده‌اند.
-- CI موفق، تأیید چیدمان بصری، RTL یا رفتار لمسی روی گوشی نیست.
+- آخرین اجرای کامل و موفق مشاهده‌شده برای HEAD مبنا: Run ID `50742605133`.
+- نتیجه: `success`؛ پایان `2026-12-21T06:30:37Z`.
+- مراحل موفق: اعتبارسنجی Fixture و JSON Schema، اعتبارسنجی Appendix A، بررسی نبود بارگذاری تصویر خارجی، KSP و کامپایل Kotlin، ساخت Debug APK، تست JVM، Android Lint، build کامل و بررسی metadata بسته APK.
+- Artifact: `cctv-academy-native-debug-apk`، شناسه `17413158799`، حجم `17,536,696` بایت؛ منقضی‌شدن در `2027-01-20T06:30:33Z`.
+- Workflow شبیه‌ساز Android provision نمی‌کند؛ Instrumentation tests اجرا نشده‌اند.
+- این CI مربوط به HEAD مبناست، نه commit مستندات حاضر. CI مربوط به commit جدید باید پس از push از GitHub بررسی شود.
+- موفقیت CI تأیید چیدمان بصری، RTL یا رفتار لمسی روی گوشی نیست.
 
 لینک‌ها:
 - مخزن: https://github.com/nimah69/Academy-CCTV-android-
 - شاخه مجاز: https://github.com/nimah69/Academy-CCTV-android-/tree/prototype/native-compose-phase1
-- آخرین commit ثبت‌شده: https://github.com/nimah69/Academy-CCTV-android-/commit/ff4abb9cb64e81b3e4174b3587eaafbf0e24e71b
-- اجرای CI: https://github.com/nimah69/Academy-CCTV-android-/actions/runs/50739813356
+- HEAD مبنا: https://github.com/nimah69/Academy-CCTV-android-/commit/aac9c36d35daa8c67e3af7846b12ef47724fe39d
+- اجرای CI مبنا: https://github.com/nimah69/Academy-CCTV-android-/actions/runs/50742605133
 
 ## 8) معماری و فایل‌های کلیدی شناخته‌شده
 
@@ -187,6 +189,7 @@
 | تاریخ (UTC) | مدل/مجری | تغییر یا کار | فایل‌ها/محدوده | آزمون و نتیجه | Commit |
 |---|---|---|---|---|---|
 | 2026-12-21 | ChatGPT | ایجاد راهنمای مشترک و ثبت Snapshot اولیه | `PROJECT_GUIDE.md` | بررسی شاخه، درخت فایل‌ها و CI زنده؛ CI مبنا موفق، Emulator اجرا نشده | `07b7bc07309eefaa6a9bc89a9b41d8f8f58890b0` |
+| 2026-12-21 | ChatGPT | همگام‌سازی Snapshot زنده و رفع تناقض مستندات رسانه/وابستگی‌ها | `PROJECT_GUIDE.md`, `README.md`, `docs/ARCHITECTURE.md` | بررسی HEAD، SHA فایل‌ها، workflow و اجرای CI مبنا؛ CI مبنا موفق؛ CI این commit پس از push نیازمند بررسی؛ Instrumentation اجرا نشده | این commit (HEAD شاخه پس از ثبت) |
 
 ---
 
