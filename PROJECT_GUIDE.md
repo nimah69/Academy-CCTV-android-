@@ -386,3 +386,17 @@
 | تاریخ (UTC) | مدل/مجری | تغییر یا کار | فایل‌ها/محدوده | آزمون و نتیجه | Commit |
 |---|---|---|---|---|---|
 | 2026-12-21 | ChatGPT | تثبیت GitHub Actions runner روی Ubuntu 24.04 برای رفع ناپایداری بوت Emulator | `.github/workflows/android.yml`, `PROJECT_GUIDE.md` | CI قبلی روی Ubuntu 26.04 در boot emulator timeout شد؛ اجرای اصلاح‌شده در انتظار نتیجه است | `3d39ab37adf804a2aaf6a8e1ca33288730e80235` |
+
+
+## 24) رفع خطای قطعی بوت Emulator در Ubuntu 24.04 — 2026-12-22
+
+- تصویر کاربر و لاگ کامل CI Run شمارهٔ 287 (شناسهٔ `50888453408`) بررسی شد. Runner روی Ubuntu 24.04.5 بوده و تمام مراحل اعتبارسنجی محتوا، کامپایل Kotlin/KSP، ساخت APK، تست JVM، Lint، Build کامل و بررسی metadata موفق بوده‌اند.
+- علت واقعی شکست مشخص شد: اکشن Emulator به دلیل دسترسی نداشتن runner به شتاب‌دهندهٔ KVM، شبیه‌ساز را با `-accel off` اجرا کرده است؛ Android Emulator نسخهٔ 37.3.10 این حالت را بدون متغیر `ANDROID_I_WANT_MY_TCG=yes` رد می‌کند: `Software CPU emulation (-accel off) is not supported. A hardware CPU accelerator is required`. در نتیجه فرایند Emulator خاتمه یافته و ADB دستگاه `emulator-5554` را پیدا نکرده است.
+- اصلاح حداقلی Workflow: افزودن مرحلهٔ فعال‌سازی دسترسی KVM با udev rule رسمی؛ اگر KVM موجود یا قابل دسترسی نباشد، فعال‌کردن fallback رسمی TCG با `ANDROID_I_WANT_MY_TCG=yes`. مهلت بوت به ۱۲۰۰ ثانیه و timeout مرحله به ۳۰ دقیقه افزایش یافت تا حالت fallback فرصت کافی داشته باشد.
+- این تغییر فقط CI را اصلاح می‌کند؛ کد برنامه و داده‌های آموزشی دست‌نخورده‌اند. نتیجهٔ تست instrumentation تا پایان CI بعدی تأییدشده نیست.
+- مرجع فنی: مستندات اکشن ReactiveCircus برای فعال‌سازی KVM و توضیح متغیر TCG در خطای خود Emulator؛ همچنین الگوی fallback بررسی‌شده در تغییر upstream مربوط به همین خطای نسخهٔ 37.3.10.
+- Run 287 با نتیجهٔ failure خاتمه یافت؛ Artifact تولید نشد، چون مرحلهٔ upload پس از شکست Emulator اجرا نشده است.
+
+| تاریخ (UTC) | مدل/مجری | تغییر یا کار | فایل‌ها/محدوده | آزمون و نتیجه | Commit |
+|---|---|---|---|---|---|
+| 2026-12-22 | ChatGPT | فعال‌سازی KVM و fallback کنترل‌شدهٔ TCG برای Emulator CI | `.github/workflows/android.yml`, `PROJECT_GUIDE.md` | علت از لاگ Run 287 استخراج شد؛ اصلاح Workflow ثبت شد؛ اجرای CI جدید باید بوت Emulator و instrumentation را تأیید کند | در انتظار commit |
