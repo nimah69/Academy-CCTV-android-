@@ -100,3 +100,34 @@ The second script filters the `.ch` case cards by selected category, selected ty
 - Search/filter results are deterministic and preserve source order.
 - Internal links navigate only when the target exists; unresolved links remain visibly unavailable rather than guessed.
 - Existing Room progress and quiz-answer data remain untouched.
+
+
+## Appendix D source audit — 2026-12-21 (source SHA verified)
+
+**Source identity:** `index.html` SHA-256 `bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039` (3,817,112 bytes), matching `SOURCE_FILES_GUIDE.md`. The source-index entry `apD` has 13,480 characters and content SHA-256 `870cba365bb1205d47160454f78e7065c39a42980ed5d19910d53371693e0880`.
+
+### Actual structure and content
+
+- Appendix root: `section#apD`; title: «کیف پول جیبی تکنسین — مرجع سریع میدانی».
+- 8 `.form-card` cards in source order, not 4:
+  1. «صفحه ۱ — ۵ قدم اول هر پروژه» (field survey, IP allocation, PoE calculation, equipment selection, BoQ).
+  2. «صفحه ۲ — ۱۲ مقدار مرجع که باید بشناسی» (one table).
+  3. «صفحه ۳ — ۵ تشخیص سریع در محل» (one troubleshooting table).
+  4. «صفحه ۴ — ۵ جمله‌ای که باید به مشتری بگویی».
+  5. «صفحه تکمیلی — پارامترهای سریع دوربین آنالوگ» (one table and two external references).
+  6. «مرجع جیبی آنالوگ — تشخیص سریع عیب» (one table).
+  7. «کیف ابزار اختصاصی نصب و عیب‌یابی آنالوگ» (one table).
+  8. «صفحه مرجع — ابزارهای نصب و عیب‌یابی دوربین سلولی» (one table).
+- Total: 6 tables, 54 rows, 143 cells; 2 external links; 0 checkbox inputs, 0 forms, 0 images, 0 SVG, and 0 scripts inside the appendix fragment.
+- Four print buttons are explicitly present in source HTML. The global source script adds a print button to each of the other four cards and binds each button to print only its own `.form-card`; effective behavior is **8 per-card print actions**, not printing the whole appendix. The script must not be shipped or executed in Android.
+- The two external references are IEC 61938 PDF and Canare 75-ohm coaxial cable technical information. They should remain clearly external references, not be fetched automatically or treated as offline content.
+- Source text contains an inconsistency: its introductory note says «۵ صفحه» and «همه ۴ صفحه فعال», while the actual section has 8 form cards and the global script activates per-card printing for all 8. Preserve source text as-is unless the user asks for an editorial correction; do not use that stale note to set migration counts.
+
+### Native baseline and migration plan
+
+- At the current baseline, `AppendixScreen` loads packaged appendices via `PackagedAppendixLoader`; its map includes `apA`, `apB`, `apC`, and `apF`. `apD` is not mapped and therefore still displays the not-migrated placeholder.
+- Reuse the existing typed `ContentBlock` model, `tools/build_appendix_static.py`, `NativeContentBlocks`, and per-card `LocalFormCardPrinter` flow. Do not introduce a second renderer or copy source JavaScript.
+- Preserve all 8 cards and their order, all 6 tables cell-for-cell, the two external links as typed references, and the original Persian/technical LTR text. Use stable source refs and content hashes.
+- The generic print action already supports a `form-card` container and current checkbox state (there are no checkboxes in apD). Confirm the converter retains all eight container boundaries and links before wiring `apD` to the asset.
+- Verification should assert: 8 form-card containers, table shapes `[(13,26),(6,12),(9,27),(7,21),(10,30),(9,27)]` in source order, exact normalized cell-text digest, 2 external references, no script/image/SVG, and all 8 print affordances in Compose. Also test wide-table horizontal scrolling and mixed Persian/Latin values.
+- **Audit complete; implementation not started in this commit.** Next implementation step is to generate and validate `appendix-d-native.json.gz`, add a dedicated Python validator and JVM asset test, map `apD` in `AppendixScreen`, and update the guide. Do not start apE until D passes CI and a device-level table/print check is considered.
