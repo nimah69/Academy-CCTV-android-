@@ -397,6 +397,7 @@ object ContentFixtureReader {
             "source_metadata" -> SourceMetadataBlock(id, order, path, source, text)
             "text_fragment" -> parseRichText(id, order, path, source, raw) ?: TextFragmentBlock(id, order, path, source, text)
             "table" -> TableBlock(id, order, path, source, parseTable(raw))
+            "checklist" -> ChecklistBlock(id, order, path, source, text, o.optBoolean("checked", false))
             "code" -> CodeBlock(id, order, path, source, o.optString("code", text), o.optString("language").takeIf { it.isNotBlank() })
             "formula" -> FormulaBlock(id, order, path, source, o.optString("expression", text), o.optString("notation").takeIf { it.isNotBlank() })
             "quiz_ref" -> QuizBlock(id, order, path, source, o.optString("native_ref_id"))
