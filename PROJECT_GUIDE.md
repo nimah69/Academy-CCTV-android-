@@ -359,3 +359,17 @@
 - صفحه Compose اختصاصی در مسیر `appendix/apH` متصل شد؛ جست‌وجو در سؤال، پاسخ، دسته، فصل و عنوان موضوع انجام می‌شود.
 - loader/model، تست JVM، builder و validator در مسیرهای استاندارد پروژه قرار گرفتند. GitHub Actions validator پیوست ح را اجرا می‌کند.
 - این Commit هنوز باید توسط CI بررسی شود؛ نتیجه Build و تست را پس از اجرای workflow ثبت می‌کنیم. تست دستگاه واقعی انجام نشده است.
+
+
+## 22) فعال‌سازی تست پذیرش روی شبیه‌ساز Android — 2026-12-21
+
+- ممیزی زنده نشان داد تست Compose پذیرش در `app/src/androidTest/java/ir/cctvacademy/nativeapp/PrototypeAcceptanceTest.kt` وجود دارد، اما Workflow قبلی آن را اجرا نمی‌کرد.
+- مرحلهٔ اطلاع‌رسانی «Instrumentation اجرا نمی‌شود» با اجرای `reactivecircus/android-emulator-runner@v2` جایگزین شد.
+- پیکربندی شبیه‌ساز: API 35، Google APIs، معماری x86_64، پروفایل Pixel 2؛ فرمان اجرا `:app:connectedDebugAndroidTest` است.
+- این تغییر فقط CI را گسترش می‌دهد؛ کد برنامه، داده‌ها و محتوای آموزشی تغییر نکرده‌اند.
+- Commit تغییر Workflow: `fcdf3e234bcadf35102abb638a3238461c6642ea`.
+- نتیجهٔ اجرای جدید CI هنوز در زمان ثبت این یادداشت تأیید نشده است. در صورت شکست تست، علت از گزارش job بررسی و با تغییر حداقلی اصلاح خواهد شد.
+
+| تاریخ (UTC) | مدل/مجری | تغییر یا کار | فایل‌ها/محدوده | آزمون و نتیجه | Commit |
+|---|---|---|---|---|---|
+| 2026-12-21 | ChatGPT | فعال‌سازی تست‌های پذیرش Compose روی شبیه‌ساز Android API 35 در CI | `.github/workflows/android.yml`, `PROJECT_GUIDE.md` | Workflow برای connectedDebugAndroidTest پیکربندی شد؛ نتیجهٔ اجرا در انتظار بررسی است | `fcdf3e234bcadf35102abb638a3238461c6642ea` |
