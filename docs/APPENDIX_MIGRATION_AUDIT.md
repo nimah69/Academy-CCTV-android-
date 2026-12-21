@@ -177,3 +177,32 @@ The second script filters the `.ch` case cards by selected category, selected ty
 - Both source external references are retained as typed external references; remote URLs are removed from embedded block HTML. Source print buttons are not shipped; the existing Compose `LocalFormCardPrinter` action is attached to each `form-card`, so each card is printed independently.
 - Added deterministic builder `tools/build_appendix_d.py`, structural validator `tools/validate_appendix_d.py`, and JVM asset-reader tests. The builder checks the authoritative source HTML hash and uses only the audited `apD` fragment.
 - Python asset validation passed locally: 8 cards, 6 tables, exact audited shapes, and 2 external references. Gradle/CI and on-device print/RTL verification are pending.
+
+
+## Appendix ط / apI source audit — 2026-12-21
+
+### منبع و هویت
+- مرجع، فایل واقعی `index.html` است؛ SHA-256 کل فایل: `bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039`.
+- fragment با شناسه DOM برابر `apI` است، اما عنوان نمایشی آن «پیوست ط» است: «قالب پاسخ مصاحبه: جمله‌های آماده و الگوی ۹مرحله‌ای عیب‌یابی». نام‌گذاری مهاجرت باید این تفاوت بین شناسه فنی و برچسب فارسی را حفظ کند.
+- اندازه fragment استخراج‌شده حدود 12.2 کیلوبایت HTML است. محتوای متنی استخراج‌شده شامل سه بخش اصلی و بدون فرم تعاملی است.
+
+### ساختار واقعی استخراج‌شده
+1. «الف) ساختار هر پاسخ: سه قدم»: قالب «چیست؟ ← به چه کار می‌آید؟ ← اگر اشتباه تنظیم شود چه می‌شود؟»، مثال VLAN، راهنمای ندانستن پاسخ، تجربه واقعی، جمله امنیتی و پرهیز از ادعای مطلق.
+2. «ب) ۱۲ جملهٔ آمادهٔ مصاحبه»: دوازده موضوع شامل CIA، هویت و دسترسی، ریسک، رمزنگاری، RAID و Backup، عیب‌یابی لایه‌ای، VLAN، انتخاب نوع دوربین، هدف/محل/لنز، کیفیت تصویر، دسترسی از راه دور و شواهد ویدئویی. هر مورد متن پاسخ و توضیح «یعنی/دام/دلیل» متناسب با منبع دارد.
+3. «ج) الگوی ۹مرحله‌ای عیب‌یابی»: جمله آماده ۳۰ ثانیه‌ای، جدول ۹ گام، مثال قطع هم‌زمان ۲۰ دوربین و نقد الگو (انعطاف ترتیب، بررسی زودهنگام Log، فرضیه‌سازی و مجوز/ایمنی).
+
+### اجزای DOM و پیوندها
+- ۳ عنوان سطح h3 زیر عنوان h2 اصلی؛ یک جدول HTML با ۱۰ ردیف (سربرگ + ۹ گام) و ۳ ستون.
+- ۲ پیوند داخلی: «موضوع ۳۰۳» با مقصد `#t294` و «پیوست ح» با مقصد `#apH`.
+- هیچ `form-card`، تصویر، SVG، Canvas، script، دکمه، input، select یا textarea در fragment وجود ندارد.
+- fragment شامل هیچ ابزار تعاملی/شبیه‌ساز نیست؛ ماهیت آن محتوای متنی آموزشی و یک جدول مرجع است.
+
+### طرح مهاجرت Native پیشنهادی
+- محتوا به‌صورت asset مستقل و source-derived بسته‌بندی شود و در loader/map محتوای Native با کلید مستقل متصل گردد؛ ساختار سه بخش و ترتیب ۱۲ جمله عیناً حفظ شود.
+- جدول ۹مرحله‌ای به‌صورت جدول/بلوک ساختاری قابل خواندن در موبایل نمایش داده شود؛ در نمایشگر باریک، ردیف‌ها می‌توانند به کارت‌های مرحله‌ای تبدیل شوند، اما سه فیلد «گام»، «چه می‌کنم»، «چرا/نکته» و ترتیب اصلی نباید حذف شوند.
+- دو پیوند داخلی به مقصدهای Native متناظر resolve شوند؛ اگر مقصد در ناوبری موجود نبود، لینک نباید به مقصد حدسی تبدیل شود و باید وضعیت آن در ممیزی مقصدها مشخص شود.
+- چون fragment فاقد `form-card` است، دکمه چاپ مجزای فرم به آن اضافه نشود مگر الگوی چاپ عمومی محتوای آموزشی در معماری موجود پشتیبانی کند.
+- تست‌های پیشنهادی: صحت هویت/عنوان، شمارش و ترتیب سه بخش و ۱۲ جمله، وجود همهٔ ۹ گام و ۳ ستون جدول، حفظ مثال ۲۰ دوربین و نکات نقد، حفظ دو مقصد لینک و نبود script/منبع خارجی ناخواسته.
+
+### وضعیت
+- ممیزی منبع کامل شد؛ در این گام asset، loader mapping، renderer اختصاصی یا تست پیوست ط ساخته نشده است. پیش از پیاده‌سازی باید نحوه نمایش جدول عریض و رفتار پیوندهای داخلی در مقصدهای Native تعیین شود.
