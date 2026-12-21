@@ -30,6 +30,9 @@ jobs:
             --fixture app/src/main/assets/content-samples-v1.json \
             --schema docs/content-schema-v1.json
 
+      - name: Validate packaged Native Appendix A asset
+        run: python tools/validate_appendix_a.py --asset app/src/main/assets/appendix-a-native.json.gz
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin

@@ -440,6 +440,12 @@ private fun ChapterScreen(number: Int, nav: androidx.navigation.NavHostControlle
     }
 }
 
+/** Appendices packaged as independent assets (`<base>.json.gz` in the repository), keyed by source HTML id. */
+private val packagedAppendixAssets = mapOf(
+    "apA" to "appendix-a-native",
+    "apB" to "appendix-b-native",
+)
+
 @Composable
 private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostController) {
     val context = LocalContext.current
@@ -451,13 +457,9 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
         }.getOrNull()
     }
     val appendix = remember(bundle, context, id) {
-        bundle?.appendices?.firstOrNull { it.sourceHtmlId == id } ?: if (id == "apB") {
-            runCatching {
-                context.assets.open("appendix-b-native.json").bufferedReader(Charsets.UTF_8).use {
-                        ir.cctvacademy.nativeapp.content.ContentFixtureReader.readAppendix(it.readText())
-                    }
-            }.getOrNull()
-        } else null
+        bundle?.appendices?.firstOrNull { it.sourceHtmlId == id } ?: packagedAppendixAssets[id]?.let { base ->
+            ir.cctvacademy.nativeapp.content.PackagedAppendixLoader.load(base) { name -> context.assets.open(name) }
+        }
     }
     var query by remember(id) { mutableStateOf("") }
     var selectedCategory by remember(id) { mutableStateOf<String?>(null) }
@@ -476,7 +478,14 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
         if (appendix == null) {
             Text("محتوای این پیوست هنوز به Native منتقل نشده است؛ محتوای مرجع حفظ شده است.")
         } else {
-            ir.cctvacademy.nativeapp.content.NativeContentBlocks(appendix.blocks)
+            if (appendix.glossary.isNotEmpty()) {
+                val insertAt = appendix.glossaryInsertIndex.coerceIn(0, appendix.blocks.size)
+                ir.cctvacademy.nativeapp.content.NativeContentBlocks(appendix.blocks.take(insertAt))
+                GlossarySection(appendix.glossary, appendix.glossaryCategories)
+                ir.cctvacademy.nativeapp.content.NativeContentBlocks(appendix.blocks.drop(insertAt))
+            } else {
+                ir.cctvacademy.nativeapp.content.NativeContentBlocks(appendix.blocks)
+            }
             if (appendix.ports.isNotEmpty()) {
                 HorizontalDivider()
                 Text("فهرست پورت‌ها", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)

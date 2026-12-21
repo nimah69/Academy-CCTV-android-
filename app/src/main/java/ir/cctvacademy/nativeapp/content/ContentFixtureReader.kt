@@ -244,6 +244,25 @@ object ContentFixtureReader {
                             while (keys.hasNext()) { val key = keys.next(); put(key, categories.optString(key)) }
                         }
                     } ?: emptyMap(),
+                    glossary = (item.optJSONArray("glossary") ?: JSONArray()).let { values ->
+                        (0 until values.length()).mapNotNull { index ->
+                            val term = values.optJSONObject(index) ?: return@mapNotNull null
+                            AcademyGlossaryTerm(
+                                en = term.optString("en"),
+                                fa = term.optString("fa"),
+                                definition = term.optString("def"),
+                                category = term.optString("cat"),
+                            )
+                        }
+                    },
+                    glossaryCategories = item.optJSONObject("glossary_categories")?.let { categories ->
+                        buildMap {
+                            val keys = categories.keys()
+                            while (keys.hasNext()) { val key = keys.next(); put(key, categories.optString(key)) }
+                        }
+                    } ?: emptyMap(),
+                    glossaryInsertIndex = item.optInt("glossary_insert_index", 0),
+                    glossarySha256 = item.optString("glossary_sha256").takeIf { it.isNotBlank() },
                 ))
             }
         }

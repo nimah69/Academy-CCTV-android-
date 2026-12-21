@@ -48,6 +48,20 @@ data class AcademyAppendix(
     val ports: List<AcademyPort> = emptyList(),
     val references: List<AppendixReference> = emptyList(),
     val portCategories: Map<String, String> = emptyMap(),
+    /** Appendix A: source `GLOSSARY` entries, in source order. Empty for other appendices. */
+    val glossary: List<AcademyGlossaryTerm> = emptyList(),
+    /** Source filter-button keys (excluding "all") mapped to their Persian labels, in source order. */
+    val glossaryCategories: Map<String, String> = emptyMap(),
+    /** Number of leading [blocks] shown before the interactive glossary; the rest follow it (source order). */
+    val glossaryInsertIndex: Int = 0,
+    val glossarySha256: String? = null,
+)
+
+data class AcademyGlossaryTerm(
+    val en: String,
+    val fa: String,
+    val definition: String,
+    val category: String,
 )
 
 data class AcademyPort(
@@ -255,4 +269,20 @@ fun stableNativeId(kind: String, sourceRef: String): String {
 fun stableBlockId(topicHtmlId: String, sourcePath: String, rawHtmlSha256: String): String {
     require(topicHtmlId.isNotBlank() && sourcePath.isNotBlank() && rawHtmlSha256.matches(Regex("[a-f0-9]{64}")))
     return "block:$topicHtmlId:${sha256Prefix16("$sourcePath|$rawHtmlSha256")}"
+}
+
+/**
+ * Mirrors the source glossary filter: category "all" (null) or exact match, and a trimmed, lower-cased
+ * substring query over `en + " " + fa + " " + def`. Source order is preserved.
+ */
+fun filterAcademyGlossary(
+    terms: List<AcademyGlossaryTerm>,
+    query: String,
+    category: String?,
+): List<AcademyGlossaryTerm> {
+    val term = query.trim().lowercase()
+    return terms.filter { entry ->
+        (category == null || entry.category == category) &&
+            (term.isEmpty() || term in "${entry.en} ${entry.fa} ${entry.definition}".lowercase())
+    }
 }

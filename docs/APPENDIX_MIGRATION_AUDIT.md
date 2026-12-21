@@ -1,10 +1,10 @@
 # Appendix Migration Audit
 
-**Status:** source audit completed; no appendix content migrated in this commit.  
+**Status (updated):** source audit completed for all nine appendices. **Native migrations present in the repository: Appendix B (ports) and Appendix A (glossary).** Appendices C–I are still placeholders. CI and on-device results are tracked in the pull/CI reports, not asserted here.  
 **Source:** `index.html` / audited `source-index.json`  
 **Source HTML SHA-256:** `bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039`  
 **Native branch:** `prototype/native-compose-phase1`  
-**Audited branch head:** `4701ab35b1d24a46c3527ed1b95d00ec9ad4e619`
+**Original audit head:** `4701ab35b1d24a46c3527ed1b95d00ec9ad4e619` (the sections below titled "audit" describe that snapshot; see "Current Native baseline" for the present state)
 
 ## Scope and policy
 
@@ -48,22 +48,42 @@ The second script filters the `.ch` case cards by selected category, selected ty
 
 ## Current Native baseline
 
-- `AcademyAppendix` and `ContentFixtureReader.readAppendices()` exist.
-- `ContentBundle` includes appendices, scenarios, and internal references.
-- Current fixture: 14 topics, 23 quizzes, 13 practices, 8 labs; **0 appendices, 0 scenarios, 0 internal references**.
-- `AppendixScreen` is still a placeholder and does not render fixture appendix blocks.
-- `NativeContentBlocks` supports tables, paragraphs, headings, lists, callouts, code, and other existing block types; it can be reused rather than creating a parallel renderer.
-- Existing JSON schema already declares appendix/scenario/reference arrays.
-- Existing CI validates the sanitized fixture and checks that no external image loading is introduced.
+- `AcademyAppendix`, `ContentFixtureReader.readAppendix/readAppendices` and `PackagedAppendixLoader` exist. The loader tries `<base>.json` then `<base>.json.gz` and gunzips on the gzip magic bytes, so it works whether the asset pipeline ships the `.gz` file or a decompressed copy.
+- `content-samples-v1.json` still contains **0 appendices** (14 topics, 23 quizzes, 13 practices, 8 labs). Appendices are packaged as independent assets:
+  - `appendix-b-native.json.gz` — Appendix B: 3 source tables, 33 port records, 5 categories, 2 references.
+  - `appendix-a-native.json.gz` — Appendix A: 221 glossary terms, 6 categories, 4 static source blocks.
+- `AppendixScreen` loads those two assets through `PackagedAppendixLoader` (map `apA`, `apB` → asset base name). `apC`–`apI` still show the "not yet migrated" placeholder.
+- `NativeContentBlocks` is reused for static appendix blocks; no parallel renderer was created.
+- CI validates the sanitized fixture, the Appendix A asset (`tools/validate_appendix_a.py`) and that no external image loading was introduced. Instrumentation tests are not run in CI (no emulator).
+
+## Appendix A migration record
+
+**Source finding.** `#apA`'s HTML holds only the explanatory text, the search box, the seven filter buttons, a counter and an empty `#gl-list`. The 221 terms live in the JavaScript array `var GLOSSARY` in `index.html` (lines 14764–14996) and are rendered by `renderGlossary()`. Exporting only `content_html` would have lost all terms.
+
+**What was exported** (`tools/build_appendix_a.py`, deterministic, refuses to run if the source SHA-256 or term count differs):
+
+- All 221 `GLOSSARY` records (`en`, `fa`, `def`, `cat`) verbatim, in source order. Records are parsed from `index.html` itself; no source JavaScript is shipped or evaluated.
+- Filter categories and Persian labels from the source buttons: network/شبکه 64, camera/دوربین 67, security/امنیت 32, storage/ذخیره‌سازی 19, power/برق 14, physical/فیزیکی 25.
+- Static blocks (label, title, usage note, and the "واژه‌های افزوده حوزه نهم" note) via the existing block converter. The source search box, filter bar, counter and list mount are **not** exported as blocks; Compose renders them natively. `glossary_insert_index` records where the glossary sits between the blocks.
+- A canonical digest of the glossary (`8e1af5ab5a58f791d8d51809b87fd8a086a1afdc4dfb0d901f1b6172d18d36ae`) is recorded for tests and CI.
+
+**Native behavior** (`GlossarySection`, `filterAcademyGlossary`): free-text search over `en + fa + def` (trimmed, case-insensitive, substring), category filter combined with the query, counter "N اصطلاح", empty-state message "نتیجه‌ای پیدا نشد.", source order preserved. As in the source, selecting the already-selected category keeps it selected; "همه" clears it. Search text and category survive configuration changes.
+
+**Verification performed.**
+
+- Extracted data compared with an independent evaluation of the source array in Node: 221 vs 221 records, 0 field differences, digest equal.
+- Reference filter results (for example `ip` → 18; `ip` in camera → 5; `poe` in power → 2; `  DHCP  ` → 1) were computed with the source filter logic and pinned in `AppendixGlossaryTest`.
+- Local partial check only: the pure-Kotlin `content` package and its unit tests (49 tests, including the pre-existing reader tests) were compiled with Gradle's bundled Kotlin compiler and run with JUnit against a minimal `org.json` stand-in. This does **not** replace Gradle/AGP, Compose compilation, Lint or an APK build.
+- Not verified locally: Compose UI compilation, Android Lint, APK build, on-device rendering/RTL/tablet layout. These depend on CI and on a device check by the user.
+
+**Known limits.** English terms are shown in the app's global RTL layout without a dedicated bidi treatment (to be judged on a device). The page title comes from `AppendixScreen`; the source heading block (role `topic_title`) is skipped by the renderer, as for apB.
 
 ## Phased implementation
 
-1. **Audit (this document):** inventory all nine appendices and record native behavior and tests.
-2. **Sample conversion:** extend the source builder/validator for apB only; export its three tables and metadata into typed/sanitized blocks. No raw scripts or remote assets.
-3. **Native interaction:** render apB from the shared content bundle; implement search and category filter in Compose; replace only the apB placeholder path.
-4. **Verification:** compare every source table row/cell and category against the source index; add reader/UI tests; run CI and build APK.
-5. **User device check:** user verifies install, table readability, search, category filtering, and internal navigation.
-6. **Remaining appendices:** migrate apF, apD, apI, apH, apA, apC, apG, then apE in appropriately scoped increments. The final order may be adjusted after each source-specific test, but no appendix is silently omitted.
+1. **Audit (this document):** inventory all nine appendices and record native behavior and tests. — done.
+2. **apB sample conversion and native interaction:** done in the repository (asset, reader, search/filter UI, tests); on-device confirmation by the user is still pending.
+3. **apA glossary:** done in the repository (see "Appendix A migration record"); CI and on-device confirmation pending.
+4. **Remaining appendices:** apC, apD, apE, apF, apG, apH, apI — not started. Suggested order: apF, apD, apI, apH, apC, apG, then apE, adjustable after each source-specific test; no appendix is silently omitted. Remember that some appendices may keep data in JavaScript (as apA and apB do); check the scripts, not only `content_html`.
 
 ## Acceptance rules
 
