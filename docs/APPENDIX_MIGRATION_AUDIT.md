@@ -168,3 +168,12 @@ The second script filters the `.ch` case cards by selected category, selected ty
 - تولید ردیف‌ها فقط در HTML ایستای خروجی چاپ انجام می‌شود؛ JavaScript و منابع خارجی اضافه نشده‌اند. مقدارهای شبکه نمونه فقط در ردیف‌های موجود باقی می‌مانند و ردیف‌های اضافه‌شده برای تکمیل خالی‌اند.
 - تست‌های JVM برای تبدیل IP به ۱۰ دوربین با حفظ تجهیزات ثابت، افزایش دو جدول آنالوگ به ۱۲ ردیف، و شمارنده مستقل عیب/تحویل اضافه شده‌اند؛ تست تطبیق با Asset واقعی apC نیز افزوده شده است.
 - **وضعیت:** کد و تست در شاخه ثبت شده‌اند؛ اجرای CI و بررسی نهایی کامپایل هنوز لازم است. چاپ واقعی Save as PDF روی گوشی هنوز آزمایش نشده است.
+
+
+## Appendix D Native implementation — 2026-12-21
+
+- Packaged source-derived asset: `app/src/main/assets/appendix-d-native.json.gz`; source HTML SHA-256 remains `bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039`, and the audited `apD.content_html` SHA-256 is `870cba365bb1205d47160454f78e7065c39a42980ed5d19910d53371693e0880`.
+- The Native asset preserves all 8 `form-card` boundaries and the six source tables, with shapes `(13,26), (6,12), (9,27), (7,21), (10,30), (9,27)` (rows, cells), in source order.
+- Both source external references are retained as typed external references; remote URLs are removed from embedded block HTML. Source print buttons are not shipped; the existing Compose `LocalFormCardPrinter` action is attached to each `form-card`, so each card is printed independently.
+- Added deterministic builder `tools/build_appendix_d.py`, structural validator `tools/validate_appendix_d.py`, and JVM asset-reader tests. The builder checks the authoritative source HTML hash and uses only the audited `apD` fragment.
+- Python asset validation passed locally: 8 cards, 6 tables, exact audited shapes, and 2 external references. Gradle/CI and on-device print/RTL verification are pending.
