@@ -131,7 +131,10 @@ fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = empt
                             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                                 FilledTonalButton(
-                                    onClick = {\n                                        val count = printControl?.let { printCount.toIntOrNull()?.coerceIn(1, it.maxValue) ?: it.defaultValue }\n                                        printFormCard(block, if (printControl != null && count != null) mapOf(printControl.key to count) else emptyMap())\n                                    },
+                                    onClick = {
+                                        val count = printControl?.let { printCount.toIntOrNull()?.coerceIn(1, it.maxValue) ?: it.defaultValue }
+                                        printFormCard(block, if (printControl != null && count != null) mapOf(printControl.key to count) else emptyMap())
+                                    },
                                     modifier = Modifier.testTag("print-${block.id}"),
                                     shape = RoundedCornerShape(10.dp)
                                 ) { Text("🖨 چاپ این فرم") }
