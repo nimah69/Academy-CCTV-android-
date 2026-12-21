@@ -327,7 +327,7 @@ private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: Academy
                 Row(Modifier.padding(15.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Default.Description, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                     Spacer(Modifier.width(12.dp))
-                    Text(appendix.title, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                    Text("${appendixDisplayLabel(appendix.id)} — ${appendix.title}", modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
                     Icon(Icons.Default.ChevronLeft, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
@@ -446,6 +446,11 @@ private val packagedAppendixAssets = mapOf(
     "apB" to "appendix-b-native",
 )
 
+private fun appendixDisplayLabel(id: String): String {
+    val labels = mapOf("apA" to "پیوست الف", "apB" to "پیوست ب", "apC" to "پیوست ج", "apD" to "پیوست د", "apE" to "پیوست ه", "apF" to "پیوست و", "apG" to "پیوست ز", "apH" to "پیوست ح", "apI" to "پیوست ط")
+    return labels[id] ?: "پیوست"
+}
+
 @Composable
 private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostController) {
     val context = LocalContext.current
@@ -471,7 +476,7 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Text(appendix?.title ?: SeedData.appendices.firstOrNull { it.id == id }?.title ?: id,
+        Text("${appendixDisplayLabel(id)} — ${appendix?.title ?: SeedData.appendices.firstOrNull { it.id == id }?.title ?: id}",
             style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         Text("شناسه مرجع HTML: $id", style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant)
