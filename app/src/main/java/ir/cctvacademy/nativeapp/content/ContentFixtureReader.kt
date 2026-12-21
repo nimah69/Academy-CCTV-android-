@@ -495,11 +495,14 @@ object ContentFixtureReader {
             val row = array.optJSONArray(rowIndex) ?: return@mapNotNull null
             val cells = (0 until row.length()).mapNotNull { cellIndex ->
                 val cell = row.optJSONObject(cellIndex) ?: return@mapNotNull null
+                val kind = cell.optString("kind")
                 TableCell(
                     text = cell.optString("text"),
-                    header = cell.optBoolean("header", false),
-                    columnSpan = cell.optInt("column_span", 1).coerceAtLeast(1),
-                    rowSpan = cell.optInt("row_span", 1).coerceAtLeast(1),
+                    // Existing topic fixtures use kind/colspan/rowspan; packaged appendices
+                    // use header/column_span/row_span. Accept both source-derived shapes.
+                    header = cell.optBoolean("header", kind.equals("header", ignoreCase = true)),
+                    columnSpan = cell.optInt("column_span", cell.optInt("colspan", 1)).coerceAtLeast(1),
+                    rowSpan = cell.optInt("row_span", cell.optInt("rowspan", 1)).coerceAtLeast(1),
                 )
             }
             cells.takeIf { it.isNotEmpty() }
