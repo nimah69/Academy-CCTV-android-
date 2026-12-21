@@ -447,6 +447,7 @@ private val packagedAppendixAssets = mapOf(
     "apC" to "appendix-c-native",
     "apD" to "appendix-d-native",
     "apF" to "appendix-f-native",
+    "apI" to "appendix-i-native",
 )
 
 private fun appendixDisplayLabel(id: String): String {

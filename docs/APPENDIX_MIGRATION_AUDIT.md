@@ -206,3 +206,14 @@ The second script filters the `.ch` case cards by selected category, selected ty
 
 ### وضعیت
 - ممیزی منبع کامل شد؛ در این گام asset، loader mapping، renderer اختصاصی یا تست پیوست ط ساخته نشده است. پیش از پیاده‌سازی باید نحوه نمایش جدول عریض و رفتار پیوندهای داخلی در مقصدهای Native تعیین شود.
+
+
+## Appendix ط / apI — Native implementation — 2026-12-21
+
+- Source HTML SHA-256 verified against the uploaded reference: `bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039`.
+- The exact `source-index.json` fragment for `apI` has SHA-256 `9be6b7c49688c7710c652af792b41c25c0af51e4f45227d63a547aa648e3d83f`; this is the digest stored in the Native asset. The earlier audit's approximate fragment-size note is not used as a digest.
+- Added independent compressed asset `app/src/main/assets/appendix-i-native.json.gz`, preserving the three section headings, all twelve interview-answer cards, the ten-row/three-column nine-step table, the 20-camera example, and both internal reference targets (`#t294`, `#apH`).
+- No interactive form, image, SVG, Canvas, script or external URL is present in the source fragment. No form-print action was added.
+- `apI` is mapped in `packagedAppendixAssets`. Existing reference UI is retained: internal links are only navigable when their Native target exists; otherwise the screen reports that the destination has not yet been migrated. The HTML source targets are retained without inventing a Native destination.
+- Added `tools/validate_appendix_i.py` and JVM test `AppendixIAssetTest.kt`; CI runs the validator before Android compilation.
+- Local source extraction produced 26 top-level blocks and one table (10 rows × 3 cells). CI/build and UI/device verification remain pending.
