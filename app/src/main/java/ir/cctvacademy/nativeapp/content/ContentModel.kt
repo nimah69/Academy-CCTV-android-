@@ -136,6 +136,11 @@ data class InlineCodeBlock(
     override val source: SourceTrace, val code: String,
 ) : ContentBlock
 
+data class ChecklistBlock(
+    override val id: String, override val order: Int, override val sourcePath: String,
+    override val source: SourceTrace, val text: String, val initiallyChecked: Boolean = false,
+) : ContentBlock
+
 data class TableBlock(
     override val id: String, override val order: Int, override val sourcePath: String,
     override val source: SourceTrace, val rows: List<List<TableCell>>,
