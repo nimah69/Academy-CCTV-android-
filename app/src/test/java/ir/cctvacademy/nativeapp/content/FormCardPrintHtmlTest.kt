@@ -144,4 +144,24 @@ class FormCardPrintHtmlTest {
         if (ch in '0'..'9') ('۰'.code + (ch - '0')).toChar() else ch
     }.joinToString("")
 
+
+    @Test fun migratedAppendixCExposesQuantityControlsForVerifiedVariableForms() {
+        val ip = cards.first { FormCardPrintHtml.title(it).contains("جدول آدرس‌دهی IP") }
+        val analog = cards.first { FormCardPrintHtml.title(it).contains("شناسنامه هر دوربین آنالوگ") }
+        val fault = cards.first { FormCardPrintHtml.title(it).contains("فرم ثبت عیب و آزمون") }
+        val custody = cards.first { FormCardPrintHtml.title(it).contains("Chain of Custody") }
+        assertEquals(4, FormCardPrintHtml.controlFor(ip)?.defaultValue)
+        assertEquals(8, FormCardPrintHtml.controlFor(analog)?.defaultValue)
+        assertEquals("recordRows", FormCardPrintHtml.controlFor(fault)?.key)
+        assertEquals("handoffRows", FormCardPrintHtml.controlFor(custody)?.key)
+        val ipHtml = FormCardPrintHtml.build(ip, counts = mapOf("cameraCount" to 10))
+        assertTrue(ipHtml.contains("دوربین ۱۰"))
+        assertTrue(ipHtml.contains("سوئیچ"))
+        assertTrue(ipHtml.contains("NVR"))
+        val analogHtml = FormCardPrintHtml.build(analog, counts = mapOf("cameraCount" to 12))
+        assertEquals(2, count(analogHtml, "CAM-12"))
+        val faultHtml = FormCardPrintHtml.build(fault, counts = mapOf("recordRows" to 9))
+        assertTrue(faultHtml.contains("<tr>"))
+    }
+
 }
