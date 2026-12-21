@@ -444,6 +444,7 @@ private fun ChapterScreen(number: Int, nav: androidx.navigation.NavHostControlle
 private val packagedAppendixAssets = mapOf(
     "apA" to "appendix-a-native",
     "apB" to "appendix-b-native",
+    "apC" to "appendix-c-native",
 )
 
 private fun appendixDisplayLabel(id: String): String {
