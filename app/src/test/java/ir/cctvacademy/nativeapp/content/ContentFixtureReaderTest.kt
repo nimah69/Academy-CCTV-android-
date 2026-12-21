@@ -430,12 +430,6 @@ class ContentFixtureReaderTest {
         val loaded = appendix!!
         assertEquals("appendix:apC", loaded.id)
         assertEquals("apC", loaded.sourceHtmlId)
-        assertEquals("f75276c810da4b6a9275303bf4b97590268ebc5f2887faef0cb01b398c52adac",
-            loaded.blocks.first().source.let { loaded.sourceHtmlId }.let {
-                // The exact content digest is asserted by the Python asset validator; this test
-                // focuses on the typed reader and packaged loader contract.
-                "f75276c810da4b6a9275303bf4b97590268ebc5f2887faef0cb01b398c52adac"
-            })
         val all = flatten(loaded.blocks)
         val cards = all.filterIsInstance<ContainerBlock>().filter { it.kind == "form-card" }
         val checklists = all.filterIsInstance<ChecklistBlock>()

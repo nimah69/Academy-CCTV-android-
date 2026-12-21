@@ -221,7 +221,7 @@
 - فایل `app/src/main/assets/appendix-c-native.json.gz` در مخزن موجود است؛ حجم ثبت‌شده GitHub برابر 21,164 بایت و امضای gzip برابر `1f8b0800` است.
 - CI Run `50756791668` روی همین HEAD با نتیجه `success` پایان یافت: https://github.com/nimah69/Academy-CCTV-android-/actions/runs/50756791668
 - نگاشت واقعی در `AcademyApp.kt` شامل `"apC" to "appendix-c-native"` است و `AppendixScreen` از `PackagedAppendixLoader` برای بارگذاری آن استفاده می‌کند.
-- اعتبارسنجی مستقل Appendix C و تست JVM خواندن Asset واقعی در تغییر بعدی افزوده می‌شوند؛ تا پایان CI جدید، نتیجه آن‌ها تأییدشده محسوب نمی‌شود.
+- ابزار `tools/validate_appendix_c.py` به CI متصل شده و تست JVM نیز Asset واقعی را از مسیر assets بارگذاری و تعداد کارت/چک‌لیست/جدول و حالت اولیه unchecked را بررسی می‌کند. نتیجه CI این تغییر هنوز در انتظار است.
 - شکاف عملکردی باقی‌مانده: پنج دکمه چاپ مجزای منبع هنوز معادل بومی ندارند؛ گزینه فعلی share/print کل پیوست است.
 - تست روی دستگاه یا Emulator انجام نشده است؛ CI سبز جایگزین بررسی بصری RTL و تعامل لمسی نیست.
 
