@@ -92,26 +92,29 @@
 
 ### Git
 - شاخه مجاز موجود است: `prototype/native-compose-phase1`.
-- HEAD پس از زیرساخت اولیه Appendix C: `76b95ef52eb6aeacccd937a2db5da0f4d1586954` (`Add structured table parsing and form card rendering for Appendix C`، زمان `2026-12-21T07:40:14Z`).
+- HEAD فعلی پس از اصلاح سازگاری متادیتای جدول و افزودن تست: `87dc7e0bd1f8a4611221305c2eef8701fbca5fd7` (`Test both supported table cell metadata formats`، زمان `2026-12-21T07:45:14Z`).
+- Commit اصلاح Parser: `9cc2eaf37c0caea546947fbcee67ea6afc60531b` (`Support both native table cell metadata formats`).
 - درخت شاخه در بررسی زنده کامل دریافت شد؛ `index.html` و `source-index.json` در مخزن Git نیستند و از فایل‌های مرجع بارگذاری‌شده در پروژه برای ممیزی خوانده شدند.
 - `PROJECT_GUIDE.md` پیش از ثبت این گزارش SHA `826ea9ce59501d030f36d20cb8d62fab074e6edb` داشت.
 - شاخه پیش‌فرض مخزن `main` است؛ این موضوع هیچ مجوزی برای توسعه روی آن ایجاد نمی‌کند.
 - هر commit بعدی فقط با fast-forward و شرط تطبیق HEAD روی همین شاخه ثبت می‌شود.
 
 ### CI
-- اجرای CI مربوط به HEAD `76b95ef52eb6aeacccd937a2db5da0f4d1586954`: Run ID `50753206547`.
-- وضعیت هنگام ثبت این Snapshot: `queued`؛ نتیجه نهایی هنوز اعلام نشده است. CI موفق قبلی برای HEAD `69cb8a88c267439b58921ceda6ef56480192fca8` با Run ID `50743861183` همچنان آخرین اجرای موفق تأییدشده است.
-- مراحل موفق: Fixture/JSON Schema، Appendix A، guard تصویر خارجی، KSP/Kotlin، Debug APK، JVM tests، Android Lint، build کامل و بررسی metadata APK.
-- Artifact: `cctv-academy-native-debug-apk`، شناسه `17414285735`، حجم `17,536,696` بایت؛ digest `sha256:121d8956a6089e0dcc05304a52dab5567c1d5628523149b6b024761f05e7c52d`؛ انقضا `2027-01-20T06:39:47Z`.
+- CI Run `50753269179` برای HEAD قبلی `e5b984d...` با شکست پایان یافت: Compile و `assembleDebug` موفق، اما JVM tests با 1 شکست از 73 تست متوقف شد. تست شکست‌خورده `rendersActualNestedTableStructureFromT109` در `ContentFixtureReaderTest.kt:48` بود.
+- علت ریشه‌ای بررسی شد: fixtureهای Topic از کلیدهای `kind`, `colspan`, `rowspan` استفاده می‌کنند، اما Parser فقط `header`, `column_span`, `row_span` را می‌خواند؛ بنابراین سلول سربرگ به‌عنوان data تشخیص داده می‌شد.
+- اصلاح Parser در commit `9cc2eaf...` هر دو قالب را می‌پذیرد. تست مستقل پوشش هر دو قالب در commit `87dc7e0...` اضافه شد.
+- اجرای خودکار Run `50753885494` که روی commit میانی `9cc2eaf...` صف شده بود، پس از push commit تست لغو شد؛ بنابراین هنوز نتیجه CI برای HEAD فعلی وجود ندارد.
+- آخرین CI موفق تأییدشده قبل از این تغییرات: Run `50743861183` برای HEAD `69cb8a88...`.
 - Workflow شبیه‌ساز Android provision نمی‌کند؛ Instrumentation tests اجرا نشده‌اند.
-- اجرای جدید برای commit `76b95ef...` هنوز در صف/در حال اجرا است؛ نتیجه آن را پس از پایان بررسی کن.
 - موفقیت CI تأیید چیدمان بصری، RTL یا رفتار لمسی روی گوشی نیست.
 
 لینک‌ها:
 - مخزن: https://github.com/nimah69/Academy-CCTV-android-
 - شاخه مجاز: https://github.com/nimah69/Academy-CCTV-android-/tree/prototype/native-compose-phase1
-- HEAD: https://github.com/nimah69/Academy-CCTV-android-/commit/76b95ef52eb6aeacccd937a2db5da0f4d1586954
-- اجرای CI: https://github.com/nimah69/Academy-CCTV-android-/actions/runs/50753206547
+- HEAD فعلی: https://github.com/nimah69/Academy-CCTV-android-/commit/87dc7e0bd1f8a4611221305c2eef8701fbca5fd7
+- اصلاح Parser: https://github.com/nimah69/Academy-CCTV-android-/commit/9cc2eaf37c0caea546947fbcee67ea6afc60531b
+- اجرای CI ناموفق مبنا: https://github.com/nimah69/Academy-CCTV-android-/actions/runs/50753269179
+- اجرای میانی لغوشده: https://github.com/nimah69/Academy-CCTV-android-/actions/runs/50753885494
 
 ## 8) معماری و فایل‌های کلیدی شناخته‌شده
 
@@ -190,7 +193,8 @@
 | 2026-12-21 | ChatGPT | ایجاد راهنمای مشترک و ثبت Snapshot اولیه | `PROJECT_GUIDE.md` | بررسی شاخه، درخت فایل‌ها و CI زنده؛ CI مبنا موفق، Emulator اجرا نشده | `07b7bc07309eefaa6a9bc89a9b41d8f8f58890b0` |
 | 2026-12-21 | ChatGPT | همگام‌سازی Snapshot زنده و رفع تناقض مستندات رسانه/وابستگی‌ها | `PROJECT_GUIDE.md`, `README.md`, `docs/ARCHITECTURE.md` | CI Run `50743861183` موفق؛ Instrumentation اجرا نشده | `69cb8a88c267439b58921ceda6ef56480192fca8` |
 | 2026-12-21 | ChatGPT | ممیزی مجدد Appendix C از روی HTML و ثبت شکاف واقعی Native | `docs/APPENDIX_MIGRATION_AUDIT.md`, `PROJECT_GUIDE.md` | تطبیق SHA-256 هر دو منبع؛ استخراج و شمارش DOM: 21 کارت، 70 checkbox، 18 جدول، 5 دکمه چاپ؛ بدون تغییر کد/Asset | این commit (HEAD شاخه پس از ثبت) |
-| 2026-12-21 | ChatGPT | افزودن پشتیبانی JSON جدول و نمایش کارت فرم برای Appendix C | `ContentFixtureReader.kt`, `ContentBlockRenderer.kt`, `ContentFixtureReaderTest.kt`, `docs/APPENDIX_MIGRATION_AUDIT.md` | تست منبع‌شکل برای سلول‌های مختلط header/data و checkbox خاموش اضافه شد؛ CI Run `50753206547` هنگام ثبت این گزارش queued بود؛ Asset هنوز در مخزن نیست | `76b95ef52eb6aeacccd937a2db5da0f4d1586954` |
+| 2026-12-21 | ChatGPT | افزودن پشتیبانی JSON جدول و نمایش کارت فرم برای Appendix C | `ContentFixtureReader.kt`, `ContentBlockRenderer.kt`, `ContentFixtureReaderTest.kt`, `docs/APPENDIX_MIGRATION_AUDIT.md` | تست منبع‌شکل برای سلول‌های مختلط header/data و checkbox خاموش اضافه شد؛ Asset هنوز در مخزن نیست | `76b95ef52eb6aeacccd937a2db5da0f4d1586954` |
+| 2026-12-21 | ChatGPT | رفع ناسازگاری متادیتای جدول بین Fixture موضوع‌ها و Appendixها؛ افزودن تست برای هر دو قالب | `ContentFixtureReader.kt`, `ContentFixtureReaderTest.kt` | CI قبلی 1/73 شکست داشت؛ اصلاح و تست جدید commit شدند؛ CI برای HEAD جدید هنوز در انتظار اجراست | `9cc2eaf37c0caea546947fbcee67ea6afc60531b`, `87dc7e0bd1f8a4611221305c2eef8701fbca5fd7` |
 
 ---
 
