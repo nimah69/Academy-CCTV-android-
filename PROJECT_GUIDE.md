@@ -92,27 +92,26 @@
 
 ### Git
 - شاخه مجاز موجود است: `prototype/native-compose-phase1`.
-- HEAD مبنای این به‌روزرسانی مستندات، پیش از ثبت commit حاضر: `aac9c36d35daa8c67e3af7846b12ef47724fe39d`.
-- پیام commit مبنا: `Record shared guide creation commit`؛ زمان: `2026-12-21T06:24:06Z`.
-- درخت شاخه در بررسی زنده 89 فایل داشت؛ درخت کامل و بدون truncation دریافت شد.
-- `PROJECT_GUIDE.md` در ریشه وجود دارد؛ SHA فایل پیش از این به‌روزرسانی: `b8ec32caeddfac4fa681985eb8624529b033fa33`.
+- HEAD زنده پیش از ممیزی Appendix C: `69cb8a88c267439b58921ceda6ef56480192fca8` (`Sync project guide and native media documentation`، زمان `2026-12-21T06:33:15Z`).
+- درخت شاخه در بررسی زنده کامل دریافت شد؛ `index.html` و `source-index.json` در مخزن Git نیستند و از فایل‌های مرجع بارگذاری‌شده در پروژه برای ممیزی خوانده شدند.
+- `PROJECT_GUIDE.md` پیش از ثبت این گزارش SHA `826ea9ce59501d030f36d20cb8d62fab074e6edb` داشت.
 - شاخه پیش‌فرض مخزن `main` است؛ این موضوع هیچ مجوزی برای توسعه روی آن ایجاد نمی‌کند.
-- commit مستندات حاضر فقط با fast-forward و شرط تطبیق HEAD روی همین شاخه ثبت می‌شود.
+- هر commit بعدی فقط با fast-forward و شرط تطبیق HEAD روی همین شاخه ثبت می‌شود.
 
 ### CI
-- آخرین اجرای کامل و موفق مشاهده‌شده برای HEAD مبنا: Run ID `50742605133`.
-- نتیجه: `success`؛ پایان `2026-12-21T06:30:37Z`.
-- مراحل موفق: اعتبارسنجی Fixture و JSON Schema، اعتبارسنجی Appendix A، بررسی نبود بارگذاری تصویر خارجی، KSP و کامپایل Kotlin، ساخت Debug APK، تست JVM، Android Lint، build کامل و بررسی metadata بسته APK.
-- Artifact: `cctv-academy-native-debug-apk`، شناسه `17413158799`، حجم `17,536,696` بایت؛ منقضی‌شدن در `2027-01-20T06:30:33Z`.
+- اجرای CI مربوط به HEAD `69cb8a88c267439b58921ceda6ef56480192fca8`: Run ID `50743861183`.
+- نتیجه: `success`؛ پایان اجرای build در `2026-12-21T06:39:50Z`.
+- مراحل موفق: Fixture/JSON Schema، Appendix A، guard تصویر خارجی، KSP/Kotlin، Debug APK، JVM tests، Android Lint، build کامل و بررسی metadata APK.
+- Artifact: `cctv-academy-native-debug-apk`، شناسه `17414285735`، حجم `17,536,696` بایت؛ digest `sha256:121d8956a6089e0dcc05304a52dab5567c1d5628523149b6b024761f05e7c52d`؛ انقضا `2027-01-20T06:39:47Z`.
 - Workflow شبیه‌ساز Android provision نمی‌کند؛ Instrumentation tests اجرا نشده‌اند.
-- این CI مربوط به HEAD مبناست، نه commit مستندات حاضر. CI مربوط به commit جدید باید پس از push از GitHub بررسی شود.
+- این CI مربوط به HEAD فعلی پیش از ممیزی Appendix C است؛ CI هر commit جدید باید جداگانه بررسی شود.
 - موفقیت CI تأیید چیدمان بصری، RTL یا رفتار لمسی روی گوشی نیست.
 
 لینک‌ها:
 - مخزن: https://github.com/nimah69/Academy-CCTV-android-
 - شاخه مجاز: https://github.com/nimah69/Academy-CCTV-android-/tree/prototype/native-compose-phase1
-- HEAD مبنا: https://github.com/nimah69/Academy-CCTV-android-/commit/aac9c36d35daa8c67e3af7846b12ef47724fe39d
-- اجرای CI مبنا: https://github.com/nimah69/Academy-CCTV-android-/actions/runs/50742605133
+- HEAD: https://github.com/nimah69/Academy-CCTV-android-/commit/69cb8a88c267439b58921ceda6ef56480192fca8
+- اجرای CI: https://github.com/nimah69/Academy-CCTV-android-/actions/runs/50743861183
 
 ## 8) معماری و فایل‌های کلیدی شناخته‌شده
 
@@ -189,7 +188,8 @@
 | تاریخ (UTC) | مدل/مجری | تغییر یا کار | فایل‌ها/محدوده | آزمون و نتیجه | Commit |
 |---|---|---|---|---|---|
 | 2026-12-21 | ChatGPT | ایجاد راهنمای مشترک و ثبت Snapshot اولیه | `PROJECT_GUIDE.md` | بررسی شاخه، درخت فایل‌ها و CI زنده؛ CI مبنا موفق، Emulator اجرا نشده | `07b7bc07309eefaa6a9bc89a9b41d8f8f58890b0` |
-| 2026-12-21 | ChatGPT | همگام‌سازی Snapshot زنده و رفع تناقض مستندات رسانه/وابستگی‌ها | `PROJECT_GUIDE.md`, `README.md`, `docs/ARCHITECTURE.md` | بررسی HEAD، SHA فایل‌ها، workflow و اجرای CI مبنا؛ CI مبنا موفق؛ CI این commit پس از push نیازمند بررسی؛ Instrumentation اجرا نشده | این commit (HEAD شاخه پس از ثبت) |
+| 2026-12-21 | ChatGPT | همگام‌سازی Snapshot زنده و رفع تناقض مستندات رسانه/وابستگی‌ها | `PROJECT_GUIDE.md`, `README.md`, `docs/ARCHITECTURE.md` | CI Run `50743861183` موفق؛ Instrumentation اجرا نشده | `69cb8a88c267439b58921ceda6ef56480192fca8` |
+| 2026-12-21 | ChatGPT | ممیزی مجدد Appendix C از روی HTML و ثبت شکاف واقعی Native | `docs/APPENDIX_MIGRATION_AUDIT.md`, `PROJECT_GUIDE.md` | تطبیق SHA-256 هر دو منبع؛ استخراج و شمارش DOM: 21 کارت، 70 checkbox، 18 جدول، 5 دکمه چاپ؛ بدون تغییر کد/Asset | این commit (HEAD شاخه پس از ثبت) |
 
 ---
 
