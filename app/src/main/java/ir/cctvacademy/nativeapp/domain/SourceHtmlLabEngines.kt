@@ -11,7 +11,7 @@ object SourceHtmlLabEngines {
             ?: return SourceLabResult(SourceLabTone.ERROR, "✗ IP نامعتبر؛ هر اکتت باید عدد صحیح ۰ تا ۲۵۵ باشد.")
         val first = ((address shr 24) and 255L).toInt()
         val second = ((address shr 16) and 255L).toInt()
-        val private = first == 10 ||
+        val isPrivate = first == 10 ||
             (first == 172 && second in 16..31) ||
             (first == 192 && second == 168)
         val special = first == 0 || first == 127 ||
@@ -22,7 +22,7 @@ object SourceHtmlLabEngines {
             inPrefix(address, "203.0.113.0", 24) ||
             first >= 224
         return when {
-            private -> SourceLabResult(SourceLabTone.SUCCESS, "Private IPv4 (RFC 1918)\\n$ip در یکی از سه محدوده خصوصی قرار دارد.")
+            isPrivate -> SourceLabResult(SourceLabTone.SUCCESS, "Private IPv4 (RFC 1918)\\n$ip در یکی از سه محدوده خصوصی قرار دارد.")
             special -> SourceLabResult(SourceLabTone.WARNING, "آدرس ویژه/رزروشده\\n$ip آدرس عمومی قابل‌مسیریابی معمولی نیست؛ محدوده‌های ویژه IANA را بررسی کن.")
             else -> SourceLabResult(SourceLabTone.WARNING, "خارج از محدوده Private RFC 1918\\n$ip خصوصی RFC 1918 نیست؛ برای تأیید Public و قابل‌مسیریابی بودن، محدوده‌های ویژه IANA و وضعیت تخصیص را هم بررسی کن.")
         }
