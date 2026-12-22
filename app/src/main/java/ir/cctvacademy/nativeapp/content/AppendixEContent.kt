@@ -3,7 +3,6 @@ package ir.cctvacademy.nativeapp.content
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.InputStream
-import java.util.zip.GZIPInputStream
 
 data class AppendixEChallenge(
     val id: String, val order: Int, val title: String, val technology: String,
@@ -25,8 +24,11 @@ data class DcVoltageDrop(val dropV: Double, val percent: Double, val cameraVolta
 
 object AppendixEReader {
     const val SOURCE_SHA256 = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039"
-    fun read(input: InputStream): AppendixEContent {
-        val json = GZIPInputStream(input).bufferedReader(Charsets.UTF_8).use { it.readText() }
+
+    /** Accepts either raw JSON or gzip bytes, independent of the asset filename. */
+    fun read(input: InputStream): AppendixEContent = read(PackagedAppendixLoader.readText(input))
+
+    fun read(json: String): AppendixEContent {
         val root = JSONObject(json)
         require(root.optString("source_html_sha256") == SOURCE_SHA256) { "Appendix E source digest mismatch" }
         fun filters(key: String) = root.getJSONArray(key).objects().map {
@@ -53,6 +55,7 @@ object AppendixEReader {
             commonMistakes = root.getJSONArray("common_mistakes").strings()
         )
     }
+
     private fun JSONArray.objects() = (0 until length()).mapNotNull { optJSONObject(it) }
     private fun JSONArray.strings() = (0 until length()).map { optString(it) }
 }
