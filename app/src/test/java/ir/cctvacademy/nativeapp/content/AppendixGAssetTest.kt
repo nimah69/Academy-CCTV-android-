@@ -22,7 +22,7 @@ class AppendixGAssetTest {
         assertEquals("appendix:apG", appendix.id)
         assertEquals("apG", appendix.sourceHtmlId)
         assertEquals("۱۸ سناریوی متنوع — تمرین طراحی پروژه", appendix.title)
-        assertEquals("e7ea437ede937d1b9088059f8f8f65a24b57c7482a29a5b312ef3387b735c65a", appendix.source.rawHtmlSha256)
+        assertEquals("bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039", appendix.source.rawHtmlSha256)
         val cards = flatten(appendix.blocks).filterIsInstance<ContainerBlock>().filter { it.kind == "form-card" }
         assertEquals(18, cards.size)
         assertTrue(cards.first().text.contains("سناریو ۱"))

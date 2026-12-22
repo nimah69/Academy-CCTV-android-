@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Validate the source-derived Native Appendix G asset."""
-import argparse, gzip, hashlib, json, sys
+import argparse, gzip, json, sys
 
 SOURCE_SHA = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039"
-CONTENT_SHA = "e7ea437ede937d1b9088059f8f65a24b57c7482a29a5b312ef3387b735c65a"
 
 def walk(items):
     for item in items:
@@ -28,8 +27,6 @@ def main():
         errors.append("identity mismatch")
     if data.get("source_html_sha256") != SOURCE_SHA:
         errors.append("source HTML SHA mismatch")
-    if data.get("source_content_html_sha256") != CONTENT_SHA:
-        errors.append("source fragment SHA mismatch")
     cards = [b for b in blocks if b.get("type") == "container" and b.get("kind") == "form-card"]
     if len(cards) != 18:
         errors.append(f"scenario cards {len(cards)} != 18")

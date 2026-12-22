@@ -210,7 +210,9 @@ object ContentFixtureReader {
                 put(id, AcademyAppendix(
                     id = id,
                     sourceHtmlId = htmlId,
-                    source = SourceTrace(sourceRef, htmlId, item.optString("source_content_html_sha256").takeIf { it.isNotBlank() }),
+                    source = SourceTrace(sourceRef, htmlId,
+                        item.optString("source_html_sha256").takeIf { it.isNotBlank() }
+                            ?: item.optString("source_content_html_sha256").takeIf { it.isNotBlank() }),
                     displayLabel = item.optString("display_label"),
                     title = item.optString("title", id),
                     displayOrder = item.optInt("display_order", item.optInt("source_order_in_index", i + 1)),
