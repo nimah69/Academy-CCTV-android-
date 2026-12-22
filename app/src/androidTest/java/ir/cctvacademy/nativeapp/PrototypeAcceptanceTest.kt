@@ -44,7 +44,7 @@ class PrototypeAcceptanceTest {
     private fun awaitStage(stage: String, condition: () -> Boolean) {
         try {
             compose.waitUntil(LOAD_TIMEOUT_MS, condition)
-        } catch (failure: AssertionError) {
+        } catch (failure: Exception) {
             throw AssertionError("Acceptance test timed out during [$stage] after ${LOAD_TIMEOUT_MS}ms", failure)
         }
     }
