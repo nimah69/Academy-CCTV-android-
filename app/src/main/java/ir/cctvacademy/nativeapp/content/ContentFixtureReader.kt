@@ -27,7 +27,6 @@ object ContentFixtureReader {
 
     private fun readTopics(root: JSONObject): Map<String, AcademyTopic> {
         val groups = root.optJSONArray("chapter_groups") ?: JSONArray()
-        val groups = root.optJSONArray("chapter_groups") ?: JSONArray()
         val groupIdsByTopic = buildMap {
             for (i in 0 until groups.length()) {
                 val group = groups.optJSONObject(i) ?: continue
