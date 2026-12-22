@@ -40,13 +40,13 @@ jobs:
           changed="$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")"
           printf '%s\n' "$changed"
 
-          if grep -Eq '^(app/src/(main/java|main/res|test|androidTest)/|app/build.gradle.kts$|build.gradle.kts$|settings.gradle.kts$|gradle.properties$|gradle/|gradlew$|gradlew.bat$)' <<< "$changed"; then
+          if grep -Eq '^(app/src/(main/java|main/res|main/assets|test|androidTest)/|app/build.gradle.kts$|build.gradle.kts$|settings.gradle.kts$|gradle.properties$|gradle/|gradlew$|gradlew.bat$)' <<< "$changed"; then
             echo "android_changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "android_changed=false" >> "$GITHUB_OUTPUT"
           fi
 
-          if grep -Eq '^(app/src/main/AndroidManifest.xml$|app/src/androidTest/|app/build.gradle.kts$|build.gradle.kts$|settings.gradle.kts$|gradle.properties$|gradle/|gradlew$|gradlew.bat$|.github/workflows/)' <<< "$changed"; then
+          if grep -Eq '^(app/src/main/AndroidManifest.xml$|app/src/main/assets/|app/src/androidTest/|app/build.gradle.kts$|build.gradle.kts$|settings.gradle.kts$|gradle.properties$|gradle/|gradlew$|gradlew.bat$|.github/workflows/)' <<< "$changed"; then
             echo "full_validation=true" >> "$GITHUB_OUTPUT"
           else
             echo "full_validation=false" >> "$GITHUB_OUTPUT"
