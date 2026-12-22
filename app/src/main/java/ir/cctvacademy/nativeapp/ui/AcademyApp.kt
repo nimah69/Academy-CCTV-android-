@@ -996,6 +996,14 @@ private fun PracticeScreen(repo: AcademyRepository) {
     val practices = remember(bundle) {
         bundle?.practices.orEmpty().map { it.toPracticeItem() }
     }
+    var progressById by remember { mutableStateOf<Map<String, PracticeProgress>>(emptyMap()) }
+    var progressLoaded by remember { mutableStateOf(false) }
+    LaunchedEffect(practices) {
+        if (practices.isNotEmpty()) {
+            progressById = repo.practiceProgresses(practices.map { it.id })
+        }
+        progressLoaded = true
+    }
     LazyColumn(Modifier.fillMaxSize().testTag("practice-list"), contentPadding = PaddingValues(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item {
             Text("تمرین‌های آکادمی", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
@@ -1004,31 +1012,29 @@ private fun PracticeScreen(repo: AcademyRepository) {
         if (practices.isEmpty()) {
             item { Text("تمرینی برای نمایش در بسته محتوای فعلی وجود ندارد.") }
         } else {
-            items(practices, key = { it.id }) { item -> PracticeCard(item, repo) }
+            items(practices, key = { it.id }) { item ->
+                PracticeCard(item, repo, progressById[item.id], progressLoaded)
+            }
         }
     }
 }
 
 @Composable
-private fun PracticeCard(item: PracticeItem, repo: AcademyRepository) {
+private fun PracticeCard(
+    item: PracticeItem,
+    repo: AcademyRepository,
+    initialProgress: PracticeProgress?,
+    progressLoaded: Boolean
+) {
     val scope = rememberCoroutineScope()
     val shuffled = remember(item.id) { item.options.indices.shuffled() }
     var selected by remember(item.id) { mutableStateOf(setOf<Int>()) }
     var numeric by remember(item.id) { mutableStateOf("") }
     var order by remember(item.id) { mutableStateOf(item.options.indices.shuffled()) }
     var spot by remember(item.id) { mutableStateOf<String?>(null) }
-    var checked by remember(item.id) { mutableStateOf(false) }
-    var correct by remember(item.id) { mutableStateOf(false) }
-    var progressLoaded by remember(item.id) { mutableStateOf(false) }
-    var savedProgress by remember(item.id) { mutableStateOf<PracticeProgress?>(null) }
-    LaunchedEffect(item.id) {
-        savedProgress = repo.practiceProgress(item.id)
-        if (savedProgress != null) {
-            checked = true
-            correct = savedProgress?.correct == true
-        }
-        progressLoaded = true
-    }
+    var savedProgress by remember(item.id) { mutableStateOf(initialProgress) }
+    var checked by remember(item.id) { mutableStateOf(initialProgress != null) }
+    var correct by remember(item.id) { mutableStateOf(initialProgress?.correct == true) }
     AcademyArticleSurface {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(item.title + " · " + item.type, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
