@@ -40,13 +40,22 @@ class PrototypeAcceptanceTest {
 
     // Content and progress load on background dispatchers, which Compose's idle
     // synchronization does not track, so wait for the UI that depends on them.
-    private fun waitUntilExists(matcher: SemanticsMatcher) {
-        compose.waitUntil(LOAD_TIMEOUT_MS) { compose.onAllNodes(matcher).fetchSemanticsNodes().isNotEmpty() }
+    // Include the current user-visible stage in failures to make CI timeouts actionable.
+    private fun awaitStage(stage: String, condition: () -> Boolean) {
+        try {
+            compose.waitUntil(LOAD_TIMEOUT_MS, condition)
+        } catch (failure: AssertionError) {
+            throw AssertionError("Acceptance test timed out during [$stage] after ${LOAD_TIMEOUT_MS}ms", failure)
+        }
+    }
+
+    private fun waitUntilExists(stage: String, matcher: SemanticsMatcher) {
+        awaitStage(stage) { compose.onAllNodes(matcher).fetchSemanticsNodes().isNotEmpty() }
     }
 
     // Lazy list items are not composed until scrolled to, so retry the scroll itself.
     private fun waitAndScrollTo(listTag: String, text: String) {
-        compose.waitUntil(LOAD_TIMEOUT_MS) {
+        awaitStage("scroll $listTag to text [$text]") {
             runCatching { compose.onNodeWithTag(listTag).performScrollToNode(hasText(text)) }.isSuccess
         }
     }
@@ -57,24 +66,24 @@ class PrototypeAcceptanceTest {
         compose.onNodeWithTag("academy-root-rtl").assertIsDisplayed()
         waitAndScrollTo("home-list", "فصل ۹ — انواع دوربین و PTZ")
         compose.onNodeWithText("فصل ۹ — انواع دوربین و PTZ").performClick()
-        waitUntilExists(hasText("انواع بدنه: Dome، Bullet، Turret، Box"))
+        waitUntilExists("chapter loaded: real lesson title", hasText("انواع بدنه: Dome، Bullet، Turret، Box"))
         compose.onAllNodesWithText("انواع بدنه: Dome، Bullet، Turret، Box").assertCountEquals(1)
         compose.onNodeWithText("انواع بدنه: Dome، Bullet، Turret، Box").assertIsDisplayed().performClick()
         // The first option of this topic's quiz ("Bullet") is the correct one.
-        waitUntilExists(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton))
+        waitUntilExists("quiz options loaded: radio button", SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton))
         compose.onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton)).onFirst()
             .performScrollTo().performClick()
         // The submit button stays disabled until saved quiz results are read from Room.
-        waitUntilExists(hasText("ثبت پاسخ") and isEnabled())
+        waitUntilExists("quiz submit enabled after saved results load", hasText("ثبت پاسخ") and isEnabled())
         compose.onNodeWithText("ثبت پاسخ").performScrollTo().performClick()
-        waitUntilExists(hasText("✓ درست"))
+        waitUntilExists("quiz feedback displayed after submit", hasText("✓ درست"))
         compose.onNodeWithText("✓ درست").performScrollTo().assertIsDisplayed()
     }
 
     @Test
     fun displaysImportedPracticeSamples() {
         compose.onNodeWithText("تمرین").performClick()
-        waitUntilExists(hasText("13 تمرین بارگذاری‌شده از محتوای ممیزی‌شده"))
+        waitUntilExists("practice content loaded", hasText("13 تمرین بارگذاری‌شده از محتوای ممیزی‌شده"))
         listOf(
             "محاسبهٔ میزبان‌های Subnet · numeric",
             "شناخت اجزای کواکسیال · spot",
