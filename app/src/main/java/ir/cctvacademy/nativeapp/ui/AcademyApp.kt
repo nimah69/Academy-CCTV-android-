@@ -691,18 +691,26 @@ private fun TopicScreen(id: String, repo: AcademyRepository) {
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Box(Modifier.weight(1f).fillMaxWidth()) {
             if (fixtureTopic != null) {
-                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp)) {
-                    ir.cctvacademy.nativeapp.content.NativeContentBlocks(
-                        fixtureTopic.blocks,
-                        labs = fixtureLabs,
-                        quizzes = fixtureQuizzes,
-                        quizResults = quizResults,
-                        quizResultsLoaded = quizResultsLoaded,
-                        onQuizAnswered = { quiz, correct -> scope.launch {
-                            repo.recordQuizAnswer(quiz.id, quiz.topicId, correct)
-                            quizResults[quiz.id] = correct
-                        } }
-                    )
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize().padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    items(
+                        fixtureTopic.blocks.filterNot { it is ir.cctvacademy.nativeapp.content.OmittedBlock },
+                        key = { it.id }
+                    ) { block ->
+                        ir.cctvacademy.nativeapp.content.NativeContentBlock(
+                            block,
+                            labs = fixtureLabs,
+                            quizzes = fixtureQuizzes,
+                            quizResults = quizResults,
+                            quizResultsLoaded = quizResultsLoaded,
+                            onQuizAnswered = { quiz, correct -> scope.launch {
+                                repo.recordQuizAnswer(quiz.id, quiz.topicId, correct)
+                                quizResults[quiz.id] = correct
+                            } }
+                        )
+                    }
                 }
             } else when (id) {
                 "t381" -> SubnetTopicScreen(topic?.title)
