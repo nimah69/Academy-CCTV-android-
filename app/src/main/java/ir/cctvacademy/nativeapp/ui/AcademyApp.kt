@@ -648,8 +648,9 @@ private fun TopicScreen(id: String, repo: AcademyRepository) {
     var quizResultsLoaded by remember(id) { mutableStateOf(false) }
     LaunchedEffect(id, contentBundle) {
         quizResults.clear()
-        contentBundle?.quizzes?.filter { it.topicId == id }?.forEach { quiz ->
-            repo.quizAnswer(quiz.id)?.let { quizResults[quiz.id] = it.correct }
+        val quizIds = contentBundle?.quizzes?.filter { it.topicId == id }?.map { it.id }.orEmpty()
+        repo.quizAnswers(quizIds).forEach { (quizId, answer) ->
+            quizResults[quizId] = answer.correct
         }
         quizResultsLoaded = true
     }
