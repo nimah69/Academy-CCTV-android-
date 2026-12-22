@@ -362,7 +362,7 @@ private fun ChapterScreen(number: Int, nav: androidx.navigation.NavHostControlle
     val chapterTitle = fixtureGroup?.title ?: SeedData.chapters.firstOrNull { it.number == number }?.title ?: "فصل $number"
     var visitedIds by remember(number) { mutableStateOf<Set<String>>(emptySet()) }
     LaunchedEffect(number, topics) {
-        visitedIds = topics.filter { repo.topicProgress(it.first)?.visited == true }.map { it.first }.toSet()
+        visitedIds = repo.visitedTopicIds(topics.map { it.first })
     }
     LazyColumn(
         Modifier.fillMaxSize(),
