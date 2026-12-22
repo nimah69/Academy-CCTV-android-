@@ -2,6 +2,8 @@ name: Android prototype CI
 on:
   push:
     branches: [prototype/native-compose-phase1]
+  pull_request:
+    branches: [prototype/native-compose-phase1]
   workflow_dispatch:
 
 concurrency:
