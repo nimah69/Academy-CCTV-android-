@@ -124,7 +124,11 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
                 }
                 composable("appendix/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) {
                     val appendixId = it.arguments?.getString("id") ?: "apA"
-                    if (appendixId == "apH") InterviewQuestionsScreen(nav) else AppendixScreen(appendixId, nav)
+                    when (appendixId) {
+                        "apH" -> InterviewQuestionsScreen(nav)
+                        "apE" -> AppendixEScreen(nav)
+                        else -> AppendixScreen(appendixId, nav)
+                    }
                 }
             }
         }
