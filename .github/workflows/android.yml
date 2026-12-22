@@ -99,6 +99,16 @@ jobs:
           grep -F "sdkVersion:'26'" "$RUNNER_TEMP/apk-badging.txt"
           cp "$RUNNER_TEMP/apk-badging.txt" app/build/outputs/apk/debug/apk-metadata.txt
 
+      - name: Upload debug APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cctv-academy-native-debug-apk
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            app/build/outputs/apk/debug/apk-metadata.txt
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Enable KVM for Android emulator
         shell: bash
         run: |
@@ -127,13 +137,3 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
           script: gradle --no-daemon :app:connectedDebugAndroidTest
-
-      - name: Upload debug APK artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: cctv-academy-native-debug-apk
-          path: |
-            app/build/outputs/apk/debug/app-debug.apk
-            app/build/outputs/apk/debug/apk-metadata.txt
-          if-no-files-found: error
-          retention-days: 30
