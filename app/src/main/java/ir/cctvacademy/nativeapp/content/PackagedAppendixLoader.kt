@@ -5,21 +5,33 @@ import java.io.InputStream
 import java.util.zip.GZIPInputStream
 
 /**
- * Loads one independently packaged appendix asset.
+ * Loads independently packaged appendix assets.
  *
- * Assets are stored as `<base>.json.gz` in the repository. Depending on how the Android asset pipeline
- * packages them, the file may reach the app as `<base>.json` (already decompressed) or as `<base>.json.gz`.
- * Both names are tried, and content is gunzipped whenever it starts with the gzip magic bytes, so the
- * result does not depend on that packaging detail. Returns null when no usable asset exists.
+ * Android may expose an asset stored as <base>.json.gz under the name
+ * <base>.json after its gzip layer is transparently removed. Try both names
+ * and detect compression from the payload rather than the filename.
  */
 object PackagedAppendixLoader {
     private val candidateSuffixes = listOf(".json", ".json.gz")
 
-    fun load(baseName: String, open: (String) -> InputStream): AcademyAppendix? {
+    fun load(baseName: String, open: (String) -> InputStream): AcademyAppendix? =
+        loadFirstValid(baseName, open, ContentFixtureReader::readAppendix)
+
+    /**
+     * Tries both packaged names and returns the first payload accepted by [parse].
+     * Parse and I/O failures for one candidate do not prevent trying the other.
+     */
+    fun <T : Any> loadFirstValid(
+        baseName: String,
+        open: (String) -> InputStream,
+        parse: (String) -> T?
+    ): T? {
         for (suffix in candidateSuffixes) {
-            val json = runCatching { readText(open(baseName + suffix)) }.getOrNull() ?: continue
-            val appendix = runCatching { ContentFixtureReader.readAppendix(json) }.getOrNull()
-            if (appendix != null) return appendix
+            val parsed = runCatching {
+                val json = readText(open(baseName + suffix))
+                parse(json)
+            }.getOrNull()
+            if (parsed != null) return parsed
         }
         return null
     }
@@ -27,7 +39,11 @@ object PackagedAppendixLoader {
     internal fun readText(stream: InputStream): String = stream.use { input ->
         val bytes = input.readBytes()
         val isGzip = bytes.size > 2 && bytes[0] == 0x1f.toByte() && bytes[1] == 0x8b.toByte()
-        val source: InputStream = if (isGzip) GZIPInputStream(ByteArrayInputStream(bytes)) else ByteArrayInputStream(bytes)
+        val source: InputStream = if (isGzip) {
+            GZIPInputStream(ByteArrayInputStream(bytes))
+        } else {
+            ByteArrayInputStream(bytes)
+        }
         source.bufferedReader(Charsets.UTF_8).use { it.readText() }
     }
 }

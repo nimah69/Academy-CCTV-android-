@@ -1,9 +1,7 @@
 package ir.cctvacademy.nativeapp.content
 
 import org.json.JSONObject
-import java.io.ByteArrayInputStream
 import java.io.InputStream
-import java.util.zip.GZIPInputStream
 
 data class InterviewQuestion(
     val id: String,
@@ -17,11 +15,10 @@ data class InterviewQuestion(
 )
 
 object PackagedInterviewQuestions {
-    fun load(open: (String) -> InputStream): List<InterviewQuestion>? {
-        val bytes = runCatching { open("appendix-h-interview-native.json.gz").use { it.readBytes() } }.getOrNull() ?: return null
-        val source = if (bytes.size > 2 && bytes[0] == 0x1f.toByte() && bytes[1] == 0x8b.toByte()) {
-            GZIPInputStream(ByteArrayInputStream(bytes)).bufferedReader(Charsets.UTF_8).use { it.readText() }
-        } else ByteArrayInputStream(bytes).bufferedReader(Charsets.UTF_8).use { it.readText() }
+    fun load(open: (String) -> InputStream): List<InterviewQuestion>? =
+        PackagedAppendixLoader.loadFirstValid("appendix-h-interview-native", open, ::parse)
+
+    internal fun parse(source: String): List<InterviewQuestion>? {
         val array = JSONObject(source).optJSONArray("questions") ?: return null
         return buildList {
             for (index in 0 until array.length()) {

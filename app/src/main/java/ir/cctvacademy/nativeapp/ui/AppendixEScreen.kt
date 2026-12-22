@@ -23,7 +23,10 @@ import java.util.Locale
 fun AppendixEScreen(nav: NavHostController) {
     val context = LocalContext.current
     val content = remember(context) {
-        runCatching { AppendixEReader.read(context.assets.open("appendix-e-native.json.gz")) }.getOrNull()
+        PackagedAppendixLoader.loadFirstValid(
+            "appendix-e-native",
+            context.assets::open
+        ) { json -> AppendixEReader.read(json) }
     }
     var technology by remember { mutableStateOf("all") }
     var category by remember { mutableStateOf("all") }
