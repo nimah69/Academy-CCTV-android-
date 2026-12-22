@@ -481,9 +481,7 @@ private fun appendixPlainText(blocks: List<ir.cctvacademy.nativeapp.content.Cont
 private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostController) {
     val context = LocalContext.current
     var bundle by remember(context) { mutableStateOf<ir.cctvacademy.nativeapp.content.ContentBundle?>(null) }
-    LaunchedEffect(context) {
-        bundle = ir.cctvacademy.nativeapp.content.NativeContentRepository.load(context)
-    }
+    LaunchedEffect(context) { bundle = ir.cctvacademy.nativeapp.content.NativeContentRepository.load(context) }
     val currentBundle = bundle
     var appendix by remember(currentBundle, id) { mutableStateOf<ir.cctvacademy.nativeapp.content.AcademyAppendix?>(null) }
     LaunchedEffect(currentBundle, id, context) {
@@ -504,7 +502,6 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
     val checklistStates = remember(id) { mutableStateMapOf<String, Boolean>() }
     val printFormCard = remember(context, checklistStates) {
         { card: ir.cctvacademy.nativeapp.content.ContainerBlock, counts: Map<String, Int> ->
-            // Prints only this card, applying its local quantity settings to the generated print document.
             if (!FormCardPrinter.print(context, card, checklistStates.toMap(), counts)) {
                 val intent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
                     type = "text/plain"
@@ -515,106 +512,125 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
             }
         }
     }
-    Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+    LazyColumn(
+        modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp),
+        contentPadding = PaddingValues(vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Text("${appendixDisplayLabel(id)} — ${currentAppendix?.title ?: SeedData.appendices.firstOrNull { it.id == id }?.title ?: id}",
-            style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-        Text("شناسه مرجع HTML: $id", style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant)
-        if (currentAppendix != null) {
-            TextButton(onClick = {
-                val text = currentAppendix.title + "\\n\\n" + appendixPlainText(currentAppendix.blocks)
-                val intent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
-                    type = "text/plain"
-                    putExtra(android.content.Intent.EXTRA_SUBJECT, currentAppendix.title)
-                    putExtra(android.content.Intent.EXTRA_TEXT, text)
-                }
-                context.startActivity(android.content.Intent.createChooser(intent, "اشتراک‌گذاری / چاپ پیوست"))
-            }) { Text("اشتراک‌گذاری یا چاپ") }
+        item(key = "appendix-title") {
+            Text("\${appendixDisplayLabel(id)} — \${currentAppendix?.title ?: SeedData.appendices.firstOrNull { it.id == id }?.title ?: id}",
+                style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         }
-        CompositionLocalProvider(
-            ir.cctvacademy.nativeapp.content.LocalChecklistStates provides checklistStates,
-            ir.cctvacademy.nativeapp.content.LocalFormCardPrinter provides printFormCard,
-        ) {
-        if (currentAppendix == null) {
-            Text("محتوای این پیوست هنوز به Native منتقل نشده است؛ محتوای مرجع حفظ شده است.")
-        } else {
+        item(key = "appendix-source-id") {
+            Text("شناسه مرجع HTML: $id", style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        if (currentAppendix != null) {
+            item(key = "appendix-share") {
+                TextButton(onClick = {
+                    val text = currentAppendix.title + "\\n\\n" + appendixPlainText(currentAppendix.blocks)
+                    val intent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(android.content.Intent.EXTRA_SUBJECT, currentAppendix.title)
+                        putExtra(android.content.Intent.EXTRA_TEXT, text)
+                    }
+                    context.startActivity(android.content.Intent.createChooser(intent, "اشتراک‌گذاری / چاپ پیوست"))
+                }) { Text("اشتراک‌گذاری یا چاپ") }
+            }
+            val insertAt = currentAppendix.glossaryInsertIndex.coerceIn(0, currentAppendix.blocks.size)
+            val firstBlocks = if (currentAppendix.glossary.isNotEmpty()) currentAppendix.blocks.take(insertAt) else currentAppendix.blocks
+            val remainingBlocks = if (currentAppendix.glossary.isNotEmpty()) currentAppendix.blocks.drop(insertAt) else emptyList()
+            items(items = firstBlocks.filterNot { it is ir.cctvacademy.nativeapp.content.OmittedBlock }, key = { "block-\${it.id}" }) { block ->
+                CompositionLocalProvider(
+                    ir.cctvacademy.nativeapp.content.LocalChecklistStates provides checklistStates,
+                    ir.cctvacademy.nativeapp.content.LocalFormCardPrinter provides printFormCard
+                ) { ir.cctvacademy.nativeapp.content.NativeContentBlock(block) }
+            }
             if (currentAppendix.glossary.isNotEmpty()) {
-                val insertAt = currentAppendix.glossaryInsertIndex.coerceIn(0, currentAppendix.blocks.size)
-                ir.cctvacademy.nativeapp.content.NativeContentBlocks(currentAppendix.blocks.take(insertAt))
-                GlossarySection(currentAppendix.glossary, currentAppendix.glossaryCategories)
-                ir.cctvacademy.nativeapp.content.NativeContentBlocks(currentAppendix.blocks.drop(insertAt))
-            } else {
-                ir.cctvacademy.nativeapp.content.NativeContentBlocks(currentAppendix.blocks)
+                item(key = "appendix-glossary") {
+                    GlossarySection(currentAppendix.glossary, currentAppendix.glossaryCategories)
+                }
+                items(items = remainingBlocks.filterNot { it is ir.cctvacademy.nativeapp.content.OmittedBlock }, key = { "block-\${it.id}" }) { block ->
+                    CompositionLocalProvider(
+                        ir.cctvacademy.nativeapp.content.LocalChecklistStates provides checklistStates,
+                        ir.cctvacademy.nativeapp.content.LocalFormCardPrinter provides printFormCard
+                    ) { ir.cctvacademy.nativeapp.content.NativeContentBlock(block) }
+                }
             }
             if (currentAppendix.ports.isNotEmpty()) {
-                HorizontalDivider()
-                Text("فهرست پورت‌ها", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                OutlinedTextField(
-                    value = query, onValueChange = { query = it }, modifier = Modifier.fillMaxWidth(),
-                    label = { Text("جست‌وجو در پورت، سرویس، کاربرد، پروتکل و ریسک") },
-                    singleLine = true
-                )
-                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilterChip(selectedCategory == null, { selectedCategory = null }, label = { Text("همه") })
-                    currentAppendix.portCategories.forEach { (key, label) ->
-                        FilterChip(selectedCategory == key, { selectedCategory = if (selectedCategory == key) null else key },
-                            label = { Text(label) })
+                item(key = "appendix-ports-divider") { HorizontalDivider() }
+                item(key = "appendix-ports-title") {
+                    Text("فهرست پورت‌ها", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                }
+                item(key = "appendix-ports-search") {
+                    OutlinedTextField(
+                        value = query, onValueChange = { query = it }, modifier = Modifier.fillMaxWidth(),
+                        label = { Text("جست‌وجو در پورت، سرویس، کاربرد، پروتکل و ریسک") }, singleLine = true
+                    )
+                }
+                item(key = "appendix-ports-categories") {
+                    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        FilterChip(selectedCategory == null, { selectedCategory = null }, label = { Text("همه") })
+                        currentAppendix.portCategories.forEach { (key, label) ->
+                            FilterChip(selectedCategory == key, { selectedCategory = if (selectedCategory == key) null else key },
+                                label = { Text(label) })
+                        }
                     }
                 }
-                Text("نمایش ${filteredPorts.size} از ${currentAppendix.ports.size} پورت",
-                    style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                item(key = "appendix-ports-count") {
+                    Text("نمایش \${filteredPorts.size} از \${currentAppendix.ports.size} پورت",
+                        style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                }
                 if (filteredPorts.isEmpty()) {
-                    Text("نتیجه‌ای پیدا نشد.", modifier = Modifier.fillMaxWidth().padding(vertical = 18.dp),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    item(key = "appendix-ports-empty") {
+                        Text("نتیجه‌ای پیدا نشد.", modifier = Modifier.fillMaxWidth().padding(vertical = 18.dp),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                 } else {
-                    filteredPorts.forEach { port ->
+                    items(items = filteredPorts, key = { "port-\${it.port}-\${it.protocol}" }) { port ->
                         Card(Modifier.fillMaxWidth()) {
                             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically) {
                                     Text(port.service, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                                    Text(port.port, style = MaterialTheme.typography.titleSmall,
-                                        color = MaterialTheme.colorScheme.primary)
+                                    Text(port.port, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
                                 }
-                                Text("پروتکل: ${port.protocol}  •  ${currentAppendix.portCategories[port.category] ?: port.category}",
+                                Text("پروتکل: \${port.protocol}  •  \${currentAppendix.portCategories[port.category] ?: port.category}",
                                     style = MaterialTheme.typography.labelMedium)
                                 Text(port.description, style = MaterialTheme.typography.bodyMedium)
-                                Text("ریسک امنیتی: ${port.risk}", style = MaterialTheme.typography.bodySmall,
+                                Text("ریسک امنیتی: \${port.risk}", style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.error)
                             }
                         }
                     }
                 }
             }
-            currentAppendix.references.forEach { reference ->
+            items(items = currentAppendix.references) { reference ->
                 when (reference.kind) {
                     "internal" -> {
                         val targetAvailable = reference.targetExists && reference.targetId != null &&
                             (bundle?.topics?.any { it.id == reference.targetId } == true ||
                                 SeedData.topics.any { it.id == reference.targetId })
                         if (targetAvailable) {
-                            TextButton(onClick = { nav.navigate("topic/${reference.targetId}") }) {
-                                Text(reference.label)
-                            }
+                            TextButton(onClick = { nav.navigate("topic/\${reference.targetId}") }) { Text(reference.label) }
                         } else {
-                            Text("${reference.label} — مقصد در نسخه Native هنوز منتقل نشده است.",
+                            Text("\${reference.label} — مقصد در نسخه Native هنوز منتقل نشده است.",
                                 color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
-                    "external" -> TextButton(onClick = {
-                        runCatching { uriHandler.openUri(reference.href) }
-                    }) { Text("مرجع رسمی: ${reference.label}") }
+                    "external" -> TextButton(onClick = { runCatching { uriHandler.openUri(reference.href) } }) {
+                        Text("مرجع رسمی: \${reference.label}")
+                    }
                 }
             }
-        }
+        } else {
+            item(key = "appendix-pending") {
+                Text("محتوای این پیوست هنوز به Native منتقل نشده است؛ محتوای مرجع حفظ شده است.")
+            }
         }
     }
 }
-
 @Composable
 private fun TopicScreen(id: String, repo: AcademyRepository) {
     LaunchedEffect(id) { repo.markVisited(id) }
