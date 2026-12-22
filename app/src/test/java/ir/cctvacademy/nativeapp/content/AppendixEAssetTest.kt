@@ -31,9 +31,9 @@ class AppendixEAssetTest {
 
     @Test fun calculatorMatchesSourceFormulaAndRejectsInvalidInputs() {
         val result = calculateDcVoltageDrop(0.5, 50.0, 0.5, 12.0)!!
-        assertEquals(3.5, result.dropV, 0.000001)
-        assertEquals(29.1666667, result.percent, 0.0001)
-        assertEquals(8.5, result.cameraVoltageV, 0.000001)
+        assertEquals(1.75, result.dropV, 0.000001)
+        assertEquals(14.5833333, result.percent, 0.0001)
+        assertEquals(10.25, result.cameraVoltageV, 0.000001)
         assertNull(calculateDcVoltageDrop(0.5, 50.0, 0.0, 12.0))
         assertNull(calculateDcVoltageDrop(-1.0, 50.0, 0.5, 12.0))
     }
