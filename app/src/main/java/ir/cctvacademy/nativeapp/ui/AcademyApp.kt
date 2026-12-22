@@ -138,12 +138,8 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
 @Composable
 private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: AcademyRepository) {
     val context = LocalContext.current
-    val contentBundle = remember(context) {
-        runCatching {
-            context.assets.open("content-samples-v1.json").bufferedReader(Charsets.UTF_8).use {
-                ir.cctvacademy.nativeapp.content.ContentFixtureReader.readBundle(it.readText())
-            }
-        }.getOrNull()
+    val contentBundle by produceState<ir.cctvacademy.nativeapp.content.ContentBundle?>(null, context) {
+        value = ir.cctvacademy.nativeapp.content.NativeContentRepository.load(context)
     }
     val sourceChapters = contentBundle?.chapterGroups
         ?.filter { it.kind == ir.cctvacademy.nativeapp.content.GroupKind.CHAPTER }
@@ -344,12 +340,8 @@ private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: Academy
 @Composable
 private fun ChapterScreen(number: Int, nav: androidx.navigation.NavHostController, repo: AcademyRepository) {
     val context = LocalContext.current
-    val bundle = remember(context) {
-        runCatching {
-            context.assets.open("content-samples-v1.json").bufferedReader(Charsets.UTF_8).use {
-                ir.cctvacademy.nativeapp.content.ContentFixtureReader.readBundle(it.readText())
-            }
-        }.getOrNull()
+    val bundle by produceState<ir.cctvacademy.nativeapp.content.ContentBundle?>(null, context) {
+        value = ir.cctvacademy.nativeapp.content.NativeContentRepository.load(context)
     }
     val fixtureGroup = bundle?.chapterGroups?.firstOrNull {
         it.displayOrder == number && it.kind == ir.cctvacademy.nativeapp.content.GroupKind.CHAPTER
@@ -486,17 +478,16 @@ private fun appendixPlainText(blocks: List<ir.cctvacademy.nativeapp.content.Cont
 @Composable
 private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostController) {
     val context = LocalContext.current
-    val bundle = remember(context) {
-        runCatching {
-            context.assets.open("content-samples-v1.json").bufferedReader(Charsets.UTF_8).use {
-                ir.cctvacademy.nativeapp.content.ContentFixtureReader.readBundle(it.readText())
-            }
-        }.getOrNull()
+    val bundle by produceState<ir.cctvacademy.nativeapp.content.ContentBundle?>(null, context) {
+        value = ir.cctvacademy.nativeapp.content.NativeContentRepository.load(context)
     }
-    val appendix = remember(bundle, context, id) {
-        bundle?.appendices?.firstOrNull { it.sourceHtmlId == id } ?: packagedAppendixAssets[id]?.let { base ->
-            ir.cctvacademy.nativeapp.content.PackagedAppendixLoader.load(base) { name -> context.assets.open(name) }
-        }
+    val appendix by produceState<ir.cctvacademy.nativeapp.content.AcademyAppendix?>(null, bundle, context, id) {
+        value = bundle?.appendices?.firstOrNull { it.sourceHtmlId == id }
+            ?: withContext(kotlinx.coroutines.Dispatchers.IO) {
+                packagedAppendixAssets[id]?.let { base ->
+                    ir.cctvacademy.nativeapp.content.PackagedAppendixLoader.load(base) { name -> context.assets.open(name) }
+                }
+            }
     }
     var query by remember(id) { mutableStateOf("") }
     var selectedCategory by remember(id) { mutableStateOf<String?>(null) }
@@ -623,12 +614,8 @@ private fun TopicScreen(id: String, repo: AcademyRepository) {
     LaunchedEffect(id) { repo.markVisited(id) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val contentBundle = remember(context) {
-        runCatching {
-            context.assets.open("content-samples-v1.json").bufferedReader(Charsets.UTF_8).use {
-                ir.cctvacademy.nativeapp.content.ContentFixtureReader.readBundle(it.readText())
-            }
-        }.getOrNull()
+    val contentBundle by produceState<ir.cctvacademy.nativeapp.content.ContentBundle?>(null, context) {
+        value = ir.cctvacademy.nativeapp.content.NativeContentRepository.load(context)
     }
     val fixtureTopics = contentBundle?.topics?.associateBy { it.id }.orEmpty()
     val fixtureLabs = contentBundle?.labs?.associateBy { it.source.sourceRef }.orEmpty()
@@ -979,12 +966,11 @@ private fun LabsScreen() {
 @Composable
 private fun PracticeScreen(repo: AcademyRepository) {
     val context = LocalContext.current
-    val practices = remember(context) {
-        runCatching {
-            context.assets.open("content-samples-v1.json").bufferedReader(Charsets.UTF_8).use { reader ->
-                ir.cctvacademy.nativeapp.content.ContentFixtureReader.readBundle(reader.readText()).practices
-            }
-        }.getOrDefault(emptyList()).map { it.toPracticeItem() }
+    val bundle by produceState<ir.cctvacademy.nativeapp.content.ContentBundle?>(null, context) {
+        value = ir.cctvacademy.nativeapp.content.NativeContentRepository.load(context)
+    }
+    val practices = remember(bundle) {
+        bundle?.practices.orEmpty().map { it.toPracticeItem() }
     }
     LazyColumn(Modifier.fillMaxSize().testTag("practice-list"), contentPadding = PaddingValues(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item {
