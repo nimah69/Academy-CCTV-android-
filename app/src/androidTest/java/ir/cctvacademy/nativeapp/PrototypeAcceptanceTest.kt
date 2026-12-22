@@ -73,14 +73,17 @@ class PrototypeAcceptanceTest {
         compose.onNodeWithTag("nav-labs").performClick()
         compose.onNodeWithTag("labs-list").performScrollToNode(hasText("محاسبه"))
         compose.onNodeWithText("محاسبه").performClick()
+        compose.onNodeWithTag("labs-list").performScrollToNode(hasText("Network: 192.168.10.64", substring = true))
         compose.onNodeWithText("Network: 192.168.10.64", substring = true).assertIsDisplayed()
 
         compose.onNodeWithTag("labs-list").performScrollToNode(hasText("شبیه‌سازی Ping"))
         compose.onNodeWithText("شبیه‌سازی Ping").performClick()
+        compose.onNodeWithTag("labs-list").performScrollToNode(hasText("✓ Reply from 192.168.1.50", substring = true))
         compose.onNodeWithText("✓ Reply from 192.168.1.50", substring = true).assertIsDisplayed()
 
         compose.onNodeWithTag("labs-list").performScrollToNode(hasText("ارسال فریم"))
         compose.onNodeWithText("ارسال فریم").performClick()
+        compose.onNodeWithTag("labs-list").performScrollToNode(hasText("Flooding", substring = true))
         compose.onNodeWithText("Flooding", substring = true).assertIsDisplayed()
 
         compose.onNodeWithTag("labs-list").performScrollToNode(hasText("1. نام کاربری و رمز عبور"))
