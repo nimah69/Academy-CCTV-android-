@@ -14,7 +14,6 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.waitUntil
 import androidx.test.core.app.ApplicationProvider
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.room.Room
@@ -89,10 +88,10 @@ class PrototypeAcceptanceTest {
         )
         runBlocking { SettingsRepository(context).setDarkMode(false) }
         compose.onNodeWithContentDescription("تغییر پوسته").performClick()
-        waitUntil(5_000) { runBlocking { SettingsRepository(context).darkMode.first() } }
+        compose.waitUntil(5_000) { runBlocking { SettingsRepository(context).darkMode.first() } }
         assertTrue(runBlocking { SettingsRepository(context).darkMode.first() })
         compose.onNodeWithContentDescription("تغییر پوسته").performClick()
-        waitUntil(5_000) { !runBlocking { SettingsRepository(context).darkMode.first() } }
+        compose.waitUntil(5_000) { !runBlocking { SettingsRepository(context).darkMode.first() } }
         assertFalse(runBlocking { SettingsRepository(context).darkMode.first() })
     }
 
