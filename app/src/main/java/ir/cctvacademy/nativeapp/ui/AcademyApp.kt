@@ -518,7 +518,7 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item(key = "appendix-title") {
-            Text("\${appendixDisplayLabel(id)} — \${currentAppendix?.title ?: SeedData.appendices.firstOrNull { it.id == id }?.title ?: id}",
+            Text("${appendixDisplayLabel(id)} — ${currentAppendix?.title ?: SeedData.appendices.firstOrNull { it.id == id }?.title ?: id}",
                 style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         }
         item(key = "appendix-source-id") {
@@ -540,7 +540,7 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
             val insertAt = currentAppendix.glossaryInsertIndex.coerceIn(0, currentAppendix.blocks.size)
             val firstBlocks = if (currentAppendix.glossary.isNotEmpty()) currentAppendix.blocks.take(insertAt) else currentAppendix.blocks
             val remainingBlocks = if (currentAppendix.glossary.isNotEmpty()) currentAppendix.blocks.drop(insertAt) else emptyList()
-            items(items = firstBlocks.filterNot { it is ir.cctvacademy.nativeapp.content.OmittedBlock }, key = { "block-\${it.id}" }) { block ->
+            items(items = firstBlocks.filterNot { it is ir.cctvacademy.nativeapp.content.OmittedBlock }, key = { "block-${it.id}" }) { block ->
                 CompositionLocalProvider(
                     ir.cctvacademy.nativeapp.content.LocalChecklistStates provides checklistStates,
                     ir.cctvacademy.nativeapp.content.LocalFormCardPrinter provides printFormCard
@@ -550,7 +550,7 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
                 item(key = "appendix-glossary") {
                     GlossarySection(currentAppendix.glossary, currentAppendix.glossaryCategories)
                 }
-                items(items = remainingBlocks.filterNot { it is ir.cctvacademy.nativeapp.content.OmittedBlock }, key = { "block-\${it.id}" }) { block ->
+                items(items = remainingBlocks.filterNot { it is ir.cctvacademy.nativeapp.content.OmittedBlock }, key = { "block-${it.id}" }) { block ->
                     CompositionLocalProvider(
                         ir.cctvacademy.nativeapp.content.LocalChecklistStates provides checklistStates,
                         ir.cctvacademy.nativeapp.content.LocalFormCardPrinter provides printFormCard
@@ -579,7 +579,7 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
                     }
                 }
                 item(key = "appendix-ports-count") {
-                    Text("نمایش \${filteredPorts.size} از \${currentAppendix.ports.size} پورت",
+                    Text("نمایش ${filteredPorts.size} از ${currentAppendix.ports.size} پورت",
                         style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                 }
                 if (filteredPorts.isEmpty()) {
@@ -588,7 +588,7 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 } else {
-                    items(items = filteredPorts, key = { "port-\${it.port}-\${it.protocol}" }) { port ->
+                    items(items = filteredPorts, key = { "port-${it.port}-${it.protocol}" }) { port ->
                         Card(Modifier.fillMaxWidth()) {
                             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
@@ -596,10 +596,10 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
                                     Text(port.service, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                                     Text(port.port, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
                                 }
-                                Text("پروتکل: \${port.protocol}  •  \${currentAppendix.portCategories[port.category] ?: port.category}",
+                                Text("پروتکل: ${port.protocol}  •  ${currentAppendix.portCategories[port.category] ?: port.category}",
                                     style = MaterialTheme.typography.labelMedium)
                                 Text(port.description, style = MaterialTheme.typography.bodyMedium)
-                                Text("ریسک امنیتی: \${port.risk}", style = MaterialTheme.typography.bodySmall,
+                                Text("ریسک امنیتی: ${port.risk}", style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.error)
                             }
                         }
@@ -613,14 +613,14 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
                             (bundle?.topics?.any { it.id == reference.targetId } == true ||
                                 SeedData.topics.any { it.id == reference.targetId })
                         if (targetAvailable) {
-                            TextButton(onClick = { nav.navigate("topic/\${reference.targetId}") }) { Text(reference.label) }
+                            TextButton(onClick = { nav.navigate("topic/${reference.targetId}") }) { Text(reference.label) }
                         } else {
-                            Text("\${reference.label} — مقصد در نسخه Native هنوز منتقل نشده است.",
+                            Text("${reference.label} — مقصد در نسخه Native هنوز منتقل نشده است.",
                                 color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                     "external" -> TextButton(onClick = { runCatching { uriHandler.openUri(reference.href) } }) {
-                        Text("مرجع رسمی: \${reference.label}")
+                        Text("مرجع رسمی: ${reference.label}")
                     }
                 }
             }
