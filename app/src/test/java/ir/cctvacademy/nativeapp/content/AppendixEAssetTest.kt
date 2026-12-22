@@ -21,7 +21,7 @@ class AppendixEAssetTest {
 
     @Test fun filtersPreserveSourceTechnologySemanticsAndOrder() {
         assertEquals(60, content.challenges.count { it.technology == "all" })
-        assertEquals(101, filterAppendixEChallenges(content.challenges, "an").size)
+        assertEquals(100, filterAppendixEChallenges(content.challenges, "an").size)
         assertEquals(101, filterAppendixEChallenges(content.challenges, "ip").size)
         assertEquals(101, filterAppendixEChallenges(content.challenges, "an").size)
         assertEquals(101, filterAppendixEChallenges(content.challenges, "ip").size)
