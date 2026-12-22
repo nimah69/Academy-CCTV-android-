@@ -23,7 +23,8 @@ def main():
 
     errors = []
     blocks = list(walk(data.get("blocks", [])))
-    if (data.get("native_id"), data.get("source_html_id"), data.get("source_ref")) != ("appendix:apG", "apG", "#apG"):
+    html_id = data.get("source_html_id") or data.get("native_id", "").removeprefix("appendix:")
+    if (data.get("native_id"), html_id, data.get("source_ref")) != ("appendix:apG", "apG", "#apG"):
         errors.append("identity mismatch")
     if data.get("source_html_sha256") != SOURCE_SHA:
         errors.append("source HTML SHA mismatch")

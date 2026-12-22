@@ -202,7 +202,9 @@ object ContentFixtureReader {
             for (i in 0 until array.length()) {
                 val item = array.optJSONObject(i) ?: continue
                 val id = item.optString("native_id")
-                val htmlId = item.optString("source_html_id")
+                val htmlId = item.optString("source_html_id").ifBlank {
+                    id.takeIf { it.startsWith("appendix:") }?.substringAfter("appendix:").orEmpty()
+                }
                 if (id.isBlank() || htmlId.isBlank()) continue
                 val sourceRef = item.optString("source_ref").ifBlank { "#$htmlId" }
                 put(id, AcademyAppendix(
