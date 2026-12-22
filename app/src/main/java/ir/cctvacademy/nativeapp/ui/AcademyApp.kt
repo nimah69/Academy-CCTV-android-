@@ -138,8 +138,9 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
 @Composable
 private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: AcademyRepository) {
     val context = LocalContext.current
-    val contentBundle by produceState<ir.cctvacademy.nativeapp.content.ContentBundle?>(null, context) {
-        value = ir.cctvacademy.nativeapp.content.NativeContentRepository.load(context)
+    var contentBundle by remember(context) { mutableStateOf<ir.cctvacademy.nativeapp.content.ContentBundle?>(null) }
+    LaunchedEffect(context) {
+        contentBundle = ir.cctvacademy.nativeapp.content.NativeContentRepository.load(context)
     }
     val sourceChapters = contentBundle?.chapterGroups
         ?.filter { it.kind == ir.cctvacademy.nativeapp.content.GroupKind.CHAPTER }
@@ -340,8 +341,9 @@ private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: Academy
 @Composable
 private fun ChapterScreen(number: Int, nav: androidx.navigation.NavHostController, repo: AcademyRepository) {
     val context = LocalContext.current
-    val bundle by produceState<ir.cctvacademy.nativeapp.content.ContentBundle?>(null, context) {
-        value = ir.cctvacademy.nativeapp.content.NativeContentRepository.load(context)
+    var bundle by remember(context) { mutableStateOf<ir.cctvacademy.nativeapp.content.ContentBundle?>(null) }
+    LaunchedEffect(context) {
+        bundle = ir.cctvacademy.nativeapp.content.NativeContentRepository.load(context)
     }
     val fixtureGroup = bundle?.chapterGroups?.firstOrNull {
         it.displayOrder == number && it.kind == ir.cctvacademy.nativeapp.content.GroupKind.CHAPTER
@@ -478,12 +480,14 @@ private fun appendixPlainText(blocks: List<ir.cctvacademy.nativeapp.content.Cont
 @Composable
 private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostController) {
     val context = LocalContext.current
-    val bundle by produceState<ir.cctvacademy.nativeapp.content.ContentBundle?>(null, context) {
-        value = ir.cctvacademy.nativeapp.content.NativeContentRepository.load(context)
+    var bundle by remember(context) { mutableStateOf<ir.cctvacademy.nativeapp.content.ContentBundle?>(null) }
+    LaunchedEffect(context) {
+        bundle = ir.cctvacademy.nativeapp.content.NativeContentRepository.load(context)
     }
     val currentBundle = bundle
-    val appendix by produceState<ir.cctvacademy.nativeapp.content.AcademyAppendix?>(null, currentBundle, context, id) {
-        value = currentBundle?.appendices?.firstOrNull { it.sourceHtmlId == id }
+    var appendix by remember(currentBundle, id) { mutableStateOf<ir.cctvacademy.nativeapp.content.AcademyAppendix?>(null) }
+    LaunchedEffect(currentBundle, id, context) {
+        appendix = currentBundle?.appendices?.firstOrNull { it.sourceHtmlId == id }
             ?: if (currentBundle == null) null else kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                 packagedAppendixAssets[id]?.let { base ->
                     ir.cctvacademy.nativeapp.content.PackagedAppendixLoader.load(base) { name -> context.assets.open(name) }
@@ -616,8 +620,9 @@ private fun TopicScreen(id: String, repo: AcademyRepository) {
     LaunchedEffect(id) { repo.markVisited(id) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val contentBundle by produceState<ir.cctvacademy.nativeapp.content.ContentBundle?>(null, context) {
-        value = ir.cctvacademy.nativeapp.content.NativeContentRepository.load(context)
+    var contentBundle by remember(context) { mutableStateOf<ir.cctvacademy.nativeapp.content.ContentBundle?>(null) }
+    LaunchedEffect(context) {
+        contentBundle = ir.cctvacademy.nativeapp.content.NativeContentRepository.load(context)
     }
     val fixtureTopics = contentBundle?.topics?.associateBy { it.id }.orEmpty()
     val fixtureLabs = contentBundle?.labs?.associateBy { it.source.sourceRef }.orEmpty()
@@ -968,8 +973,9 @@ private fun LabsScreen() {
 @Composable
 private fun PracticeScreen(repo: AcademyRepository) {
     val context = LocalContext.current
-    val bundle by produceState<ir.cctvacademy.nativeapp.content.ContentBundle?>(null, context) {
-        value = ir.cctvacademy.nativeapp.content.NativeContentRepository.load(context)
+    var bundle by remember(context) { mutableStateOf<ir.cctvacademy.nativeapp.content.ContentBundle?>(null) }
+    LaunchedEffect(context) {
+        bundle = ir.cctvacademy.nativeapp.content.NativeContentRepository.load(context)
     }
     val practices = remember(bundle) {
         bundle?.practices.orEmpty().map { it.toPracticeItem() }
