@@ -483,7 +483,7 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
     }
     val appendix by produceState<ir.cctvacademy.nativeapp.content.AcademyAppendix?>(null, bundle, context, id) {
         value = bundle?.appendices?.firstOrNull { it.sourceHtmlId == id }
-            ?: withContext(kotlinx.coroutines.Dispatchers.IO) {
+            ?: kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                 packagedAppendixAssets[id]?.let { base ->
                     ir.cctvacademy.nativeapp.content.PackagedAppendixLoader.load(base) { name -> context.assets.open(name) }
                 }
