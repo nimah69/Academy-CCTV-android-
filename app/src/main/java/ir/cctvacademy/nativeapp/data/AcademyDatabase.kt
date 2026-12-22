@@ -25,6 +25,7 @@ interface AcademyDao {
  @Query("UPDATE quiz_progress SET correct = correct + :correctDelta, total = total + 1 WHERE topicId = :topicId") suspend fun incrementQuizSummary(topicId: String, correctDelta: Int)
  @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun putPractice(item: PracticeProgress)
  @Query("SELECT * FROM practice_progress WHERE practiceId = :id") suspend fun practice(id: String): PracticeProgress?
+ @Query("SELECT * FROM practice_progress WHERE practiceId IN (:ids)") suspend fun practices(ids: List<String>): List<PracticeProgress>
  @Query("SELECT COUNT(*) FROM topic_progress WHERE visited = 1") suspend fun visitedCount(): Int
  @Query("SELECT * FROM topic_progress WHERE visited = 1 ORDER BY updatedAt DESC LIMIT 1") suspend fun latestVisitedTopic(): TopicProgress?
  @Transaction
@@ -69,6 +70,8 @@ class AcademyRepository(private val dao: AcademyDao) {
   dao.putPractice(PracticeProgress(id, true, correct))
  }
  suspend fun practiceProgress(id: String): PracticeProgress? = dao.practice(id)
+ suspend fun practiceProgresses(ids: List<String>): Map<String, PracticeProgress> =
+  if (ids.isEmpty()) emptyMap() else dao.practices(ids).associateBy { it.practiceId }
  suspend fun visitedCount(): Int = dao.visitedCount()
  suspend fun topicProgress(id: String): TopicProgress? = dao.topic(id)
  suspend fun visitedTopicIds(ids: List<String>): Set<String> = if (ids.isEmpty()) emptySet() else dao.visitedTopicIds(ids).toSet()
