@@ -528,7 +528,7 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
         if (currentAppendix != null) {
             item(key = "appendix-share") {
                 TextButton(onClick = {
-                    val text = currentAppendix.title + "\\n\\n" + appendixPlainText(currentAppendix.blocks)
+                    val text = currentAppendix.title + "\n\n" + appendixPlainText(currentAppendix.blocks)
                     val intent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
                         type = "text/plain"
                         putExtra(android.content.Intent.EXTRA_SUBJECT, currentAppendix.title)
