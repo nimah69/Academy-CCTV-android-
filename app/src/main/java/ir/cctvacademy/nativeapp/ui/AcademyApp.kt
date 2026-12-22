@@ -1032,9 +1032,9 @@ private fun PracticeCard(
     var numeric by remember(item.id) { mutableStateOf("") }
     var order by remember(item.id) { mutableStateOf(item.options.indices.shuffled()) }
     var spot by remember(item.id) { mutableStateOf<String?>(null) }
-    var savedProgress by remember(item.id) { mutableStateOf(initialProgress) }
-    var checked by remember(item.id) { mutableStateOf(initialProgress != null) }
-    var correct by remember(item.id) { mutableStateOf(initialProgress?.correct == true) }
+    var savedProgress by remember(item.id, initialProgress) { mutableStateOf(initialProgress) }
+    var checked by remember(item.id, initialProgress) { mutableStateOf(initialProgress != null) }
+    var correct by remember(item.id, initialProgress) { mutableStateOf(initialProgress?.correct == true) }
     AcademyArticleSurface {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(item.title + " · " + item.type, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
