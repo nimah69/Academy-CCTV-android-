@@ -328,6 +328,14 @@ class ContentFixtureReaderTest {
         assertEquals("group:nav-09", topics.getValue("t109").chapterGroupId)
     }
 
+    @Test fun topicBlockIdsAreUniqueForStableLazyListKeys() {
+        topics.values.forEach { topic ->
+            val ids = flatten(topic.blocks).map { it.id }
+            assertEquals("${topic.id} contains duplicate block ids", ids.size, ids.toSet().size)
+            assertTrue("${topic.id} contains a blank block id", ids.all { it.isNotBlank() })
+        }
+    }
+
     private val chapter3 = listOf("t16", "t17", "t18", "t19", "t20", "t21", "t22", "t23", "t24", "t33")
 
     @Test fun chapter3IsMigratedCompletelyInSourceOrder() {
