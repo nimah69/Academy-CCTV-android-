@@ -14,6 +14,8 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.hasText
 import androidx.test.core.app.ApplicationProvider
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.room.Room
@@ -38,7 +40,8 @@ class PrototypeAcceptanceTest {
     fun opensHomeChapterRealLessonAndQuiz() {
         compose.onNodeWithText("آکادمی CCTV").assertIsDisplayed()
         compose.onNodeWithTag("academy-root-rtl").assertIsDisplayed()
-        compose.onNodeWithText("فصل ۹ — انواع دوربین و PTZ").performScrollTo().performClick()
+        compose.onNodeWithTag("home-list").performScrollToNode(hasText("فصل ۹ — انواع دوربین و PTZ"))
+        compose.onNodeWithText("فصل ۹ — انواع دوربین و PTZ").performClick()
         compose.onAllNodesWithText("انواع بدنه: Dome، Bullet، Turret، Box").assertCountEquals(1)
         compose.onNodeWithText("انواع بدنه: Dome، Bullet، Turret، Box").assertIsDisplayed()
         compose.onNodeWithText("Bullet و Vandal Dome").performScrollTo().assertIsDisplayed()
@@ -58,7 +61,8 @@ class PrototypeAcceptanceTest {
             "Access یا Trunk · single",
             "پورت‌های بسته‌ماندنی · multi"
         ).forEach { label ->
-            compose.onNodeWithText(label).performScrollTo().assertIsDisplayed()
+            compose.onNodeWithTag("practice-list").performScrollToNode(hasText(label))
+            compose.onNodeWithText(label).assertIsDisplayed()
         }
         compose.onNodeWithText("۱۳ تمرین بارگذاری‌شده از محتوای ممیزی‌شده").assertIsDisplayed()
     }
@@ -66,17 +70,21 @@ class PrototypeAcceptanceTest {
     @Test
     fun subnetPingMacAndChecklistWorkOnDevice() {
         compose.onNodeWithTag("nav-labs").performClick()
-        compose.onNodeWithText("محاسبه").performScrollTo().performClick()
+        compose.onNodeWithTag("labs-list").performScrollToNode(hasText("محاسبه"))
+        compose.onNodeWithText("محاسبه").performClick()
         compose.onNodeWithText("Network: 192.168.10.64", substring = true).assertIsDisplayed()
 
-        compose.onNodeWithText("شبیه‌سازی Ping").performScrollTo().performClick()
+        compose.onNodeWithTag("labs-list").performScrollToNode(hasText("شبیه‌سازی Ping"))
+        compose.onNodeWithText("شبیه‌سازی Ping").performClick()
         compose.onNodeWithText("✓ Reply from 192.168.1.50", substring = true).assertIsDisplayed()
 
-        compose.onNodeWithText("ارسال فریم").performScrollTo().performClick()
+        compose.onNodeWithTag("labs-list").performScrollToNode(hasText("ارسال فریم"))
+        compose.onNodeWithText("ارسال فریم").performClick()
         compose.onNodeWithText("Flooding", substring = true).assertIsDisplayed()
 
         compose.onNode(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Checkbox)).performClick()
-        compose.onNodeWithText("1 از 17 بررسی شده").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("labs-list").performScrollToNode(hasText("1 از 17 بررسی شده"))
+        compose.onNodeWithText("1 از 17 بررسی شده").assertIsDisplayed()
     }
 
     @Test
@@ -125,6 +133,7 @@ class PrototypeAcceptanceTest {
         val widthDp = context.resources.displayMetrics.widthPixels / context.resources.displayMetrics.density
         assertTrue("Expected a compact phone viewport, got $widthDp dp", widthDp <= 430f)
         compose.onNodeWithText("آکادمی CCTV").assertIsDisplayed()
+        compose.onNodeWithTag("home-list").performScrollToNode(hasText("فصل‌ها · 27 فصل"))
         compose.onNodeWithText("فصل‌ها · 27 فصل").assertIsDisplayed()
     }
 }

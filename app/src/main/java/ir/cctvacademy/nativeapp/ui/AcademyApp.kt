@@ -162,7 +162,7 @@ private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: Academy
     val progress = if (totalSampleTopics == 0) 0f else visitedIds.size.toFloat() / totalSampleTopics
 
     LazyColumn(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize().testTag("home-list"),
         contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 10.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
@@ -961,7 +961,7 @@ private fun MacSimulatorCard() {
 
 @Composable
 private fun LabsScreen() {
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+    LazyColumn(Modifier.fillMaxSize().testTag("labs-list"), contentPadding = PaddingValues(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item { Text("آزمایشگاه‌های نمونه", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold) }
         item { SubnetLabCard() }
         item { PingSimulatorCard() }
@@ -981,7 +981,7 @@ private fun PracticeScreen(repo: AcademyRepository) {
             }
         }.getOrDefault(emptyList()).map { it.toPracticeItem() }
     }
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+    LazyColumn(Modifier.fillMaxSize().testTag("practice-list"), contentPadding = PaddingValues(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item {
             Text("تمرین‌های آکادمی", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             Text("${practices.size} تمرین بارگذاری‌شده از محتوای ممیزی‌شده", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
