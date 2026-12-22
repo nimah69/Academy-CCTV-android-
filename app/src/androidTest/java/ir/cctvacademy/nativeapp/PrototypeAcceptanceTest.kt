@@ -17,6 +17,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.isEnabled
 import androidx.test.core.app.ApplicationProvider
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.room.Room
@@ -37,24 +38,43 @@ class PrototypeAcceptanceTest {
     @get:Rule
     val compose = createAndroidComposeRule<MainActivity>()
 
+    // Content and progress load on background dispatchers, which Compose's idle
+    // synchronization does not track, so wait for the UI that depends on them.
+    private fun waitUntilExists(matcher: SemanticsMatcher) {
+        compose.waitUntil(LOAD_TIMEOUT_MS) { compose.onAllNodes(matcher).fetchSemanticsNodes().isNotEmpty() }
+    }
+
+    // Lazy list items are not composed until scrolled to, so retry the scroll itself.
+    private fun waitAndScrollTo(listTag: String, text: String) {
+        compose.waitUntil(LOAD_TIMEOUT_MS) {
+            runCatching { compose.onNodeWithTag(listTag).performScrollToNode(hasText(text)) }.isSuccess
+        }
+    }
+
     @Test
     fun opensHomeChapterRealLessonAndQuiz() {
         compose.onNodeWithText("آکادمی CCTV").assertIsDisplayed()
         compose.onNodeWithTag("academy-root-rtl").assertIsDisplayed()
-        compose.onNodeWithTag("home-list").performScrollToNode(hasText("فصل ۹ — انواع دوربین و PTZ"))
+        waitAndScrollTo("home-list", "فصل ۹ — انواع دوربین و PTZ")
         compose.onNodeWithText("فصل ۹ — انواع دوربین و PTZ").performClick()
+        waitUntilExists(hasText("انواع بدنه: Dome، Bullet، Turret، Box"))
         compose.onAllNodesWithText("انواع بدنه: Dome، Bullet، Turret، Box").assertCountEquals(1)
         compose.onNodeWithText("انواع بدنه: Dome، Bullet، Turret، Box").assertIsDisplayed().performClick()
         // The first option of this topic's quiz ("Bullet") is the correct one.
+        waitUntilExists(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton))
         compose.onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton)).onFirst()
             .performScrollTo().performClick()
+        // The submit button stays disabled until saved quiz results are read from Room.
+        waitUntilExists(hasText("ثبت پاسخ") and isEnabled())
         compose.onNodeWithText("ثبت پاسخ").performScrollTo().performClick()
+        waitUntilExists(hasText("✓ درست"))
         compose.onNodeWithText("✓ درست").performScrollTo().assertIsDisplayed()
     }
 
     @Test
     fun displaysImportedPracticeSamples() {
         compose.onNodeWithText("تمرین").performClick()
+        waitUntilExists(hasText("13 تمرین بارگذاری‌شده از محتوای ممیزی‌شده"))
         listOf(
             "محاسبهٔ میزبان‌های Subnet · numeric",
             "شناخت اجزای کواکسیال · spot",
@@ -140,5 +160,9 @@ class PrototypeAcceptanceTest {
         compose.onNodeWithText("آکادمی CCTV").assertIsDisplayed()
         compose.onNodeWithTag("home-list").performScrollToNode(hasText("فصل‌ها · 27 فصل"))
         compose.onNodeWithText("فصل‌ها · 27 فصل").assertIsDisplayed()
+    }
+
+    private companion object {
+        const val LOAD_TIMEOUT_MS = 10_000L
     }
 }
