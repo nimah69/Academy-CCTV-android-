@@ -431,7 +431,7 @@ object ContentFixtureReader {
             }
             "container" -> ContainerBlock(id, order, path, source, o.optString("kind", "container"), text, children)
             "html_fragment" -> {
-                if (Regex("<script\\b", RegexOption.IGNORE_CASE).containsMatchIn(raw)) {
+                if (Regex("<script\b", RegexOption.IGNORE_CASE).containsMatchIn(raw)) {
                     OmittedBlock(id, order, path, source, "Source JavaScript is recorded but never evaluated in the renderer")
                 } else if (children.isNotEmpty()) {
                     // Generic source wrappers can contain real nested blocks (for example,
@@ -439,8 +439,8 @@ object ContentFixtureReader {
                     // of flattening the wrapper to rich text and silently losing those blocks.
                     ContainerBlock(id, order, path, source, "html_fragment", "", children)
                 } else {
-                    val pre = Regex("<pre\\b[^>]*>([\\s\\S]*?)</pre>", RegexOption.IGNORE_CASE).find(raw)
-                    val formula = Regex("<math\\b[^>]*>([\\s\\S]*?)</math>", RegexOption.IGNORE_CASE).find(raw)
+                    val pre = Regex("<pre\b[^>]*>([\s\\S]*?)</pre>", RegexOption.IGNORE_CASE).find(raw)
+                    val formula = Regex("<math\b[^>]*>([\s\\S]*?)</math>", RegexOption.IGNORE_CASE).find(raw)
                     when {
                         pre != null -> CodeBlock(id, order, path, source, stripTags(pre.groupValues[1]), o.optString("language").takeIf { it.isNotBlank() })
                         formula != null -> FormulaBlock(id, order, path, source, stripTags(formula.groupValues[1]), o.optString("notation").takeIf { it.isNotBlank() })
@@ -461,7 +461,7 @@ object ContentFixtureReader {
     }
 
     private fun parseRichText(id: String, order: Int, path: String, source: SourceTrace, raw: String): ContentBlock? {
-        val codePattern = Regex("<code\\b[^>]*>([\\s\\S]*?)</code>", RegexOption.IGNORE_CASE)
+        val codePattern = Regex("<code\b[^>]*>([\s\\S]*?)</code>", RegexOption.IGNORE_CASE)
         val matches = codePattern.findAll(raw).toList()
         if (matches.isEmpty()) return null
         val segments = mutableListOf<RichTextSegment>()
@@ -487,13 +487,13 @@ object ContentFixtureReader {
 
     private fun stripLeadingSourceLabel(raw: String): String =
         raw.replaceFirst(
-            Regex("""(?is)<span\\b[^>]*\\bclass\\s*=\\s*["'][^"']*\\blbl\\b[^"']*["'][^>]*>.*?</span>"""),
+            Regex("""(?is)<span\b[^>]*\bclass\s*=\s*["'][^"']*\blbl\b[^"']*["'][^>]*>.*?</span>"""),
             "",
         )
 
     private fun isSourceLabelBlock(block: ContentBlock): Boolean {
         val raw = block.source.safeRawHtml ?: return false
-        return Regex("""(?is)^\\s*<span\\b(?=[^>]*\\bclass\\s*=\\s*["'][^"']*\\blbl\\b)[^>]*>.*?</span>\\s*$""")
+        return Regex("""(?is)^\s*<span\b(?=[^>]*\bclass\s*=\s*["'][^"']*\blbl\b)[^>]*>.*?</span>\s*$""")
             .matches(raw)
     }
 
@@ -538,16 +538,16 @@ object ContentFixtureReader {
     }
 
     private fun parseTable(raw: String): List<List<TableCell>> {
-        val rows = Regex("<tr\\b[^>]*>([\\s\\S]*?)</tr>", RegexOption.IGNORE_CASE)
+        val rows = Regex("<tr\b[^>]*>([\s\\S]*?)</tr>", RegexOption.IGNORE_CASE)
             .findAll(raw).map { row ->
-                Regex("<(th|td)\\b([^>]*)>([\\s\\S]*?)</\\1>", RegexOption.IGNORE_CASE)
+                Regex("<(th|td)\b([^>]*)>([\s\\S]*?)</\\1>", RegexOption.IGNORE_CASE)
                     .findAll(row.groupValues[1]).map { cell ->
                         val attrs = cell.groupValues[2]
                         TableCell(
                             text = stripTags(cell.groupValues[3]).trim(),
                             header = cell.groupValues[1].equals("th", true),
-                            columnSpan = Regex("colspan\\s*=\\s*[\"']?(\\d+)", RegexOption.IGNORE_CASE).find(attrs)?.groupValues?.get(1)?.toIntOrNull() ?: 1,
-                            rowSpan = Regex("rowspan\\s*=\\s*[\"']?(\\d+)", RegexOption.IGNORE_CASE).find(attrs)?.groupValues?.get(1)?.toIntOrNull() ?: 1,
+                            columnSpan = Regex("colspan\s*=\s*[\"']?(\\d+)", RegexOption.IGNORE_CASE).find(attrs)?.groupValues?.get(1)?.toIntOrNull() ?: 1,
+                            rowSpan = Regex("rowspan\s*=\s*[\"']?(\\d+)", RegexOption.IGNORE_CASE).find(attrs)?.groupValues?.get(1)?.toIntOrNull() ?: 1,
                         )
                     }.toList()
             }.filter { it.isNotEmpty() }.toList()
@@ -555,18 +555,18 @@ object ContentFixtureReader {
     }
 
     private fun parseListItems(raw: String, fallback: String): List<String> {
-        val items = Regex("<li\\b[^>]*>([\\s\\S]*?)</li>", RegexOption.IGNORE_CASE)
+        val items = Regex("<li\b[^>]*>([\s\\S]*?)</li>", RegexOption.IGNORE_CASE)
             .findAll(raw).map { stripTags(it.groupValues[1]).trim() }.filter { it.isNotBlank() }.toList()
         return items.ifEmpty { fallback.lines().map(String::trim).filter(String::isNotBlank) }
     }
 
     private fun stripTagsPreservingSpaces(value: String): String = decodeEntities(
-        value.replace(Regex("<br\\s*/?>", RegexOption.IGNORE_CASE), "\n")
+        value.replace(Regex("<br\s*/?>", RegexOption.IGNORE_CASE), "\n")
             .replace(Regex("<[^>]+>"), "")
     ).replace(Regex("[\\t ]+"), " ")
 
     private fun stripTags(value: String): String = decodeEntities(
-        value.replace(Regex("<br\\s*/?>", RegexOption.IGNORE_CASE), "\n")
+        value.replace(Regex("<br\s*/?>", RegexOption.IGNORE_CASE), "\n")
             .replace(Regex("<[^>]+>"), "")
     ).replace(Regex("[\\t ]+"), " ").trim()
 
