@@ -19,6 +19,38 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Classify changed files
+        id: changes
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BEFORE_SHA: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          if [[ "$EVENT_NAME" == "workflow_dispatch" || "$EVENT_NAME" == "push" ]]; then
+            echo "android_changed=true" >> "$GITHUB_OUTPUT"
+            echo "full_validation=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          changed="$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")"
+          printf '%s\n' "$changed"
+
+          if grep -Eq '^(app/src/(main/java|test|androidTest)/|app/build.gradle.kts$|build.gradle.kts$|settings.gradle.kts$|gradle.properties$|gradle/|gradlew$|gradlew.bat$)' <<< "$changed"; then
+            echo "android_changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "android_changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+          if grep -Eq '^(app/src/main/AndroidManifest.xml$|app/src/androidTest/|build.gradle.kts$|settings.gradle.kts$|gradle.properties$|gradle/|gradlew$|gradlew.bat$|.github/workflows/)' <<< "$changed"; then
+            echo "full_validation=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "full_validation=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Set up Python for content validation
         uses: actions/setup-python@v5
@@ -57,22 +89,27 @@ jobs:
         run: python tools/validate_appendix_h.py app/src/main/assets/appendix-h-interview-native.json.gz
 
       - uses: actions/setup-java@v4
+        if: steps.changes.outputs.android_changed == 'true' || steps.changes.outputs.full_validation == 'true'
         with:
           distribution: temurin
           java-version: "17"
 
       - uses: gradle/actions/setup-gradle@v4
+        if: steps.changes.outputs.android_changed == 'true' || steps.changes.outputs.full_validation == 'true'
         with:
           gradle-version: "8.9"
 
       - uses: android-actions/setup-android@v3
+        if: steps.changes.outputs.android_changed == 'true' || steps.changes.outputs.full_validation == 'true'
         with:
           packages: platform-tools
 
       - name: Install Android SDK platform
+        if: steps.changes.outputs.android_changed == 'true' || steps.changes.outputs.full_validation == 'true'
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Verify native app has no external image loading
+        if: steps.changes.outputs.android_changed == 'true' || steps.changes.outputs.full_validation == 'true'
         shell: bash
         run: |
           if grep -RniE 'upload[.]wikimedia[.]org|https?://[^" ]+[.](png|jpe?g|webp|gif)|coil-kt|SubcomposeAsyncImage|AsyncImage|android[.]permission[.]INTERNET|ImageRequest' app/src/main app/build.gradle.kts; then
@@ -80,22 +117,32 @@ jobs:
             exit 1
           fi
 
+      - name: Compile and run JVM unit tests (fast PR validation)
+        if: steps.changes.outputs.android_changed == 'true' && steps.changes.outputs.full_validation != 'true'
+        run: gradle --no-daemon :app:testDebugUnitTest
+
       - name: Compile Kotlin and KSP
+        if: steps.changes.outputs.full_validation == 'true'
         run: gradle --no-daemon :app:kspDebugKotlin :app:compileDebugKotlin
 
       - name: Build debug APK
+        if: steps.changes.outputs.full_validation == 'true'
         run: gradle --no-daemon :app:assembleDebug
 
       - name: Run JVM unit tests
+        if: steps.changes.outputs.full_validation == 'true'
         run: gradle --no-daemon :app:testDebugUnitTest
 
       - name: Run Android Lint
+        if: steps.changes.outputs.full_validation == 'true'
         run: gradle --no-daemon :app:lintDebug
 
       - name: Run complete Android build
+        if: steps.changes.outputs.full_validation == 'true'
         run: gradle --no-daemon :app:build
 
       - name: Verify APK package metadata
+        if: steps.changes.outputs.full_validation == 'true'
         shell: bash
         run: |
           APK="app/build/outputs/apk/debug/app-debug.apk"
@@ -108,6 +155,7 @@ jobs:
           cp "$RUNNER_TEMP/apk-badging.txt" app/build/outputs/apk/debug/apk-metadata.txt
 
       - name: Upload debug APK artifact
+        if: steps.changes.outputs.full_validation == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: cctv-academy-native-debug-apk
@@ -118,6 +166,7 @@ jobs:
           retention-days: 30
 
       - name: Enable KVM for Android emulator
+        if: steps.changes.outputs.full_validation == 'true'
         shell: bash
         run: |
           if [ -e /dev/kvm ]; then
@@ -134,6 +183,7 @@ jobs:
           fi
 
       - name: Run Android instrumentation tests on emulator
+        if: steps.changes.outputs.full_validation == 'true'
         uses: reactivecircus/android-emulator-runner@v2
         timeout-minutes: 30
         with:
@@ -147,7 +197,7 @@ jobs:
           script: gradle --no-daemon :app:connectedDebugAndroidTest
 
       - name: Upload Android test reports
-        if: always()
+        if: always() && steps.changes.outputs.full_validation == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: android-test-reports
