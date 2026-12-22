@@ -156,7 +156,7 @@ private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: Academy
     var recentTopicId by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(contentBundle) {
         val allTopicIds = (sourceTopics.map { it.id } + SeedData.topics.filter { it.chapter !in availableChapterNumbers }.map { it.id }).distinct()
-        visitedIds = allTopicIds.filter { repo.topicProgress(it)?.visited == true }.toSet()
+        visitedIds = repo.visitedTopicIds(allTopicIds)
         recentTopicId = repo.latestVisitedTopic()?.topicId?.takeIf { id -> allTopicIds.contains(id) }
     }
     val totalSampleTopics = sourceTopics.size + SeedData.topics.count { it.chapter !in availableChapterNumbers }
