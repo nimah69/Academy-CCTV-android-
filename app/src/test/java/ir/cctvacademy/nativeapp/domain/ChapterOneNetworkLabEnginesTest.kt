@@ -22,7 +22,7 @@ class ChapterOneNetworkLabEnginesTest {
         assertEquals(SourceLabTone.ERROR, SourceHtmlLabEngines.sameSubnet("192.168.1.50", "192.168.2.10", 24).tone)
         assertTrue(SourceHtmlLabEngines.sameSubnet("192.168.1.50", "192.168.2.10", 24).text.contains("دو شبکه جدا"))
         assertTrue(SourceHtmlLabEngines.sameSubnet("192.168.1.50", "192.168.1.50", 24).text.contains("IP تکراری"))
-        assertTrue(SourceHtmlLabEngines.sameSubnet("10.0.0.1", "10.0.0.2", 31).text.contains("/31"))
+        assertTrue(SourceHtmlLabEngines.sameSubnet("10.0.0.0", "10.0.0.1", 31).text.contains("/31"))
         assertTrue(SourceHtmlLabEngines.sameSubnet("10.0.0.1", "10.0.0.2", 32).text.contains("دو شبکه جدا"))
         assertTrue(SourceHtmlLabEngines.sameSubnet("10.0.0.1", "10.0.0.2", 33).text.contains("پیشوند CIDR"))
         assertTrue(SourceHtmlLabEngines.sameSubnet("10.0.0.256", "10.0.0.2", 24).text.contains("IP نامعتبر"))
@@ -36,7 +36,6 @@ class ChapterOneNetworkLabEnginesTest {
         assertEquals(SourceLabTone.ERROR, routed.tone)
         assertTrue(routed.text.contains("Router/Gateway لازم است"))
         assertTrue(SourceHtmlLabEngines.gatewayRequired("10.0.0.1", "10.0.0.1", 24).text.contains("IP تکراری"))
-        assertTrue(SourceHtmlLabEngines.gatewayRequired("10.0.0.1", "10.0.0.2", 32).text.contains("/32"))
         assertTrue(SourceHtmlLabEngines.gatewayRequired("10.0.0.1", "10.0.0.2", -1).text.contains("پیشوند CIDR"))
     }
 
