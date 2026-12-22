@@ -41,7 +41,7 @@ class ChapterOneNetworkLabEnginesTest {
 
     @Test fun subnetCalculatorMatchesHtmlOutputIncludingSpecialPrefixes() {
         assertEquals(
-            "Mask: 255.255.255.192\\nNetwork: 192.168.10.64\\nBroadcast: 192.168.10.127\\nRange: 192.168.10.65 - 192.168.10.126\\nUsable hosts: 62",
+            "Mask: 255.255.255.192\nNetwork: 192.168.10.64\nBroadcast: 192.168.10.127\nRange: 192.168.10.65 - 192.168.10.126\nUsable hosts: 62",
             SourceHtmlLabEngines.subnetCalculator("192.168.10.77", "26")
         )
         assertTrue(SourceHtmlLabEngines.subnetCalculator("10.0.0.1", "31").contains("2 (point-to-point, RFC 3021)"))
