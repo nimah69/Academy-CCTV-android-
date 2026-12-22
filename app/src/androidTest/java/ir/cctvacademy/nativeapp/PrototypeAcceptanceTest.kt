@@ -88,8 +88,8 @@ class PrototypeAcceptanceTest {
 
         compose.onNodeWithTag("labs-list").performScrollToNode(hasText("1. نام کاربری و رمز عبور"))
         compose.onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Checkbox)).onFirst().performClick()
-        compose.onNodeWithTag("labs-list").performScrollToNode(hasText("1 از 17 بررسی شده"))
-        compose.onNodeWithText("1 از 17 بررسی شده").assertIsDisplayed()
+        // The checklist is one tall LazyColumn item; scroll the descendant itself, not just its parent item.
+        compose.onNodeWithText("1 از 17 بررسی شده").performScrollTo().assertIsDisplayed()
     }
 
     @Test
