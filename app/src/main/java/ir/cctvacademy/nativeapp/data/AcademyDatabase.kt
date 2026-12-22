@@ -17,6 +17,7 @@ data class PracticeProgress(@PrimaryKey val practiceId: String, val answered: Bo
 interface AcademyDao {
  @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun putTopic(item: TopicProgress)
  @Query("SELECT * FROM topic_progress WHERE topicId = :id") suspend fun topic(id: String): TopicProgress?
+ @Query("SELECT topicId FROM topic_progress WHERE visited = 1 AND topicId IN (:ids)") suspend fun visitedTopicIds(ids: List<String>): List<String>
  @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun putQuiz(item: QuizProgress)
  @Query("SELECT * FROM quiz_progress WHERE topicId = :id") suspend fun quiz(id: String): QuizProgress?
  @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun insertQuizAnswer(item: QuizAnswerProgress): Long
@@ -70,5 +71,6 @@ class AcademyRepository(private val dao: AcademyDao) {
  suspend fun practiceProgress(id: String): PracticeProgress? = dao.practice(id)
  suspend fun visitedCount(): Int = dao.visitedCount()
  suspend fun topicProgress(id: String): TopicProgress? = dao.topic(id)
+ suspend fun visitedTopicIds(ids: List<String>): Set<String> = if (ids.isEmpty()) emptySet() else dao.visitedTopicIds(ids).toSet()
  suspend fun latestVisitedTopic(): TopicProgress? = dao.latestVisitedTopic()
 }
