@@ -22,9 +22,9 @@ object SourceHtmlLabEngines {
             inPrefix(address, "203.0.113.0", 24) ||
             first >= 224
         return when {
-            isPrivate -> SourceLabResult(SourceLabTone.SUCCESS, "Private IPv4 (RFC 1918)\\n$ip در یکی از سه محدوده خصوصی قرار دارد.")
-            special -> SourceLabResult(SourceLabTone.WARNING, "آدرس ویژه/رزروشده\\n$ip آدرس عمومی قابل‌مسیریابی معمولی نیست؛ محدوده‌های ویژه IANA را بررسی کن.")
-            else -> SourceLabResult(SourceLabTone.WARNING, "خارج از محدوده Private RFC 1918\\n$ip خصوصی RFC 1918 نیست؛ برای تأیید Public و قابل‌مسیریابی بودن، محدوده‌های ویژه IANA و وضعیت تخصیص را هم بررسی کن.")
+            isPrivate -> SourceLabResult(SourceLabTone.SUCCESS, "Private IPv4 (RFC 1918)\n$ip در یکی از سه محدوده خصوصی قرار دارد.")
+            special -> SourceLabResult(SourceLabTone.WARNING, "آدرس ویژه/رزروشده\n$ip آدرس عمومی قابل‌مسیریابی معمولی نیست؛ محدوده‌های ویژه IANA را بررسی کن.")
+            else -> SourceLabResult(SourceLabTone.WARNING, "خارج از محدوده Private RFC 1918\n$ip خصوصی RFC 1918 نیست؛ برای تأیید Public و قابل‌مسیریابی بودن، محدوده‌های ویژه IANA و وضعیت تخصیص را هم بررسی کن.")
         }
     }
 
@@ -38,10 +38,10 @@ object SourceHtmlLabEngines {
         val cameraNetwork = camera and mask
         val nvrNetwork = nvr and mask
         return if (cameraNetwork == nvrNetwork) {
-            SourceLabResult(SourceLabTone.SUCCESS, "✓ در یک شبکه\\nشناسه شبکه: ${longToIpv4(cameraNetwork)}/$prefix. ارتباط محلی به Gateway نیاز ندارد." +
-                if (prefix == 31) "\\nدر /31، هر دو نشانی برای لینک نقطه‌به‌نقطه قابل استفاده‌اند." else if (prefix == 32) "\\n/32 یک مسیر میزبان است؛ دو IP متفاوت در یک /32 قرار نمی‌گیرند." else "")
+            SourceLabResult(SourceLabTone.SUCCESS, "✓ در یک شبکه\nشناسه شبکه: ${longToIpv4(cameraNetwork)}/$prefix. ارتباط محلی به Gateway نیاز ندارد." +
+                if (prefix == 31) "\nدر /31، هر دو نشانی برای لینک نقطه‌به‌نقطه قابل استفاده‌اند." else if (prefix == 32) "\n/32 یک مسیر میزبان است؛ دو IP متفاوت در یک /32 قرار نمی‌گیرند." else "")
         } else {
-            SourceLabResult(SourceLabTone.ERROR, "✗ دو شبکه جدا\\nشناسه شبکه دوربین: ${longToIpv4(cameraNetwork)}/$prefix\\nشناسه شبکه NVR: ${longToIpv4(nvrNetwork)}/$prefix")
+            SourceLabResult(SourceLabTone.ERROR, "✗ دو شبکه جدا\nشناسه شبکه دوربین: ${longToIpv4(cameraNetwork)}/$prefix\nشناسه شبکه NVR: ${longToIpv4(nvrNetwork)}/$prefix")
         }
     }
 
@@ -55,10 +55,10 @@ object SourceHtmlLabEngines {
         val firstNetwork = first and mask
         val secondNetwork = second and mask
         return if (firstNetwork == secondNetwork) {
-            SourceLabResult(SourceLabTone.SUCCESS, "✓ در یک شبکه — Gateway برای ارتباط مستقیم لازم نیست\\nشناسه شبکه: ${longToIpv4(firstNetwork)}/$prefix\\nGateway برای رسیدن به شبکه‌های دیگر لازم می‌شود." +
-                if (prefix == 31) "\\n/31 معمولاً برای لینک نقطه‌به‌نقطه است." else if (prefix == 32) "\\n/32 فقط یک نشانی میزبان را مشخص می‌کند." else "")
+            SourceLabResult(SourceLabTone.SUCCESS, "✓ در یک شبکه — Gateway برای ارتباط مستقیم لازم نیست\nشناسه شبکه: ${longToIpv4(firstNetwork)}/$prefix\nGateway برای رسیدن به شبکه‌های دیگر لازم می‌شود." +
+                if (prefix == 31) "\n/31 معمولاً برای لینک نقطه‌به‌نقطه است." else if (prefix == 32) "\n/32 فقط یک نشانی میزبان را مشخص می‌کند." else "")
         } else {
-            SourceLabResult(SourceLabTone.ERROR, "✗ دو شبکه جدا — برای ارتباط بین آن‌ها Router/Gateway لازم است\\nشبکه دستگاه ۱: ${longToIpv4(firstNetwork)}/$prefix\\nشبکه دستگاه ۲: ${longToIpv4(secondNetwork)}/$prefix")
+            SourceLabResult(SourceLabTone.ERROR, "✗ دو شبکه جدا — برای ارتباط بین آن‌ها Router/Gateway لازم است\nشبکه دستگاه ۱: ${longToIpv4(firstNetwork)}/$prefix\nشبکه دستگاه ۲: ${longToIpv4(secondNetwork)}/$prefix")
         }
     }
 
@@ -74,9 +74,9 @@ object SourceHtmlLabEngines {
             31 -> "2 (point-to-point, RFC 3021)"
             else -> ((1L shl (32 - prefix)) - 2L).toString()
         }
-        return "Mask: ${longToIpv4(mask)}\\nNetwork: ${longToIpv4(network)}\\nBroadcast: ${longToIpv4(broadcast)}" +
-            (if (prefix < 31) "\\nRange: ${longToIpv4(network + 1)} - ${longToIpv4(broadcast - 1)}" else "") +
-            "\\nUsable hosts: $hosts"
+        return "Mask: ${longToIpv4(mask)}\nNetwork: ${longToIpv4(network)}\nBroadcast: ${longToIpv4(broadcast)}" +
+            (if (prefix < 31) "\nRange: ${longToIpv4(network + 1)} - ${longToIpv4(broadcast - 1)}" else "") +
+            "\nUsable hosts: $hosts"
     }
 
     private fun inPrefix(address: Long, base: String, prefix: Int): Boolean {
