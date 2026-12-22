@@ -449,6 +449,7 @@ private val packagedAppendixAssets = mapOf(
     "apC" to "appendix-c-native",
     "apD" to "appendix-d-native",
     "apF" to "appendix-f-native",
+    "apG" to "appendix-g-native",
     "apI" to "appendix-i-native",
 )
 
