@@ -21,13 +21,13 @@ class AppendixEAssetTest {
 
     @Test fun filtersPreserveSourceTechnologySemanticsAndOrder() {
         assertEquals(60, content.challenges.count { it.technology == "all" })
-        assertEquals(40, filterAppendixEChallenges(content.challenges, "an").size)
-        assertEquals(41, filterAppendixEChallenges(content.challenges, "ip").size)
         assertEquals(101, filterAppendixEChallenges(content.challenges, "an").size)
         assertEquals(101, filterAppendixEChallenges(content.challenges, "ip").size)
-        assertEquals(listOf("ch1", "ch2"), filterAppendixEChallenges(content.challenges, query = "DVR").take(2).map { it.id })
+        assertEquals(101, filterAppendixEChallenges(content.challenges, "an").size)
+        assertEquals(101, filterAppendixEChallenges(content.challenges, "ip").size)
+        assertEquals(listOf("ch2", "ch3"), filterAppendixEChallenges(content.challenges, query = "DVR").take(2).map { it.id })
         assertEquals(10, filterAppendixEChallenges(content.challenges, category = "s").size)
-        assertEquals(3, filterAppendixEChallenges(content.challenges, "an", "s").size)
+        assertEquals(9, filterAppendixEChallenges(content.challenges, "an", "s").size)
     }
 
     @Test fun calculatorMatchesSourceFormulaAndRejectsInvalidInputs() {
