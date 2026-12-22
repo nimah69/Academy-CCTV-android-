@@ -58,6 +58,14 @@ fun AppendixEScreen(nav: NavHostController) {
             Text("پیوست ه", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             Text(content.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             Text(content.introduction, style = MaterialTheme.typography.bodyMedium)
+            if (content.references.isNotEmpty()) {
+                Text("ارجاع‌های مرتبط در متن منبع", fontWeight = FontWeight.SemiBold)
+                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    content.references.forEach { reference ->
+                        AssistChip(onClick = { nav.navigate("topic/${reference.href.removePrefix("#")}") }, label = { Text(reference.label) })
+                    }
+                }
+            }
         }
         item {
             ElevatedCard(Modifier.fillMaxWidth()) {
@@ -124,9 +132,7 @@ fun AppendixEScreen(nav: NavHostController) {
             Text("نمایش ${cards.size} از ${content.challenges.size} چالش", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         items(cards, key = { it.id }) { card ->
-            AppendixEChallengeCard(card) { href ->
-                nav.navigate("topic/${href.removePrefix("#")}")
-            }
+            AppendixEChallengeCard(card)
         }
         if (cards.isEmpty()) item { Text("چالشی با این فیلترها پیدا نشد.") }
     }
@@ -142,7 +148,7 @@ private fun ENumberField(label: String, value: String, onChange: (String) -> Uni
 }
 
 @Composable
-private fun AppendixEChallengeCard(card: AppendixEChallenge, onReference: (String) -> Unit) {
+private fun AppendixEChallengeCard(card: AppendixEChallenge) {
     var expanded by remember(card.id) { mutableStateOf(false) }
     ElevatedCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
@@ -156,9 +162,6 @@ private fun AppendixEChallengeCard(card: AppendixEChallenge, onReference: (Strin
                 Text("راه‌حل گام‌به‌گام", fontWeight = FontWeight.Bold)
                 card.steps.forEachIndexed { index, step -> Text("${index + 1}. $step", style = MaterialTheme.typography.bodyMedium) }
                 Text(card.tip, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                if (card.id == "ch1" || card.id == "ch2" || card.id == "ch3") {
-                    TextButton(onClick = { onReference(if (card.id == "ch1") "#t349" else "#t351") }) { Text("مطالعهٔ موضوع مرتبط") }
-                }
             }
             TextButton(onClick = { expanded = !expanded }) { Text(if (expanded) "بستن راه‌حل" else "مشاهدهٔ راه‌حل") }
         }
