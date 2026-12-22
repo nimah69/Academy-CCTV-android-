@@ -397,7 +397,15 @@ object ContentFixtureReader {
 
         return when (type) {
             "heading" -> HeadingBlock(id, order, path, source, o.optInt("level", 2), text, o.optString("role", ""))
-            "paragraph", "source_text" -> parseRichText(id, order, path, source, raw) ?: ParagraphBlock(id, order, path, source, text)
+            "paragraph" -> parseRichText(id, order, path, source, raw) ?: ParagraphBlock(id, order, path, source, text)
+            "source_text" -> {
+                // PDF/source labels are editorial metadata, not lesson prose. Keep them in the
+                // source snapshot and trace, but do not expose them as the first line of content.
+                val contentRaw = stripLeadingSourceLabel(raw)
+                val contentText = stripLeadingSourceLabel(text, label)
+                parseRichText(id, order, path, source, contentRaw)
+                    ?: ParagraphBlock(id, order, path, source, contentText)
+            }
             "source_metadata" -> SourceMetadataBlock(id, order, path, source, text)
             "text_fragment" -> parseRichText(id, order, path, source, raw) ?: TextFragmentBlock(id, order, path, source, text)
             "table" -> TableBlock(id, order, path, source, parseTableJson(o.optJSONArray("rows")) ?: parseTable(raw))
@@ -419,7 +427,7 @@ object ContentFixtureReader {
                     else -> calloutStyle(o.optJSONArray("classes"))
                 }
                 val body = if (label != null && text.startsWith(label)) text.removePrefix(label).trim() else text
-                CalloutBlock(id, order, path, source, style, label, body, children.filterNot { it is TextFragmentBlock && it.source.sourceRef.endsWith(".1]") && it.source.safeRawHtml?.contains("class=\"lbl\"") == true })
+                CalloutBlock(id, order, path, source, style, label, body, children.filterNot(::isSourceLabelBlock))
             }
             "container" -> ContainerBlock(id, order, path, source, o.optString("kind", "container"), text, children)
             "html_fragment" -> {
@@ -472,6 +480,21 @@ object ContentFixtureReader {
             if (after.isNotBlank()) segments += RichTextSegment(after, false)
         }
         return RichTextBlock(id, order, path, source, segments)
+    }
+
+    private fun stripLeadingSourceLabel(value: String, label: String? = null): String =
+        if (label.isNullOrBlank()) value else value.removePrefix(label).trimStart()
+
+    private fun stripLeadingSourceLabel(raw: String): String =
+        raw.replaceFirst(
+            Regex("""(?is)<span\\b[^>]*\\bclass\\s*=\\s*["'][^"']*\\blbl\\b[^"']*["'][^>]*>.*?</span>"""),
+            "",
+        )
+
+    private fun isSourceLabelBlock(block: ContentBlock): Boolean {
+        val raw = block.source.safeRawHtml ?: return false
+        return Regex("""(?is)^\\s*<span\\b(?=[^>]*\\bclass\\s*=\\s*["'][^"']*\\blbl\\b)[^>]*>.*?</span>\\s*$""")
+            .matches(raw)
     }
 
     private fun calloutStyle(classes: JSONArray?): CalloutStyle {
