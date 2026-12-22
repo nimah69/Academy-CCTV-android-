@@ -138,12 +138,9 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
 @Composable
 private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: AcademyRepository) {
     val context = LocalContext.current
-    val contentBundle = remember(context) {
-        runCatching {
-            context.assets.open("content-samples-v1.json").bufferedReader(Charsets.UTF_8).use {
-                ir.cctvacademy.nativeapp.content.ContentFixtureReader.readBundle(it.readText())
-            }
-        }.getOrNull()
+    var contentBundle by remember(context) { mutableStateOf<ir.cctvacademy.nativeapp.content.ContentBundle?>(null) }
+    LaunchedEffect(context) {
+        contentBundle = ir.cctvacademy.nativeapp.content.NativeContentRepository.load(context)
     }
     val sourceChapters = contentBundle?.chapterGroups
         ?.filter { it.kind == ir.cctvacademy.nativeapp.content.GroupKind.CHAPTER }
@@ -344,12 +341,9 @@ private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: Academy
 @Composable
 private fun ChapterScreen(number: Int, nav: androidx.navigation.NavHostController, repo: AcademyRepository) {
     val context = LocalContext.current
-    val bundle = remember(context) {
-        runCatching {
-            context.assets.open("content-samples-v1.json").bufferedReader(Charsets.UTF_8).use {
-                ir.cctvacademy.nativeapp.content.ContentFixtureReader.readBundle(it.readText())
-            }
-        }.getOrNull()
+    var bundle by remember(context) { mutableStateOf<ir.cctvacademy.nativeapp.content.ContentBundle?>(null) }
+    LaunchedEffect(context) {
+        bundle = ir.cctvacademy.nativeapp.content.NativeContentRepository.load(context)
     }
     val fixtureGroup = bundle?.chapterGroups?.firstOrNull {
         it.displayOrder == number && it.kind == ir.cctvacademy.nativeapp.content.GroupKind.CHAPTER
@@ -486,22 +480,25 @@ private fun appendixPlainText(blocks: List<ir.cctvacademy.nativeapp.content.Cont
 @Composable
 private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostController) {
     val context = LocalContext.current
-    val bundle = remember(context) {
-        runCatching {
-            context.assets.open("content-samples-v1.json").bufferedReader(Charsets.UTF_8).use {
-                ir.cctvacademy.nativeapp.content.ContentFixtureReader.readBundle(it.readText())
+    var bundle by remember(context) { mutableStateOf<ir.cctvacademy.nativeapp.content.ContentBundle?>(null) }
+    LaunchedEffect(context) {
+        bundle = ir.cctvacademy.nativeapp.content.NativeContentRepository.load(context)
+    }
+    val currentBundle = bundle
+    var appendix by remember(currentBundle, id) { mutableStateOf<ir.cctvacademy.nativeapp.content.AcademyAppendix?>(null) }
+    LaunchedEffect(currentBundle, id, context) {
+        appendix = currentBundle?.appendices?.firstOrNull { it.sourceHtmlId == id }
+            ?: if (currentBundle == null) null else kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                packagedAppendixAssets[id]?.let { base ->
+                    ir.cctvacademy.nativeapp.content.PackagedAppendixLoader.load(base) { name -> context.assets.open(name) }
+                }
             }
-        }.getOrNull()
     }
-    val appendix = remember(bundle, context, id) {
-        bundle?.appendices?.firstOrNull { it.sourceHtmlId == id } ?: packagedAppendixAssets[id]?.let { base ->
-            ir.cctvacademy.nativeapp.content.PackagedAppendixLoader.load(base) { name -> context.assets.open(name) }
-        }
-    }
+    val currentAppendix = appendix
     var query by remember(id) { mutableStateOf("") }
     var selectedCategory by remember(id) { mutableStateOf<String?>(null) }
-    val filteredPorts = remember(appendix?.ports, query, selectedCategory) {
-        ir.cctvacademy.nativeapp.content.filterAcademyPorts(appendix?.ports.orEmpty(), query, selectedCategory)
+    val filteredPorts = remember(currentAppendix?.ports, query, selectedCategory) {
+        ir.cctvacademy.nativeapp.content.filterAcademyPorts(currentAppendix?.ports.orEmpty(), query, selectedCategory)
     }
     val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
     val checklistStates = remember(id) { mutableStateMapOf<String, Boolean>() }
@@ -522,16 +519,16 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Text("${appendixDisplayLabel(id)} — ${appendix?.title ?: SeedData.appendices.firstOrNull { it.id == id }?.title ?: id}",
+        Text("${appendixDisplayLabel(id)} — ${currentAppendix?.title ?: SeedData.appendices.firstOrNull { it.id == id }?.title ?: id}",
             style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         Text("شناسه مرجع HTML: $id", style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant)
-        if (appendix != null) {
+        if (currentAppendix != null) {
             TextButton(onClick = {
-                val text = appendix.title + "\\n\\n" + appendixPlainText(appendix.blocks)
+                val text = currentAppendix.title + "\\n\\n" + appendixPlainText(currentAppendix.blocks)
                 val intent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
                     type = "text/plain"
-                    putExtra(android.content.Intent.EXTRA_SUBJECT, appendix.title)
+                    putExtra(android.content.Intent.EXTRA_SUBJECT, currentAppendix.title)
                     putExtra(android.content.Intent.EXTRA_TEXT, text)
                 }
                 context.startActivity(android.content.Intent.createChooser(intent, "اشتراک‌گذاری / چاپ پیوست"))
@@ -541,18 +538,18 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
             ir.cctvacademy.nativeapp.content.LocalChecklistStates provides checklistStates,
             ir.cctvacademy.nativeapp.content.LocalFormCardPrinter provides printFormCard,
         ) {
-        if (appendix == null) {
+        if (currentAppendix == null) {
             Text("محتوای این پیوست هنوز به Native منتقل نشده است؛ محتوای مرجع حفظ شده است.")
         } else {
-            if (appendix.glossary.isNotEmpty()) {
-                val insertAt = appendix.glossaryInsertIndex.coerceIn(0, appendix.blocks.size)
-                ir.cctvacademy.nativeapp.content.NativeContentBlocks(appendix.blocks.take(insertAt))
-                GlossarySection(appendix.glossary, appendix.glossaryCategories)
-                ir.cctvacademy.nativeapp.content.NativeContentBlocks(appendix.blocks.drop(insertAt))
+            if (currentAppendix.glossary.isNotEmpty()) {
+                val insertAt = currentAppendix.glossaryInsertIndex.coerceIn(0, currentAppendix.blocks.size)
+                ir.cctvacademy.nativeapp.content.NativeContentBlocks(currentAppendix.blocks.take(insertAt))
+                GlossarySection(currentAppendix.glossary, currentAppendix.glossaryCategories)
+                ir.cctvacademy.nativeapp.content.NativeContentBlocks(currentAppendix.blocks.drop(insertAt))
             } else {
-                ir.cctvacademy.nativeapp.content.NativeContentBlocks(appendix.blocks)
+                ir.cctvacademy.nativeapp.content.NativeContentBlocks(currentAppendix.blocks)
             }
-            if (appendix.ports.isNotEmpty()) {
+            if (currentAppendix.ports.isNotEmpty()) {
                 HorizontalDivider()
                 Text("فهرست پورت‌ها", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                 OutlinedTextField(
@@ -563,12 +560,12 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
                 Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(selectedCategory == null, { selectedCategory = null }, label = { Text("همه") })
-                    appendix.portCategories.forEach { (key, label) ->
+                    currentAppendix.portCategories.forEach { (key, label) ->
                         FilterChip(selectedCategory == key, { selectedCategory = if (selectedCategory == key) null else key },
                             label = { Text(label) })
                     }
                 }
-                Text("نمایش ${filteredPorts.size} از ${appendix.ports.size} پورت",
+                Text("نمایش ${filteredPorts.size} از ${currentAppendix.ports.size} پورت",
                     style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                 if (filteredPorts.isEmpty()) {
                     Text("نتیجه‌ای پیدا نشد.", modifier = Modifier.fillMaxWidth().padding(vertical = 18.dp),
@@ -583,7 +580,7 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
                                     Text(port.port, style = MaterialTheme.typography.titleSmall,
                                         color = MaterialTheme.colorScheme.primary)
                                 }
-                                Text("پروتکل: ${port.protocol}  •  ${appendix.portCategories[port.category] ?: port.category}",
+                                Text("پروتکل: ${port.protocol}  •  ${currentAppendix.portCategories[port.category] ?: port.category}",
                                     style = MaterialTheme.typography.labelMedium)
                                 Text(port.description, style = MaterialTheme.typography.bodyMedium)
                                 Text("ریسک امنیتی: ${port.risk}", style = MaterialTheme.typography.bodySmall,
@@ -593,7 +590,7 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
                     }
                 }
             }
-            appendix.references.forEach { reference ->
+            currentAppendix.references.forEach { reference ->
                 when (reference.kind) {
                     "internal" -> {
                         val targetAvailable = reference.targetExists && reference.targetId != null &&
@@ -623,12 +620,9 @@ private fun TopicScreen(id: String, repo: AcademyRepository) {
     LaunchedEffect(id) { repo.markVisited(id) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val contentBundle = remember(context) {
-        runCatching {
-            context.assets.open("content-samples-v1.json").bufferedReader(Charsets.UTF_8).use {
-                ir.cctvacademy.nativeapp.content.ContentFixtureReader.readBundle(it.readText())
-            }
-        }.getOrNull()
+    var contentBundle by remember(context) { mutableStateOf<ir.cctvacademy.nativeapp.content.ContentBundle?>(null) }
+    LaunchedEffect(context) {
+        contentBundle = ir.cctvacademy.nativeapp.content.NativeContentRepository.load(context)
     }
     val fixtureTopics = contentBundle?.topics?.associateBy { it.id }.orEmpty()
     val fixtureLabs = contentBundle?.labs?.associateBy { it.source.sourceRef }.orEmpty()
@@ -979,12 +973,12 @@ private fun LabsScreen() {
 @Composable
 private fun PracticeScreen(repo: AcademyRepository) {
     val context = LocalContext.current
-    val practices = remember(context) {
-        runCatching {
-            context.assets.open("content-samples-v1.json").bufferedReader(Charsets.UTF_8).use { reader ->
-                ir.cctvacademy.nativeapp.content.ContentFixtureReader.readBundle(reader.readText()).practices
-            }
-        }.getOrDefault(emptyList()).map { it.toPracticeItem() }
+    var bundle by remember(context) { mutableStateOf<ir.cctvacademy.nativeapp.content.ContentBundle?>(null) }
+    LaunchedEffect(context) {
+        bundle = ir.cctvacademy.nativeapp.content.NativeContentRepository.load(context)
+    }
+    val practices = remember(bundle) {
+        bundle?.practices.orEmpty().map { it.toPracticeItem() }
     }
     LazyColumn(Modifier.fillMaxSize().testTag("practice-list"), contentPadding = PaddingValues(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item {
