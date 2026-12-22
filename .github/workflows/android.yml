@@ -36,6 +36,9 @@ jobs:
       - name: Validate packaged Native Appendix C asset
         run: python tools/validate_appendix_c.py --asset app/src/main/assets/appendix-c-native.json.gz
 
+      - name: Validate packaged Native Appendix E asset
+        run: python tools/validate_appendix_e.py --asset app/src/main/assets/appendix-e-native.json.gz
+
       - name: Validate packaged Native Appendix F asset
         run: python tools/validate_appendix_f.py --asset app/src/main/assets/appendix-f-native.json.gz
 

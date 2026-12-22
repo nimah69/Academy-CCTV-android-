@@ -12,6 +12,7 @@ class AppendixEAssetTest {
     @Test fun preservesSourceIdentityAndAllChallengeDetails() {
         assertEquals(AppendixEReader.SOURCE_SHA256, content.sourceHtmlSha256)
         assertEquals(141, content.challenges.size)
+        assertEquals(11, content.categories.size)
         assertEquals("ch1", content.challenges.first().id)
         assertEquals("ch141", content.challenges.last().id)
         assertEquals(439, content.challenges.sumOf { it.steps.size })
@@ -22,8 +23,6 @@ class AppendixEAssetTest {
     @Test fun filtersPreserveSourceTechnologySemanticsAndOrder() {
         assertEquals(60, content.challenges.count { it.technology == "all" })
         assertEquals(100, filterAppendixEChallenges(content.challenges, "an").size)
-        assertEquals(101, filterAppendixEChallenges(content.challenges, "ip").size)
-        assertEquals(101, filterAppendixEChallenges(content.challenges, "an").size)
         assertEquals(101, filterAppendixEChallenges(content.challenges, "ip").size)
         assertEquals(listOf("ch2", "ch3"), filterAppendixEChallenges(content.challenges, query = "DVR").take(2).map { it.id })
         assertEquals(10, filterAppendixEChallenges(content.challenges, category = "s").size)
