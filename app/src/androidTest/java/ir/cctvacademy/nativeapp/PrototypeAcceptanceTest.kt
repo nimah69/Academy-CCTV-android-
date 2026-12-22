@@ -44,11 +44,12 @@ class PrototypeAcceptanceTest {
         compose.onNodeWithTag("home-list").performScrollToNode(hasText("فصل ۹ — انواع دوربین و PTZ"))
         compose.onNodeWithText("فصل ۹ — انواع دوربین و PTZ").performClick()
         compose.onAllNodesWithText("انواع بدنه: Dome، Bullet، Turret، Box").assertCountEquals(1)
-        compose.onNodeWithText("انواع بدنه: Dome، Bullet، Turret، Box").assertIsDisplayed()
-        compose.onNodeWithText("ثبت پاسخ").performScrollTo()
-        compose.onNode(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton)).performClick()
+        compose.onNodeWithText("انواع بدنه: Dome، Bullet، Turret، Box").assertIsDisplayed().performClick()
+        // The first option of this topic's quiz ("Bullet") is the correct one.
+        compose.onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton)).onFirst()
+            .performScrollTo().performClick()
         compose.onNodeWithText("ثبت پاسخ").performScrollTo().performClick()
-        compose.onNodeWithText("✓ پاسخ درست").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("✓ درست").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -63,8 +64,8 @@ class PrototypeAcceptanceTest {
             compose.onNodeWithTag("practice-list").performScrollToNode(hasText(label))
             compose.onNodeWithText(label).assertIsDisplayed()
         }
-        compose.onNodeWithTag("practice-list").performScrollToNode(hasText("۱۳ تمرین بارگذاری‌شده از محتوای ممیزی‌شده"))
-        compose.onNodeWithText("۱۳ تمرین بارگذاری‌شده از محتوای ممیزی‌شده").assertIsDisplayed()
+        compose.onNodeWithTag("practice-list").performScrollToNode(hasText("13 تمرین بارگذاری‌شده از محتوای ممیزی‌شده"))
+        compose.onNodeWithText("13 تمرین بارگذاری‌شده از محتوای ممیزی‌شده").assertIsDisplayed()
     }
 
     @Test
@@ -82,6 +83,7 @@ class PrototypeAcceptanceTest {
         compose.onNodeWithText("ارسال فریم").performClick()
         compose.onNodeWithText("Flooding", substring = true).assertIsDisplayed()
 
+        compose.onNodeWithTag("labs-list").performScrollToNode(hasText("1. نام کاربری و رمز عبور"))
         compose.onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Checkbox)).onFirst().performClick()
         compose.onNodeWithTag("labs-list").performScrollToNode(hasText("1 از 17 بررسی شده"))
         compose.onNodeWithText("1 از 17 بررسی شده").assertIsDisplayed()
