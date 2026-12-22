@@ -18,4 +18,4 @@ All 17 referenced topic IDs exist in the source HTML index, but are not yet pres
 
 - `tools/validate_appendix_g.py` validates the asset identity, source-file digest, 18 cards, both table shapes, and 34 internal references.
 - `AppendixGAssetTest` verifies source identity, card count/order, table structure, and reference count.
-- The packaged appendix trace uses the verified full source-file SHA-256. The fragment-level digest in the first generated fixture was malformed and is not used as provenance.
+- The packaged Appendix G trace uses the verified full source-file SHA-256. Other appendices retain their existing fragment-level provenance behavior; the reader's full-file digest handling is scoped to `apG`.
