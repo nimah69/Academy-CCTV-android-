@@ -2,6 +2,8 @@ package ir.cctvacademy.nativeapp
 
 import android.net.Uri
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -14,6 +16,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -97,7 +100,7 @@ class PracticeAndLabFlowTest {
 
         compose.setContent {
             MaterialTheme {
-                Column {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
                     NativeHtmlLabBlock(htmlLab)
                     GeneratedLabBlock(generatedLab)
                     NativeWorkshopRenderer(workshopLab)
@@ -110,11 +113,11 @@ class PracticeAndLabFlowTest {
         compose.onNodeWithText("✓ Reply from 192.168.1.50", substring = true).assertIsDisplayed()
 
         // JavaScript-generated lab: reveal the answer from an OSI concept card.
-        compose.onNodeWithText("کابل و کانکتور").performClick()
+        compose.onNodeWithText("کابل و کانکتور").performScrollTo().performClick()
         compose.onNodeWithText("لایه ۱ — Physical", substring = true).assertIsDisplayed()
 
         // Workshop is intentionally instructional rather than interactive.
-        compose.onNodeWithContentDescription(workshopLab.source.sourceRef).assertIsDisplayed()
+        compose.onNodeWithContentDescription(workshopLab.source.sourceRef).performScrollTo().assertIsDisplayed()
     }
 }
 
