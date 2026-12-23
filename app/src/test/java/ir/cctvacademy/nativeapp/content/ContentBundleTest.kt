@@ -81,6 +81,11 @@ class ContentBundleTest {
         assertEquals(3, labRefs.size)
         assertTrue(quizRefs.all { quizzesById.containsKey(it.quizId) })
         assertFalse(labRefs.any { ref -> labsBySourceRef.values.none { it.id == ref.labId } })
+        assertTrue(labRefs.all { it.source.sourceRef in labsBySourceRef })
+        assertEquals(
+            setOf(LabCategory.HTML_CONTROLS, LabCategory.JAVASCRIPT_GENERATED, LabCategory.WORKSHOP),
+            bundle.labs.map { it.category }.toSet(),
+        )
     }
     @Test
     fun auditedPracticesAdaptToNativeCardsAndPreserveSourceAnswerTypes() {
@@ -106,6 +111,18 @@ class ContentBundleTest {
             }
             assertTrue("Native answer mapping failed for ${source.id}", accepted)
         }
+    }
+
+    @Test
+    fun resolvesPracticeReferencesByNativeIdSourceIdAndSourceRef() {
+        val json = File("src/main/assets/content-samples-v1.json").readText(Charsets.UTF_8)
+        val practices = ContentFixtureReader.readBundle(json).practices
+        val expected = practices.first()
+
+        assertEquals(expected, resolvePracticeReference(expected.id, practices))
+        assertEquals(expected, resolvePracticeReference(expected.sourcePracticeId, practices))
+        assertEquals(expected, resolvePracticeReference(expected.source.sourceRef, practices))
+        assertEquals(null, resolvePracticeReference("missing-practice-reference", practices))
     }
 
     @Test
