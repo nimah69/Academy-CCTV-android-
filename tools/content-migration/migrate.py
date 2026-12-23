@@ -463,6 +463,20 @@ def validate(index:dict[str,Any], bundle:dict[str,Any]) -> dict[str,Any]:
         for b in t.get("blocks",[]):
             if b.get("type") not in BLOCK_TYPES: errors.append(f"unsupported block type {b.get('type')}")
             if not b.get("source_ref") or not re.fullmatch(r"[a-f0-9]{64}",b.get("raw_sha256","")): errors.append(f"invalid source trace in {t.get('native_id')}:{b.get('id')}")
+    for collection in ("quizzes","practices","labs","appendices","scenarios","internal_references"):
+        records=bundle.get(collection,[])
+        if not isinstance(records,list): errors.append(f"{collection} must be an array"); continue
+        if collection in {"quizzes","practices","labs","appendices","scenarios"}:
+            keys={"quizzes":"native_id","practices":"native_id","labs":"native_id","appendices":"native_id","scenarios":"html_id"}
+            values=[x.get(keys[collection]) for x in records]
+            if len(values)!=len(set(values)): errors.append(f"duplicate identity in {collection}")
+    quiz_source=[q for q in index.get("quizzes",[]) if str(q.get("topic_html_id","")) in set(ids)]
+    lab_source=[x for x in index.get("labs",[]) if str(x.get("topic_html_id","")) in set(ids)]
+    if len(bundle.get("quizzes",[]))!=len(quiz_source): errors.append("quiz source count mismatch")
+    if len(bundle.get("labs",[]))!=len(lab_source): errors.append("lab source count mismatch")
+    if len(bundle.get("appendices",[]))!=len(index.get("appendices",[])): errors.append("appendix source count mismatch")
+    if len(bundle.get("scenarios",[]))!=len(index.get("case_scenarios",[])): errors.append("scenario source count mismatch")
+    if len(bundle.get("internal_references",[]))>len(index.get("internal_links",[])): errors.append("internal reference count exceeds source")
     review=bundle.get("migration_audit",{}).get("review_items",[])
     if review: warnings.append(f"{len(review)} block(s) need manual/native review")
     status="FAILED" if errors else ("NEEDS_REVIEW" if warnings or bundle.get("migration_audit",{}).get("status")=="NEEDS_REVIEW" else "PASS")
