@@ -24,6 +24,11 @@ class MigrationTests(unittest.TestCase):
         self.assertTrue(all(len(b["raw_sha256"])==64 for b in blocks))
         self.assertEqual([],issues)
 
+    def test_interactive_quiz_and_lab_markup_is_not_duplicated_as_prose(self):
+        blocks,issues=migrate.convert_blocks('<div class="exercise"><div class="q">Question?</div><button>A</button></div><div class="lab"><input id="x"></div><p>Lesson text</p>',"t1")
+        self.assertEqual(["paragraph"],[x["type"] for x in blocks])
+        self.assertEqual("Lesson text",blocks[0]["text"])
+
     def test_unmapped_element_is_not_silently_dropped(self):
         blocks,issues=migrate.convert_blocks("<custom-widget data-x='1'>payload</custom-widget>","t1")
         self.assertTrue(blocks)
