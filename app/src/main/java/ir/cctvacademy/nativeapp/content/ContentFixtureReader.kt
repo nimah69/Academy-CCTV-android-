@@ -12,19 +12,20 @@ object ContentFixtureReader {
         return ContentBundle(
             schemaVersion = root.optInt("schema_version"),
             sourceHtmlSha256 = source.optString("sha256"),
-            chapterGroups = readChapterGroups(json),
-            topics = readTopics(json).values.toList(),
-            appendices = readAppendices(json).values.toList(),
-            quizzes = readQuizzes(json).values.toList(),
-            practices = readPractices(json).values.toList(),
-            labs = readLabs(json).values.toList(),
-            scenarios = readScenarios(json).values.toList(),
-            internalReferences = readInternalReferences(json),
+            chapterGroups = readChapterGroups(root),
+            topics = readTopics(root).values.toList(),
+            appendices = readAppendices(root).values.toList(),
+            quizzes = readQuizzes(root).values.toList(),
+            practices = readPractices(root).values.toList(),
+            labs = readLabs(root).values.toList(),
+            scenarios = readScenarios(root).values.toList(),
+            internalReferences = readInternalReferences(root),
         )
     }
 
-    fun readTopics(json: String): Map<String, AcademyTopic> {
-        val root = JSONObject(json)
+    fun readTopics(json: String): Map<String, AcademyTopic> = readTopics(JSONObject(json))
+
+    private fun readTopics(root: JSONObject): Map<String, AcademyTopic> {
         val groups = root.optJSONArray("chapter_groups") ?: JSONArray()
         val groupIdsByTopic = buildMap {
             for (i in 0 until groups.length()) {
@@ -63,8 +64,10 @@ object ContentFixtureReader {
         }
     }
 
-    fun readChapterGroups(json: String): List<ChapterGroup> {
-        val array = JSONObject(json).optJSONArray("chapter_groups") ?: JSONArray()
+    fun readChapterGroups(json: String): List<ChapterGroup> = readChapterGroups(JSONObject(json))
+
+    private fun readChapterGroups(root: JSONObject): List<ChapterGroup> {
+        val array = root.optJSONArray("chapter_groups") ?: JSONArray()
         return buildList {
             for (i in 0 until array.length()) {
                 val item = array.optJSONObject(i) ?: continue
@@ -90,8 +93,10 @@ object ContentFixtureReader {
         }
     }
 
-    fun readQuizzes(json: String): Map<String, AcademyQuiz> {
-        val array = JSONObject(json).optJSONArray("quizzes") ?: JSONArray()
+    fun readQuizzes(json: String): Map<String, AcademyQuiz> = readQuizzes(JSONObject(json))
+
+    private fun readQuizzes(root: JSONObject): Map<String, AcademyQuiz> {
+        val array = root.optJSONArray("quizzes") ?: JSONArray()
         return buildMap {
             for (i in 0 until array.length()) {
                 val item = array.optJSONObject(i) ?: continue
@@ -117,8 +122,10 @@ object ContentFixtureReader {
         }
     }
 
-    fun readPractices(json: String): Map<String, AcademyPractice> {
-        val array = JSONObject(json).optJSONArray("practices") ?: JSONArray()
+    fun readPractices(json: String): Map<String, AcademyPractice> = readPractices(JSONObject(json))
+
+    private fun readPractices(root: JSONObject): Map<String, AcademyPractice> {
+        val array = root.optJSONArray("practices") ?: JSONArray()
         return buildMap {
             for (i in 0 until array.length()) {
                 val item = array.optJSONObject(i) ?: continue
@@ -196,8 +203,10 @@ object ContentFixtureReader {
     fun readAppendix(json: String): AcademyAppendix? =
         readAppendices("""{"appendices":[$json]}""").values.firstOrNull()
 
-    fun readAppendices(json: String): Map<String, AcademyAppendix> {
-        val array = JSONObject(json).optJSONArray("appendices") ?: JSONArray()
+    fun readAppendices(json: String): Map<String, AcademyAppendix> = readAppendices(JSONObject(json))
+
+    private fun readAppendices(root: JSONObject): Map<String, AcademyAppendix> {
+        val array = root.optJSONArray("appendices") ?: JSONArray()
         return buildMap {
             for (i in 0 until array.length()) {
                 val item = array.optJSONObject(i) ?: continue
@@ -272,8 +281,10 @@ object ContentFixtureReader {
         }
     }
 
-    fun readScenarios(json: String): Map<String, CaseScenario> {
-        val array = JSONObject(json).optJSONArray("scenarios") ?: JSONArray()
+    fun readScenarios(json: String): Map<String, CaseScenario> = readScenarios(JSONObject(json))
+
+    private fun readScenarios(root: JSONObject): Map<String, CaseScenario> {
+        val array = root.optJSONArray("scenarios") ?: JSONArray()
         return buildMap {
             for (i in 0 until array.length()) {
                 val item = array.optJSONObject(i) ?: continue
@@ -304,8 +315,10 @@ object ContentFixtureReader {
         }
     }
 
-    fun readInternalReferences(json: String): List<InternalReference> {
-        val array = JSONObject(json).optJSONArray("internal_references") ?: JSONArray()
+    fun readInternalReferences(json: String): List<InternalReference> = readInternalReferences(JSONObject(json))
+
+    private fun readInternalReferences(root: JSONObject): List<InternalReference> {
+        val array = root.optJSONArray("internal_references") ?: JSONArray()
         return buildList {
             for (i in 0 until array.length()) {
                 val item = array.optJSONObject(i) ?: continue
@@ -325,8 +338,10 @@ object ContentFixtureReader {
         }
     }
 
-    fun readLabs(json: String): Map<String, AcademyLab> {
-        val array = JSONObject(json).optJSONArray("labs") ?: JSONArray()
+    fun readLabs(json: String): Map<String, AcademyLab> = readLabs(JSONObject(json))
+
+    private fun readLabs(root: JSONObject): Map<String, AcademyLab> {
+        val array = root.optJSONArray("labs") ?: JSONArray()
         return buildMap {
             for (i in 0 until array.length()) {
                 val item = array.optJSONObject(i) ?: continue
