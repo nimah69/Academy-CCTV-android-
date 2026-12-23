@@ -42,7 +42,7 @@ val LocalFormCardPrinter = compositionLocalOf<((ContainerBlock, Map<String, Int>
 @Composable
 fun NativeContentBlocks(blocks: List<ContentBlock>, modifier: Modifier = Modifier, labs: Map<String, AcademyLab> = emptyMap(), quizzes: Map<String, AcademyQuiz> = emptyMap(), quizResults: Map<String, Boolean> = emptyMap(), quizResultsLoaded: Boolean = true, onQuizAnswered: (AcademyQuiz, Boolean) -> Unit = { _, _ -> }) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        blocks.filterNot { it is OmittedBlock }.forEach { block -> NativeContentBlock(block, labs, quizzes, quizResults, quizResultsLoaded, onQuizAnswered) }
+        blocks.forEach { block -> NativeContentBlock(block, labs, quizzes, quizResults, quizResultsLoaded, onQuizAnswered) }
     }
 }
 
@@ -263,7 +263,7 @@ private fun groupInlineRuns(blocks: List<ContentBlock>): List<List<ContentBlock>
 /** Consecutive inline pieces of one source paragraph (text, links, code) are shown as a single wrapped paragraph. */
 @Composable
 private fun CalloutChildren(children: List<ContentBlock>, labs: Map<String, AcademyLab>, quizzes: Map<String, AcademyQuiz>, quizResults: Map<String, Boolean>, quizResultsLoaded: Boolean, onQuizAnswered: (AcademyQuiz, Boolean) -> Unit) {
-    val groups = remember(children) { groupInlineRuns(children.filterNot { it is OmittedBlock }) }
+    val groups = remember(children) { groupInlineRuns(children) }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         groups.forEach { group ->
             if (group.size > 1) InlineRun(group)
