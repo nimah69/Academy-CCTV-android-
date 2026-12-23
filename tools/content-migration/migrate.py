@@ -148,7 +148,12 @@ def convert_blocks(content_html: str, topic_id: str) -> tuple[list[dict[str,Any]
             if ch.tag in semantic or (ch.tag in {"div","section","article"} and set(ch.attrs.get("class","").split()) & KNOWN_CONTAINER_CLASSES):
                 candidates.append((ch,path))
             else:
-                visit(ch,path)
+                # A leaf/custom element with meaningful text must remain visible to
+                # the converter so it becomes an explicit html_fragment review item.
+                if ch.text().strip() and not any(isinstance(x,Node) for x in ch.children):
+                    candidates.append((ch,path))
+                else:
+                    visit(ch,path)
     visit(root)
     for n,(node,path) in enumerate(candidates,1):
         block=block_for(node,n,path,topic_id,f"#{topic_id}")
@@ -218,10 +223,21 @@ def convert(index:dict[str,Any], html_path:Path, chapter:str|None, topic_filter:
         for issue in issues: review.append({"kind":"block","topic_id":tid,**issue})
         ch=item["chapter"]
         topics.append({"native_id":tid,"source_html_id":tid,"source_ref":f"#{tid}","chapter_group_title":str(ch.get("title","")),"display_label":str(t.get("display_label","")),"learning_number":t.get("learning_number"),"title":str(t.get("title","")),"display_order_in_chapter":item["topic_order"],"source_order_in_index":item["topic_order"],"source_content_html_sha256":sha(content),"element_counts":t.get("element_counts",{}),"blocks":blocks})
-    # This first implementation intentionally does not fabricate structured quiz,
-    # practice, lab, appendix or scenario records from lossy abbreviated fields.
-    # Their source inventories are retained in the audit manifest for the next adapters.
-    bundle={"schema_version":SCHEMA_VERSION,"source":{"filename":html_path.name,"sha256":source_hash,"bytes":len(html_bytes)},"fixture_scope":{"chapter_filter":chapter,"topic_filter":topic_filter,"topic_ids":[t["native_id"] for t in topics]},"chapter_groups":groups,"topics":topics,"appendices":[],"quizzes":[],"practices":[],"labs":[],"scenarios":[],"internal_references":[],"omission_policy":{"motion":"scripts and animated DOM are not executed; native equivalents require explicit engines","images":"external and embedded visual media are excluded from this text fixture pending local asset pipeline","visual_media":"SVG/canvas/video/audio are reported for manual/native media conversion"},"migration_audit":{"status":"NEEDS_REVIEW" if review else "PASS","review_items":review,"source_inventory":{"appendices":len(index.get("appendices",[])),"quizzes":len(index.get("quizzes",[])),"practice_banks":len(index.get("practice_banks",[])),"labs":len(index.get("labs",[])),"scenarios":len(index.get("case_scenarios",[])),"internal_links":len(index.get("internal_links",[]))}}}
+    # Never imply completeness while source adapters are still outstanding.
+    # Inventories are kept explicit so subsequent adapters can be implemented and
+    # their counts reconciled before the status can become PASS.
+    outstanding = {
+        "appendices": len(index.get("appendices",[])),
+        "quizzes": len(index.get("quizzes",[])),
+        "practice_banks": len(index.get("practice_banks",[])),
+        "labs": len(index.get("labs",[])),
+        "scenarios": len(index.get("case_scenarios",[])),
+        "internal_references": len(index.get("internal_links",[])),
+    }
+    for kind,count in outstanding.items():
+        if count:
+            review.append({"kind":"adapter_pending","source_collection":kind,"source_count":count,"reason":"structured_converter_not_implemented"})
+    bundle={"schema_version":SCHEMA_VERSION,"source":{"filename":html_path.name,"sha256":source_hash,"bytes":len(html_bytes)},"fixture_scope":{"chapter_filter":chapter,"topic_filter":topic_filter,"topic_ids":[t["native_id"] for t in topics]},"chapter_groups":groups,"topics":topics,"appendices":[],"quizzes":[],"practices":[],"labs":[],"scenarios":[],"internal_references":[],"omission_policy":{"motion":"scripts and animated DOM are not executed; native equivalents require explicit engines","images":"external and embedded visual media are excluded from this text fixture pending local asset pipeline","visual_media":"SVG/canvas/video/audio are reported for manual/native media conversion"},"migration_audit":{"status":"NEEDS_REVIEW" if review else "PASS","review_items":review,"source_inventory":outstanding}}
     return bundle
 
 def validate(index:dict[str,Any], bundle:dict[str,Any]) -> dict[str,Any]:
