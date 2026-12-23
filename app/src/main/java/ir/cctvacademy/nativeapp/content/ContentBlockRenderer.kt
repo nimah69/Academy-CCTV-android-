@@ -38,6 +38,9 @@ val LocalChecklistStates = compositionLocalOf<SnapshotStateMap<String, Boolean>?
 /** When provided, every `form-card` shows a print action that calls it (the source prints one card per button). */
 val LocalFormCardPrinter = compositionLocalOf<((ContainerBlock, Map<String, Int>) -> Unit)?> { null }
 
+/** Lesson-scoped navigation callback for opening the exact referenced practice. */
+val LocalPracticeNavigator = compositionLocalOf<((String) -> Unit)?> { null }
+
 /** Native Compose renderer for source-derived content blocks. The input list is rendered in source order. */
 @Composable
 fun NativeContentBlocks(blocks: List<ContentBlock>, modifier: Modifier = Modifier, labs: Map<String, AcademyLab> = emptyMap(), quizzes: Map<String, AcademyQuiz> = emptyMap(), quizResults: Map<String, Boolean> = emptyMap(), quizResultsLoaded: Boolean = true, onQuizAnswered: (AcademyQuiz, Boolean) -> Unit = { _, _ -> }) {
@@ -154,7 +157,22 @@ fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = empt
         }
         is QuizBlock -> quizzes[block.quizId]?.let { ir.cctvacademy.nativeapp.ui.NativeQuizBlock(it, quizResults[it.id], quizResultsLoaded, onQuizAnswered) }
             ?: ReferencePending(block.id, block.source.sourceRef, "آزمون مرجع", "داده این آزمون در Fixture موجود نیست.")
-        is PracticeBlock -> ReferencePending(block.id, block.source.sourceRef, "تمرین مرجع", "موتور تمرین Native این رفرنس هنوز مهاجرت نشده است.")
+        is PracticeBlock -> {
+            val openPractice = LocalPracticeNavigator.current
+            Card(modifier = sourceModifier, shape = RoundedCornerShape(14.dp)) {
+                Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("تمرین مرتبط", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                    Text("شناسهٔ تمرین: ${block.practiceId}", style = MaterialTheme.typography.bodyMedium)
+                    if (openPractice != null) {
+                        Button(onClick = { openPractice(block.practiceId) }, modifier = Modifier.testTag("open-practice-${block.id}")) {
+                            Text("رفتن به تمرین")
+                        }
+                    } else {
+                        Text("برای بازکردن این تمرین، صفحهٔ درس باید ناوبری تمرین را فراهم کند.", style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+            }
+        }
         is LabBlock -> {
             val lab = labs[block.source.sourceRef]
             when (lab?.category) {
