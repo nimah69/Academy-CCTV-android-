@@ -1,5 +1,6 @@
 package ir.cctvacademy.nativeapp.ui
 
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -28,16 +29,16 @@ fun AppendixEScreen(nav: NavHostController) {
             context.assets::open
         ) { json -> AppendixEReader.read(json) }
     }
-    var technology by remember { mutableStateOf("all") }
-    var category by remember { mutableStateOf("all") }
-    var query by remember { mutableStateOf("") }
+    var technology by rememberSaveable { mutableStateOf("all") }
+    var category by rememberSaveable { mutableStateOf("all") }
+    var query by rememberSaveable { mutableStateOf("") }
     val cards = remember(content, technology, category, query) {
         filterAppendixEChallenges(content?.challenges.orEmpty(), technology, category, query)
     }
-    var current by remember(content) { mutableStateOf(content?.defaultCurrentA?.toString() ?: "0.5") }
-    var length by remember(content) { mutableStateOf(content?.defaultLengthM?.toString() ?: "50") }
-    var section by remember(content) { mutableStateOf(content?.defaultSectionMm2?.toString() ?: "0.5") }
-    var supply by remember(content) { mutableStateOf(content?.defaultSupplyV?.toString() ?: "12") }
+    var current by rememberSaveable(content) { mutableStateOf(content?.defaultCurrentA?.toString() ?: "0.5") }
+    var length by rememberSaveable(content) { mutableStateOf(content?.defaultLengthM?.toString() ?: "50") }
+    var section by rememberSaveable(content) { mutableStateOf(content?.defaultSectionMm2?.toString() ?: "0.5") }
+    var supply by rememberSaveable(content) { mutableStateOf(content?.defaultSupplyV?.toString() ?: "12") }
     val result = remember(current, length, section, supply, content) {
         val i = current.toDoubleOrNull(); val l = length.toDoubleOrNull()
         val s = section.toDoubleOrNull(); val v = supply.toDoubleOrNull()
@@ -137,6 +138,7 @@ fun AppendixEScreen(nav: NavHostController) {
         items(cards, key = { it.id }) { card ->
             AppendixEChallengeCard(card)
         }
+        item(key = "lesson-nav") { LessonNavigationBar("apE", nav) }
         if (cards.isEmpty()) item { Text("چالشی با این فیلترها پیدا نشد.") }
     }
 }
@@ -152,7 +154,7 @@ private fun ENumberField(label: String, value: String, onChange: (String) -> Uni
 
 @Composable
 private fun AppendixEChallengeCard(card: AppendixEChallenge) {
-    var expanded by remember(card.id) { mutableStateOf(false) }
+    var expanded by rememberSaveable(card.id) { mutableStateOf(false) }
     ElevatedCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
             Text(card.title, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)

@@ -1,5 +1,6 @@
 package ir.cctvacademy.nativeapp.ui
 
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -132,9 +133,9 @@ private fun SubnetCalculatorHtmlLab(lab: AcademyLab) {
 
 @Composable
 private fun PingHtmlLab(lab: AcademyLab) {
-    var ip by remember(lab.id) { mutableStateOf("192.168.1.50") }
-    var condition by remember(lab.id) { mutableStateOf(PingCondition.OK) }
-    var result by remember(lab.id) { mutableStateOf<SourceLabResult?>(null) }
+    var ip by rememberSaveable(lab.id) { mutableStateOf("192.168.1.50") }
+    var condition by rememberSaveable(lab.id) { mutableStateOf(PingCondition.OK) }
+    var result by rememberSaveable(lab.id) { mutableStateOf<SourceLabResult?>(null) }
     val labels = mapOf(
         PingCondition.OK to "همه چیز سالم",
         PingCondition.ICMP_BLOCKED to "ICMP در فایروال مسدود",
@@ -163,8 +164,8 @@ private fun PingHtmlLab(lab: AcademyLab) {
 private fun CameraBodyHtmlLab(lab: AcademyLab) {
     val labels = listOf("ورودی داخل ساختمان", "محوطه بیرونی با IR قوی", "صندوق فروشگاه")
     val options = listOf("—" to "", "Dome" to "dome", "Bullet" to "bullet", "Turret" to "turret")
-    val values = remember(lab.id) { mutableStateListOf("", "", "") }
-    var result by remember(lab.id) { mutableStateOf<SourceLabResult?>(null) }
+    val values = rememberSaveable(lab.id, saver = StringStateListSaver) { mutableStateListOf("", "", "") }
+    var result by rememberSaveable(lab.id) { mutableStateOf<SourceLabResult?>(null) }
     HtmlLabCard(lab) {
         labels.forEachIndexed { index, label ->
             var expanded by remember { mutableStateOf(false) }
@@ -191,10 +192,10 @@ private fun CameraBodyHtmlLab(lab: AcademyLab) {
 
 @Composable
 private fun RouterHtmlLab(lab: AcademyLab) {
-    var source by remember(lab.id) { mutableStateOf("192.168.1.20") }
-    var prefix by remember(lab.id) { mutableStateOf("24") }
-    var destination by remember(lab.id) { mutableStateOf("192.168.2.10") }
-    var result by remember(lab.id) { mutableStateOf(SourceHtmlLabEngines.routerRoute(source, prefix, destination)) }
+    var source by rememberSaveable(lab.id) { mutableStateOf("192.168.1.20") }
+    var prefix by rememberSaveable(lab.id) { mutableStateOf("24") }
+    var destination by rememberSaveable(lab.id) { mutableStateOf("192.168.2.10") }
+    var result by rememberSaveable(lab.id) { mutableStateOf(SourceHtmlLabEngines.routerRoute(source, prefix, destination)) }
     HtmlLabCard(lab) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
             OutlinedTextField(source, { source = it }, label = { Text("IP مبدأ") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
@@ -208,9 +209,9 @@ private fun RouterHtmlLab(lab: AcademyLab) {
 
 @Composable
 private fun MtuHtmlLab(lab: AcademyLab) {
-    var size by remember(lab.id) { mutableStateOf("1600") }
-    var mtu by remember(lab.id) { mutableIntStateOf(1500) }
-    var result by remember(lab.id) { mutableStateOf<SourceLabResult?>(null) }
+    var size by rememberSaveable(lab.id) { mutableStateOf("1600") }
+    var mtu by rememberSaveable(lab.id) { mutableIntStateOf(1500) }
+    var result by rememberSaveable(lab.id) { mutableStateOf<SourceLabResult?>(null) }
     val options = listOf(1500 to "1500 (Ethernet استاندارد)", 1400 to "1400 (VPN)", 1492 to "1492 (PPPoE)", 9000 to "9000 (Jumbo Frame)")
     HtmlLabCard(lab) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {

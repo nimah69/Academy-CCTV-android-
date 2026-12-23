@@ -1,7 +1,7 @@
 package ir.cctvacademy.nativeapp.domain
 
 enum class SourceLabTone { SUCCESS, WARNING, ERROR }
-data class SourceLabResult(val tone: SourceLabTone, val text: String)
+data class SourceLabResult(val tone: SourceLabTone, val text: String) : java.io.Serializable
 
 
 object SourceHtmlLabEngines {

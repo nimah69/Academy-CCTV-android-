@@ -18,9 +18,9 @@ data class ChecklistResult(val completed: Int, val total: Int, val percent: Int,
 data class LabCard(val label: String, val answer: String)
 data class CableTesterCase(val key: String, val label: String, val transmitToReceiver: Map<Int, List<Int>>, val explanation: String)
 data class EolCase(val key: String, val label: String, val explanation: String)
-data class WizardQuestion(val key: String, val prompt: String, val yesKey: String, val noKey: String)
-data class WizardTerminal(val key: String, val explanation: String)
-sealed interface WizardNode {
+data class WizardQuestion(val key: String, val prompt: String, val yesKey: String, val noKey: String) : java.io.Serializable
+data class WizardTerminal(val key: String, val explanation: String) : java.io.Serializable
+sealed interface WizardNode : java.io.Serializable {
     data class Question(val value: WizardQuestion) : WizardNode
     data class Terminal(val value: WizardTerminal) : WizardNode
 }
@@ -50,7 +50,7 @@ object GeneratedLabEngines {
             "در سامانه سلولی: APN خصوصی، VPN یا Cloud/Relay با دامنه دسترسی و رمزنگاری مستند شده است",
             "در سامانه سلولی: نشست‌ها و دسترسی نصاب پس از تحویل لغو و ورود مستقل مالک آزموده شده است",
             "در سامانه سلولی: سقف مصرف، هشدار هزینه و دسترسی به پنل اپراتور کنترل شده است"
-        ), threshold = 100, warningThreshold = 70, completeMessage = "✓ امن‌سازی کامل! همه ۱۳ مرحله انجام شد. سیستم شما در برابر اکثر حملات رایج مقاوم است.",
+        ), threshold = 100, warningThreshold = 70, completeMessage = "✓ امن‌سازی کامل! همه ۱۸ مرحله انجام شد. سیستم شما در برابر اکثر حملات رایج مقاوم است.",
             warningMessage = "%d٪ — خوب · %d مرحله باقی مانده. توصیه: حتماً کامل کن.",
             dangerMessage = "%d٪ — ناکافی · %d مرحله باقی مانده. سیستم در برابر حملات آسیب‌پذیر است."),
         ChecklistSpec("#t214 .lab[1]", listOf(
