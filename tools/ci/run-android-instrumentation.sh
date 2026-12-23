@@ -28,7 +28,12 @@ trap 'on_signal TERM' TERM
 
 echo "Instrumentation hard budget: ${TEST_BUDGET_SECONDS}s"
 echo "Per-test JUnit timeout: 120s"
+# Capture resolved AndroidX test/tracing versions before running instrumentation.
 set +e
+timeout --signal=TERM --kill-after=10s 90s gradle --no-daemon --console=plain :app:dependencies --configuration androidTestRuntimeClasspath > "$DIAG_DIR/androidTestRuntimeClasspath.txt" 2>&1
+dependency_status=$?
+echo "Dependency report exit code: $dependency_status"
+set -e
 timeout --signal=INT --kill-after=20s "${TEST_BUDGET_SECONDS}s" gradle --no-daemon --console=plain --stacktrace :app:connectedDebugAndroidTest
 test_status=$?
 set -e
