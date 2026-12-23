@@ -1,6 +1,6 @@
 package ir.cctvacademy.nativeapp.domain
 
-data class SubnetResult(val mask: String, val network: String, val broadcast: String, val firstHost: String?, val lastHost: String?, val usableHosts: String)
+data class SubnetResult(val mask: String, val network: String, val broadcast: String, val firstHost: String?, val lastHost: String?, val usableHosts: String) : java.io.Serializable
 private fun ipv4ToLong(value: String): Long? {
  val parts = value.trim().split(".")
  if (parts.size != 4) return null
@@ -24,7 +24,7 @@ fun calculateSubnet(ip: String, prefix: Int): SubnetResult? {
  return SubnetResult(longToIpv4(mask),longToIpv4(network),longToIpv4(broadcast),if(prefix<31) longToIpv4(network+1) else null,if(prefix<31) longToIpv4(broadcast-1) else null,hosts)
 }
 enum class PingCondition { OK, ICMP_BLOCKED, VLAN_WRONG, OFFLINE }
-data class PingResult(val kind: String,val headline: String,val detail: String)
+data class PingResult(val kind: String,val headline: String,val detail: String) : java.io.Serializable
 fun simulatePing(ip: String, condition: PingCondition): PingResult {
  if(ipv4ToLong(ip)==null) return PingResult("error","✗ IP نامعتبر","")
  return when(condition) {
@@ -34,7 +34,7 @@ fun simulatePing(ip: String, condition: PingCondition): PingResult {
   PingCondition.OFFLINE -> PingResult("error","✗ Request timed out — دستگاه خاموش است","برق دوربین را بررسی کن.")
  }
 }
-data class MacState(val learned: Map<Int,Int> = emptyMap())
+data class MacState(val learned: Map<Int,Int> = emptyMap()) : java.io.Serializable
 data class MacStep(val state: MacState,val message: String)
 fun sendMacFrame(state: MacState,source: Int,destination: Int): MacStep {
  val names = mapOf(1 to "دوربین ۱",2 to "دوربین ۲",3 to "NVR",4 to "لپ‌تاپ")

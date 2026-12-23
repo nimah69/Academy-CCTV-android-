@@ -13,9 +13,13 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.isEnabled
 import androidx.test.core.app.ApplicationProvider
@@ -40,13 +44,22 @@ class PrototypeAcceptanceTest {
 
     // Content and progress load on background dispatchers, which Compose's idle
     // synchronization does not track, so wait for the UI that depends on them.
-    private fun waitUntilExists(matcher: SemanticsMatcher) {
-        compose.waitUntil(LOAD_TIMEOUT_MS) { compose.onAllNodes(matcher).fetchSemanticsNodes().isNotEmpty() }
+    // Include the current user-visible stage in failures to make CI timeouts actionable.
+    private fun awaitStage(stage: String, condition: () -> Boolean) {
+        try {
+            compose.waitUntil(LOAD_TIMEOUT_MS, condition)
+        } catch (failure: Exception) {
+            throw AssertionError("Acceptance test timed out during [$stage] after ${LOAD_TIMEOUT_MS}ms", failure)
+        }
+    }
+
+    private fun waitUntilExists(stage: String, matcher: SemanticsMatcher) {
+        awaitStage(stage) { compose.onAllNodes(matcher).fetchSemanticsNodes().isNotEmpty() }
     }
 
     // Lazy list items are not composed until scrolled to, so retry the scroll itself.
     private fun waitAndScrollTo(listTag: String, text: String) {
-        compose.waitUntil(LOAD_TIMEOUT_MS) {
+        awaitStage("scroll $listTag to text [$text]") {
             runCatching { compose.onNodeWithTag(listTag).performScrollToNode(hasText(text)) }.isSuccess
         }
     }
@@ -57,24 +70,71 @@ class PrototypeAcceptanceTest {
         compose.onNodeWithTag("academy-root-rtl").assertIsDisplayed()
         waitAndScrollTo("home-list", "فصل ۹ — انواع دوربین و PTZ")
         compose.onNodeWithText("فصل ۹ — انواع دوربین و PTZ").performClick()
-        waitUntilExists(hasText("انواع بدنه: Dome، Bullet، Turret، Box"))
+        waitUntilExists("chapter loaded: real lesson title", hasText("انواع بدنه: Dome، Bullet، Turret، Box"))
         compose.onAllNodesWithText("انواع بدنه: Dome، Bullet، Turret، Box").assertCountEquals(1)
         compose.onNodeWithText("انواع بدنه: Dome، Bullet، Turret، Box").assertIsDisplayed().performClick()
+        // LazyColumn composes only visible blocks; explicitly bring the source quiz into view.
+        compose.onNodeWithTag("topic-content-list").performScrollToNode(
+            hasAnyDescendant(
+                hasText("برای دیوار یا محوطهٔ بیرونی با نیاز به IR قوی و جهت دید مشخص", substring = true)
+            )
+        )
         // The first option of this topic's quiz ("Bullet") is the correct one.
-        waitUntilExists(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton))
+        waitUntilExists("quiz options loaded: radio button", SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton))
         compose.onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton)).onFirst()
             .performScrollTo().performClick()
         // The submit button stays disabled until saved quiz results are read from Room.
-        waitUntilExists(hasText("ثبت پاسخ") and isEnabled())
+        waitUntilExists("quiz submit enabled after saved results load", hasText("ثبت پاسخ") and isEnabled())
         compose.onNodeWithText("ثبت پاسخ").performScrollTo().performClick()
-        waitUntilExists(hasText("✓ درست"))
+        waitUntilExists("quiz feedback displayed after submit", hasText("✓ درست"))
         compose.onNodeWithText("✓ درست").performScrollTo().assertIsDisplayed()
+    }
+
+    // Lazy lists dispose off-screen items; lab input must still be there after scrolling back.
+    @Test
+    fun keepsLabSelectionAfterScrollingAwayAndBack() {
+        waitAndScrollTo("home-list", "فصل ۹ — انواع دوربین و PTZ")
+        compose.onNodeWithText("فصل ۹ — انواع دوربین و PTZ").performClick()
+        waitUntilExists("chapter loaded", hasText("انواع بدنه: Dome، Bullet، Turret، Box"))
+        compose.onNodeWithText("انواع بدنه: Dome، Bullet، Turret، Box").performClick()
+        val labField = hasText("ورودی داخل ساختمان")
+        waitUntilExists("topic content shown", hasTestTag("topic-content-list"))
+        val list = compose.onNodeWithTag("topic-content-list")
+        list.performScrollToNode(hasAnyDescendant(labField))
+        compose.onAllNodes(hasText("—") and hasClickAction()).onFirst().performScrollTo().performClick()
+        compose.onNode(hasText("Dome") and hasClickAction()).performClick()
+        compose.onNode(hasText("Dome") and hasClickAction()).assertExists()
+
+        list.performScrollToIndex(0)
+        compose.onAllNodes(labField).assertCountEquals(0)
+
+        list.performScrollToNode(hasAnyDescendant(labField))
+        compose.onNode(hasText("Dome") and hasClickAction()).assertExists()
+    }
+
+    @Test
+    fun movesToNextAndPreviousLessonFromTheEndOfALesson() {
+        val title = "انواع بدنه: Dome، Bullet، Turret، Box"
+        waitAndScrollTo("home-list", "فصل ۹ — انواع دوربین و PTZ")
+        compose.onNodeWithText("فصل ۹ — انواع دوربین و PTZ").performClick()
+        waitUntilExists("chapter loaded", hasText(title))
+        compose.onNodeWithText(title).performClick()
+
+        awaitStage("scroll to lesson navigation") {
+            runCatching { compose.onNodeWithTag("topic-content-list").performScrollToNode(hasTestTag("lesson-nav")) }.isSuccess
+        }
+        compose.onNodeWithTag("lesson-previous").performScrollTo().performClick()
+        waitUntilExists("previous lesson opened", hasText("شبیه‌ساز جدول MAC"))
+
+        waitUntilExists("navigation of previous lesson", hasTestTag("lesson-next"))
+        compose.onNodeWithTag("lesson-next").performScrollTo().performClick()
+        waitUntilExists("returned to the first lesson", hasText(title))
     }
 
     @Test
     fun displaysImportedPracticeSamples() {
         compose.onNodeWithText("تمرین").performClick()
-        waitUntilExists(hasText("13 تمرین بارگذاری‌شده از محتوای ممیزی‌شده"))
+        waitUntilExists("practice content loaded", hasText("13 تمرین بارگذاری‌شده از محتوای ممیزی‌شده"))
         listOf(
             "محاسبهٔ میزبان‌های Subnet · numeric",
             "شناخت اجزای کواکسیال · spot",

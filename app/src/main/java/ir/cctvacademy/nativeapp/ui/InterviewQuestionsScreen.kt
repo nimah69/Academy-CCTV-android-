@@ -1,5 +1,6 @@
 package ir.cctvacademy.nativeapp.ui
 
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -28,7 +29,7 @@ fun InterviewQuestionsScreen(nav: NavHostController) {
         }.getOrNull()
         fixture?.topics.orEmpty().map { it.id }.toSet() + SeedData.topics.map { it.id }
     }
-    var query by remember { mutableStateOf("") }
+    var query by rememberSaveable { mutableStateOf("") }
     val filtered = remember(questions, query) { filterInterviewQuestions(questions, query) }
 
     Column(Modifier.fillMaxSize()) {
@@ -76,6 +77,7 @@ fun InterviewQuestionsScreen(nav: NavHostController) {
                         }
                     }
                 }
+                item(key = "lesson-nav") { LessonNavigationBar("apH", nav) }
             }
         }
     }

@@ -1,5 +1,6 @@
 package ir.cctvacademy.nativeapp.ui
 
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -120,7 +121,7 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
                     ChapterScreen(it.arguments?.getInt("number") ?: 1, nav, repo)
                 }
                 composable("topic/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) {
-                    TopicScreen(it.arguments?.getString("id") ?: "t109", repo)
+                    TopicScreen(it.arguments?.getString("id") ?: "t109", nav, repo)
                 }
                 composable("appendix/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) {
                     val appendixId = it.arguments?.getString("id") ?: "apA"
@@ -493,13 +494,13 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
             }
     }
     val currentAppendix = appendix
-    var query by remember(id) { mutableStateOf("") }
-    var selectedCategory by remember(id) { mutableStateOf<String?>(null) }
+    var query by rememberSaveable(id) { mutableStateOf("") }
+    var selectedCategory by rememberSaveable(id) { mutableStateOf<String?>(null) }
     val filteredPorts = remember(currentAppendix?.ports, query, selectedCategory) {
         ir.cctvacademy.nativeapp.content.filterAcademyPorts(currentAppendix?.ports.orEmpty(), query, selectedCategory)
     }
     val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
-    val checklistStates = remember(id) { mutableStateMapOf<String, Boolean>() }
+    val checklistStates = rememberSaveable(id, saver = ChecklistStatesSaver) { mutableStateMapOf<String, Boolean>() }
     val printFormCard = remember(context, checklistStates) {
         { card: ir.cctvacademy.nativeapp.content.ContainerBlock, counts: Map<String, Int> ->
             if (!FormCardPrinter.print(context, card, checklistStates.toMap(), counts)) {
@@ -629,10 +630,12 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
                 Text("محتوای این پیوست هنوز به Native منتقل نشده است؛ محتوای مرجع حفظ شده است.")
             }
         }
+        item(key = "lesson-nav") { LessonNavigationBar(id, nav) }
     }
 }
 @Composable
-private fun TopicScreen(id: String, repo: AcademyRepository) {
+private fun TopicScreen(id: String, nav: androidx.navigation.NavHostController, repo: AcademyRepository) {
+    val footer: @Composable () -> Unit = { LessonNavigationBar(id, nav) }
     LaunchedEffect(id) { repo.markVisited(id) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -691,23 +694,32 @@ private fun TopicScreen(id: String, repo: AcademyRepository) {
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Box(Modifier.weight(1f).fillMaxWidth()) {
             if (fixtureTopic != null) {
-                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp)) {
-                    ir.cctvacademy.nativeapp.content.NativeContentBlocks(
-                        fixtureTopic.blocks,
-                        labs = fixtureLabs,
-                        quizzes = fixtureQuizzes,
-                        quizResults = quizResults,
-                        quizResultsLoaded = quizResultsLoaded,
-                        onQuizAnswered = { quiz, correct -> scope.launch {
-                            repo.recordQuizAnswer(quiz.id, quiz.topicId, correct)
-                            quizResults[quiz.id] = correct
-                        } }
-                    )
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize().padding(14.dp).testTag("topic-content-list"),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    items(
+                        fixtureTopic.blocks.filterNot { it is ir.cctvacademy.nativeapp.content.OmittedBlock },
+                        key = { it.id }
+                    ) { block ->
+                        ir.cctvacademy.nativeapp.content.NativeContentBlock(
+                            block,
+                            labs = fixtureLabs,
+                            quizzes = fixtureQuizzes,
+                            quizResults = quizResults,
+                            quizResultsLoaded = quizResultsLoaded,
+                            onQuizAnswered = { quiz, correct -> scope.launch {
+                                repo.recordQuizAnswer(quiz.id, quiz.topicId, correct)
+                                quizResults[quiz.id] = correct
+                            } }
+                        )
+                    }
+                    item(key = "lesson-nav") { footer() }
                 }
             } else when (id) {
-                "t381" -> SubnetTopicScreen(topic?.title)
-                "t15" -> ChecklistTopicScreen()
-                "t383" -> MacTopicScreen(topic?.title)
+                "t381" -> SubnetTopicScreen(topic?.title, footer)
+                "t15" -> ChecklistTopicScreen(footer)
+                "t383" -> MacTopicScreen(topic?.title, footer)
                 else -> SimpleTopic("موضوع " + id, "این موضوع در فهرست نمونه موجود نیست.")
             }
         }
@@ -816,13 +828,14 @@ private fun BodyTypeLab() {
 }
 
 @Composable
-private fun SubnetTopicScreen(pageTitle: String?) {
+private fun SubnetTopicScreen(pageTitle: String?, footer: @Composable () -> Unit) {
     AcademyArticleColumn {
         AcademyArticleHeading("CIDR و ساب‌نت‌بندی: محاسبه شبکه، Broadcast و تعداد میزبان", pageTitle)
         AcademyArticleBody("در پروژه‌های بزرگ، یک شبکهٔ /24 با ۲۵۴ آدرس کافی نیست یا لازم است دوربین‌ها، NVR و مدیریت در بخش‌های جدا باشند. هر زیرشبکه یک مرز اعتماد است که می‌توان برایش ACL نوشت. اگر ماسک را اشتباه بنویسی، دو دستگاه کنار هم همدیگر را «شبکهٔ دیگر» می‌بینند.")
         AcademyArticleBody("تعداد میزبان قابل‌استفاده = 2^(32−n) − 2 (آدرس شبکه و Broadcast کم می‌شوند). اندازه بلوک = 256 − mask.")
         SubnetReferenceTable()
         SubnetLabCard()
+        footer()
     }
 }
 
@@ -851,9 +864,9 @@ private fun SubnetReferenceTable() {
 
 @Composable
 private fun SubnetLabCard() {
-    var ip by remember { mutableStateOf("192.168.10.77") }
-    var prefix by remember { mutableStateOf("26") }
-    var result by remember { mutableStateOf(calculateSubnet(ip, 26)) }
+    var ip by rememberSaveable { mutableStateOf("192.168.10.77") }
+    var prefix by rememberSaveable { mutableStateOf("26") }
+    var result by rememberSaveable { mutableStateOf(calculateSubnet(ip, 26)) }
     AcademyArticleSurface {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("آزمایشگاه: ماشین‌حساب ساب‌نت", fontWeight = FontWeight.Bold)
@@ -889,9 +902,9 @@ private fun PingTopicScreen() {
 
 @Composable
 private fun PingSimulatorCard() {
-    var ip by remember { mutableStateOf("192.168.1.50") }
-    var condition by remember { mutableStateOf(PingCondition.OK) }
-    var result by remember { mutableStateOf<PingResult?>(null) }
+    var ip by rememberSaveable { mutableStateOf("192.168.1.50") }
+    var condition by rememberSaveable { mutableStateOf(PingCondition.OK) }
+    var result by rememberSaveable { mutableStateOf<PingResult?>(null) }
     AcademyArticleSurface {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("IP مقصد", fontWeight = FontWeight.SemiBold)
@@ -914,18 +927,19 @@ private fun PingSimulatorCard() {
 }
 
 @Composable
-private fun ChecklistTopicScreen() {
+private fun ChecklistTopicScreen(footer: @Composable () -> Unit) {
     AcademyArticleColumn {
         AcademyArticleHeading("عیب‌یابی: Ping موفق، ولی تصویر در NVR نیست — ۱۲ مورد")
         AcademyArticleBody("Ping فقط نشان می‌دهد مسیر شبکه تا IP برقرار است؛ پورت، احراز هویت و تنظیمات Stream جداگانه بررسی می‌شوند.")
         AcademyArticleBody("موارد PDF: نام کاربری و رمز عبور، پورت سرویس، پروتکل ارتباطی، ONVIF، سازگاری دوربین و NVR، تنظیمات Stream، پهنای باند، Firewall، ACL، Firmware، تنظیمات Codec و وضعیت سرویس‌های دوربین.")
         PingChecklistCard()
+        footer()
     }
 }
 
 @Composable
 private fun PingChecklistCard() {
-    val checked = remember { mutableStateListOf<Boolean>().apply { repeat(pingChecklistItems.size) { add(false) } } }
+    val checked = rememberSaveable(saver = BooleanStateListSaver) { mutableStateListOf<Boolean>().apply { repeat(pingChecklistItems.size) { add(false) } } }
     val count = checked.count { it }
     AcademyArticleSurface {
         Column(Modifier.padding(14.dp)) {
@@ -943,20 +957,21 @@ private fun PingChecklistCard() {
 }
 
 @Composable
-private fun MacTopicScreen(pageTitle: String?) {
+private fun MacTopicScreen(pageTitle: String?, footer: @Composable () -> Unit) {
     AcademyArticleColumn {
         AcademyArticleHeading("سوئیچ مدیریتی و غیرمدیریتی و جدول MAC", pageTitle)
         AcademyArticleBody("Switch در جدول MAC می‌نویسد هر آدرس MAC پشت کدام پورت است. با دیدن MAC مبدأ هر فریم، آن را به پورت ورودی نسبت می‌دهد؛ مقصد ناشناخته یا Broadcast به همه پورت‌ها (جز ورودی) Flood می‌شود.")
         MacSimulatorCard()
+        footer()
     }
 }
 
 @Composable
 private fun MacSimulatorCard() {
-    var source by remember { mutableIntStateOf(1) }
-    var destination by remember { mutableIntStateOf(3) }
-    var state by remember { mutableStateOf(MacState()) }
-    var message by remember { mutableStateOf("آماده.") }
+    var source by rememberSaveable { mutableIntStateOf(1) }
+    var destination by rememberSaveable { mutableIntStateOf(3) }
+    var state by rememberSaveable { mutableStateOf(MacState()) }
+    var message by rememberSaveable { mutableStateOf("آماده.") }
     val names = listOf("دوربین ۱ (پورت ۱)", "دوربین ۲ (پورت ۲)", "NVR (پورت ۳)", "لپ‌تاپ (پورت ۴)")
     AcademyArticleSurface {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1029,14 +1044,14 @@ private fun PracticeCard(
     progressLoaded: Boolean
 ) {
     val scope = rememberCoroutineScope()
-    val shuffled = remember(item.id) { item.options.indices.shuffled() }
-    var selected by remember(item.id) { mutableStateOf(setOf<Int>()) }
-    var numeric by remember(item.id) { mutableStateOf("") }
-    var order by remember(item.id) { mutableStateOf(item.options.indices.shuffled()) }
-    var spot by remember(item.id) { mutableStateOf<String?>(null) }
-    var savedProgress by remember(item.id, initialProgress) { mutableStateOf(initialProgress) }
-    var checked by remember(item.id, initialProgress) { mutableStateOf(initialProgress != null) }
-    var correct by remember(item.id, initialProgress) { mutableStateOf(initialProgress?.correct == true) }
+    val shuffled = rememberSaveable(item.id) { item.options.indices.shuffled() }
+    var selected by rememberSaveable(item.id) { mutableStateOf(setOf<Int>()) }
+    var numeric by rememberSaveable(item.id) { mutableStateOf("") }
+    var order by rememberSaveable(item.id) { mutableStateOf(item.options.indices.shuffled()) }
+    var spot by rememberSaveable(item.id) { mutableStateOf<String?>(null) }
+    var savedProgress by rememberSaveable(item.id, initialProgress) { mutableStateOf(initialProgress) }
+    var checked by rememberSaveable(item.id, initialProgress) { mutableStateOf(initialProgress != null) }
+    var correct by rememberSaveable(item.id, initialProgress) { mutableStateOf(initialProgress?.correct == true) }
     AcademyArticleSurface {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(item.title + " · " + item.type, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
