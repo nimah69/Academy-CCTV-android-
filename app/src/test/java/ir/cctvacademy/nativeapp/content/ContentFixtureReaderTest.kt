@@ -503,4 +503,25 @@ class ContentFixtureReaderTest {
         assertEquals("192.0.2.10", table.rows[1][1].text)
     }
 
+
+    @Test fun parsesPracticeReferencesAndKeepsFigureOmissionTrace() {
+        val json = """{"topics":[{"native_id":"t2","source_html_id":"t2","blocks":[
+            {"id":"practice-ref-1","type":"practice_ref","order":1,"source_path":"1",
+             "source_ref":"#t2::practice[1]","native_ref_id":"practice:sample"},
+            {"id":"figure-1","type":"figure","order":2,"source_path":"2",
+             "source_ref":"#t2::figure[1]","omitted_reason":"visual_asset_requires_native_asset_pipeline:svg",
+             "raw_sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+        ]}]}"""
+        val blocks = ContentFixtureReader.readTopics(json).getValue("t2").blocks
+
+        val practice = blocks[0] as PracticeBlock
+        assertEquals("practice:sample", practice.practiceId)
+        assertEquals("#t2::practice[1]", practice.source.sourceRef)
+
+        val figure = blocks[1] as OmittedBlock
+        assertEquals("visual_asset_requires_native_asset_pipeline:svg", figure.reason)
+        assertEquals("#t2::figure[1]", figure.source.sourceRef)
+    }
+
+
 }
