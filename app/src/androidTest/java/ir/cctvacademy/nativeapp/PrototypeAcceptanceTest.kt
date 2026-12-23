@@ -16,6 +16,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.isEnabled
 import androidx.test.core.app.ApplicationProvider
@@ -71,7 +72,9 @@ class PrototypeAcceptanceTest {
         compose.onNodeWithText("انواع بدنه: Dome، Bullet، Turret، Box").assertIsDisplayed().performClick()
         // LazyColumn composes only visible blocks; explicitly bring the source quiz into view.
         compose.onNodeWithTag("topic-content-list").performScrollToNode(
-            hasText("برای دیوار یا محوطهٔ بیرونی با نیاز به IR قوی و جهت دید مشخص")
+            hasAnyDescendant(
+                hasText("برای دیوار یا محوطهٔ بیرونی با نیاز به IR قوی و جهت دید مشخص")
+            )
         )
         // The first option of this topic's quiz ("Bullet") is the correct one.
         waitUntilExists("quiz options loaded: radio button", SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton))
