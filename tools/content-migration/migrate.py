@@ -408,13 +408,14 @@ def convert(index:dict[str,Any], html_path:Path, chapter:str|None, topic_filter:
                     "raw_sha256":sha(ref),"quiz_id":record["native_id"] if kind=="quiz_ref" else None,
                     "practice_id":record["native_id"] if kind=="practice_ref" else None,
                     "lab_id":record["native_id"] if kind=="lab_ref" else None})
-    outstanding = {
-        "appendices": len(index.get("appendices",[])),
-        "scenarios": len(index.get("case_scenarios",[])),
-    }
-    for kind,count in outstanding.items():
-        if count:
-            review.append({"kind":"adapter_pending","source_collection":kind,"source_count":count,"reason":"structured_converter_not_implemented"})
+    appendices,appendix_review=convert_appendices(index)
+    scenarios=convert_scenarios(index)
+    review.extend(appendix_review)
+    expected_scenarios=len(index.get("case_scenarios",[]))
+    if len(scenarios)!=expected_scenarios: review.append({"kind":"scenario_count_mismatch","expected":expected_scenarios,"actual":len(scenarios)})
+    if len(appendices)!=len(index.get("appendices",[])): review.append({"kind":"appendix_count_mismatch","expected":len(index.get("appendices",[])),"actual":len(appendices)})
+    outstanding = {}
+    
     expected_selected_quizzes=sum(1 for q in index.get("quizzes",[]) if str(q.get("topic_html_id","")) in topic_ids)
     expected_selected_labs=sum(1 for lab in index.get("labs",[]) if str(lab.get("topic_html_id","")) in topic_ids)
     if len(quizzes)!=expected_selected_quizzes: review.append({"kind":"quiz_count_mismatch","expected":expected_selected_quizzes,"actual":len(quizzes)})
@@ -430,7 +431,7 @@ def convert(index:dict[str,Any], html_path:Path, chapter:str|None, topic_filter:
             "images":"external and embedded visual media are excluded from this text fixture pending local asset pipeline",
             "visual_media":"SVG/canvas/video/audio are reported for manual/native media conversion"},
         "migration_audit":{"status":"NEEDS_REVIEW" if review else "PASS","review_items":review,
-            "source_inventory":source_inventory,"converted_counts":{"topics":len(topics),"quizzes":len(quizzes),"practices":len(practices),"labs":len(labs),"internal_references":len(references)}}}
+            "source_inventory":source_inventory,"converted_counts":{"topics":len(topics),"appendices":len(appendices),"quizzes":len(quizzes),"practices":len(practices),"labs":len(labs),"scenarios":len(scenarios),"internal_references":len(references)}}}
     return bundle
 
 def validate(index:dict[str,Any], bundle:dict[str,Any]) -> dict[str,Any]:
