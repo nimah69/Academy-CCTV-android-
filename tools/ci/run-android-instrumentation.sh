@@ -33,7 +33,7 @@ set +e
 timeout --signal=TERM --kill-after=10s 90s gradle --no-daemon --console=plain :app:dependencies --configuration debugAndroidTestRuntimeClasspath > "$DIAG_DIR/androidTestRuntimeClasspath.txt" 2>&1
 dependency_status=$?
 echo "Dependency report exit code: $dependency_status"
-set -e
+# errexit stays off so a failing test run still reaches collect_diagnostics below.
 timeout --signal=INT --kill-after=20s "${TEST_BUDGET_SECONDS}s" gradle --no-daemon --console=plain --stacktrace :app:connectedDebugAndroidTest
 test_status=$?
 set -e
