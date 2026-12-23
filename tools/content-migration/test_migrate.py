@@ -106,4 +106,19 @@ class MigrationTests(unittest.TestCase):
         self.assertEqual("NEEDS_REVIEW",result["status"])
         self.assertEqual(1,result["converted_topics"])
 
+
+    def test_visual_elements_are_explicit_reviewable_figures(self):
+        blocks, issues = migrate.convert_blocks('<svg aria-label="Network map"><circle/></svg>', "t1")
+        self.assertEqual("figure", blocks[0]["type"])
+        self.assertIn("visual_asset_requires_native_asset_pipeline", blocks[0]["omitted_reason"])
+        self.assertEqual("svg", issues[0]["tag"])
+
+    def test_callout_preserves_source_classes_and_label(self):
+        blocks, issues = migrate.convert_blocks(
+            '<div class="tip"><span class="lbl">نکته</span><p>متن آموزشی</p></div>', "t1"
+        )
+        self.assertEqual("callout", blocks[0]["type"])
+        self.assertIn("tip", blocks[0]["classes"])
+        self.assertEqual("نکته", blocks[0]["label"])
+
 if __name__=="__main__": unittest.main()
