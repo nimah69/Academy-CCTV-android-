@@ -145,6 +145,10 @@ def convert_blocks(content_html: str, topic_id: str) -> tuple[list[dict[str,Any]
             path=f"{prefix}.{i}" if prefix else str(i)
             if ch.tag in DROP_TAGS:
                 candidates.append((ch,path)); continue
+            # Interactive exercises and labs have dedicated typed records below;
+            # do not duplicate their markup as prose/callouts.
+            if set(ch.attrs.get("class","").lower().split()) & {"exercise","lab","quiz"}:
+                continue
             if ch.tag in semantic or (ch.tag in {"div","section","article"} and set(ch.attrs.get("class","").split()) & KNOWN_CONTAINER_CLASSES):
                 candidates.append((ch,path))
             else:
