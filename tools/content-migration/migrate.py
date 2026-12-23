@@ -202,6 +202,141 @@ def audit(index:dict[str,Any], html_path:Path|None, chapter:str|None, topic:str|
         if not report["html_hash_matches_index"]: report["status"]="FAILED"
     return report
 
+
+def selected_topic_ids(selected:list[dict[str,Any]]) -> set[str]:
+    return {str(x["topic"].get("html_id") or x["topic"].get("id")) for x in selected if "topic" in x}
+
+def source_content_hash(item:dict[str,Any]) -> str:
+    return sha(str(item.get("content_html","")))
+
+def convert_quizzes(index:dict[str,Any], topic_ids:set[str]) -> list[dict[str,Any]]:
+    out=[]
+    for q in index.get("quizzes",[]):
+        tid=str(q.get("topic_html_id",""))
+        if tid not in topic_ids: continue
+        ref=str(q.get("source_ref",""))
+        content=str(q.get("content_html",""))
+        out.append({
+            "native_id":f"quiz:{sha(ref)[:16]}",
+            "source_html_id":q.get("source_html_id"),
+            "source_ref":ref,
+            "topic_html_id":tid,
+            "ordinal_in_topic":int(q.get("ordinal_in_topic",0)),
+            "question":str(q.get("question","")),
+            "options":q.get("options") or [],
+            "correct_option_indexes":q.get("correct_option_indexes") or [],
+            "explanation":str(q.get("explanation","")),
+            "source_content_html_sha256":sha(content),
+        })
+    return out
+
+def convert_practices(index:dict[str,Any], topic_records:list[dict[str,Any]]) -> list[dict[str,Any]]:
+    by_learning={int(t["topic"]["learning_number"]):str(t["topic"].get("html_id") or t["topic"].get("id"))
+                 for t in topic_records if "topic" in t and t["topic"].get("learning_number") is not None}
+    out=[]
+    for bank in index.get("practice_banks",[]):
+        bank_number=int(bank.get("bank",0))
+        for p in bank.get("items",[]):
+            learning=int(p.get("t",0))
+            topic_id=by_learning.get(learning)
+            if topic_id is None: continue
+            kind=str(p.get("y",""))
+            if kind not in {"single","multi","numeric","order","spot"}:
+                continue
+            answer=p.get("a")
+            if kind in {"multi","order"} and not isinstance(answer,list): continue
+            if kind=="single" and not isinstance(answer,int): continue
+            if kind=="numeric" and not isinstance(answer,(int,float)): continue
+            if kind=="spot" and not isinstance(answer,str): continue
+            extra={k:v for k,v in p.items() if k not in {"id","t","l","y","h","q","o","a","w","x","s","e","g"}}
+            out.append({
+                "native_id":f"practice:{p.get('id','')}",
+                "source_html_id":None,
+                "source_ref":f"practice-bank:{bank_number}/items/{p.get('id','')}",
+                "source_practice_id":str(p.get("id","")),
+                "source_topic_learning_number":learning,
+                "source_topic_html_id":topic_id,
+                "bank_number":bank_number,
+                "level":int(p.get("l",0)),
+                "type":kind,
+                "title":str(p.get("h","")),
+                "prompt":str(p.get("q","")),
+                "options":p.get("o"),
+                "answer":answer,
+                "explanation":str(p.get("w","")),
+                "common_error":str(p.get("x","")),
+                "safety_note":str(p.get("s","")),
+                "numeric_rule":p.get("e") if kind=="numeric" else None,
+                "uninterpreted_source_fields":extra,
+            })
+    return out
+
+def _label_map(root:Node) -> dict[str,str]:
+    labels={}
+    for node,_ in walk(root):
+        if node.tag=="label" and node.attrs.get("for"):
+            labels[node.attrs["for"]]=" ".join(node.text().split())
+    return labels
+
+def convert_lab(item:dict[str,Any], scripts:list[dict[str,Any]]) -> dict[str,Any]:
+    content=str(item.get("content_html","")); root=parse_fragment(content)
+    labels=_label_map(root); controls=[]
+    for order,(node,path) in enumerate(walk(root),1):
+        if node.tag not in {"input","select","textarea","button"}: continue
+        if node.tag=="button" and node.attrs.get("type","button")!="button": continue
+        html_id=node.attrs.get("id")
+        label=labels.get(html_id or "")
+        if not label and node.parent and node.parent.tag=="label": label=" ".join(node.parent.text().split())
+        options=[]
+        if node.tag=="select":
+            for child in node.children:
+                if isinstance(child,Node) and child.tag=="option":
+                    options.append({"value":child.attrs.get("value"),"label":" ".join(child.text().split()),"selected":"selected" in child.attrs})
+        controls.append({"order":order,"tag":node.tag,"html_id":html_id,"label":label,
+                         "input_type":node.attrs.get("type"),"default_value":node.attrs.get("value") or node.attrs.get("placeholder"),
+                         "options":options})
+    refs=[]
+    # Script inventory is metadata only; executable source is never included.
+    content_ids=set(re.findall(r"""(?:id\\s*=\\s*["'])([^"']+)""",content))
+    for script in scripts:
+        src=str(script.get("source",""))
+        if any(f"getElementById('{cid}')" in src or f'getElementById("{cid}")' in src for cid in content_ids):
+            refs.append({"script_ordinal":script.get("ordinal"),"script_html_id":script.get("html_id"),
+                         "source_sha256":script.get("sha256"),"source_bytes":script.get("bytes")})
+    safe=safe_html(root)
+    return {
+        "native_id":f"lab:{sha(str(item.get('source_ref','')))[:16]}",
+        "source_html_id":item.get("source_html_id"),
+        "source_ref":str(item.get("source_ref","")),
+        "raw_html_sha256":sha(content),
+        "safe_raw_html":safe,
+        "topic_html_id":str(item.get("topic_html_id","")),
+        "ordinal_in_topic":int(item.get("ordinal_in_topic",0)),
+        "category":str(item.get("category","")),
+        "title":str(item.get("title","")),
+        "controls":controls,
+        "dynamic_mount_ids":[x for x in content_ids if x and x not in {c.get("html_id") for c in controls}],
+        "script_refs":refs,
+    }
+
+def convert_labs(index:dict[str,Any], topic_ids:set[str]) -> list[dict[str,Any]]:
+    return [convert_lab(x,index.get("scripts",[])) for x in index.get("labs",[]) if str(x.get("topic_html_id","")) in topic_ids]
+
+def convert_internal_references(index:dict[str,Any], topic_ids:set[str]) -> list[dict[str,Any]]:
+    out=[]
+    for i,ref in enumerate(index.get("internal_links",[]),1):
+        source=ref.get("source_section_id")
+        if source and str(source) not in topic_ids: continue
+        href=str(ref.get("href",""))
+        if not href.startswith("#"): continue
+        out.append({"native_id":f"reference:{sha(href+'|'+str(i))[:16]}",
+                    "source_ref":href,"source_topic_id":source,
+                    "source_section_id":ref.get("source_section_id"),
+                    "target_id":str(ref.get("target_id") or href[1:]),
+                    "label":str(ref.get("label","")),
+                    "target_exists":bool(ref.get("target_exists",False))})
+    return out
+
 def convert(index:dict[str,Any], html_path:Path, chapter:str|None, topic_filter:str|None) -> dict[str,Any]:
     selected=source_topics(index,chapter,topic_filter)
     counts=index.get("counts",{})
