@@ -123,7 +123,7 @@ def block_for(node: Node, order: int, path: str, topic_id: str, source_ref: str)
     if tag in {"div","section","article","blockquote","aside"}:
         if cls & KNOWN_CONTAINER_CLASSES:
             kind=next(iter(sorted(cls & KNOWN_CONTAINER_CLASSES)))
-            return {**base,"type":"callout","style":kind,"text":text,"safe_raw_html":safe_html(node)}
+            return {**base,"type":"callout","style":kind,"classes":sorted(cls),"label":next((" ".join(x.text().split()) for x in node.children if isinstance(x,Node) and x.tag=="span" and "lbl" in x.attrs.get("class","").split()),None),"text":text,"safe_raw_html":safe_html(node)}
         # Keep structural wrappers as containers only when they have no child blocks;
         # otherwise recurse to avoid duplicating text in parent and descendants.
         if not any(isinstance(c,Node) and c.tag in {"p","h1","h2","h3","h4","ul","ol","table","pre","div","section","article"} for c in node.children):
