@@ -425,8 +425,8 @@ def convert(index:dict[str,Any], html_path:Path, chapter:str|None, topic_filter:
         "labs":len(index.get("labs",[])),"scenarios":len(index.get("case_scenarios",[])),"internal_references":len(index.get("internal_links",[]))}
     bundle={"schema_version":SCHEMA_VERSION,"source":{"filename":html_path.name,"sha256":source_hash,"bytes":len(html_bytes)},
         "fixture_scope":{"chapter_filter":chapter,"topic_filter":topic_filter,"topic_ids":[t["native_id"] for t in topics]},
-        "chapter_groups":groups,"topics":topics,"appendices":[],"quizzes":quizzes,"practices":practices,"labs":labs,
-        "scenarios":[],"internal_references":references,
+        "chapter_groups":groups,"topics":topics,"appendices":appendices,"quizzes":quizzes,"practices":practices,"labs":labs,
+        "scenarios":scenarios,"internal_references":references,
         "omission_policy":{"motion":"scripts and animated DOM are not executed; native equivalents require explicit engines",
             "images":"external and embedded visual media are excluded from this text fixture pending local asset pipeline",
             "visual_media":"SVG/canvas/video/audio are reported for manual/native media conversion"},
