@@ -73,6 +73,18 @@ class MigrationTests(unittest.TestCase):
         self.assertEqual(1,len(result))
         self.assertEqual("t1",result[0]["source_topic_id"])
 
+    def test_appendix_and_case_scenario_adapters_preserve_source_identity(self):
+        idx={"appendices":[{"html_id":"apB","display_label":"پیوست ب","title":"Ports","content_html":"<h2>Ports</h2><p>80</p>"}],
+             "case_scenarios":[{"html_id":"ch1","appendix_html_id":"apE","title":"Scenario","full_text":"Full scenario","display_order":1}]}
+        appendices,issues=migrate.convert_appendices(idx)
+        scenarios=migrate.convert_scenarios(idx)
+        self.assertEqual("appendix:apB",appendices[0]["native_id"])
+        self.assertEqual("heading",appendices[0]["blocks"][0]["type"])
+        self.assertEqual("ch1",scenarios[0]["html_id"])
+        self.assertEqual("apE",scenarios[0]["appendix_html_id"])
+        self.assertEqual("Full scenario",scenarios[0]["full_text"])
+        self.assertEqual([],issues)
+
     def test_validation_marks_partial_import_for_review(self):
         idx={"counts":{"html_sha256":"a"*64},"chapters":[{"topic_ids":["t1","t2"]}],"topics":[{"html_id":"t1"},{"html_id":"t2"}]}
         bundle={"schema_version":1,"source":{"sha256":"a"*64},"fixture_scope":{},"topics":[{"native_id":"t1","source_content_html_sha256":migrate.sha(""),"blocks":[]}],"migration_audit":{"status":"PASS","review_items":[]}}
