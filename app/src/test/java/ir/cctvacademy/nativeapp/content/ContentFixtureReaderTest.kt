@@ -5,6 +5,18 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class ContentFixtureReaderTest {
+    @Test fun figureBlocksBecomeExplicitOmissionsInsteadOfInvisibleUnknownHtml() {
+        val json = """{"topics":[{"native_id":"figure-test","blocks":[{
+            "id":"figure-1","type":"figure","order":1,"source_path":"1.1",
+            "source_ref":"#figure-test 1.1","source_html_id":null,
+            "raw_sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "tag":"svg","text":"","omitted_reason":"visual_asset_requires_native_asset_pipeline:svg"
+        }]}]}"""
+        val block = ContentFixtureReader.readTopics(json).getValue("figure-test").blocks.single()
+        assertTrue(block is OmittedBlock)
+        assertTrue((block as OmittedBlock).reason.contains("native_asset_pipeline"))
+    }
+
     private val fixture by lazy {
         val file = File("src/main/assets/content-samples-v1.json")
         assertTrue("Audited sample fixture must exist", file.isFile)
