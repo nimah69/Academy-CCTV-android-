@@ -138,6 +138,7 @@ fun AppendixEScreen(nav: NavHostController) {
         items(cards, key = { it.id }) { card ->
             AppendixEChallengeCard(card)
         }
+        item(key = "lesson-nav") { LessonNavigationBar("apE", nav) }
         if (cards.isEmpty()) item { Text("چالشی با این فیلترها پیدا نشد.") }
     }
 }

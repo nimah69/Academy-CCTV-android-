@@ -113,6 +113,25 @@ class PrototypeAcceptanceTest {
     }
 
     @Test
+    fun movesToNextAndPreviousLessonFromTheEndOfALesson() {
+        val title = "انواع بدنه: Dome، Bullet، Turret، Box"
+        waitAndScrollTo("home-list", "فصل ۹ — انواع دوربین و PTZ")
+        compose.onNodeWithText("فصل ۹ — انواع دوربین و PTZ").performClick()
+        waitUntilExists("chapter loaded", hasText(title))
+        compose.onNodeWithText(title).performClick()
+
+        awaitStage("scroll to lesson navigation") {
+            runCatching { compose.onNodeWithTag("topic-content-list").performScrollToNode(hasTestTag("lesson-nav")) }.isSuccess
+        }
+        compose.onNodeWithTag("lesson-previous").performScrollTo().performClick()
+        waitUntilExists("previous lesson opened", hasText("شبیه‌ساز جدول MAC"))
+
+        waitUntilExists("navigation of previous lesson", hasTestTag("lesson-next"))
+        compose.onNodeWithTag("lesson-next").performScrollTo().performClick()
+        waitUntilExists("returned to the first lesson", hasText(title))
+    }
+
+    @Test
     fun displaysImportedPracticeSamples() {
         compose.onNodeWithText("تمرین").performClick()
         waitUntilExists("practice content loaded", hasText("13 تمرین بارگذاری‌شده از محتوای ممیزی‌شده"))

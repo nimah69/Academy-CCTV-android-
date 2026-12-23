@@ -77,6 +77,7 @@ fun InterviewQuestionsScreen(nav: NavHostController) {
                         }
                     }
                 }
+                item(key = "lesson-nav") { LessonNavigationBar("apH", nav) }
             }
         }
     }

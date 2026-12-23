@@ -121,7 +121,7 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
                     ChapterScreen(it.arguments?.getInt("number") ?: 1, nav, repo)
                 }
                 composable("topic/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) {
-                    TopicScreen(it.arguments?.getString("id") ?: "t109", repo)
+                    TopicScreen(it.arguments?.getString("id") ?: "t109", nav, repo)
                 }
                 composable("appendix/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) {
                     val appendixId = it.arguments?.getString("id") ?: "apA"
@@ -630,10 +630,12 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
                 Text("محتوای این پیوست هنوز به Native منتقل نشده است؛ محتوای مرجع حفظ شده است.")
             }
         }
+        item(key = "lesson-nav") { LessonNavigationBar(id, nav) }
     }
 }
 @Composable
-private fun TopicScreen(id: String, repo: AcademyRepository) {
+private fun TopicScreen(id: String, nav: androidx.navigation.NavHostController, repo: AcademyRepository) {
+    val footer: @Composable () -> Unit = { LessonNavigationBar(id, nav) }
     LaunchedEffect(id) { repo.markVisited(id) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -712,11 +714,12 @@ private fun TopicScreen(id: String, repo: AcademyRepository) {
                             } }
                         )
                     }
+                    item(key = "lesson-nav") { footer() }
                 }
             } else when (id) {
-                "t381" -> SubnetTopicScreen(topic?.title)
-                "t15" -> ChecklistTopicScreen()
-                "t383" -> MacTopicScreen(topic?.title)
+                "t381" -> SubnetTopicScreen(topic?.title, footer)
+                "t15" -> ChecklistTopicScreen(footer)
+                "t383" -> MacTopicScreen(topic?.title, footer)
                 else -> SimpleTopic("موضوع " + id, "این موضوع در فهرست نمونه موجود نیست.")
             }
         }
@@ -825,13 +828,14 @@ private fun BodyTypeLab() {
 }
 
 @Composable
-private fun SubnetTopicScreen(pageTitle: String?) {
+private fun SubnetTopicScreen(pageTitle: String?, footer: @Composable () -> Unit) {
     AcademyArticleColumn {
         AcademyArticleHeading("CIDR و ساب‌نت‌بندی: محاسبه شبکه، Broadcast و تعداد میزبان", pageTitle)
         AcademyArticleBody("در پروژه‌های بزرگ، یک شبکهٔ /24 با ۲۵۴ آدرس کافی نیست یا لازم است دوربین‌ها، NVR و مدیریت در بخش‌های جدا باشند. هر زیرشبکه یک مرز اعتماد است که می‌توان برایش ACL نوشت. اگر ماسک را اشتباه بنویسی، دو دستگاه کنار هم همدیگر را «شبکهٔ دیگر» می‌بینند.")
         AcademyArticleBody("تعداد میزبان قابل‌استفاده = 2^(32−n) − 2 (آدرس شبکه و Broadcast کم می‌شوند). اندازه بلوک = 256 − mask.")
         SubnetReferenceTable()
         SubnetLabCard()
+        footer()
     }
 }
 
@@ -923,12 +927,13 @@ private fun PingSimulatorCard() {
 }
 
 @Composable
-private fun ChecklistTopicScreen() {
+private fun ChecklistTopicScreen(footer: @Composable () -> Unit) {
     AcademyArticleColumn {
         AcademyArticleHeading("عیب‌یابی: Ping موفق، ولی تصویر در NVR نیست — ۱۲ مورد")
         AcademyArticleBody("Ping فقط نشان می‌دهد مسیر شبکه تا IP برقرار است؛ پورت، احراز هویت و تنظیمات Stream جداگانه بررسی می‌شوند.")
         AcademyArticleBody("موارد PDF: نام کاربری و رمز عبور، پورت سرویس، پروتکل ارتباطی، ONVIF، سازگاری دوربین و NVR، تنظیمات Stream، پهنای باند، Firewall، ACL، Firmware، تنظیمات Codec و وضعیت سرویس‌های دوربین.")
         PingChecklistCard()
+        footer()
     }
 }
 
@@ -952,11 +957,12 @@ private fun PingChecklistCard() {
 }
 
 @Composable
-private fun MacTopicScreen(pageTitle: String?) {
+private fun MacTopicScreen(pageTitle: String?, footer: @Composable () -> Unit) {
     AcademyArticleColumn {
         AcademyArticleHeading("سوئیچ مدیریتی و غیرمدیریتی و جدول MAC", pageTitle)
         AcademyArticleBody("Switch در جدول MAC می‌نویسد هر آدرس MAC پشت کدام پورت است. با دیدن MAC مبدأ هر فریم، آن را به پورت ورودی نسبت می‌دهد؛ مقصد ناشناخته یا Broadcast به همه پورت‌ها (جز ورودی) Flood می‌شود.")
         MacSimulatorCard()
+        footer()
     }
 }
 
