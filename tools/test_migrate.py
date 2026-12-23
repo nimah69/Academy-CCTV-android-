@@ -1,3 +1,4 @@
+import gzip
 import json
 import tempfile
 import unittest
@@ -48,6 +49,38 @@ class ManifestTests(unittest.TestCase):
             manifest = module.build_manifest(index, html, {"topics": [{"native_id": "t1"}]})
         self.assertEqual("PARTIAL", manifest["inventory"]["chapters"][0]["migration"]["status"])
         self.assertEqual(1, manifest["inventory"]["chapters"][0]["migration"]["converted_topics"])
+
+    def test_appendix_registry_covers_special_and_generic_modes(self):
+        index = {"appendices": [{"html_id": x, "title": x} for x in
+                                ("apA", "apB", "apC", "apD", "apE", "apF", "apG", "apH", "apI")]}
+        plan = module.inventory(index)["appendices"]
+        self.assertEqual(9, len(plan))
+        self.assertEqual("build_appendix_a.py", plan[0]["builder"])
+        self.assertEqual("build_appendix_static.py", plan[1]["builder"])
+        self.assertEqual("build_appendix_h.py", plan[7]["builder"])
+        self.assertEqual("validate_appendix_h.py", plan[7]["validator"])
+
+    def test_appendix_asset_names_are_stable(self):
+        self.assertEqual("appendix-a-native.json.gz", module.appendix_asset_name("apA"))
+        self.assertEqual("appendix-h-interview-native.json.gz", module.appendix_asset_name("apH"))
+        self.assertEqual("appendix-i-native.json.gz", module.appendix_asset_name("apI"))
+
+    def test_appendix_commands_route_to_correct_adapters(self):
+        html, index, output = Path("index.html"), Path("source-index.json"), Path("out.json.gz")
+        self.assertIn("build_appendix_e.py", module.appendix_builder_command("apE", html, index, output)[1])
+        self.assertEqual(["--index-html", "index.html", "--output", "out.json.gz"],
+                         module.appendix_builder_command("apH", html, index, output)[2:])
+        self.assertIn("--appendix", module.appendix_builder_command("apC", html, index, output))
+
+    def test_generic_appendix_validation_checks_identity(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            asset = Path(tmp) / "apB.json.gz"
+            with gzip.open(asset, "wt", encoding="utf-8") as stream:
+                json.dump({"native_id": "appendix:apB", "source_html_id": "apB",
+                           "source_html_sha256": "abc"}, stream)
+            result = module.validate_generic_appendix(asset, "apB")
+        self.assertEqual("PASS", result["status"])
+        self.assertEqual("appendix:apB", result["native_id"])
 
 
 if __name__ == "__main__":
