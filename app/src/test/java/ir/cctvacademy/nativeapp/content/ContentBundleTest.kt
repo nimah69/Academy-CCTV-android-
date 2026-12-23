@@ -32,6 +32,32 @@ class ContentBundleTest {
     }
 
     @Test
+    fun mergesFirstChapterLessonWithoutLosingItsQuizReferencesOrSourceOrder() {
+        val baseJson = File("src/main/assets/content-samples-v1.json").readText(Charsets.UTF_8)
+        val lessonJson = File("src/main/assets/chapter1-t2-native.json").readText(Charsets.UTF_8)
+        val base = ContentFixtureReader.readBundle(baseJson)
+        val lesson = ContentFixtureReader.readBundle(lessonJson)
+        val merged = ContentFixtureReader.mergeBundles(base, lesson)
+
+        val topic = merged.topics.single { it.id == "t2" }
+        assertEquals("LAN و WAN", topic.title)
+        assertEquals(2, merged.quizzes.count { it.topicId == "t2" })
+        assertEquals(10, topic.blocks.size)
+        assertEquals(2, topic.blocks.filterIsInstance<QuizBlock>().size)
+        assertEquals(1, topic.blocks.filterIsInstance<OmittedBlock>().size)
+
+        val quizzesById = merged.quizzes.associateBy { it.id }
+        topic.blocks.filterIsInstance<QuizBlock>().forEach { ref ->
+            assertTrue("Unresolved quiz reference: ${ref.quizId}", quizzesById.containsKey(ref.quizId))
+        }
+
+        val chapterOne = merged.chapterGroups.single { it.id == "group:nav-01" }
+        assertTrue(chapterOne.topicIds.containsAll(listOf("t1", "t2", "t14", "t382")))
+        assertTrue(chapterOne.topicIds.indexOf("t1") < chapterOne.topicIds.indexOf("t2"))
+        assertTrue(chapterOne.topicIds.indexOf("t2") < chapterOne.topicIds.indexOf("t382"))
+    }
+
+    @Test
     fun bundlePreservesCrossReferencesAndStableIds() {
         val json = File("src/main/assets/content-samples-v1.json").readText(Charsets.UTF_8)
         val bundle = ContentFixtureReader.readBundle(json)
