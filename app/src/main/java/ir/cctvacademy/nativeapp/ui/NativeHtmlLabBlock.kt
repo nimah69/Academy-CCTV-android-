@@ -21,6 +21,11 @@ import ir.cctvacademy.nativeapp.domain.*
 @Composable
 fun NativeHtmlLabBlock(lab: AcademyLab) {
     when (lab.source.sourceRef) {
+
+        "#t5 .lab[1]" -> PrivatePublicHtmlLab(lab)
+        "#t7 .lab[1]" -> SameSubnetHtmlLab(lab)
+        "#t8 .lab[1]" -> GatewayHtmlLab(lab)
+        "#t381 .lab[1]" -> SubnetCalculatorHtmlLab(lab)
         "#t14 .lab[1]" -> PingHtmlLab(lab)
         "#t109 .lab[1]" -> CameraBodyHtmlLab(lab)
         "#t382 .lab[1]" -> RouterHtmlLab(lab)
@@ -46,6 +51,84 @@ internal fun labHeading(title: String, hasControls: Boolean): String {
     val cut = trimmed.indexOfLast { it == '.' || it == '؟' || it == '?' || it == '!' }
     if (cut < 0 || trimmed.substring(cut + 1).isBlank()) return trimmed
     return trimmed.substring(0, cut + 1).trim()
+}
+
+
+@Composable
+private fun PrivatePublicHtmlLab(lab: AcademyLab) {
+    var ip by rememberSaveable(lab.id) { mutableStateOf("192.168.1.50") }
+    var result by rememberSaveable(lab.id) { mutableStateOf<SourceLabResult?>(null) }
+    HtmlLabCard(lab) {
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+            OutlinedTextField(ip, { ip = it; result = null }, label = { Text("IP Address") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+        }
+        Button(onClick = { result = SourceHtmlLabEngines.classifyPrivatePublicIp(ip) }) { Text("تشخیص") }
+        result?.let { LabResultText(it) }
+    }
+}
+
+@Composable
+private fun SameSubnetHtmlLab(lab: AcademyLab) {
+    var camera by rememberSaveable(lab.id) { mutableStateOf("192.168.1.50") }
+    var nvr by rememberSaveable(lab.id) { mutableStateOf("192.168.1.200") }
+    var prefix by rememberSaveable(lab.id) { mutableIntStateOf(24) }
+    var result by rememberSaveable(lab.id) { mutableStateOf<SourceLabResult?>(null) }
+    val prefixes = listOf(16, 24, 25, 26)
+    HtmlLabCard(lab) {
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+            OutlinedTextField(camera, { camera = it; result = null }, label = { Text("IP دوربین") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+            OutlinedTextField(nvr, { nvr = it; result = null }, label = { Text("IP NVR") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+        }
+        PrefixSelector(prefix, prefixes) { prefix = it; result = null }
+        Button(onClick = { result = SourceHtmlLabEngines.sameSubnet(camera, nvr, prefix) }) { Text("بررسی") }
+        result?.let { LabResultText(it) }
+    }
+}
+
+@Composable
+private fun GatewayHtmlLab(lab: AcademyLab) {
+    var first by rememberSaveable(lab.id) { mutableStateOf("192.168.1.50") }
+    var second by rememberSaveable(lab.id) { mutableStateOf("192.168.1.200") }
+    var prefix by rememberSaveable(lab.id) { mutableIntStateOf(24) }
+    var result by rememberSaveable(lab.id) { mutableStateOf<SourceLabResult?>(null) }
+    HtmlLabCard(lab) {
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+            OutlinedTextField(first, { first = it; result = null }, label = { Text("IP دستگاه ۱") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+            OutlinedTextField(second, { second = it; result = null }, label = { Text("IP دستگاه ۲") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+        }
+        PrefixSelector(prefix, listOf(24, 25, 16)) { prefix = it; result = null }
+        Button(onClick = { result = SourceHtmlLabEngines.gatewayRequired(first, second, prefix) }) { Text("تحلیل") }
+        result?.let { LabResultText(it) }
+    }
+}
+
+@Composable
+private fun PrefixSelector(prefix: Int, options: List<Int>, onSelect: (Int) -> Unit) {
+    var expanded by remember { mutableStateOf(false) }
+    Box {
+        OutlinedButton(onClick = { expanded = true }) { Text("/$prefix") }
+        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            options.forEach { value ->
+                DropdownMenuItem(text = { Text("/$value") }, onClick = { onSelect(value); expanded = false })
+            }
+        }
+    }
+}
+
+@Composable
+private fun SubnetCalculatorHtmlLab(lab: AcademyLab) {
+    var ip by rememberSaveable(lab.id) { mutableStateOf("192.168.10.77") }
+    var prefix by rememberSaveable(lab.id) { mutableStateOf("26") }
+    var result by rememberSaveable(lab.id) { mutableStateOf(SourceHtmlLabEngines.subnetCalculator(ip, prefix)) }
+    HtmlLabCard(lab) {
+        Text("آدرس IPv4 و طول پیشوند را وارد کن.")
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+            OutlinedTextField(ip, { ip = it }, label = { Text("IP Address") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+            OutlinedTextField(prefix, { prefix = it }, label = { Text("Prefix (۰ تا ۳۲)") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), modifier = Modifier.fillMaxWidth(), singleLine = true)
+            Button(onClick = { result = SourceHtmlLabEngines.subnetCalculator(ip, prefix) }) { Text("محاسبه") }
+            Text(result, modifier = Modifier.fillMaxWidth())
+        }
+    }
 }
 
 @Composable
