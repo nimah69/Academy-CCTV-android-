@@ -90,82 +90,140 @@ def walk(node: Node, path: str="") -> list[tuple[Node,str]]:
 def first_class(node: Node) -> str:
     return node.attrs.get("class","").split()[0].lower() if node.attrs.get("class") else ""
 
-def block_for(node: Node, order: int, path: str, topic_id: str, source_ref: str) -> dict[str,Any] | None:
-    tag=node.tag.lower(); cls=set(node.attrs.get("class","").lower().split())
-    raw=node.render(); digest=sha(raw); ref=f"#{topic_id} {path}"
-    base={"id":f"block:{topic_id}:{sha(path+'|'+digest)[:16]}","order":order,"source_path":path,"source_ref":ref,"source_html_id":node.attrs.get("id"),"raw_sha256":digest}
-    text=" ".join(node.text().split())
-    if tag in DROP_TAGS: return {**base,"type":"motion_omitted","omitted_reason":f"active_or_embedded_content:{tag}"}
-    if tag in {"h1","h2","h3","h4","h5","h6"}:
-        return {**base,"type":"heading","level":int(tag[1]),"text":text}
-    if tag=="p":
-        if not text: return None
-        return {**base,"type":"paragraph","text":text}
-    if tag in {"ul","ol"}:
-        items=[" ".join(x.text().split()) for x in node.children if isinstance(x,Node) and x.tag=="li"]
-        return {**base,"type":"list","ordered":tag=="ol","items":items}
-    if tag=="table":
-        rows=[]
-        for tr in (x for x,_ in walk(node) if x.tag=="tr"):
-            cells=[]
-            for c in tr.children:
-                if isinstance(c,Node) and c.tag in {"td","th"}:
-                    cells.append({"text":" ".join(c.text().split()),"header":c.tag=="th","column_span":int(c.attrs.get("colspan","1") or 1),"row_span":int(c.attrs.get("rowspan","1") or 1)})
-            if cells: rows.append(cells)
-        return {**base,"type":"table","rows":rows}
-    if tag=="pre":
-        return {**base,"type":"code","text":node.text()}
-    if tag in {"strong","b","em","i","span","a","code"} and text:
-        return {**base,"type":"text_fragment" if tag!="code" else "inline_code","text":text}
-    if tag in {"img","svg","canvas","video","audio","picture"}:
-        # Current native fixture policy intentionally excludes visual payloads.
-        return {**base,"type":"figure","omitted_reason":f"visual_asset_requires_native_asset_pipeline:{tag}"}
-    if tag in {"div","section","article","blockquote","aside"}:
-        if cls & KNOWN_CONTAINER_CLASSES:
-            kind=next(iter(sorted(cls & KNOWN_CONTAINER_CLASSES)))
-            return {**base,"type":"callout","style":kind,"classes":sorted(cls),"label":next((" ".join(x.text().split()) for x in node.children if isinstance(x,Node) and x.tag=="span" and "lbl" in x.attrs.get("class","").split()),None),"text":text,"safe_raw_html":safe_html(node)}
-        # Keep structural wrappers as containers only when they have no child blocks;
-        # otherwise recurse to avoid duplicating text in parent and descendants.
-        if not any(isinstance(c,Node) and c.tag in {"p","h1","h2","h3","h4","ul","ol","table","pre","div","section","article"} for c in node.children):
-            return {**base,"type":"paragraph","text":text} if text else None
-        return None
-    if text or raw:
-        return {**base,"type":"html_fragment","tag":tag,"text":text,"safe_raw_html":safe_html(node),"omitted_reason":"unmapped_html_element_requires_review"}
+INLINE_TAGS = {"a", "b", "bdi", "br", "code", "em", "i", "mark", "small", "span", "strong", "sub", "sup", "u"}
+CONTAINER_TAGS = {"div", "section", "article", "blockquote", "aside", "details", "header", "footer", "main", "nav"}
+VISUAL_TAGS = {"img", "svg", "canvas", "video", "audio", "picture"}
+INTERACTIVE_CLASSES = {"exercise": "quiz_ref", "quiz": "quiz_ref", "lab": "lab_ref"}
+
+def classes_of(node: Node) -> set[str]:
+    return set(node.attrs.get("class","").lower().split())
+
+def omitted_visual(node: Node) -> str | None:
+    """Reason when a whole subtree is excluded from the text fixture, else None."""
+    if node.tag in VISUAL_TAGS: return f"visual_asset_requires_native_asset_pipeline:{node.tag}"
+    if node.tag=="figure" and (classes_of(node) & {"topic-diagram","topic-image-reference"} or any(x.tag in {"img","svg"} for x,_ in walk(node))):
+        return "visual_asset_requires_native_asset_pipeline:figure"
+    if "motion" in classes_of(node): return "motion_excluded_by_native_policy"
     return None
 
-def convert_blocks(content_html: str, topic_id: str) -> tuple[list[dict[str,Any]],list[dict[str,str]]]:
-    root=parse_fragment(content_html); blocks=[]; review=[]
-    candidates=[]
-    # Emit only top-level semantic blocks. Nested content is retained by its parent
-    # raw fragment or represented in a table/list; unsupported descendants are audited.
-    semantic={"h1","h2","h3","h4","h5","h6","p","ul","ol","table","pre","img","svg","canvas","video","audio","picture","blockquote","aside"}
-    def visit(parent:Node, prefix=""):
-        for i,ch in enumerate(parent.children,1):
-            if not isinstance(ch,Node): continue
+def visible_text(node: Any) -> str:
+    if isinstance(node,str): return node
+    if node.tag=="br": return "\n"
+    if node.tag in DROP_TAGS or node.tag=="style" or omitted_visual(node): return ""
+    text="".join(visible_text(x) for x in node.children)
+    return text if node.tag in INLINE_TAGS else f"\n{text}\n"
+
+def clean_text(text: str) -> str:
+    """Collapse spacing but keep the source line breaks."""
+    return "\n".join(line for line in (" ".join(x.split()) for x in text.split("\n")) if line)
+
+def only_inline(node: Node) -> bool:
+    return all(isinstance(x,str) or (x.tag in INLINE_TAGS and only_inline(x)) for x in node.children)
+
+def convert_blocks(content_html: str, topic_id: str, refs: dict[str,list[dict[str,Any]]] | None = None) -> tuple[list[dict[str,Any]],list[dict[str,str]]]:
+    """Convert a source fragment in document order. Every visible text node ends up in a block.
+
+    refs holds the typed quiz/lab records; each one is placed where its source markup was.
+    """
+    root=parse_fragment(content_html); review=[]; used={"quiz_ref":0,"lab_ref":0}; counter=[0]
+
+    def block(path: str, raw: str, kind: str, **fields: Any) -> dict[str,Any]:
+        counter[0]+=1
+        return {"id":f"block:{topic_id}:{sha(path+'|'+raw)[:16]}","order":counter[0],"source_path":path,
+                "source_ref":f"#{topic_id} {path}","source_html_id":None,"raw_sha256":sha(raw),"type":kind,**fields}
+
+    def convert_children(parent: Node, prefix: str) -> list[dict[str,Any]]:
+        out: list[dict[str,Any]] = []; run: list[tuple[str,Any]] = []
+        def flush():
+            if not run: return
+            text=clean_text("".join(visible_text(x) for _,x in run))
+            if text:
+                raw="".join(x.render() if isinstance(x,Node) else x for _,x in run)
+                out.append(block(run[0][0],raw,"text_fragment",text=text))
+            run.clear()
+        for i,child in enumerate(parent.children,1):
             path=f"{prefix}.{i}" if prefix else str(i)
-            if ch.tag in DROP_TAGS:
-                candidates.append((ch,path)); continue
-            # Interactive exercises and labs have dedicated typed records below;
-            # do not duplicate their markup as prose/callouts.
-            if set(ch.attrs.get("class","").lower().split()) & {"exercise","lab","quiz"}:
-                continue
-            if ch.tag in semantic or (ch.tag in {"div","section","article"} and set(ch.attrs.get("class","").split()) & KNOWN_CONTAINER_CLASSES):
-                candidates.append((ch,path))
-            else:
-                # A leaf/custom element with meaningful text must remain visible to
-                # the converter so it becomes an explicit html_fragment review item.
-                if ch.text().strip() and not any(isinstance(x,Node) for x in ch.children):
-                    candidates.append((ch,path))
-                else:
-                    visit(ch,path)
-    visit(root)
-    for n,(node,path) in enumerate(candidates,1):
-        block=block_for(node,n,path,topic_id,f"#{topic_id}")
-        if block:
-            blocks.append(block)
-            if block["type"]=="html_fragment" or block.get("omitted_reason"):
-                review.append({"source_path":path,"tag":node.tag,"reason":block.get("omitted_reason","unknown")})
+            if isinstance(child,str) or (child.tag in INLINE_TAGS and only_inline(child) and not classes_of(child) & {"lbl","motion"}):
+                run.append((path,child)); continue
+            flush()
+            out.extend(convert_node(child,path))
+        flush()
+        return out
+
+    def convert_node(node: Node, path: str) -> list[dict[str,Any]]:
+        tag=node.tag; cls=classes_of(node); raw=node.render(); text=clean_text(visible_text(node))
+        if tag=="style": return []
+        if tag in DROP_TAGS:
+            review.append({"source_path":path,"tag":tag,"reason":f"active_or_embedded_content:{tag}"})
+            return [block(path,raw,"motion_omitted",omitted_reason=f"active_or_embedded_content:{tag}")]
+        reason=omitted_visual(node)
+        if reason:
+            kind="motion_omitted" if reason.startswith("motion") else "figure"
+            review.append({"source_path":path,"tag":tag,"reason":reason})
+            return [block(path,raw,kind,omitted_reason=reason)]
+        interactive=next((INTERACTIVE_CLASSES[c] for c in sorted(cls) if c in INTERACTIVE_CLASSES),None)
+        if interactive:
+            records=(refs or {}).get(interactive,[]); n=used[interactive]; used[interactive]+=1
+            if n<len(records):
+                ref=str(records[n].get("source_ref",""))
+                return [block(path,ref,interactive,source_ref=ref,native_ref_id=records[n]["native_id"])]
+            if refs is not None:
+                review.append({"source_path":path,"tag":tag,"reason":f"no_typed_record_for_{interactive}"})
+            return []
+        if re.fullmatch(r"h[1-6]",tag): return [block(path,raw,"heading",level=int(tag[1]),text=text)]
+        if tag=="p": return [block(path,raw,"paragraph",text=text)] if text else []
+        if tag in {"ul","ol"}:
+            items=[clean_text(visible_text(x)) for x in node.children if isinstance(x,Node) and x.tag=="li"]
+            return [block(path,raw,"list",ordered=tag=="ol",items=items)]
+        if tag=="table":
+            rows=[]
+            for tr in (x for x,_ in walk(node) if x.tag=="tr"):
+                cells=[{"text":clean_text(visible_text(c)),"header":c.tag=="th","column_span":int(c.attrs.get("colspan","1") or 1),"row_span":int(c.attrs.get("rowspan","1") or 1)}
+                       for c in tr.children if isinstance(c,Node) and c.tag in {"td","th"}]
+                if cells: rows.append(cells)
+            caption=next((clean_text(visible_text(x)) for x,_ in walk(node) if x.tag=="caption"),"")
+            return [block(path,raw,"table",rows=rows,**({"caption":caption} if caption else {}))]
+        if tag=="pre": return [block(path,raw,"code",text=node.text())]
+        if tag in INLINE_TAGS or tag in {"summary","label","button","li"}:
+            if not text: return []
+            return [block(path,raw,"inline_code" if tag=="code" else "text_fragment",text=text,**({"classes":sorted(cls)} if cls else {}))]
+        if tag in CONTAINER_TAGS or tag=="figure":
+            if not cls and only_inline(node) and tag!="details":
+                return [block(path,raw,"paragraph",text=text)] if text else []
+            label=next((clean_text(visible_text(x)) for x in node.children if isinstance(x,Node) and "lbl" in classes_of(x)),None)
+            outer=block(path,raw,"disclosure" if tag=="details" else "callout" if cls else "section",text=text,classes=sorted(cls),label=label)
+            if cls: outer["style"]=next(iter(sorted(cls & KNOWN_CONTAINER_CLASSES or cls)))
+            outer["children"]=convert_children(node,path)
+            return [outer] if outer["children"] else []
+        review.append({"source_path":path,"tag":tag,"reason":"unmapped_html_element_requires_review"})
+        return [block(path,raw,"html_fragment",tag=tag,text=text,safe_raw_html=safe_html(node),omitted_reason="unmapped_html_element_requires_review")]
+
+    blocks=convert_children(root,"")
+    for kind,records in (refs or {}).items():
+        if len(records)!=used[kind]:
+            review.append({"source_path":"-","tag":kind,"reason":f"record_count_mismatch:{len(records)}_records_{used[kind]}_positions"})
     return blocks,review
+
+def missing_source_text(content_html: str, record: dict[str,Any]) -> list[str]:
+    """Visible source strings (outside visuals, motion, scripts, quizzes and labs) absent from the blocks."""
+    wanted: list[str] = []
+    def collect(node: Node):
+        if node.tag in DROP_TAGS or node.tag=="style" or omitted_visual(node) or classes_of(node) & set(INTERACTIVE_CLASSES): return
+        for x in node.children:
+            if isinstance(x,Node): collect(x)
+            elif x.strip(): wanted.append(x)
+    collect(parse_fragment(content_html))
+    found: list[str] = []
+    def gather(value: Any):
+        if isinstance(value,str): found.append(value)
+        elif isinstance(value,list):
+            for x in value: gather(x)
+        elif isinstance(value,dict):
+            for key in ("text","items","rows","caption","children"):
+                if key in value: gather(value[key])
+    gather(record.get("blocks",[]))
+    haystack="".join("".join(found).split())
+    return [x.strip() for x in wanted if "".join(x.split()) not in haystack]
 
 def load_json(path: Path) -> dict[str,Any]:
     data=json.loads(path.read_text(encoding="utf-8"))
@@ -310,6 +368,8 @@ def convert_lab(item:dict[str,Any], scripts:list[dict[str,Any]]) -> dict[str,Any
     safe=safe_html(root)
     return {
         "native_id":f"lab:{sha(str(item.get('source_ref','')))[:16]}",
+        "control_count":len(controls),
+        "control_ids":[c["html_id"] for c in controls if c["html_id"]],
         "source_html_id":item.get("source_html_id"),
         "source_ref":str(item.get("source_ref","")),
         "raw_html_sha256":sha(content),
@@ -351,7 +411,7 @@ def convert_scenarios(index:dict[str,Any]) -> list[dict[str,Any]]:
         html_id=str(item.get("html_id",""))
         out.append({"html_id":html_id,"appendix_html_id":str(item.get("appendix_html_id","")),
             "title":str(item.get("title","")),"full_text":str(item.get("full_text","")),
-            "display_order":int(item.get("display_order",order))})
+            "content_html":safe_html(parse_fragment(str(item.get("content_html",""))))})
     return out
 
 def convert_internal_references(index:dict[str,Any], topic_ids:set[str]) -> list[dict[str,Any]]:
@@ -361,9 +421,7 @@ def convert_internal_references(index:dict[str,Any], topic_ids:set[str]) -> list
         if source and str(source) not in topic_ids: continue
         href=str(ref.get("href",""))
         if not href.startswith("#"): continue
-        out.append({"native_id":f"reference:{sha(href+'|'+str(i))[:16]}",
-                    "source_ref":href,"source_topic_id":source,
-                    "source_section_id":ref.get("source_section_id"),
+        out.append({"source_section_id":str(source) if source else None,"href":href,
                     "target_id":str(ref.get("target_id") or href[1:]),
                     "label":str(ref.get("label","")),
                     "target_exists":bool(ref.get("target_exists",False))})
@@ -393,27 +451,24 @@ def convert(index:dict[str,Any], html_path:Path, chapter:str|None, topic_filter:
         if "topic" not in item:
             review.append({"kind":"missing_topic","id":item["missing_topic_id"]}); continue
         t=item["topic"]; tid=str(t.get("html_id") or t.get("id")); content=str(t.get("content_html",""))
-        blocks,issues=convert_blocks(content,tid)
-        for issue in issues: review.append({"kind":"block","topic_id":tid,**issue})
         ch=item["chapter"]
-        topics.append({"native_id":tid,"source_html_id":tid,"source_ref":f"#{tid}","chapter_group_title":str(ch.get("title","")),"display_label":str(t.get("display_label","")),"learning_number":t.get("learning_number"),"title":str(t.get("title","")),"display_order_in_chapter":item["topic_order"],"source_order_in_index":item["topic_order"],"source_content_html_sha256":sha(content),"element_counts":t.get("element_counts",{}),"blocks":blocks})
+        topics.append({"native_id":tid,"source_html_id":tid,"source_ref":f"#{tid}","chapter_group_title":str(ch.get("title","")),"display_label":str(t.get("display_label","")),"learning_number":t.get("learning_number"),"title":str(t.get("title","")),"display_order_in_chapter":item["topic_order"],"source_order_in_index":item["topic_order"],"source_content_html_sha256":sha(content),"element_counts":t.get("element_counts",{}),"blocks":[]})
     topic_ids=selected_topic_ids(selected)
     quizzes=convert_quizzes(index,topic_ids)
     practices=convert_practices(index,selected)
     labs=convert_labs(index,topic_ids)
     references=convert_internal_references(index,topic_ids)
-    quiz_counts={}
-    for q in quizzes: quiz_counts[q["topic_html_id"]]=quiz_counts.get(q["topic_html_id"],0)+1
-    practice_counts={}
-    for p in practices: practice_counts[p["source_topic_html_id"]]=practice_counts.get(p["source_topic_html_id"],0)+1
-    lab_counts={}
-    for lab in labs: lab_counts[lab["topic_html_id"]]=lab_counts.get(lab["topic_html_id"],0)+1
+    contents={str(x["topic"].get("html_id") or x["topic"].get("id")):str(x["topic"].get("content_html","")) for x in selected if "topic" in x}
     for topic in topics:
         tid=topic["native_id"]
-        for kind,records,key in (("quiz_ref",quizzes,"topic_html_id"),("practice_ref",practices,"source_topic_html_id"),("lab_ref",labs,"topic_html_id")):
-            matches=[x for x in records if x.get(key)==tid]
-            for n,record in enumerate(matches,1):
-                topic["blocks"].append(make_reference_block(tid,kind,record,len(topic["blocks"])+1))
+        refs={"quiz_ref":sorted((q for q in quizzes if q["topic_html_id"]==tid),key=lambda q:q["ordinal_in_topic"]),
+              "lab_ref":sorted((x for x in labs if x["topic_html_id"]==tid),key=lambda x:x["ordinal_in_topic"])}
+        blocks,issues=convert_blocks(contents[tid],tid,refs)
+        for issue in issues: review.append({"kind":"block","topic_id":tid,**issue})
+        for record in (p for p in practices if p["source_topic_html_id"]==tid):
+            last=max((x["order"] for x in blocks),default=0)
+            blocks.append(make_reference_block(tid,"practice_ref",record,last+1))
+        topic["blocks"]=blocks
     appendices,appendix_review=convert_appendices(index)
     scenarios=convert_scenarios(index)
     review.extend(appendix_review)
@@ -465,6 +520,8 @@ def validate(index:dict[str,Any], bundle:dict[str,Any]) -> dict[str,Any]:
             expected_fragment=sha(str(source_topic.get("content_html","")))
             if topic.get("source_content_html_sha256")!=expected_fragment:
                 errors.append(f"source fragment hash mismatch for {topic.get('native_id')}")
+            lost=missing_source_text(str(source_topic.get("content_html","")),topic)
+            if lost: errors.append(f"source text lost in {topic.get('native_id')}: {len(lost)} piece(s), first: {lost[0][:60]}")
     for t in bundle.get("topics",[]):
         for b in t.get("blocks",[]):
             if b.get("type") not in BLOCK_TYPES: errors.append(f"unsupported block type {b.get('type')}")

@@ -13,12 +13,14 @@ Source of truth: the uploaded `index.html` and `source-index.json` used for this
 - 30 quizzes.
 - 14 practice items, across practice banks 1, 7 and 8.
 - 7 labs: 6 HTML-control labs and 1 JavaScript-generated lab.
-- 7 source tables and 15 topic SVG diagrams across the 19 lessons.
+- 5 source tables and 17 topic SVG diagrams across the 19 lessons.
 - Several lessons include source internal links; the interactive JavaScript-generated lab in t15 needs a native Kotlin implementation, not JavaScript execution.
 
 Lesson IDs in source order: `t1`, `t2`, `t3`, `t10`, `t5`, `t6`, `t7`, `t381`, `t8`, `t382`, `t9`, `t11`, `t12`, `t137`, `t138`, `t13`, `t14`, `t15`, `t4`.
 
 ## Recommended vertical-slice lesson
+Note: `t1`, `t14` and `t382` are already in the app fixture on the development branch.
+
 `t382` is selected as the first migration validation lesson because its source inventory includes a real table, quizzes, practice references, an HTML-controls lab, code-like network content and internal links. The source has no SVG diagram in this topic, so the first renderer validation can focus on content structure and interactive reference resolution without conflating the initial test with diagram conversion.
 
 ## Migration gates
@@ -34,3 +36,6 @@ Lesson IDs in source order: `t1`, `t2`, `t3`, `t10`, `t5`, `t6`, `t7`, `t381`, `
 - The source index is an operator-supplied migration input and is not committed as a large repository data file.
 
 Counts above are extracted from the source index; they are inventory facts, not a claim that the chapter has already been migrated.
+
+## Converter fidelity
+`validate` fails when visible source text is missing from the converted blocks. Figure captions and motion titles/captions are excluded by the owner's decision (2026-12-23).
