@@ -73,7 +73,7 @@ class PrototypeAcceptanceTest {
         // LazyColumn composes only visible blocks; explicitly bring the source quiz into view.
         compose.onNodeWithTag("topic-content-list").performScrollToNode(
             hasAnyDescendant(
-                hasText("برای دیوار یا محوطهٔ بیرونی با نیاز به IR قوی و جهت دید مشخص")
+                hasText("برای دیوار یا محوطهٔ بیرونی با نیاز به IR قوی و جهت دید مشخص", substring = true)
             )
         )
         // The first option of this topic's quiz ("Bullet") is the correct one.
