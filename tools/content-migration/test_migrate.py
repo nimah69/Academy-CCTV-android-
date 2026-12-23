@@ -71,6 +71,15 @@ class MigrationTests(unittest.TestCase):
         self.assertEqual("IP",result["controls"][0]["label"])
         self.assertNotIn("evil()",result["safe_raw_html"])
 
+    def test_native_reference_blocks_use_reader_contract_for_all_kinds(self):
+        for kind in ("quiz_ref", "practice_ref", "lab_ref"):
+            record={"native_id":f"{kind}:1","source_ref":f"#{kind}"}
+            block=migrate.make_reference_block("t1",kind,record,7)
+            self.assertEqual(kind,block["type"])
+            self.assertEqual(record["native_id"],block["native_ref_id"])
+            self.assertEqual(7,block["order"])
+            self.assertEqual(migrate.sha(record["source_ref"]),block["raw_sha256"])
+
     def test_internal_reference_adapter_filters_to_selected_topics(self):
         idx={"internal_links":[{"href":"#t1","source_section_id":"t1","target_id":"t1","label":"one","target_exists":True},
                                {"href":"#t2","source_section_id":"t2","target_id":"t2","label":"two","target_exists":True}]}
