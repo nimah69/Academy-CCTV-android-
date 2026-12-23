@@ -209,6 +209,10 @@ data class AcademyQuiz(
     val correctOptionIndexes: List<Int>, val explanation: String,
 )
 
+/** Resolve a lesson reference against stable native, source, or source-fragment identity. */
+fun resolvePracticeReference(practiceId: String, practices: List<AcademyPractice>): AcademyPractice? =
+    practices.firstOrNull { it.id == practiceId || it.sourcePracticeId == practiceId || it.source.sourceRef == practiceId }
+
 enum class PracticeType { SINGLE, MULTI, NUMERIC, ORDER, SPOT }
 sealed interface PracticeAnswer {
     data class Single(val optionIndex: Int) : PracticeAnswer
