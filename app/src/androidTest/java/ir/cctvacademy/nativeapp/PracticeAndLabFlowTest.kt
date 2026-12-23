@@ -78,7 +78,10 @@ class PracticeAndLabFlowTest {
         compose.onNodeWithText("محاسبهٔ میزبان‌های Subnet · numeric").assertIsDisplayed()
 
         compose.onNode(hasSetTextAction()).performTextInput("30")
-        compose.waitUntil(10_000) {\n            compose.onAllNodes(hasText("بررسی پاسخ") and isEnabled()).fetchSemanticsNodes().isNotEmpty()\n        }\n        compose.onNodeWithText("بررسی پاسخ").performClick()
+        compose.waitUntil(10_000) {
+            compose.onAllNodes(hasText("بررسی پاسخ") and isEnabled()).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithText("بررسی پاسخ").performClick()
         compose.onNodeWithText("✓ پاسخ درست").assertIsDisplayed()
 
         compose.waitUntil(10_000) {
