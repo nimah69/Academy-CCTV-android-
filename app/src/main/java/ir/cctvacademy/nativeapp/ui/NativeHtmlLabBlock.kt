@@ -56,8 +56,8 @@ internal fun labHeading(title: String, hasControls: Boolean): String {
 
 @Composable
 private fun PrivatePublicHtmlLab(lab: AcademyLab) {
-    var ip by remember(lab.id) { mutableStateOf("192.168.1.50") }
-    var result by remember(lab.id) { mutableStateOf<SourceLabResult?>(null) }
+    var ip by rememberSaveable(lab.id) { mutableStateOf("192.168.1.50") }
+    var result by rememberSaveable(lab.id) { mutableStateOf<SourceLabResult?>(null) }
     HtmlLabCard(lab) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
             OutlinedTextField(ip, { ip = it; result = null }, label = { Text("IP Address") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
@@ -69,10 +69,10 @@ private fun PrivatePublicHtmlLab(lab: AcademyLab) {
 
 @Composable
 private fun SameSubnetHtmlLab(lab: AcademyLab) {
-    var camera by remember(lab.id) { mutableStateOf("192.168.1.50") }
-    var nvr by remember(lab.id) { mutableStateOf("192.168.1.200") }
-    var prefix by remember(lab.id) { mutableIntStateOf(24) }
-    var result by remember(lab.id) { mutableStateOf<SourceLabResult?>(null) }
+    var camera by rememberSaveable(lab.id) { mutableStateOf("192.168.1.50") }
+    var nvr by rememberSaveable(lab.id) { mutableStateOf("192.168.1.200") }
+    var prefix by rememberSaveable(lab.id) { mutableIntStateOf(24) }
+    var result by rememberSaveable(lab.id) { mutableStateOf<SourceLabResult?>(null) }
     val prefixes = listOf(16, 24, 25, 26)
     HtmlLabCard(lab) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
@@ -87,10 +87,10 @@ private fun SameSubnetHtmlLab(lab: AcademyLab) {
 
 @Composable
 private fun GatewayHtmlLab(lab: AcademyLab) {
-    var first by remember(lab.id) { mutableStateOf("192.168.1.50") }
-    var second by remember(lab.id) { mutableStateOf("192.168.1.200") }
-    var prefix by remember(lab.id) { mutableIntStateOf(24) }
-    var result by remember(lab.id) { mutableStateOf<SourceLabResult?>(null) }
+    var first by rememberSaveable(lab.id) { mutableStateOf("192.168.1.50") }
+    var second by rememberSaveable(lab.id) { mutableStateOf("192.168.1.200") }
+    var prefix by rememberSaveable(lab.id) { mutableIntStateOf(24) }
+    var result by rememberSaveable(lab.id) { mutableStateOf<SourceLabResult?>(null) }
     HtmlLabCard(lab) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
             OutlinedTextField(first, { first = it; result = null }, label = { Text("IP دستگاه ۱") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
@@ -117,9 +117,9 @@ private fun PrefixSelector(prefix: Int, options: List<Int>, onSelect: (Int) -> U
 
 @Composable
 private fun SubnetCalculatorHtmlLab(lab: AcademyLab) {
-    var ip by remember(lab.id) { mutableStateOf("192.168.10.77") }
-    var prefix by remember(lab.id) { mutableStateOf("26") }
-    var result by remember(lab.id) { mutableStateOf(SourceHtmlLabEngines.subnetCalculator(ip, prefix)) }
+    var ip by rememberSaveable(lab.id) { mutableStateOf("192.168.10.77") }
+    var prefix by rememberSaveable(lab.id) { mutableStateOf("26") }
+    var result by rememberSaveable(lab.id) { mutableStateOf(SourceHtmlLabEngines.subnetCalculator(ip, prefix)) }
     HtmlLabCard(lab) {
         Text("آدرس IPv4 و طول پیشوند را وارد کن.")
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
