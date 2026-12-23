@@ -18,19 +18,27 @@ import ir.cctvacademy.nativeapp.data.SeedData
 @Composable
 fun InterviewQuestionsScreen(nav: NavHostController) {
     val context = LocalContext.current
-    val questions = remember(context) {
-        runCatching { PackagedInterviewQuestions.load { name -> context.assets.open(name) } }.getOrNull().orEmpty()
-    }
-    val topicIds = remember(context) {
-        val fixture = runCatching {
-            context.assets.open("content-samples-v1.json").bufferedReader(Charsets.UTF_8).use {
-                ir.cctvacademy.nativeapp.content.ContentFixtureReader.readBundle(it.readText())
-            }
-        }.getOrNull()
-        fixture?.topics.orEmpty().map { it.id }.toSet() + SeedData.topics.map { it.id }
+    var questions by remember(context) { mutableStateOf<List<ir.cctvacademy.nativeapp.content.InterviewQuestion>?>(null) }
+    var topicIds by remember(context) { mutableStateOf(SeedData.topics.map { it.id }.toSet()) }
+    var questionsLoaded by remember(context) { mutableStateOf(false) }
+    LaunchedEffect(context) {
+        val fixture = ir.cctvacademy.nativeapp.content.NativeContentRepository.load(context)
+        questions = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            PackagedInterviewQuestions.load { name -> context.assets.open(name) }
+        }
+        topicIds = fixture?.topics.orEmpty().map { it.id }.toSet() + SeedData.topics.map { it.id }
+        questionsLoaded = true
     }
     var query by rememberSaveable { mutableStateOf("") }
-    val filtered = remember(questions, query) { filterInterviewQuestions(questions, query) }
+    val questionItems = questions.orEmpty()
+    val filtered = remember(questionItems, query) { filterInterviewQuestions(questionItems, query) }
+
+    if (!questionsLoaded) {
+        Box(Modifier.fillMaxSize(), contentAlignment = androidx.compose.ui.Alignment.Center) {
+            CircularProgressIndicator()
+        }
+        return
+    }
 
     Column(Modifier.fillMaxSize()) {
         Column(
@@ -43,10 +51,10 @@ fun InterviewQuestionsScreen(nav: NavHostController) {
                 value = query, onValueChange = { query = it }, modifier = Modifier.fillMaxWidth(),
                 label = { Text("جست‌وجو در سؤال، پاسخ، فصل و موضوع") }, singleLine = true
             )
-            Text("نمایش ${filtered.size} از ${questions.size} سؤال", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+            Text("نمایش ${filtered.size} از ${questionItems.size} سؤال", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
         }
         when {
-            questions.isEmpty() -> Text("بانک سؤال بارگذاری نشد.", modifier = Modifier.padding(16.dp), color = MaterialTheme.colorScheme.error)
+            questions == null -> Text("بانک سؤال بارگذاری نشد.", modifier = Modifier.padding(16.dp), color = MaterialTheme.colorScheme.error)
             filtered.isEmpty() -> Text("سؤالی پیدا نشد.", modifier = Modifier.padding(16.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
             else -> LazyColumn(
                 contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
