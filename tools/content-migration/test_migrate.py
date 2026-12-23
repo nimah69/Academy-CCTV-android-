@@ -37,7 +37,7 @@ class MigrationTests(unittest.TestCase):
 
     def test_validation_marks_partial_import_for_review(self):
         idx={"counts":{"html_sha256":"a"*64},"chapters":[{"topic_ids":["t1","t2"]}],"topics":[{"html_id":"t1"},{"html_id":"t2"}]}
-        bundle={"schema_version":1,"source":{"sha256":"a"*64},"topics":[{"native_id":"t1","blocks":[]}],"migration_audit":{"status":"PASS","review_items":[]}}
+        bundle={"schema_version":1,"source":{"sha256":"a"*64},"fixture_scope":{},"topics":[{"native_id":"t1","source_content_html_sha256":migrate.sha(""),"blocks":[]}],"migration_audit":{"status":"PASS","review_items":[]}}
         result=migrate.validate(idx,bundle)
         self.assertEqual("NEEDS_REVIEW",result["status"])
         self.assertEqual(1,result["converted_topics"])
