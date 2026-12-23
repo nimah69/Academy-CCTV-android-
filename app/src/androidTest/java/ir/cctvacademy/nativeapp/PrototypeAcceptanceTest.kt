@@ -69,6 +69,10 @@ class PrototypeAcceptanceTest {
         waitUntilExists("chapter loaded: real lesson title", hasText("انواع بدنه: Dome، Bullet، Turret، Box"))
         compose.onAllNodesWithText("انواع بدنه: Dome، Bullet، Turret، Box").assertCountEquals(1)
         compose.onNodeWithText("انواع بدنه: Dome، Bullet، Turret، Box").assertIsDisplayed().performClick()
+        // LazyColumn composes only visible blocks; explicitly bring the source quiz into view.
+        compose.onNodeWithTag("topic-content-list").performScrollToNode(
+            hasText("برای دیوار یا محوطهٔ بیرونی با نیاز به IR قوی و جهت دید مشخص")
+        )
         // The first option of this topic's quiz ("Bullet") is the correct one.
         waitUntilExists("quiz options loaded: radio button", SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton))
         compose.onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton)).onFirst()
