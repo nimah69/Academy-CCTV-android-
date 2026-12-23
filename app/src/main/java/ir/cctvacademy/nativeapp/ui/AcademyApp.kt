@@ -699,7 +699,7 @@ private fun TopicScreen(id: String, nav: androidx.navigation.NavHostController, 
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     items(
-                        fixtureTopic.blocks.filterNot { it is ir.cctvacademy.nativeapp.content.OmittedBlock },
+                        fixtureTopic.blocks,
                         key = { it.id }
                     ) { block ->
                         ir.cctvacademy.nativeapp.content.NativeContentBlock(
