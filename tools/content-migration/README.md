@@ -25,10 +25,11 @@ combined with a chapter filter.
 * Every converted block has a stable id, source path, source reference and raw-fragment hash.
 * Active scripts/embedded executable content are never evaluated or copied as executable code.
 * Unknown elements and visual assets are retained as explicit review records, not silently discarded.
-* This initial engine converts conservative structural HTML blocks only. Quiz, practice,
-  lab, appendix, scenario and internal-reference adapters are intentionally reported
-  as outstanding source inventory and must be implemented/validated before a full-course
-  migration can be marked PASS.
+* Structural adapters now convert quizzes, all five practice answer kinds, lab controls
+  and script references, appendices, case-scenario records, and internal references.
+* Appendix A glossary records/categories are still generated from source JavaScript and
+  are explicitly marked NEEDS_REVIEW; visual assets and native equivalents for scripts
+  still require a dedicated media/interaction migration stage.
 * A partial import is always NEEDS_REVIEW; a successful JSON write is not a claim that
   educational content is fully migrated.
 
