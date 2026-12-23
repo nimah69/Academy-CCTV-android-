@@ -431,6 +431,7 @@ object ContentFixtureReader {
             "practice_ref" -> PracticeBlock(id, order, path, source, o.optString("native_ref_id"))
             "lab_ref" -> LabBlock(id, order, path, source, o.optString("native_ref_id"))
             "diagram", "image_placeholder" -> OmittedBlock(id, order, path, source, "Visual media is excluded from Native content")
+            "figure" -> OmittedBlock(id, order, path, source, o.optString("omitted_reason", "Visual asset requires native asset migration"))
             "motion_omitted" -> OmittedBlock(id, order, path, source, o.optString("omitted_reason", "Motion is disabled by native policy"))
             "list" -> ListBlock(id, order, path, source, o.optBoolean("ordered"), parseListItems(raw, text))
             "callout", "trap", "example", "section", "note", "disclosure" -> {
