@@ -358,21 +358,51 @@ def convert(index:dict[str,Any], html_path:Path, chapter:str|None, topic_filter:
         for issue in issues: review.append({"kind":"block","topic_id":tid,**issue})
         ch=item["chapter"]
         topics.append({"native_id":tid,"source_html_id":tid,"source_ref":f"#{tid}","chapter_group_title":str(ch.get("title","")),"display_label":str(t.get("display_label","")),"learning_number":t.get("learning_number"),"title":str(t.get("title","")),"display_order_in_chapter":item["topic_order"],"source_order_in_index":item["topic_order"],"source_content_html_sha256":sha(content),"element_counts":t.get("element_counts",{}),"blocks":blocks})
-    # Never imply completeness while source adapters are still outstanding.
-    # Inventories are kept explicit so subsequent adapters can be implemented and
-    # their counts reconciled before the status can become PASS.
+    topic_ids=selected_topic_ids(selected)
+    quizzes=convert_quizzes(index,topic_ids)
+    practices=convert_practices(index,selected)
+    labs=convert_labs(index,topic_ids)
+    references=convert_internal_references(index,topic_ids)
+    quiz_counts={}
+    for q in quizzes: quiz_counts[q["topic_html_id"]]=quiz_counts.get(q["topic_html_id"],0)+1
+    practice_counts={}
+    for p in practices: practice_counts[p["source_topic_html_id"]]=practice_counts.get(p["source_topic_html_id"],0)+1
+    lab_counts={}
+    for lab in labs: lab_counts[lab["topic_html_id"]]=lab_counts.get(lab["topic_html_id"],0)+1
+    for topic in topics:
+        tid=topic["native_id"]
+        for kind,records,key in (("quiz_ref",quizzes,"topic_html_id"),("practice_ref",practices,"source_topic_html_id"),("lab_ref",labs,"topic_html_id")):
+            matches=[x for x in records if x.get(key)==tid]
+            for n,record in enumerate(matches,1):
+                ref=record.get("source_ref","")
+                topic["blocks"].append({"id":f"block:{tid}:{sha(kind+'|'+ref)[:16]}","type":kind,"order":len(topic["blocks"])+1,
+                    "source_path":f"generated.{kind}.{n}","source_ref":ref,"source_html_id":None,
+                    "raw_sha256":sha(ref),"quiz_id":record["native_id"] if kind=="quiz_ref" else None,
+                    "practice_id":record["native_id"] if kind=="practice_ref" else None,
+                    "lab_id":record["native_id"] if kind=="lab_ref" else None})
     outstanding = {
         "appendices": len(index.get("appendices",[])),
-        "quizzes": len(index.get("quizzes",[])),
-        "practice_banks": len(index.get("practice_banks",[])),
-        "labs": len(index.get("labs",[])),
         "scenarios": len(index.get("case_scenarios",[])),
-        "internal_references": len(index.get("internal_links",[])),
     }
     for kind,count in outstanding.items():
         if count:
             review.append({"kind":"adapter_pending","source_collection":kind,"source_count":count,"reason":"structured_converter_not_implemented"})
-    bundle={"schema_version":SCHEMA_VERSION,"source":{"filename":html_path.name,"sha256":source_hash,"bytes":len(html_bytes)},"fixture_scope":{"chapter_filter":chapter,"topic_filter":topic_filter,"topic_ids":[t["native_id"] for t in topics]},"chapter_groups":groups,"topics":topics,"appendices":[],"quizzes":[],"practices":[],"labs":[],"scenarios":[],"internal_references":[],"omission_policy":{"motion":"scripts and animated DOM are not executed; native equivalents require explicit engines","images":"external and embedded visual media are excluded from this text fixture pending local asset pipeline","visual_media":"SVG/canvas/video/audio are reported for manual/native media conversion"},"migration_audit":{"status":"NEEDS_REVIEW" if review else "PASS","review_items":review,"source_inventory":outstanding}}
+    expected_selected_quizzes=sum(1 for q in index.get("quizzes",[]) if str(q.get("topic_html_id","")) in topic_ids)
+    expected_selected_labs=sum(1 for lab in index.get("labs",[]) if str(lab.get("topic_html_id","")) in topic_ids)
+    if len(quizzes)!=expected_selected_quizzes: review.append({"kind":"quiz_count_mismatch","expected":expected_selected_quizzes,"actual":len(quizzes)})
+    if len(labs)!=expected_selected_labs: review.append({"kind":"lab_count_mismatch","expected":expected_selected_labs,"actual":len(labs)})
+    source_inventory={"appendices":len(index.get("appendices",[])),"quizzes":len(index.get("quizzes",[])),
+        "practice_banks":len(index.get("practice_banks",[])),"practices":sum(len(b.get("items",[])) for b in index.get("practice_banks",[])),
+        "labs":len(index.get("labs",[])),"scenarios":len(index.get("case_scenarios",[])),"internal_references":len(index.get("internal_links",[]))}
+    bundle={"schema_version":SCHEMA_VERSION,"source":{"filename":html_path.name,"sha256":source_hash,"bytes":len(html_bytes)},
+        "fixture_scope":{"chapter_filter":chapter,"topic_filter":topic_filter,"topic_ids":[t["native_id"] for t in topics]},
+        "chapter_groups":groups,"topics":topics,"appendices":[],"quizzes":quizzes,"practices":practices,"labs":labs,
+        "scenarios":[],"internal_references":references,
+        "omission_policy":{"motion":"scripts and animated DOM are not executed; native equivalents require explicit engines",
+            "images":"external and embedded visual media are excluded from this text fixture pending local asset pipeline",
+            "visual_media":"SVG/canvas/video/audio are reported for manual/native media conversion"},
+        "migration_audit":{"status":"NEEDS_REVIEW" if review else "PASS","review_items":review,
+            "source_inventory":source_inventory,"converted_counts":{"topics":len(topics),"quizzes":len(quizzes),"practices":len(practices),"labs":len(labs),"internal_references":len(references)}}}
     return bundle
 
 def validate(index:dict[str,Any], bundle:dict[str,Any]) -> dict[str,Any]:
