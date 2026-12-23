@@ -1,0 +1,272 @@
+#!/usr/bin/env python3
+"""Source-index driven CCTV Academy migration auditor/converter (Python stdlib only).
+
+The converter is deliberately conservative: unsupported HTML is represented as
+html_fragment with a review reason; executable scripts and remote resources are
+never copied into the native fixture.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import html
+import json
+import re
+import sys
+from dataclasses import dataclass, field
+from html.parser import HTMLParser
+from pathlib import Path
+from typing import Any
+
+SCHEMA_VERSION = 1
+VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+DROP_TAGS = {"script", "iframe", "object", "embed"}
+KNOWN_CONTAINER_CLASSES = {"callout", "note", "tip", "trap", "example", "warning", "danger", "info", "exercise", "lab", "quiz", "motion"}
+BLOCK_TYPES = {"source_metadata", "heading", "paragraph", "text_fragment", "table", "code", "inline_code", "formula", "callout", "source_text", "example", "tip", "trap", "section", "note", "list", "checklist", "quiz_ref", "practice_ref", "lab_ref", "motion_omitted", "disclosure", "figure", "html_fragment"}
+
+def sha(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+def native_id(kind: str, ref: str) -> str:
+    return f"{kind}:{sha(ref)[:16]}"
+
+@dataclass
+class Node:
+    tag: str
+    attrs: dict[str, str] = field(default_factory=dict)
+    children: list[Any] = field(default_factory=list)
+    parent: "Node | None" = None
+    def text(self) -> str:
+        return "".join(x.text() if isinstance(x, Node) else x for x in self.children)
+    def inner_html(self) -> str:
+        return "".join(x.render() if isinstance(x, Node) else html.escape(x, quote=False) for x in self.children)
+    def render(self) -> str:
+        attrs = "".join(f' {k}="{html.escape(v, quote=True)}"' for k,v in self.attrs.items())
+        if self.tag in VOID: return f"<{self.tag}{attrs}>"
+        return f"<{self.tag}{attrs}>{self.inner_html()}</{self.tag}>"
+
+class TreeParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.root=Node("root"); self.stack=[self.root]
+    def handle_starttag(self, tag, attrs):
+        node=Node(tag, {k:(v or "") for k,v in attrs}, parent=self.stack[-1])
+        self.stack[-1].children.append(node)
+        if tag not in VOID: self.stack.append(node)
+    def handle_startendtag(self, tag, attrs):
+        self.stack[-1].children.append(Node(tag,{k:(v or "") for k,v in attrs},parent=self.stack[-1]))
+    def handle_endtag(self, tag):
+        for i in range(len(self.stack)-1,0,-1):
+            if self.stack[i].tag==tag:
+                del self.stack[i:]; break
+    def handle_data(self, data):
+        if data: self.stack[-1].children.append(data)
+    def handle_entityref(self, name): self.stack[-1].children.append(html.unescape(f"&{name};"))
+    def handle_charref(self, name): self.stack[-1].children.append(html.unescape(f"&#{name};"))
+
+def parse_fragment(source: str) -> Node:
+    p=TreeParser(); p.feed(source); p.close(); return p.root
+
+def safe_html(node: Node) -> str:
+    """Sanitize active content, event handlers and external URL attributes."""
+    if node.tag in DROP_TAGS: return ""
+    attrs={}
+    for k,v in node.attrs.items():
+        lk=k.lower()
+        if lk.startswith("on") or lk in {"srcdoc"}: continue
+        if lk in {"src","href","xlink:href","poster"} and re.match(r"(?is)\\s*(?:https?:|//|javascript:|data:)",v): continue
+        attrs[k]=v
+    rendered="".join(safe_html(x) if isinstance(x,Node) else html.escape(x,quote=False) for x in node.children)
+    if node.tag in VOID: return "<"+node.tag+"".join(f' {k}="{html.escape(v,quote=True)}"' for k,v in attrs.items())+">"
+    return "<"+node.tag+"".join(f' {k}="{html.escape(v,quote=True)}"' for k,v in attrs.items())+">"+rendered+"</"+node.tag+">"
+
+def walk(node: Node, path: str="") -> list[tuple[Node,str]]:
+    out=[]
+    for i,child in enumerate(node.children,1):
+        if isinstance(child,Node):
+            p=f"{path}.{i}" if path else str(i); out.append((child,p)); out.extend(walk(child,p))
+    return out
+
+def first_class(node: Node) -> str:
+    return node.attrs.get("class","").split()[0].lower() if node.attrs.get("class") else ""
+
+def block_for(node: Node, order: int, path: str, topic_id: str, source_ref: str) -> dict[str,Any] | None:
+    tag=node.tag.lower(); cls=set(node.attrs.get("class","").lower().split())
+    raw=node.render(); digest=sha(raw); ref=f"#{topic_id} {path}"
+    base={"id":f"block:{topic_id}:{sha(path+'|'+digest)[:16]}","order":order,"source_path":path,"source_ref":ref,"source_html_id":node.attrs.get("id"),"raw_sha256":digest}
+    text=" ".join(node.text().split())
+    if tag in DROP_TAGS: return {**base,"type":"motion_omitted","omitted_reason":f"active_or_embedded_content:{tag}"}
+    if tag in {"h1","h2","h3","h4","h5","h6"}:
+        return {**base,"type":"heading","level":int(tag[1]),"text":text}
+    if tag=="p":
+        if not text: return None
+        return {**base,"type":"paragraph","text":text}
+    if tag in {"ul","ol"}:
+        items=[" ".join(x.text().split()) for x in node.children if isinstance(x,Node) and x.tag=="li"]
+        return {**base,"type":"list","ordered":tag=="ol","items":items}
+    if tag=="table":
+        rows=[]
+        for tr in (x for x,_ in walk(node) if x.tag=="tr"):
+            cells=[]
+            for c in tr.children:
+                if isinstance(c,Node) and c.tag in {"td","th"}:
+                    cells.append({"text":" ".join(c.text().split()),"header":c.tag=="th","column_span":int(c.attrs.get("colspan","1") or 1),"row_span":int(c.attrs.get("rowspan","1") or 1)})
+            if cells: rows.append(cells)
+        return {**base,"type":"table","rows":rows}
+    if tag=="pre":
+        return {**base,"type":"code","text":node.text()}
+    if tag in {"strong","b","em","i","span","a","code"} and text:
+        return {**base,"type":"text_fragment" if tag!="code" else "inline_code","text":text}
+    if tag in {"img","svg","canvas","video","audio","picture"}:
+        # Current native fixture policy intentionally excludes visual payloads.
+        return {**base,"type":"figure","omitted_reason":f"visual_asset_requires_native_asset_pipeline:{tag}"}
+    if tag in {"div","section","article","blockquote","aside"}:
+        if cls & KNOWN_CONTAINER_CLASSES:
+            kind=next(iter(sorted(cls & KNOWN_CONTAINER_CLASSES)))
+            return {**base,"type":"callout","style":kind,"text":text,"safe_raw_html":safe_html(node)}
+        # Keep structural wrappers as containers only when they have no child blocks;
+        # otherwise recurse to avoid duplicating text in parent and descendants.
+        if not any(isinstance(c,Node) and c.tag in {"p","h1","h2","h3","h4","ul","ol","table","pre","div","section","article"} for c in node.children):
+            return {**base,"type":"paragraph","text":text} if text else None
+        return None
+    if text or raw:
+        return {**base,"type":"html_fragment","tag":tag,"text":text,"safe_raw_html":safe_html(node),"omitted_reason":"unmapped_html_element_requires_review"}
+    return None
+
+def convert_blocks(content_html: str, topic_id: str) -> tuple[list[dict[str,Any]],list[dict[str,str]]]:
+    root=parse_fragment(content_html); blocks=[]; review=[]
+    candidates=[]
+    # Emit only top-level semantic blocks. Nested content is retained by its parent
+    # raw fragment or represented in a table/list; unsupported descendants are audited.
+    semantic={"h1","h2","h3","h4","h5","h6","p","ul","ol","table","pre","img","svg","canvas","video","audio","picture","blockquote","aside"}
+    def visit(parent:Node, prefix=""):
+        for i,ch in enumerate(parent.children,1):
+            if not isinstance(ch,Node): continue
+            path=f"{prefix}.{i}" if prefix else str(i)
+            if ch.tag in DROP_TAGS:
+                candidates.append((ch,path)); continue
+            if ch.tag in semantic or (ch.tag in {"div","section","article"} and set(ch.attrs.get("class","").split()) & KNOWN_CONTAINER_CLASSES):
+                candidates.append((ch,path))
+            else:
+                visit(ch,path)
+    visit(root)
+    for n,(node,path) in enumerate(candidates,1):
+        block=block_for(node,n,path,topic_id,f"#{topic_id}")
+        if block:
+            blocks.append(block)
+            if block["type"]=="html_fragment" or block.get("omitted_reason"):
+                review.append({"source_path":path,"tag":node.tag,"reason":block.get("omitted_reason","unknown")})
+    return blocks,review
+
+def load_json(path: Path) -> dict[str,Any]:
+    data=json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data,dict): raise ValueError(f"{path} must contain a JSON object")
+    return data
+
+def source_topics(index:dict[str,Any], chapter_filter:str|None=None, topic_filter:str|None=None):
+    chapters=index.get("chapters",[])
+    topics=index.get("topics",[])
+    by_id={str(t.get("html_id") or t.get("id")):t for t in topics}
+    selected=[]
+    for ci,ch in enumerate(chapters,1):
+        ids=ch.get("topic_ids",[]) or []
+        title=str(ch.get("title",""))
+        chapter_id=str(ch.get("id") or ch.get("html_id") or f"chapter-{ci}")
+        if chapter_filter and chapter_filter not in {str(ci),chapter_id,title}: continue
+        for ti,tid in enumerate(ids,1):
+            tid=str(tid)
+            if topic_filter and tid!=topic_filter: continue
+            topic=by_id.get(tid)
+            if topic is None:
+                selected.append({"missing_topic_id":tid,"chapter_title":title,"chapter_order":ci,"topic_order":ti})
+            else:
+                selected.append({"topic":topic,"chapter":ch,"chapter_order":ci,"topic_order":ti})
+    if topic_filter and not any(x.get("topic",{}).get("html_id")==topic_filter for x in selected):
+        raise ValueError(f"topic {topic_filter!r} was not found in selected chapter mapping")
+    return selected
+
+def audit(index:dict[str,Any], html_path:Path|None, chapter:str|None, topic:str|None) -> dict[str,Any]:
+    selected=source_topics(index,chapter,topic)
+    counts=index.get("counts",{})
+    missing=[x for x in selected if "missing_topic_id" in x]
+    report={"status":"NEEDS_REVIEW" if missing else "PASS","source_index_version":index.get("source",{}).get("filename","unknown"),"declared_counts":counts,"selected_topic_count":sum("topic" in x for x in selected),"missing_topic_ids":[x["missing_topic_id"] for x in missing],"chapters_discovered":len(index.get("chapters",[])),"topics_discovered":len(index.get("topics",[])),"appendices_discovered":len(index.get("appendices",[])),"quizzes_discovered":len(index.get("quizzes",[])),"practice_banks_discovered":len(index.get("practice_banks",[])),"labs_discovered":len(index.get("labs",[])),"scenarios_discovered":len(index.get("case_scenarios",[])),"storage_keys":index.get("storage_keys",[]),"html_file_supplied":bool(html_path)}
+    if html_path:
+        raw=html_path.read_bytes(); report["html_sha256"]=hashlib.sha256(raw).hexdigest(); report["html_bytes"]=len(raw)
+        expected=index.get("counts",{}).get("html_sha256")
+        report["html_hash_matches_index"]=not expected or expected==report["html_sha256"]
+        if not report["html_hash_matches_index"]: report["status"]="FAILED"
+    return report
+
+def convert(index:dict[str,Any], html_path:Path, chapter:str|None, topic_filter:str|None) -> dict[str,Any]:
+    selected=source_topics(index,chapter,topic_filter)
+    counts=index.get("counts",{})
+    html_bytes=html_path.read_bytes()
+    source_hash=hashlib.sha256(html_bytes).hexdigest()
+    expected=counts.get("html_sha256")
+    if expected and expected!=source_hash:
+        raise ValueError(f"HTML SHA-256 mismatch: index={expected}, actual={source_hash}")
+    groups=[]; topics=[]; review=[]
+    for ci,ch in enumerate(index.get("chapters",[]),1):
+        title=str(ch.get("title","")); ids=[str(x) for x in ch.get("topic_ids",[]) or []]
+        if chapter and chapter not in {str(ci),str(ch.get("id") or ch.get("html_id") or f"chapter-{ci}"),title}: continue
+        groups.append({"native_id":f"group:nav-{ci:02d}","source_html_id":ch.get("html_id"),"source_ref":f"source-index:chapters[{ci}]","title":title,"display_order":ci,"kind":"chapter","topic_ids":[x for x in ids if not topic_filter or x==topic_filter]})
+    for item in selected:
+        if "topic" not in item:
+            review.append({"kind":"missing_topic","id":item["missing_topic_id"]}); continue
+        t=item["topic"]; tid=str(t.get("html_id") or t.get("id")); content=str(t.get("content_html",""))
+        blocks,issues=convert_blocks(content,tid)
+        for issue in issues: review.append({"kind":"block","topic_id":tid,**issue})
+        ch=item["chapter"]
+        topics.append({"native_id":tid,"source_html_id":tid,"source_ref":f"#{tid}","chapter_group_title":str(ch.get("title","")),"display_label":str(t.get("display_label","")),"learning_number":t.get("learning_number"),"title":str(t.get("title","")),"display_order_in_chapter":item["topic_order"],"source_order_in_index":item["topic_order"],"source_content_html_sha256":sha(content),"element_counts":t.get("element_counts",{}),"blocks":blocks})
+    # This first implementation intentionally does not fabricate structured quiz,
+    # practice, lab, appendix or scenario records from lossy abbreviated fields.
+    # Their source inventories are retained in the audit manifest for the next adapters.
+    bundle={"schema_version":SCHEMA_VERSION,"source":{"filename":html_path.name,"sha256":source_hash,"bytes":len(html_bytes)},"fixture_scope":{"chapter_filter":chapter,"topic_filter":topic_filter,"topic_ids":[t["native_id"] for t in topics]},"chapter_groups":groups,"topics":topics,"appendices":[],"quizzes":[],"practices":[],"labs":[],"scenarios":[],"internal_references":[],"omission_policy":{"motion":"scripts and animated DOM are not executed; native equivalents require explicit engines","images":"external and embedded visual media are excluded from this text fixture pending local asset pipeline","visual_media":"SVG/canvas/video/audio are reported for manual/native media conversion"},"migration_audit":{"status":"NEEDS_REVIEW" if review else "PASS","review_items":review,"source_inventory":{"appendices":len(index.get("appendices",[])),"quizzes":len(index.get("quizzes",[])),"practice_banks":len(index.get("practice_banks",[])),"labs":len(index.get("labs",[])),"scenarios":len(index.get("case_scenarios",[])),"internal_links":len(index.get("internal_links",[]))}}}
+    return bundle
+
+def validate(index:dict[str,Any], bundle:dict[str,Any]) -> dict[str,Any]:
+    errors=[]; warnings=[]
+    if bundle.get("schema_version")!=1: errors.append("unsupported schema_version")
+    source=index.get("counts",{}).get("html_sha256")
+    if source and bundle.get("source",{}).get("sha256")!=source: errors.append("source HTML hash mismatch")
+    ids=[t.get("native_id") for t in bundle.get("topics",[])]
+    if len(ids)!=len(set(ids)): errors.append("duplicate topic native_id")
+    declared={str(t.get("html_id") or t.get("id")) for t in index.get("topics",[])}
+    unknown=set(ids)-declared
+    if unknown: errors.append(f"unknown topic ids: {sorted(unknown)}")
+    expected_topics=sum(len(c.get("topic_ids",[]) or []) for c in index.get("chapters",[]))
+    if len(ids)<expected_topics: warnings.append(f"partial topic conversion: {len(ids)}/{expected_topics}")
+    for t in bundle.get("topics",[]):
+        for b in t.get("blocks",[]):
+            if b.get("type") not in BLOCK_TYPES: errors.append(f"unsupported block type {b.get('type')}")
+            if not b.get("source_ref") or not re.fullmatch(r"[a-f0-9]{64}",b.get("raw_sha256","")): errors.append(f"invalid source trace in {t.get('native_id')}:{b.get('id')}")
+    review=bundle.get("migration_audit",{}).get("review_items",[])
+    if review: warnings.append(f"{len(review)} block(s) need manual/native review")
+    status="FAILED" if errors else ("NEEDS_REVIEW" if warnings or bundle.get("migration_audit",{}).get("status")=="NEEDS_REVIEW" else "PASS")
+    return {"status":status,"errors":errors,"warnings":warnings,"converted_topics":len(ids),"expected_topics":expected_topics,"block_count":sum(len(t.get("blocks",[])) for t in bundle.get("topics",[])),"review_item_count":len(review)}
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__); sub=p.add_subparsers(dest="command",required=True)
+    for name in ("audit","convert","validate"):
+        s=sub.add_parser(name); s.add_argument("--source-index",required=True,type=Path); s.add_argument("--html",type=Path); s.add_argument("--output",type=Path); s.add_argument("--chapter"); s.add_argument("--topic")
+    a=p.parse_args()
+    try:
+        index=load_json(a.source_index)
+        if a.command=="audit":
+            report=audit(index,a.html,a.chapter,a.topic)
+        else:
+            if not a.html: raise ValueError("--html is required for convert/validate to verify the source hash")
+            if a.command=="convert":
+                report=convert(index,a.html,a.chapter,a.topic)
+                if a.output: a.output.parent.mkdir(parents=True,exist_ok=True); a.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+            else:
+                if not a.output: raise ValueError("--output is required for validate")
+                report=validate(index,load_json(a.output))
+        print(json.dumps(report,ensure_ascii=False,indent=2))
+        if report.get("status")=="FAILED": return 2
+        if a.command=="validate" and report.get("status")=="NEEDS_REVIEW": return 1
+        return 0
+    except Exception as exc:
+        print(f"ERROR: {exc}",file=sys.stderr); return 2
+
+if __name__=="__main__": raise SystemExit(main())
