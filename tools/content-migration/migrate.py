@@ -369,6 +369,13 @@ def convert_internal_references(index:dict[str,Any], topic_ids:set[str]) -> list
                     "target_exists":bool(ref.get("target_exists",False))})
     return out
 
+def make_reference_block(topic_id:str, kind:str, record:dict[str,Any], ordinal:int) -> dict[str,Any]:
+    ref=str(record.get("source_ref",""))
+    return {"id":f"block:{topic_id}:{sha(kind+'|'+ref)[:16]}","type":kind,"order":ordinal,
+        "source_path":f"generated.{kind}.{ordinal}","source_ref":ref,"source_html_id":None,
+        "raw_sha256":sha(ref),"native_ref_id":record["native_id"]}
+
+
 def convert(index:dict[str,Any], html_path:Path, chapter:str|None, topic_filter:str|None) -> dict[str,Any]:
     selected=source_topics(index,chapter,topic_filter)
     counts=index.get("counts",{})
@@ -406,10 +413,7 @@ def convert(index:dict[str,Any], html_path:Path, chapter:str|None, topic_filter:
         for kind,records,key in (("quiz_ref",quizzes,"topic_html_id"),("practice_ref",practices,"source_topic_html_id"),("lab_ref",labs,"topic_html_id")):
             matches=[x for x in records if x.get(key)==tid]
             for n,record in enumerate(matches,1):
-                ref=record.get("source_ref","")
-                topic["blocks"].append({"id":f"block:{tid}:{sha(kind+'|'+ref)[:16]}","type":kind,"order":len(topic["blocks"])+1,
-                    "source_path":f"generated.{kind}.{n}","source_ref":ref,"source_html_id":None,
-                    "raw_sha256":sha(ref),"native_ref_id":record["native_id"]})
+                topic["blocks"].append(make_reference_block(tid,kind,record,len(topic["blocks"])+1))
     appendices,appendix_review=convert_appendices(index)
     scenarios=convert_scenarios(index)
     review.extend(appendix_review)
