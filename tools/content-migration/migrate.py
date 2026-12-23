@@ -248,7 +248,7 @@ def convert_practices(index:dict[str,Any], topic_records:list[dict[str,Any]]) ->
             if kind=="single" and not isinstance(answer,int): continue
             if kind=="numeric" and not isinstance(answer,(int,float)): continue
             if kind=="spot" and not isinstance(answer,str): continue
-            extra={k:v for k,v in p.items() if k not in {"id","t","l","y","h","q","o","a","w","x","s","e","g"}}
+            extra={k:v for k,v in p.items() if k not in {"id","t","l","y","h","q","o","a","w","x","s","e"}}
             out.append({
                 "native_id":f"practice:{p.get('id','')}",
                 "source_html_id":None,
@@ -297,7 +297,7 @@ def convert_lab(item:dict[str,Any], scripts:list[dict[str,Any]]) -> dict[str,Any
                          "options":options})
     refs=[]
     # Script inventory is metadata only; executable source is never included.
-    content_ids=set(re.findall(r"""(?:id\\s*=\\s*["'])([^"']+)""",content))
+    content_ids={node.attrs.get("id") for node,_ in walk(root) if node.attrs.get("id")}
     for script in scripts:
         src=str(script.get("source",""))
         if any(f"getElementById('{cid}')" in src or f'getElementById("{cid}")' in src for cid in content_ids):
