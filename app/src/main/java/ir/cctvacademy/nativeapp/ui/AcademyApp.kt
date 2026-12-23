@@ -640,9 +640,10 @@ private fun TopicScreen(id: String, repo: AcademyRepository) {
     LaunchedEffect(context) {
         contentBundle = ir.cctvacademy.nativeapp.content.NativeContentRepository.load(context)
     }
-    val fixtureTopics = contentBundle?.topics?.associateBy { it.id }.orEmpty()
-    val fixtureLabs = contentBundle?.labs?.associateBy { it.source.sourceRef }.orEmpty()
-    val fixtureQuizzes = contentBundle?.quizzes?.associateBy { it.id }.orEmpty()
+    // Build lookup indexes once per loaded bundle, not on every Compose recomposition.
+    val fixtureTopics = remember(contentBundle) { contentBundle?.topics?.associateBy { it.id }.orEmpty() }
+    val fixtureLabs = remember(contentBundle) { contentBundle?.labs?.associateBy { it.source.sourceRef }.orEmpty() }
+    val fixtureQuizzes = remember(contentBundle) { contentBundle?.quizzes?.associateBy { it.id }.orEmpty() }
     val fixtureTopic = fixtureTopics[id]
     val quizResults = remember(id) { mutableStateMapOf<String, Boolean>() }
     var quizResultsLoaded by remember(id) { mutableStateOf(false) }
