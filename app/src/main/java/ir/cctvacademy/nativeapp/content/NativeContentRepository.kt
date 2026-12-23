@@ -29,10 +29,17 @@ object NativeContentRepository {
 
             val result = withContext(Dispatchers.IO) {
                 runCatching {
-                    context.applicationContext.assets
-                        .open("content-samples-v1.json")
+                    val assets = context.applicationContext.assets
+                    val base = assets.open("content-samples-v1.json")
                         .bufferedReader(Charsets.UTF_8)
                         .use { ContentFixtureReader.readBundle(it.readText()) }
+                    val chapterOneT2 = runCatching {
+                        assets.open("chapter1-t2-native.json")
+                            .bufferedReader(Charsets.UTF_8)
+                            .use { ContentFixtureReader.readBundle(it.readText()) }
+                    }.getOrNull()
+                    if (chapterOneT2 == null) base
+                    else ContentFixtureReader.mergeBundles(base, chapterOneT2)
                 }.getOrNull()
             }
 
