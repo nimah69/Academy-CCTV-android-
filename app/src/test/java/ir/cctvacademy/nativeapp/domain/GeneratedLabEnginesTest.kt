@@ -25,6 +25,14 @@ class GeneratedLabEnginesTest {
         assertTrue(GeneratedLabEngines.checklists.getValue("#t294 .lab[2]").showInitialResult)
     }
 
+    @Test fun t54CompletionMessageMatchesAllEighteenChecklistItems() {
+        val result = GeneratedLabEngines.evaluateChecklist("#t54 .lab[1]", (0..17).toSet())!!
+        assertEquals(18, result.total)
+        assertEquals(18, result.completed)
+        assertEquals(LabResultTone.SUCCESS, result.tone)
+        assertEquals("✓ امن‌سازی کامل! همه ۱۸ مرحله انجام شد. سیستم شما در برابر اکثر حملات رایج مقاوم است.", result.message)
+    }
+
     @Test fun checklistResultsFollowSourceThresholdsAndCounts() {
         val rack = "#t214 .lab[1]"
         assertEquals(LabResultTone.DANGER, GeneratedLabEngines.evaluateChecklist(rack, emptySet())!!.tone)
