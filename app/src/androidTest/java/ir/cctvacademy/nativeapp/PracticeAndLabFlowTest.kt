@@ -116,11 +116,11 @@ class PracticeAndLabFlowTest {
 
         // HTML-controls lab: execute the source-derived Ping interaction.
         compose.onNodeWithText("شبیه‌سازی Ping").performClick()
-        compose.onNodeWithText("✓ Reply from 192.168.1.50", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("✓ Reply from 192.168.1.50", substring = true).performScrollTo().assertIsDisplayed()
 
         // JavaScript-generated lab: reveal the answer from an OSI concept card.
         compose.onNodeWithText("کابل و کانکتور").performScrollTo().performClick()
-        compose.onNodeWithText("لایه ۱ — Physical", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("لایه ۱ — Physical", substring = true).performScrollTo().assertIsDisplayed()
 
         // Workshop is intentionally instructional rather than interactive.
         compose.onNodeWithContentDescription(workshopLab.source.sourceRef).performScrollTo().assertIsDisplayed()
