@@ -11,6 +11,7 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNode
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
@@ -22,7 +23,6 @@ import androidx.navigation.navArgument
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import android.content.Context
-import ir.cctvacademy.nativeapp.content.AcademyLab
 import ir.cctvacademy.nativeapp.content.LabCategory
 import ir.cctvacademy.nativeapp.content.LocalPracticeNavigator
 import ir.cctvacademy.nativeapp.content.NativeContentBlock
