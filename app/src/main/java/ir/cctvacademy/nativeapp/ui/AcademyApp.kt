@@ -692,7 +692,7 @@ private fun TopicScreen(id: String, repo: AcademyRepository) {
         Box(Modifier.weight(1f).fillMaxWidth()) {
             if (fixtureTopic != null) {
                 LazyColumn(
-                    modifier = Modifier.fillMaxSize().padding(14.dp),
+                    modifier = Modifier.fillMaxSize().padding(14.dp).testTag("topic-content-list"),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     items(
