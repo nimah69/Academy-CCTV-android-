@@ -74,7 +74,7 @@ def safe_html(node: Node) -> str:
     for k,v in node.attrs.items():
         lk=k.lower()
         if lk.startswith("on") or lk in {"srcdoc"}: continue
-        if lk in {"src","href","xlink:href","poster"} and re.match(r"(?is)\\s*(?:https?:|//|javascript:|data:)",v): continue
+        if lk in {"src","href","xlink:href","poster"} and re.match(r"(?is)\s*(?:https?:|//|javascript:|data:)",v): continue
         attrs[k]=v
     rendered="".join(safe_html(x) if isinstance(x,Node) else html.escape(x,quote=False) for x in node.children)
     if node.tag in VOID: return "<"+node.tag+"".join(f' {k}="{html.escape(v,quote=True)}"' for k,v in attrs.items())+">"
@@ -274,7 +274,7 @@ def main():
             if not a.html: raise ValueError("--html is required for convert/validate to verify the source hash")
             if a.command=="convert":
                 report=convert(index,a.html,a.chapter,a.topic)
-                if a.output: a.output.parent.mkdir(parents=True,exist_ok=True); a.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+                if a.output: a.output.parent.mkdir(parents=True,exist_ok=True); a.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
             else:
                 if not a.output: raise ValueError("--output is required for validate")
                 report=validate(index,load_json(a.output))
