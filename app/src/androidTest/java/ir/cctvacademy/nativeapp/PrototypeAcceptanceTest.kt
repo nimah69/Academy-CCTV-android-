@@ -37,8 +37,13 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.Timeout
 
 class PrototypeAcceptanceTest {
+    // Hard per-test ceiling: a stuck Compose/Espresso action must not consume the whole CI job.
+    @get:Rule
+    val testTimeout: Timeout = Timeout.seconds(120)
+
     @get:Rule
     val compose = createAndroidComposeRule<MainActivity>()
 
