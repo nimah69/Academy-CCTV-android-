@@ -11,6 +11,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNode
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -76,7 +78,7 @@ class PracticeAndLabFlowTest {
         compose.onNodeWithText("محاسبهٔ میزبان‌های Subnet · numeric").assertIsDisplayed()
 
         compose.onNode(hasSetTextAction()).performTextInput("30")
-        compose.onNodeWithText("بررسی پاسخ").performClick()
+        compose.waitUntil(10_000) {\n            compose.onAllNodes(hasText("بررسی پاسخ") and isEnabled()).fetchSemanticsNodes().isNotEmpty()\n        }\n        compose.onNodeWithText("بررسی پاسخ").performClick()
         compose.onNodeWithText("✓ پاسخ درست").assertIsDisplayed()
 
         compose.waitUntil(10_000) {
