@@ -322,6 +322,34 @@ def convert_lab(item:dict[str,Any], scripts:list[dict[str,Any]]) -> dict[str,Any
 def convert_labs(index:dict[str,Any], topic_ids:set[str]) -> list[dict[str,Any]]:
     return [convert_lab(x,index.get("scripts",[])) for x in index.get("labs",[]) if str(x.get("topic_html_id","")) in topic_ids]
 
+
+def convert_appendices(index:dict[str,Any]) -> tuple[list[dict[str,Any]],list[dict[str,Any]]]:
+    out=[]; review=[]
+    for order,item in enumerate(index.get("appendices",[]),1):
+        html_id=str(item.get("html_id",""))
+        content=str(item.get("content_html",""))
+        blocks,issues=convert_blocks(content,html_id)
+        for issue in issues: review.append({"kind":"appendix_block","appendix_id":html_id,**issue})
+        out.append({"native_id":f"appendix:{html_id}","source_html_id":html_id,"source_ref":f"#{html_id}",
+            "source_content_html_sha256":sha(content),"source_html_sha256":sha(content),
+            "display_label":str(item.get("display_label","")),"title":str(item.get("title","")),
+            "display_order":int(item.get("display_order",order)),"source_order_in_index":order,
+            "blocks":blocks,"ports":[],"references":[],"port_categories":{},
+            "glossary":[],"glossary_categories":{},"glossary_insert_index":0})
+        if html_id=="apA":
+            review.append({"kind":"appendix_interactive_data_pending","appendix_id":html_id,
+                "reason":"glossary entries and category filter data are generated from source JavaScript and are not yet extracted"})
+    return out,review
+
+def convert_scenarios(index:dict[str,Any]) -> list[dict[str,Any]]:
+    out=[]
+    for order,item in enumerate(index.get("case_scenarios",[]),1):
+        html_id=str(item.get("html_id",""))
+        out.append({"html_id":html_id,"appendix_html_id":str(item.get("appendix_html_id","")),
+            "title":str(item.get("title","")),"full_text":str(item.get("full_text","")),
+            "display_order":int(item.get("display_order",order))})
+    return out
+
 def convert_internal_references(index:dict[str,Any], topic_ids:set[str]) -> list[dict[str,Any]]:
     out=[]
     for i,ref in enumerate(index.get("internal_links",[]),1):
