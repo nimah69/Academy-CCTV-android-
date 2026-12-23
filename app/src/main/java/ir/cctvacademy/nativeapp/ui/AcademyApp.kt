@@ -98,7 +98,7 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
                         label = { Text("خانه") }
                     )
                     NavigationBarItem(
-                        selected = currentRoute == "practice",
+                        selected = currentRoute == "practice" || currentRoute.startsWith("practice/"),
                         onClick = { nav.navigate("practice") { launchSingleTop = true } },
                         icon = { Icon(Icons.Default.Book, contentDescription = null) },
                         label = { Text("تمرین") }
@@ -116,6 +116,9 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
             NavHost(navController = nav, startDestination = "home", modifier = Modifier.padding(padding).imePadding()) {
                 composable("home") { HomeScreen(nav, repo) }
                 composable("practice") { PracticeScreen(repo) }
+                composable("practice/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) {
+                    PracticeScreen(repo, it.arguments?.getString("id"))
+                }
                 composable("labs") { LabsScreen() }
                 composable("chapter/{number}", arguments = listOf(navArgument("number") { type = NavType.IntType })) {
                     ChapterScreen(it.arguments?.getInt("number") ?: 1, nav, repo)
@@ -702,17 +705,23 @@ private fun TopicScreen(id: String, nav: androidx.navigation.NavHostController, 
                         fixtureTopic.blocks,
                         key = { it.id }
                     ) { block ->
-                        ir.cctvacademy.nativeapp.content.NativeContentBlock(
-                            block,
-                            labs = fixtureLabs,
-                            quizzes = fixtureQuizzes,
-                            quizResults = quizResults,
-                            quizResultsLoaded = quizResultsLoaded,
-                            onQuizAnswered = { quiz, correct -> scope.launch {
-                                repo.recordQuizAnswer(quiz.id, quiz.topicId, correct)
-                                quizResults[quiz.id] = correct
-                            } }
-                        )
+                        CompositionLocalProvider(
+                            ir.cctvacademy.nativeapp.content.LocalPracticeNavigator provides { practiceId ->
+                                nav.navigate("practice/${android.net.Uri.encode(practiceId)}")
+                            }
+                        ) {
+                            ir.cctvacademy.nativeapp.content.NativeContentBlock(
+                                block,
+                                labs = fixtureLabs,
+                                quizzes = fixtureQuizzes,
+                                quizResults = quizResults,
+                                quizResultsLoaded = quizResultsLoaded,
+                                onQuizAnswered = { quiz, correct -> scope.launch {
+                                    repo.recordQuizAnswer(quiz.id, quiz.topicId, correct)
+                                    quizResults[quiz.id] = correct
+                                } }
+                            )
+                        }
                     }
                     item(key = "lesson-nav") { footer() }
                 }
@@ -1004,14 +1013,19 @@ private fun LabsScreen() {
 }
 
 @Composable
-private fun PracticeScreen(repo: AcademyRepository) {
+private fun PracticeScreen(repo: AcademyRepository, selectedPracticeId: String? = null) {
     val context = LocalContext.current
     var bundle by remember(context) { mutableStateOf<ir.cctvacademy.nativeapp.content.ContentBundle?>(null) }
     LaunchedEffect(context) {
         bundle = ir.cctvacademy.nativeapp.content.NativeContentRepository.load(context)
     }
-    val practices = remember(bundle) {
-        bundle?.practices.orEmpty().map { it.toPracticeItem() }
+    val practices = remember(bundle, selectedPracticeId) {
+        val sourcePractices = bundle?.practices.orEmpty()
+        val selected = selectedPracticeId?.let {
+            ir.cctvacademy.nativeapp.content.resolvePracticeReference(it, sourcePractices)
+        }
+        val mapped = sourcePractices.map { it.toPracticeItem() }
+        if (selectedPracticeId == null) mapped else mapped.filter { it.id == selected?.id }
     }
     var progressById by remember { mutableStateOf<Map<String, PracticeProgress>>(emptyMap()) }
     var progressLoaded by remember { mutableStateOf(false) }
@@ -1023,11 +1037,11 @@ private fun PracticeScreen(repo: AcademyRepository) {
     }
     LazyColumn(Modifier.fillMaxSize().testTag("practice-list"), contentPadding = PaddingValues(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item {
-            Text("تمرین‌های آکادمی", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text(if (selectedPracticeId == null) "تمرین‌های آکادمی" else "تمرین مرتبط با درس", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             Text("${practices.size} تمرین بارگذاری‌شده از محتوای ممیزی‌شده", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         if (practices.isEmpty()) {
-            item { Text("تمرینی برای نمایش در بسته محتوای فعلی وجود ندارد.") }
+            item { Text(if (selectedPracticeId == null) "تمرینی برای نمایش در بسته محتوای فعلی وجود ندارد." else "تمرین ارجاع‌شده در بسته محتوای فعلی پیدا نشد.") }
         } else {
             items(practices, key = { it.id }) { item ->
                 PracticeCard(item, repo, progressById[item.id], progressLoaded)
