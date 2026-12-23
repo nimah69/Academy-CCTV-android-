@@ -250,8 +250,21 @@ def validate(index:dict[str,Any], bundle:dict[str,Any]) -> dict[str,Any]:
     declared={str(t.get("html_id") or t.get("id")) for t in index.get("topics",[])}
     unknown=set(ids)-declared
     if unknown: errors.append(f"unknown topic ids: {sorted(unknown)}")
-    expected_topics=sum(len(c.get("topic_ids",[]) or []) for c in index.get("chapters",[]))
+    scope=bundle.get("fixture_scope",{})
+    selected=source_topics(index,scope.get("chapter_filter"),scope.get("topic_filter"))
+    expected_ids=[str(x["topic"].get("html_id") or x["topic"].get("id")) for x in selected if "topic" in x]
+    expected_topics=len(expected_ids)
+    if ids!=expected_ids:
+        warnings.append("topic identity/order differs from source-index chapter order")
     if len(ids)<expected_topics: warnings.append(f"partial topic conversion: {len(ids)}/{expected_topics}")
+    for topic in bundle.get("topics",[]):
+        source_topic=next((x["topic"] for x in selected if "topic" in x and str(x["topic"].get("html_id") or x["topic"].get("id"))==topic.get("native_id")),None)
+        if source_topic is None:
+            errors.append(f"topic not present in selected source scope: {topic.get('native_id')}")
+        else:
+            expected_fragment=sha(str(source_topic.get("content_html","")))
+            if topic.get("source_content_html_sha256")!=expected_fragment:
+                errors.append(f"source fragment hash mismatch for {topic.get('native_id')}")
     for t in bundle.get("topics",[]):
         for b in t.get("blocks",[]):
             if b.get("type") not in BLOCK_TYPES: errors.append(f"unsupported block type {b.get('type')}")
