@@ -45,6 +45,9 @@ class ContentBundleTest {
         assertEquals(10, topic.blocks.size)
         assertEquals(2, topic.blocks.filterIsInstance<QuizBlock>().size)
         assertEquals(1, topic.blocks.filterIsInstance<OmittedBlock>().size)
+        val omittedFigure = topic.blocks.filterIsInstance<OmittedBlock>().single()
+        assertEquals("#t2 5", omittedFigure.source.sourceRef)
+        assertEquals("visual_asset_requires_native_asset_pipeline:figure", omittedFigure.reason)
 
         val quizzesById = merged.quizzes.associateBy { it.id }
         topic.blocks.filterIsInstance<QuizBlock>().forEach { ref ->
