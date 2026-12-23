@@ -35,6 +35,44 @@ class MigrationTests(unittest.TestCase):
         selected=migrate.source_topics(idx)
         self.assertEqual(["t1","t2"],[x["topic"]["html_id"] for x in selected])
 
+    def test_quiz_adapter_preserves_question_options_and_source_hash(self):
+        idx={"quizzes":[{"source_ref":"#t1 .exercise[1]","topic_html_id":"t1","ordinal_in_topic":1,
+            "question":"Q?","options":["A","B"],"correct_option_indexes":[1],"explanation":"Why","content_html":"<div>Q</div>"}]}
+        result=migrate.convert_quizzes(idx,{"t1"})
+        self.assertEqual("quiz:1f51f3638b7ae504",result[0]["native_id"])
+        self.assertEqual(["A","B"],result[0]["options"])
+        self.assertEqual(migrate.sha("<div>Q</div>"),result[0]["source_content_html_sha256"])
+
+    def test_practice_adapter_preserves_all_answer_kinds_and_spot_svg(self):
+        idx={"practice_banks":[{"bank":1,"items":[
+            {"id":"p1","t":1,"l":1,"y":"single","h":"S","q":"Q","o":["a"],"a":0,"w":"W","x":"X","s":"","e":0},
+            {"id":"p2","t":2,"l":1,"y":"multi","h":"M","q":"Q","o":["a","b"],"a":[0,1],"w":"W","x":"X","s":"","e":0},
+            {"id":"p3","t":3,"l":2,"y":"numeric","h":"N","q":"Q","o":None,"a":12,"w":"W","x":"X","s":"","e":[1,"m"]},
+            {"id":"p4","t":4,"l":2,"y":"order","h":"O","q":"Q","o":["a","b"],"a":[1,0],"w":"W","x":"X","s":"","e":0},
+            {"id":"p5","t":5,"l":1,"y":"spot","h":"P","q":"Q","o":[],"a":"D","w":"W","x":"X","s":"","e":0,"g":"<svg/>"}
+        ]}]}
+        topics=[{"topic":{"html_id":f"t{i}","learning_number":i}} for i in range(1,6)]
+        result=migrate.convert_practices(idx,topics)
+        self.assertEqual(["single","multi","numeric","order","spot"],[x["type"] for x in result])
+        self.assertEqual([0,1],[x["answer"] for x in result[1:2]][0])
+        self.assertEqual([1,"m"],result[2]["numeric_rule"])
+        self.assertEqual("<svg/>",result[4]["uninterpreted_source_fields"]["g"])
+
+    def test_lab_adapter_extracts_controls_and_does_not_copy_script(self):
+        lab={"source_ref":"#t1 .lab[1]","topic_html_id":"t1","ordinal_in_topic":1,"category":"html_controls",
+             "title":"Lab","content_html":'<label for="ip">IP</label><input id="ip" value="10.0.0.1"><button id="go">Run</button><script>evil()</script>'}
+        result=migrate.convert_lab(lab,[])
+        self.assertEqual(["ip","go"],[x["html_id"] for x in result["controls"]])
+        self.assertEqual("IP",result["controls"][0]["label"])
+        self.assertNotIn("evil()",result["safe_raw_html"])
+
+    def test_internal_reference_adapter_filters_to_selected_topics(self):
+        idx={"internal_links":[{"href":"#t1","source_section_id":"t1","target_id":"t1","label":"one","target_exists":True},
+                               {"href":"#t2","source_section_id":"t2","target_id":"t2","label":"two","target_exists":True}]}
+        result=migrate.convert_internal_references(idx,{"t1"})
+        self.assertEqual(1,len(result))
+        self.assertEqual("t1",result[0]["source_topic_id"])
+
     def test_validation_marks_partial_import_for_review(self):
         idx={"counts":{"html_sha256":"a"*64},"chapters":[{"topic_ids":["t1","t2"]}],"topics":[{"html_id":"t1"},{"html_id":"t2"}]}
         bundle={"schema_version":1,"source":{"sha256":"a"*64},"fixture_scope":{},"topics":[{"native_id":"t1","source_content_html_sha256":migrate.sha(""),"blocks":[]}],"migration_audit":{"status":"PASS","review_items":[]}}
