@@ -1,5 +1,6 @@
 package ir.cctvacademy.nativeapp.ui
 
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -493,13 +494,13 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
             }
     }
     val currentAppendix = appendix
-    var query by remember(id) { mutableStateOf("") }
-    var selectedCategory by remember(id) { mutableStateOf<String?>(null) }
+    var query by rememberSaveable(id) { mutableStateOf("") }
+    var selectedCategory by rememberSaveable(id) { mutableStateOf<String?>(null) }
     val filteredPorts = remember(currentAppendix?.ports, query, selectedCategory) {
         ir.cctvacademy.nativeapp.content.filterAcademyPorts(currentAppendix?.ports.orEmpty(), query, selectedCategory)
     }
     val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
-    val checklistStates = remember(id) { mutableStateMapOf<String, Boolean>() }
+    val checklistStates = rememberSaveable(id, saver = ChecklistStatesSaver) { mutableStateMapOf<String, Boolean>() }
     val printFormCard = remember(context, checklistStates) {
         { card: ir.cctvacademy.nativeapp.content.ContainerBlock, counts: Map<String, Int> ->
             if (!FormCardPrinter.print(context, card, checklistStates.toMap(), counts)) {
@@ -859,9 +860,9 @@ private fun SubnetReferenceTable() {
 
 @Composable
 private fun SubnetLabCard() {
-    var ip by remember { mutableStateOf("192.168.10.77") }
-    var prefix by remember { mutableStateOf("26") }
-    var result by remember { mutableStateOf(calculateSubnet(ip, 26)) }
+    var ip by rememberSaveable { mutableStateOf("192.168.10.77") }
+    var prefix by rememberSaveable { mutableStateOf("26") }
+    var result by rememberSaveable { mutableStateOf(calculateSubnet(ip, 26)) }
     AcademyArticleSurface {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("آزمایشگاه: ماشین‌حساب ساب‌نت", fontWeight = FontWeight.Bold)
@@ -897,9 +898,9 @@ private fun PingTopicScreen() {
 
 @Composable
 private fun PingSimulatorCard() {
-    var ip by remember { mutableStateOf("192.168.1.50") }
-    var condition by remember { mutableStateOf(PingCondition.OK) }
-    var result by remember { mutableStateOf<PingResult?>(null) }
+    var ip by rememberSaveable { mutableStateOf("192.168.1.50") }
+    var condition by rememberSaveable { mutableStateOf(PingCondition.OK) }
+    var result by rememberSaveable { mutableStateOf<PingResult?>(null) }
     AcademyArticleSurface {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("IP مقصد", fontWeight = FontWeight.SemiBold)
@@ -933,7 +934,7 @@ private fun ChecklistTopicScreen() {
 
 @Composable
 private fun PingChecklistCard() {
-    val checked = remember { mutableStateListOf<Boolean>().apply { repeat(pingChecklistItems.size) { add(false) } } }
+    val checked = rememberSaveable(saver = BooleanStateListSaver) { mutableStateListOf<Boolean>().apply { repeat(pingChecklistItems.size) { add(false) } } }
     val count = checked.count { it }
     AcademyArticleSurface {
         Column(Modifier.padding(14.dp)) {
@@ -961,10 +962,10 @@ private fun MacTopicScreen(pageTitle: String?) {
 
 @Composable
 private fun MacSimulatorCard() {
-    var source by remember { mutableIntStateOf(1) }
-    var destination by remember { mutableIntStateOf(3) }
-    var state by remember { mutableStateOf(MacState()) }
-    var message by remember { mutableStateOf("آماده.") }
+    var source by rememberSaveable { mutableIntStateOf(1) }
+    var destination by rememberSaveable { mutableIntStateOf(3) }
+    var state by rememberSaveable { mutableStateOf(MacState()) }
+    var message by rememberSaveable { mutableStateOf("آماده.") }
     val names = listOf("دوربین ۱ (پورت ۱)", "دوربین ۲ (پورت ۲)", "NVR (پورت ۳)", "لپ‌تاپ (پورت ۴)")
     AcademyArticleSurface {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1037,14 +1038,14 @@ private fun PracticeCard(
     progressLoaded: Boolean
 ) {
     val scope = rememberCoroutineScope()
-    val shuffled = remember(item.id) { item.options.indices.shuffled() }
-    var selected by remember(item.id) { mutableStateOf(setOf<Int>()) }
-    var numeric by remember(item.id) { mutableStateOf("") }
-    var order by remember(item.id) { mutableStateOf(item.options.indices.shuffled()) }
-    var spot by remember(item.id) { mutableStateOf<String?>(null) }
-    var savedProgress by remember(item.id, initialProgress) { mutableStateOf(initialProgress) }
-    var checked by remember(item.id, initialProgress) { mutableStateOf(initialProgress != null) }
-    var correct by remember(item.id, initialProgress) { mutableStateOf(initialProgress?.correct == true) }
+    val shuffled = rememberSaveable(item.id) { item.options.indices.shuffled() }
+    var selected by rememberSaveable(item.id) { mutableStateOf(setOf<Int>()) }
+    var numeric by rememberSaveable(item.id) { mutableStateOf("") }
+    var order by rememberSaveable(item.id) { mutableStateOf(item.options.indices.shuffled()) }
+    var spot by rememberSaveable(item.id) { mutableStateOf<String?>(null) }
+    var savedProgress by rememberSaveable(item.id, initialProgress) { mutableStateOf(initialProgress) }
+    var checked by rememberSaveable(item.id, initialProgress) { mutableStateOf(initialProgress != null) }
+    var correct by rememberSaveable(item.id, initialProgress) { mutableStateOf(initialProgress?.correct == true) }
     AcademyArticleSurface {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(item.title + " · " + item.type, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)

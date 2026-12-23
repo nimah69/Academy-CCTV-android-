@@ -1,5 +1,6 @@
 package ir.cctvacademy.nativeapp.ui
 
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -42,7 +43,7 @@ private fun LabSurface(title: String, sourceRef: String, content: @Composable Co
 
 @Composable
 private fun ChecklistLab(sourceRef: String, spec: ChecklistSpec, title: String) {
-    val checked = remember(sourceRef) { mutableStateListOf<Int>() }
+    val checked = rememberSaveable(sourceRef, saver = IntStateListSaver) { mutableStateListOf<Int>() }
     val result = GeneratedLabEngines.evaluateChecklist(sourceRef, checked.toSet())
     LabSurface(title, sourceRef) {
         spec.items.forEachIndexed { index, item ->
@@ -66,7 +67,7 @@ private fun ChecklistLab(sourceRef: String, spec: ChecklistSpec, title: String) 
 
 @Composable
 private fun CardLab(sourceRef: String, title: String, count: Int) {
-    var selected by remember(sourceRef) { mutableIntStateOf(-1) }
+    var selected by rememberSaveable(sourceRef) { mutableIntStateOf(-1) }
     val cards = (0 until count).mapNotNull { GeneratedLabEngines.cardAnswer(sourceRef, it) }
     LabSurface(title, sourceRef) {
         cards.forEachIndexed { index, card ->
@@ -80,7 +81,7 @@ private fun CardLab(sourceRef: String, title: String, count: Int) {
 
 @Composable
 private fun EolLab(sourceRef: String, title: String) {
-    var selected by remember(sourceRef) { mutableStateOf<String?>(null) }
+    var selected by rememberSaveable(sourceRef) { mutableStateOf<String?>(null) }
     LabSurface(title, sourceRef) {
         GeneratedLabEngines.eolCases.forEach { item ->
             OutlinedButton(onClick = { selected = item.key }, modifier = Modifier.fillMaxWidth()) { Text(item.label) }
@@ -91,7 +92,7 @@ private fun EolLab(sourceRef: String, title: String) {
 
 @Composable
 private fun CableTesterLab(sourceRef: String, title: String) {
-    var selected by remember(sourceRef) { mutableStateOf("ok") }
+    var selected by rememberSaveable(sourceRef) { mutableStateOf("ok") }
     val item = GeneratedLabEngines.cableTesterCase(selected)
     LabSurface(title, sourceRef) {
         GeneratedLabEngines.cableTesterCases.forEach { test ->
@@ -113,7 +114,7 @@ private fun CableTesterLab(sourceRef: String, title: String) {
 
 @Composable
 private fun TroubleshootingWizardLab(sourceRef: String, title: String) {
-    var node by remember(sourceRef) { mutableStateOf(GeneratedLabEngines.wizardNode("s")) }
+    var node by rememberSaveable(sourceRef) { mutableStateOf(GeneratedLabEngines.wizardNode("s")) }
     LabSurface(title, sourceRef) {
         when (val current = node) {
             is WizardNode.Question -> {

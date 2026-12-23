@@ -11,7 +11,7 @@ data class QuizProgress(@PrimaryKey val topicId: String, val correct: Int, val t
 data class QuizAnswerProgress(@PrimaryKey val quizId: String, val topicId: String, val correct: Boolean, val answeredAt: Long)
 
 @Entity(tableName = "practice_progress")
-data class PracticeProgress(@PrimaryKey val practiceId: String, val answered: Boolean, val correct: Boolean?)
+data class PracticeProgress(@PrimaryKey val practiceId: String, val answered: Boolean, val correct: Boolean?) : java.io.Serializable
 
 @Dao
 interface AcademyDao {

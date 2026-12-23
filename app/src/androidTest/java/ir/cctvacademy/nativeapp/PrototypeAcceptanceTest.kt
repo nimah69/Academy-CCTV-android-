@@ -13,8 +13,11 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.onFirst
@@ -85,6 +88,28 @@ class PrototypeAcceptanceTest {
         compose.onNodeWithText("ثبت پاسخ").performScrollTo().performClick()
         waitUntilExists("quiz feedback displayed after submit", hasText("✓ درست"))
         compose.onNodeWithText("✓ درست").performScrollTo().assertIsDisplayed()
+    }
+
+    // Lazy lists dispose off-screen items; lab input must still be there after scrolling back.
+    @Test
+    fun keepsLabSelectionAfterScrollingAwayAndBack() {
+        waitAndScrollTo("home-list", "فصل ۹ — انواع دوربین و PTZ")
+        compose.onNodeWithText("فصل ۹ — انواع دوربین و PTZ").performClick()
+        waitUntilExists("chapter loaded", hasText("انواع بدنه: Dome، Bullet، Turret، Box"))
+        compose.onNodeWithText("انواع بدنه: Dome، Bullet، Turret، Box").performClick()
+        val labField = hasText("ورودی داخل ساختمان")
+        waitUntilExists("topic content shown", hasTestTag("topic-content-list"))
+        val list = compose.onNodeWithTag("topic-content-list")
+        list.performScrollToNode(hasAnyDescendant(labField))
+        compose.onAllNodes(hasText("—") and hasClickAction()).onFirst().performScrollTo().performClick()
+        compose.onNode(hasText("Dome") and hasClickAction()).performClick()
+        compose.onNode(hasText("Dome") and hasClickAction()).assertExists()
+
+        list.performScrollToIndex(0)
+        compose.onAllNodes(labField).assertCountEquals(0)
+
+        list.performScrollToNode(hasAnyDescendant(labField))
+        compose.onNode(hasText("Dome") and hasClickAction()).assertExists()
     }
 
     @Test
