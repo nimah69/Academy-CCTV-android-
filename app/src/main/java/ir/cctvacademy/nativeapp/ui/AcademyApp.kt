@@ -1013,7 +1013,7 @@ private fun LabsScreen() {
 }
 
 @Composable
-private fun PracticeScreen(repo: AcademyRepository, selectedPracticeId: String? = null) {
+fun PracticeScreen(repo: AcademyRepository, selectedPracticeId: String? = null) {
     val context = LocalContext.current
     var bundle by remember(context) { mutableStateOf<ir.cctvacademy.nativeapp.content.ContentBundle?>(null) }
     LaunchedEffect(context) {
