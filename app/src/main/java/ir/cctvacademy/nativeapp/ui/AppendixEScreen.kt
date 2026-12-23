@@ -23,12 +23,18 @@ import java.util.Locale
 @Composable
 fun AppendixEScreen(nav: NavHostController) {
     val context = LocalContext.current
-    val content = remember(context) {
-        PackagedAppendixLoader.loadFirstValid(
-            "appendix-e-native",
-            context.assets::open
-        ) { json -> AppendixEReader.read(json) }
+    var loadedContent by remember(context) { mutableStateOf<AppendixEContent?>(null) }
+    var contentLoaded by remember(context) { mutableStateOf(false) }
+    LaunchedEffect(context) {
+        loadedContent = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            PackagedAppendixLoader.loadFirstValid(
+                "appendix-e-native",
+                context.assets::open
+            ) { json -> AppendixEReader.read(json) }
+        }
+        contentLoaded = true
     }
+    val content = loadedContent
     var technology by rememberSaveable { mutableStateOf("all") }
     var category by rememberSaveable { mutableStateOf("all") }
     var query by rememberSaveable { mutableStateOf("") }
@@ -46,6 +52,12 @@ fun AppendixEScreen(nav: NavHostController) {
             calculateDcVoltageDrop(i, l, s, v, content?.resistivity ?: 0.0175) else null
     }
 
+    if (!contentLoaded) {
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            CircularProgressIndicator()
+        }
+        return
+    }
     if (content == null) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             Text("بستهٔ محتوای ضمیمه ه بارگذاری نشد.")
