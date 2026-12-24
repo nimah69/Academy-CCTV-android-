@@ -29,10 +29,20 @@ object NativeContentRepository {
 
             val result = withContext(Dispatchers.IO) {
                 runCatching {
-                    context.applicationContext.assets
-                        .open("content-samples-v1.json")
+                    val assets = context.applicationContext.assets
+                    val base = assets.open("content-samples-v1.json")
                         .bufferedReader(Charsets.UTF_8)
                         .use { ContentFixtureReader.readBundle(it.readText()) }
+                    val hasChapterOneT2 = assets.list("")?.contains("chapter1-t2-native.json") == true
+                    if (!hasChapterOneT2) {
+                        base
+                    } else {
+                        // A packaged-but-invalid lesson asset is a load error, not an optional omission.
+                        val chapterOneT2 = assets.open("chapter1-t2-native.json")
+                            .bufferedReader(Charsets.UTF_8)
+                            .use { ContentFixtureReader.readBundle(it.readText()) }
+                        ContentFixtureReader.mergeBundles(base, chapterOneT2)
+                    }
                 }.getOrNull()
             }
 

@@ -23,6 +23,36 @@ object ContentFixtureReader {
         )
     }
 
+    /**
+     * Combines independently generated lesson fixtures without losing source order within a chapter.
+     * All parts must describe the same audited HTML source revision.
+     */
+    fun mergeBundles(primary: ContentBundle, additional: ContentBundle): ContentBundle {
+        require(primary.schemaVersion == additional.schemaVersion) { "Content schema versions differ" }
+        require(primary.sourceHtmlSha256 == additional.sourceHtmlSha256) { "Content source revisions differ" }
+
+        val topics = (primary.topics + additional.topics).distinctBy { it.id }
+        val topicsById = topics.associateBy { it.id }
+        val groupsById = linkedMapOf<String, ChapterGroup>()
+        (primary.chapterGroups + additional.chapterGroups).forEach { group ->
+            val previous = groupsById[group.id]
+            val ids = (previous?.topicIds.orEmpty() + group.topicIds).distinct()
+                .sortedWith(compareBy<String> { topicsById[it]?.displayOrder ?: Int.MAX_VALUE })
+            groupsById[group.id] = (previous ?: group).copy(topicIds = ids)
+        }
+
+        return primary.copy(
+            chapterGroups = groupsById.values.sortedBy { it.displayOrder },
+            topics = topics,
+            appendices = (primary.appendices + additional.appendices).distinctBy { it.id },
+            quizzes = (primary.quizzes + additional.quizzes).distinctBy { it.id },
+            practices = (primary.practices + additional.practices).distinctBy { it.id },
+            labs = (primary.labs + additional.labs).distinctBy { it.id },
+            scenarios = (primary.scenarios + additional.scenarios).distinctBy { it.id },
+            internalReferences = (primary.internalReferences + additional.internalReferences).distinctBy { it.id },
+        )
+    }
+
     fun readTopics(json: String): Map<String, AcademyTopic> = readTopics(JSONObject(json))
 
     private fun readTopics(root: JSONObject): Map<String, AcademyTopic> {
@@ -428,8 +458,12 @@ object ContentFixtureReader {
             "code" -> CodeBlock(id, order, path, source, o.optString("code", text), o.optString("language").takeIf { it.isNotBlank() })
             "formula" -> FormulaBlock(id, order, path, source, o.optString("expression", text), o.optString("notation").takeIf { it.isNotBlank() })
             "quiz_ref" -> QuizBlock(id, order, path, source, o.optString("native_ref_id"))
+            "practice_ref" -> PracticeBlock(id, order, path, source, o.optString("native_ref_id"))
             "lab_ref" -> LabBlock(id, order, path, source, o.optString("native_ref_id"))
-            "diagram", "image_placeholder" -> OmittedBlock(id, order, path, source, "Visual media is excluded from Native content")
+            "diagram", "figure", "image_placeholder" -> OmittedBlock(
+                id, order, path, source,
+                o.optString("omitted_reason").ifBlank { "Visual media is excluded from Native content" },
+            )
             "motion_omitted" -> OmittedBlock(id, order, path, source, o.optString("omitted_reason", "Motion is disabled by native policy"))
             "list" -> ListBlock(id, order, path, source, o.optBoolean("ordered"), parseListItems(raw, text))
             "callout", "trap", "example", "section", "note", "disclosure" -> {
