@@ -124,9 +124,12 @@ class PrototypeAcceptanceTest {
             runCatching { compose.onNodeWithTag("topic-content-list").performScrollToNode(hasTestTag("lesson-nav")) }.isSuccess
         }
         compose.onNodeWithTag("lesson-previous").performScrollTo().performClick()
-        waitUntilExists("previous lesson opened", hasText("شبیه‌ساز جدول MAC"))
+        // The lesson before chapter 9 is the last migrated lesson of chapter 6 (t54).
+        waitUntilExists("previous lesson opened", hasText("چک‌لیست امن‌سازی CCTV — پاسخ ۱۲ مرحله‌ای PDF"))
 
-        waitUntilExists("navigation of previous lesson", hasTestTag("lesson-next"))
+        awaitStage("scroll to navigation of previous lesson") {
+            runCatching { compose.onNodeWithTag("topic-content-list").performScrollToNode(hasTestTag("lesson-nav")) }.isSuccess
+        }
         compose.onNodeWithTag("lesson-next").performScrollTo().performClick()
         waitUntilExists("returned to the first lesson", hasText(title))
     }
