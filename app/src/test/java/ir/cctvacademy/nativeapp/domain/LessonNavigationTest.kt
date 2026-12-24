@@ -18,4 +18,9 @@ class LessonNavigationTest {
         assertEquals(LessonNeighbors("t10", null), lessonNeighbors("apA", available))
         assertEquals(LessonNeighbors(null, null), lessonNeighbors("unknown", available))
     }
+
+    @Test fun vlanTopic46HasPreviousAndNextAvailableLessons() {
+        val available = setOf("t383", "t16")
+        assertEquals(LessonNeighbors("t383", "t16"), lessonNeighbors("t29", available))
+    }
 }
