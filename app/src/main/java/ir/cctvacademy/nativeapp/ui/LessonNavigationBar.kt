@@ -9,6 +9,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import ir.cctvacademy.nativeapp.content.NativeContentRepository
+import ir.cctvacademy.nativeapp.content.ContentBundle
+import ir.cctvacademy.nativeapp.content.GroupKind
 import ir.cctvacademy.nativeapp.data.SeedData
 import ir.cctvacademy.nativeapp.domain.lessonNeighbors
 
@@ -19,11 +21,14 @@ private val handWrittenLessons = setOf("t381", "t15", "t383")
 @Composable
 fun LessonNavigationBar(currentId: String, nav: NavHostController) {
     val context = LocalContext.current
-    var topicIds by remember { mutableStateOf<Set<String>?>(null) }
+    var bundle by remember(context) { mutableStateOf<ContentBundle?>(null) }
     LaunchedEffect(context) {
-        topicIds = NativeContentRepository.load(context)?.topics?.map { it.id }?.toSet().orEmpty()
+        bundle = NativeContentRepository.load(context)
     }
-    val loaded = topicIds ?: return
+    val content = bundle ?: return
+    val loaded = content.topics.map { it.id }.toSet()
+    val chapter = content.chapterGroups.firstOrNull { it.kind == GroupKind.CHAPTER && currentId in it.topicIds }?.displayOrder
+        ?: SeedData.topics.firstOrNull { it.id == currentId }?.chapter
     val neighbors = lessonNeighbors(currentId, loaded + handWrittenLessons + SeedData.appendices.map { it.id })
 
     fun open(id: String) {
@@ -33,6 +38,7 @@ fun LessonNavigationBar(currentId: String, nav: NavHostController) {
         nav.navigate(route) { current?.let { popUpTo(it) { inclusive = true } } }
     }
 
+    Column(Modifier.fillMaxWidth()) {
     Row(
         Modifier.fillMaxWidth().padding(vertical = 8.dp).testTag("lesson-nav"),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -43,5 +49,15 @@ fun LessonNavigationBar(currentId: String, nav: NavHostController) {
         neighbors.next?.let { id ->
             OutlinedButton(onClick = { open(id) }, modifier = Modifier.testTag("lesson-next")) { Text("بعدی ←") }
         } ?: Spacer(Modifier)
+    }
+    OutlinedButton(
+        onClick = {
+            val route = chapter?.let { "chapter/$it" } ?: "home"
+            if (!nav.popBackStack(route, inclusive = false)) {
+                nav.navigate(route) { launchSingleTop = true }
+            }
+        },
+        modifier = Modifier.fillMaxWidth().testTag("lesson-index")
+    ) { Text("فهرست") }
     }
 }
