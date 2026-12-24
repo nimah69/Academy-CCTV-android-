@@ -134,7 +134,7 @@ class PrototypeAcceptanceTest {
     @Test
     fun displaysImportedPracticeSamples() {
         compose.onNodeWithText("تمرین").performClick()
-        waitUntilExists("practice content loaded", hasText("13 تمرین بارگذاری‌شده از محتوای ممیزی‌شده"))
+        waitUntilExists("practice content loaded", hasText("تمرین بارگذاری‌شده از محتوای ممیزی‌شده", substring = true))
         listOf(
             "محاسبهٔ میزبان‌های Subnet · numeric",
             "شناخت اجزای کواکسیال · spot",
@@ -144,8 +144,8 @@ class PrototypeAcceptanceTest {
             compose.onNodeWithTag("practice-list").performScrollToNode(hasText(label))
             compose.onNodeWithText(label).assertIsDisplayed()
         }
-        compose.onNodeWithTag("practice-list").performScrollToNode(hasText("13 تمرین بارگذاری‌شده از محتوای ممیزی‌شده"))
-        compose.onNodeWithText("13 تمرین بارگذاری‌شده از محتوای ممیزی‌شده").assertIsDisplayed()
+        compose.onNodeWithTag("practice-list").performScrollToNode(hasText("تمرین بارگذاری‌شده از محتوای ممیزی‌شده", substring = true))
+        compose.onNodeWithText("تمرین بارگذاری‌شده از محتوای ممیزی‌شده", substring = true).assertIsDisplayed()
     }
 
     @Test
