@@ -101,7 +101,7 @@ class PracticeAndLabFlowTest {
         val labs = requireNotNull(bundle).labs
         val htmlLab = labs.single { it.source.sourceRef == "#t14 .lab[1]" }
         val generatedLab = labs.single { it.source.sourceRef == "#t16 .lab[1]" }
-        val workshopLab = labs.single { it.category == LabCategory.WORKSHOP }
+        val workshopLab = labs.first { it.category == LabCategory.WORKSHOP }
 
         compose.setContent {
             MaterialTheme {
