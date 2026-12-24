@@ -20,7 +20,7 @@ class LessonNavigationTest {
     }
 
     @Test fun vlanTopic46HasPreviousAndNextAvailableLessons() {
-        val available = setOf("t383", "t16")
-        assertEquals(LessonNeighbors("t383", "t16"), lessonNeighbors("t29", available))
+        val available = setOf("t16", "t383", "t30")
+        assertEquals(LessonNeighbors("t383", "t30"), lessonNeighbors("t29", available))
     }
 }
