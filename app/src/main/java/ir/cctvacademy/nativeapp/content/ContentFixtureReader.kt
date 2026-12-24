@@ -437,7 +437,7 @@ object ContentFixtureReader {
         )
         val raw = o.optString("safe_raw_html", "")
         val text = o.optString("text", "")
-        val label = o.optString("label").takeIf { it.isNotBlank() }
+        val label = if (o.isNull("label")) null else o.optString("label").takeIf { it.isNotBlank() }
         val children = parseBlocks(o.optJSONArray("children") ?: JSONArray())
 
         return when (type) {
@@ -465,7 +465,7 @@ object ContentFixtureReader {
                 o.optString("omitted_reason").ifBlank { "Visual media is excluded from Native content" },
             )
             "motion_omitted" -> OmittedBlock(id, order, path, source, o.optString("omitted_reason", "Motion is disabled by native policy"))
-            "list" -> ListBlock(id, order, path, source, o.optBoolean("ordered"), parseListItems(raw, text))
+            "list" -> ListBlock(id, order, path, source, o.optBoolean("ordered"), parseListItems(o.optJSONArray("items"), raw, text))
             "callout", "trap", "example", "section", "note", "disclosure" -> {
                 val style = when (type) {
                     "trap" -> CalloutStyle.TRAP
@@ -476,7 +476,8 @@ object ContentFixtureReader {
                     else -> calloutStyle(o.optJSONArray("classes"))
                 }
                 val body = if (label != null && text.startsWith(label)) text.removePrefix(label).trim() else text
-                CalloutBlock(id, order, path, source, style, label, body, children.filterNot(::isSourceLabelBlock))
+                CalloutBlock(id, order, path, source, style, label, body,
+                    withoutSourceLabel(children, o.optJSONArray("children"), label))
             }
             "container" -> ContainerBlock(id, order, path, source, o.optString("kind", "container"), text, children)
             "html_fragment" -> {
@@ -540,10 +541,13 @@ object ContentFixtureReader {
             "",
         )
 
-    private fun isSourceLabelBlock(block: ContentBlock): Boolean {
-        val raw = block.source.safeRawHtml ?: return false
-        return Regex("""(?is)^\s*<span\b(?=[^>]*\bclass\s*=\s*["'][^"']*\blbl\b)[^>]*>.*?</span>\s*$""")
-            .matches(raw)
+    private fun withoutSourceLabel(children: List<ContentBlock>, rawChildren: JSONArray?, label: String?): List<ContentBlock> {
+        if (label == null || rawChildren == null) return children
+        val labelId = (0 until rawChildren.length()).mapNotNull { rawChildren.optJSONObject(it) }
+            .firstOrNull { child ->
+                "lbl" in classes(child.optJSONArray("classes")) && child.optString("text").trim() == label.trim()
+            }?.optString("id") ?: return children
+        return children.filterNot { it.id == labelId }
     }
 
     private fun calloutStyle(classes: JSONArray?): CalloutStyle {
@@ -603,7 +607,8 @@ object ContentFixtureReader {
         return rows
     }
 
-    private fun parseListItems(raw: String, fallback: String): List<String> {
+    private fun parseListItems(itemsJson: JSONArray?, raw: String, fallback: String): List<String> {
+        if (itemsJson != null) return (0 until itemsJson.length()).map { itemsJson.optString(it) }
         val items = Regex("""<li\b[^>]*>([\s\S]*?)</li>""", RegexOption.IGNORE_CASE)
             .findAll(raw).map { stripTags(it.groupValues[1]).trim() }.filter { it.isNotBlank() }.toList()
         return items.ifEmpty { fallback.lines().map(String::trim).filter(String::isNotBlank) }
