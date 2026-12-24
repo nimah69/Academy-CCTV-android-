@@ -33,16 +33,15 @@ object NativeContentRepository {
                     val base = assets.open("content-samples-v1.json")
                         .bufferedReader(Charsets.UTF_8)
                         .use { ContentFixtureReader.readBundle(it.readText()) }
-                    val hasChapterOneT2 = assets.list("")?.contains("chapter1-t2-native.json") == true
-                    if (!hasChapterOneT2) {
-                        base
-                    } else {
-                        // A packaged-but-invalid lesson asset is a load error, not an optional omission.
-                        val chapterOneT2 = assets.open("chapter1-t2-native.json")
-                            .bufferedReader(Charsets.UTF_8)
-                            .use { ContentFixtureReader.readBundle(it.readText()) }
-                        ContentFixtureReader.mergeBundles(base, chapterOneT2)
-                    }
+                    // Existing audited samples take precedence over generated chapter bundles.
+                    val names = assets.list("").orEmpty().toSet()
+                    listOf("chapter1-t2-native.json", "chapter-01-native.json")
+                        .filter { it in names }
+                        .fold(base) { current, name ->
+                            val additional = assets.open(name).bufferedReader(Charsets.UTF_8)
+                                .use { ContentFixtureReader.readBundle(it.readText()) }
+                            ContentFixtureReader.mergeBundles(current, additional)
+                        }
                 }.getOrNull()
             }
 
