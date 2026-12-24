@@ -729,17 +729,23 @@ private fun TopicScreen(id: String, nav: androidx.navigation.NavHostController, 
                 "t381" -> SubnetTopicScreen(topic?.title, footer)
                 "t15" -> ChecklistTopicScreen(footer)
                 "t383" -> MacTopicScreen(topic?.title, footer)
-                else -> SimpleTopic("موضوع " + id, "این موضوع در فهرست نمونه موجود نیست.")
+                else -> SimpleTopic("موضوع " + id, "این موضوع در فهرست نمونه موجود نیست.", footer = footer)
             }
         }
     }
 }
 
 @Composable
-private fun SimpleTopic(title: String, body: String, pageTitle: String? = null) {
+private fun SimpleTopic(
+    title: String,
+    body: String,
+    pageTitle: String? = null,
+    footer: @Composable () -> Unit = {},
+) {
     AcademyArticleColumn {
         AcademyArticleHeading(title, pageTitle)
         AcademyArticleBody(body)
+        footer()
     }
 }
 
