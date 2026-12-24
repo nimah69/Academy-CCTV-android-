@@ -5,6 +5,18 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class ContentFixtureReaderTest {
+    @Test fun figureBlocksBecomeExplicitOmissionsInsteadOfInvisibleUnknownHtml() {
+        val json = """{"topics":[{"native_id":"figure-test","blocks":[{
+            "id":"figure-1","type":"figure","order":1,"source_path":"1.1",
+            "source_ref":"#figure-test 1.1","source_html_id":null,
+            "raw_sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "tag":"svg","text":"","omitted_reason":"visual_asset_requires_native_asset_pipeline:svg"
+        }]}]}"""
+        val block = ContentFixtureReader.readTopics(json).getValue("figure-test").blocks.single()
+        assertTrue(block is OmittedBlock)
+        assertTrue((block as OmittedBlock).reason.contains("native_asset_pipeline"))
+    }
+
     private val fixture by lazy {
         val file = File("src/main/assets/content-samples-v1.json")
         assertTrue("Audited sample fixture must exist", file.isFile)
@@ -314,6 +326,14 @@ class ContentFixtureReaderTest {
         assertTrue(callouts.isNotEmpty())
         assertTrue(callouts.all { it.source.sourceRef.startsWith("#t382") })
         assertTrue(callouts.any { it.style == CalloutStyle.TRAP })
+    }
+
+    @Test fun parsesPracticeReferenceBlocksWithoutDroppingNativeId() {
+        val json = """{"chapter_groups":[{"native_id":"group:nav-01","title":"فصل ۱","display_order":1,"kind":"chapter","topic_ids":["t1"]}],"topics":[{"native_id":"t1","source_html_id":"t1","title":"درس","blocks":[{"id":"practice-ref-1","type":"practice_ref","order":1,"source_path":"generated.practice_ref.1","source_ref":"practice-bank:1/items/p1","raw_sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","native_ref_id":"practice:p1"}]}]}"""
+        val topic = ContentFixtureReader.readTopics(json).getValue("t1")
+        val block = topic.blocks.single()
+        assertTrue(block is PracticeBlock)
+        assertEquals("practice:p1", (block as PracticeBlock).practiceId)
     }
 
     @Test fun chapterGroupsKeepStableIdsSeparateFromTitles() {

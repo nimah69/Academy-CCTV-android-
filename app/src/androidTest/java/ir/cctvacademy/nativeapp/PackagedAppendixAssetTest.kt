@@ -8,12 +8,17 @@ import ir.cctvacademy.nativeapp.content.PackagedInterviewQuestions
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Test
+import org.junit.Rule
+import org.junit.rules.Timeout
 
 /**
  * Exercises the packaged APK assets through Android AssetManager, rather than
  * reading the source files from the JVM test working directory.
  */
 class PackagedAppendixAssetTest {
+    @get:Rule
+    val testTimeout: Timeout = Timeout.seconds(120)
+
     private val context: Context
         get() = ApplicationProvider.getApplicationContext()
 
