@@ -194,13 +194,22 @@ jobs:
           emulator-boot-timeout: 1200
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
-          script: gradle --no-daemon :app:connectedDebugAndroidTest
+          script: |
+            adb logcat -c
+            adb logcat -v threadtime > "$RUNNER_TEMP/android-logcat.txt" 2>&1 &
+            LOGCAT_PID=$!
+            trap 'kill "$LOGCAT_PID" 2>/dev/null || true' EXIT
+            timeout --signal=TERM --kill-after=30s 18m gradle --no-daemon :app:connectedDebugAndroidTest --info
+
 
       - name: Upload Android test reports
         if: always() && steps.changes.outputs.full_validation == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: android-test-reports
-          path: app/build/reports/androidTests/
+          path: |
+            app/build/reports/androidTests/
+            app/build/outputs/androidTest-results/
+            ${{ runner.temp }}/android-logcat.txt
           if-no-files-found: warn
           retention-days: 7
