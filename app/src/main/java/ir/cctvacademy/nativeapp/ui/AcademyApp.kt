@@ -115,9 +115,9 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
         ) { padding ->
             NavHost(navController = nav, startDestination = "home", modifier = Modifier.padding(padding).imePadding()) {
                 composable("home") { HomeScreen(nav, repo) }
-                composable("practice") { PracticeScreen(repo) }
+                composable("practice") { PracticeScreen(repo, onOpenTopic = { id -> nav.navigate("topic/" + android.net.Uri.encode(id)) }) }
                 composable("practice/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) {
-                    PracticeScreen(repo, it.arguments?.getString("id"))
+                    PracticeScreen(repo, it.arguments?.getString("id"), onOpenTopic = { id -> nav.navigate("topic/" + android.net.Uri.encode(id)) })
                 }
                 composable("labs") { LabsScreen() }
                 composable("chapter/{number}", arguments = listOf(navArgument("number") { type = NavType.IntType })) {
@@ -1013,7 +1013,7 @@ private fun LabsScreen() {
 }
 
 @Composable
-fun PracticeScreen(repo: AcademyRepository, selectedPracticeId: String? = null) {
+fun PracticeScreen(repo: AcademyRepository, selectedPracticeId: String? = null, onOpenTopic: (String) -> Unit = {}) {
     val context = LocalContext.current
     var bundle by remember(context) { mutableStateOf<ir.cctvacademy.nativeapp.content.ContentBundle?>(null) }
     LaunchedEffect(context) {
@@ -1044,7 +1044,9 @@ fun PracticeScreen(repo: AcademyRepository, selectedPracticeId: String? = null) 
             item { Text(if (selectedPracticeId == null) "تمرینی برای نمایش در بسته محتوای فعلی وجود ندارد." else "تمرین ارجاع‌شده در بسته محتوای فعلی پیدا نشد.") }
         } else {
             items(practices, key = { it.id }) { item ->
-                PracticeCard(item, repo, progressById[item.id], progressLoaded)
+                val topicId = bundle?.practices?.firstOrNull { it.id == item.id }?.topicId
+                val destination = bundle?.topics?.firstOrNull { it.sourceHtmlId == topicId && it.blocks.isNotEmpty() }?.id
+                PracticeCard(item, repo, progressById[item.id], progressLoaded, destination, onOpenTopic)
             }
         }
     }
@@ -1055,7 +1057,9 @@ private fun PracticeCard(
     item: PracticeItem,
     repo: AcademyRepository,
     initialProgress: PracticeProgress?,
-    progressLoaded: Boolean
+    progressLoaded: Boolean,
+    destination: String?,
+    onOpenTopic: (String) -> Unit
 ) {
     val scope = rememberCoroutineScope()
     val shuffled = rememberSaveable(item.id) { item.options.indices.shuffled() }
@@ -1070,6 +1074,11 @@ private fun PracticeCard(
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(item.title + " · " + item.type, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
             Text(item.question, fontWeight = FontWeight.Bold)
+            if (destination != null) {
+                TextButton(onClick = { onOpenTopic(destination) }) { Text("مشاهده درس مرتبط") }
+            } else {
+                Text("درس مرتبط در بسته فعلی در دسترس نیست.", style = MaterialTheme.typography.bodySmall)
+            }
             when(item.type) {
                 "single" -> shuffled.forEach { index ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
