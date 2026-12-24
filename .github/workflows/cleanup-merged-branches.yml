@@ -1,0 +1,82 @@
+name: Cleanup merged branches
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Preview only (no deletion)
+        type: boolean
+        default: true
+        required: true
+permissions:
+  contents: write
+  pull-requests: read
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check and delete eligible branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          BASE: prototype/native-compose-phase1
+        shell: bash
+        run: |
+          set -euo pipefail
+          branches=(
+            ci/enable-prototype-pull-request-checks
+            ci/tiered-android-validation
+            feat/ch1-native-lab-engines
+            feature/chapter-09-native-migration
+            fix/appendix-h-gzip-loading
+            fix/t54-checklist-completion-count
+            native-prototype-phase1
+            perf/batch-chapter-progress-read
+            perf/batch-home-progress-read
+            perf/batch-practice-progress-read
+            perf/batch-topic-quiz-progress-read
+            perf/lazy-appendix-content
+            perf/lazy-topic-content-blocks
+            perf/remember-topic-content-indexes
+            perf/shared-content-loading
+            perf/single-pass-content-fixture-parse
+            feature/practice-block-integration
+            feat/chapter1-t2-sample
+            fix/native-content-renderer-omitted-blocks
+            fix/native-reference-block-decoding
+          )
+          for branch in "${branches[@]}"; do
+            case "$branch" in
+              main|master|"$BASE") echo "KEEP: $branch"; continue ;;
+            esac
+            if ! info=$(gh api "repos/$REPO/branches/$branch" 2>/dev/null); then
+              echo "SKIP: $branch (unavailable)"
+              continue
+            fi
+            if [[ $(jq -r '.protected' <<< "$info") != false ]]; then
+              echo "KEEP: $branch (protected)"
+              continue
+            fi
+            open_prs=$(gh api --method GET "repos/$REPO/pulls" -f state=open -f "head=${REPO%%/*}:$branch" --jq 'length')
+            if [[ "$open_prs" != 0 ]]; then
+              echo "KEEP: $branch (open PR)"
+              continue
+            fi
+            sha=$(jq -r '.commit.sha' <<< "$info")
+            status=$(gh api "repos/$REPO/compare/$BASE...$sha" --jq '.status')
+            if [[ "$status" != behind && "$status" != identical ]]; then
+              echo "KEEP: $branch ($status)"
+              continue
+            fi
+            if [[ "$DRY_RUN" == true ]]; then
+              echo "WOULD DELETE: $branch ($sha)"
+            else
+              current=$(gh api "repos/$REPO/branches/$branch" --jq '.commit.sha')
+              if [[ "$current" != "$sha" ]]; then
+                echo "KEEP: $branch (changed during run)"
+                continue
+              fi
+              gh api --method DELETE "repos/$REPO/git/refs/heads/$branch"
+              echo "DELETED: $branch"
+            fi
+          done
