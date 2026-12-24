@@ -17,7 +17,7 @@ import androidx.compose.ui.semantics.semantics
 import ir.cctvacademy.nativeapp.content.AcademyLab
 import ir.cctvacademy.nativeapp.domain.*
 
-/** Exact Native counterparts for the three HTML-control labs included in the audited sample fixture. */
+/** Native counterparts for the migrated HTML-control labs. */
 @Composable
 fun NativeHtmlLabBlock(lab: AcademyLab) {
     when (lab.source.sourceRef) {
@@ -30,12 +30,21 @@ fun NativeHtmlLabBlock(lab: AcademyLab) {
         "#t109 .lab[1]" -> CameraBodyHtmlLab(lab)
         "#t382 .lab[1]" -> RouterHtmlLab(lab)
         "#t33 .lab[1]" -> MtuHtmlLab(lab)
+        "#t25 .lab[1]" -> UplinkHtmlLab(lab)
+        "#t383 .lab[1]" -> MacTableHtmlLab(lab)
+        "#t27 .lab[1]" -> PoeStandardHtmlLab(lab)
+        "#t28 .lab[1]" -> PoeBudgetHtmlLab(lab)
+        "#t29 .lab[1]" -> VlanAssignmentHtmlLab(lab)
+        "#t30 .lab[1]" -> AclHtmlLab(lab)
+        "#t31 .lab[1]" -> PortModeHtmlLab(lab)
+        "#t32 .lab[1]" -> QosHtmlLab(lab)
+        "#t53 .lab[1]" -> RemoteAccessHtmlLab(lab)
         else -> Text("Renderer بومی این آزمایشگاه HTML هنوز پیاده‌سازی نشده است: ${lab.source.sourceRef}")
     }
 }
 
 @Composable
-private fun HtmlLabCard(lab: AcademyLab, content: @Composable ColumnScope.() -> Unit) {
+internal fun HtmlLabCard(lab: AcademyLab, content: @Composable ColumnScope.() -> Unit) {
     Card(Modifier.fillMaxWidth().padding(vertical = 4.dp).semantics { contentDescription = lab.source.sourceRef }) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(labHeading(lab.title, lab.controls.isNotEmpty()), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
@@ -233,7 +242,7 @@ private fun MtuHtmlLab(lab: AcademyLab) {
 }
 
 @Composable
-private fun LabResultText(result: SourceLabResult) {
+internal fun LabResultText(result: SourceLabResult) {
     Text(
         result.text,
         color = when (result.tone) {
