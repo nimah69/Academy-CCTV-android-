@@ -131,8 +131,8 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
                     val appendixId = it.arguments?.getString("id") ?: "apA"
                     WithLessonNavigation(appendixId, nav) {
                         when (appendixId) {
-                            "apH" -> InterviewQuestionsScreen()
-                            "apE" -> AppendixEScreen()
+                            "apH" -> InterviewQuestionsScreen(nav)
+                            "apE" -> AppendixEScreen(nav)
                             else -> AppendixScreen(appendixId, nav)
                         }
                     }

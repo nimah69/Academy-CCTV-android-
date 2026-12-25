@@ -1,5 +1,6 @@
 package ir.cctvacademy.nativeapp.ui
 
+import androidx.navigation.NavHostController
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -15,7 +16,7 @@ import ir.cctvacademy.nativeapp.content.filterInterviewQuestions
 import ir.cctvacademy.nativeapp.data.SeedData
 
 @Composable
-fun InterviewQuestionsScreen() {
+fun InterviewQuestionsScreen(nav: NavHostController) {
     val context = LocalContext.current
     var questions by remember(context) { mutableStateOf<List<ir.cctvacademy.nativeapp.content.InterviewQuestion>?>(null) }
     var topicIds by remember(context) { mutableStateOf(SeedData.topics.map { it.id }.toSet()) }

@@ -1,5 +1,6 @@
 package ir.cctvacademy.nativeapp.ui
 
+import androidx.navigation.NavHostController
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -20,7 +21,7 @@ import ir.cctvacademy.nativeapp.content.*
 import java.util.Locale
 
 @Composable
-fun AppendixEScreen() {
+fun AppendixEScreen(nav: NavHostController) {
     val context = LocalContext.current
     var loadedContent by remember(context) { mutableStateOf<AppendixEContent?>(null) }
     var contentLoaded by remember(context) { mutableStateOf(false) }
