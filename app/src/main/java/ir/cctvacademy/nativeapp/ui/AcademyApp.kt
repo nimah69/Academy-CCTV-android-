@@ -415,7 +415,7 @@ private fun ChapterScreen(number: Int, nav: androidx.navigation.NavHostControlle
             Spacer(Modifier.height(8.dp))
             Text(chapterTitle, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             Text(
-                if (topics.isEmpty()) "این فصل در فهرست مرجع وجود دارد؛ محتوای آن هنوز به نمونه Native منتقل نشده است."
+                if (topics.isEmpty()) "این فصل در فهرست مرجع وجود دارد؛ فعلاً موضوعی برای نمایش در برنامه ندارد."
                 else "${visitedIds.size} از ${topics.size} موضوع بازدید شده",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -439,7 +439,7 @@ private fun ChapterScreen(number: Int, nav: androidx.navigation.NavHostControlle
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
-                        "فهرست عنوان فصل از HTML مرجع استخراج شده است؛ محتوای این فصل هنوز وارد نمونه نشده و در این مرحله چیزی حذف یا بازنویسی نشده است.",
+                        "عنوان فصل از HTML مرجع استخراج شده است. محتوای این فصل هنوز در برنامه در دسترس نیست.",
                         modifier = Modifier.padding(16.dp),
                         style = MaterialTheme.typography.bodyMedium
                     )
