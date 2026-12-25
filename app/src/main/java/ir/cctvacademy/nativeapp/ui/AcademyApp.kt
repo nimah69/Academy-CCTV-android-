@@ -1217,6 +1217,9 @@ private fun AcademySearchScreen(nav: androidx.navigation.NavHostController) {
     fun blockMatches(block: ir.cctvacademy.nativeapp.content.ContentBlock, term: String): Boolean {
         fun matches(value: String) = normalized(value).contains(term)
         return when (block) {
+            is ir.cctvacademy.nativeapp.content.CodeBlock -> matches(block.code)
+            is ir.cctvacademy.nativeapp.content.InlineCodeBlock -> matches(block.code)
+            is ir.cctvacademy.nativeapp.content.FormulaBlock -> matches(block.expression)
             is ir.cctvacademy.nativeapp.content.HeadingBlock -> matches(block.text)
             is ir.cctvacademy.nativeapp.content.ParagraphBlock -> matches(block.text)
             is ir.cctvacademy.nativeapp.content.TextFragmentBlock -> matches(block.text)
