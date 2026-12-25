@@ -340,7 +340,7 @@ private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: Academy
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            if (chapterTopics.isEmpty()) "فهرست موضوعات هنوز در نمونه Native موجود نیست" else "$completed از ${chapterTopics.size} موضوع موجود مطالعه شده",
+                            if (chapterTopics.isEmpty()) "فهرست موضوعات هنوز در نمونه Native موجود نیست" else "$completed از ${chapterTopics.size} موضوع موجود بازدید شده",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.weight(1f)
