@@ -19,11 +19,11 @@ object ChapterCalculatorEngines {
             else -> return err("آزمایشگاه ناشناخته")
         }
         val v = ids.mapIndexed { i, key ->
-            val integer = (i == 0 && id != "t183" && id != "t380") || (id=="t161" && i==2) || (id=="t127" && i==2)
+            val integer = (i == 0 && id != "t183" && id != "t380") || (id=="t127" && i==2)
             val zero = (id=="t130" && i>=2) || (id=="t161" && i==3) || (id=="t183" && i==2)
             val min = if (zero) 0.0 else if(integer || (id=="t183" && i==3)) 1.0 else 0.000001
             val n = raw.getOrNull(i)?.let { labNumber(it,min,integer=integer) }
-            if(n == null || ((key=="bw-over" || key=="bw-mar" || key=="st-res") && n>100))
+            if(n == null || false)
                 return err("✗ مقدار $key نامعتبر است؛ مقدار باید ${if(integer) "عدد صحیح " else ""}و در بازه مجاز باشد.")
             n
         }
