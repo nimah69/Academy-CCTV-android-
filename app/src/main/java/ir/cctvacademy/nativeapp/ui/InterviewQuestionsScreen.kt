@@ -30,6 +30,7 @@ fun InterviewQuestionsScreen(nav: NavHostController) {
         questionsLoaded = true
     }
     var query by rememberSaveable { mutableStateOf("") }
+    var revealed by rememberSaveable { mutableStateOf(setOf<String>()) }
     val questionItems = questions.orEmpty()
     val filtered = remember(questionItems, query) { filterInterviewQuestions(questionItems, query) }
 
@@ -74,7 +75,10 @@ fun InterviewQuestionsScreen(nav: NavHostController) {
                     Card(Modifier.fillMaxWidth()) {
                         Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
                             Text("${index + 1}. ${item.question}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                            Surface(color = MaterialTheme.colorScheme.tertiaryContainer, shape = MaterialTheme.shapes.small) {
+                            TextButton(onClick = {
+                                revealed = if (item.id in revealed) revealed - item.id else revealed + item.id
+                            }) { Text(if (item.id in revealed) "پنهان‌کردن پاسخ" else "نمایش پاسخ") }
+                            if (item.id in revealed) Surface(color = MaterialTheme.colorScheme.tertiaryContainer, shape = MaterialTheme.shapes.small) {
                                 Column(Modifier.fillMaxWidth().padding(11.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                                     Text("پاسخ", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onTertiaryContainer)
                                     Text(item.answer, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onTertiaryContainer)
