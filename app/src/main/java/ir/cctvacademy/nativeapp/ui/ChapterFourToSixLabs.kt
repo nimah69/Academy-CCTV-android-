@@ -29,7 +29,7 @@ internal fun NumberField(value: String, label: String, onChange: (String) -> Uni
 }
 
 @Composable
-private fun Choices(label: String, options: List<Pair<String, String>>, selected: String, onSelect: (String) -> Unit) {
+internal fun Choices(label: String, options: List<Pair<String, String>>, selected: String, onSelect: (String) -> Unit) {
     Column(Modifier.fillMaxWidth().selectableGroup()) {
         Text(label, style = MaterialTheme.typography.labelLarge)
         options.forEach { (value, text) ->
@@ -47,7 +47,7 @@ private fun Choices(label: String, options: List<Pair<String, String>>, selected
 }
 
 /** The options of one source <select>, taken from the audited lab record. */
-private fun AcademyLab.choices(htmlId: String): List<Pair<String, String>> =
+internal fun AcademyLab.choices(htmlId: String): List<Pair<String, String>> =
     controls.firstOrNull { it.htmlId == htmlId }?.options.orEmpty()
         .mapNotNull { option -> option.value?.let { it to option.label } }
 

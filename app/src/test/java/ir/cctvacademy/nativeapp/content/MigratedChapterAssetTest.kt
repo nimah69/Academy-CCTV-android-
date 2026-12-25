@@ -19,4 +19,11 @@ class MigratedChapterAssetTest {
 
     @Test fun chapterSevenKeepsSourceOrderAndCounts() =
         assertChapter(7, "t66 t67 t68 t69 t70 t77 t78 t71 t72 t73 t74 t75 t76", quizzes = 15, practices = 12, labs = 2)
+
+    @Test fun chapterEightKeepsSourceOrderAndCounts() = assertChapter(
+        8,
+        "t79 t80 t85 t81 t82 t83 t84 t108 t100 t103 t101 t102 t105 t104 t86 t87 t88 t89 t90 t106 t107 " +
+            "t91 t92 t93 t94 t95 t96 t97 t98 t99",
+        quizzes = 40, practices = 25, labs = 2,
+    )
 }

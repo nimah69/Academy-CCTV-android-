@@ -124,8 +124,8 @@ class PrototypeAcceptanceTest {
             runCatching { compose.onNodeWithTag("topic-content-list").performScrollToNode(hasTestTag("lesson-nav")) }.isSuccess
         }
         compose.onNodeWithTag("lesson-previous").performScrollTo().performClick()
-        // The lesson before chapter 9 is the last migrated lesson of chapter 7 (t76).
-        waitUntilExists("previous lesson opened", hasText("تفاوت H.264 و H.265"))
+        // The lesson before chapter 9 is the last migrated lesson of chapter 8 (t99).
+        waitUntilExists("previous lesson opened", hasText("چرا چهره فرد نزدیک دوربین در شب سفید می‌شود؟"))
 
         awaitStage("scroll to navigation of previous lesson") {
             runCatching { compose.onNodeWithTag("topic-content-list").performScrollToNode(hasTestTag("lesson-nav")) }.isSuccess
