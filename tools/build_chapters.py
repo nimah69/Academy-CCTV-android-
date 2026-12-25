@@ -68,7 +68,7 @@ def main():
     for number, ids in PARTIAL.items():
         bundle = partial_bundle(index, number, ids)
         target = ROOT / f"app/src/main/assets/chapter-{number:02d}-native.json"
-        target.write_text(json.dumps(bundle, ensure_ascii=False, separators=(",", ":")) + "\\n", encoding="utf-8")
+        target.write_text(json.dumps(bundle, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
         print(f"Partial chapter {number}: {len(bundle['topics'])} topics")
 
 
