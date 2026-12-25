@@ -98,6 +98,7 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
                         }
                     },
                     actions = {
+                        if (ir.cctvacademy.nativeapp.content.NativeContentRepository.failedAssets.isNotEmpty()) { TextButton(onClick = { (context as? android.app.Activity)?.recreate() }) { Text("محتوای ناقص؛ تلاش مجدد") } }
                         TextButton(onClick = { nav.navigate("search") { launchSingleTop = true } }) { Text("جست‌وجو") }
                         IconButton(onClick = { scope.launch { settings.setDarkMode(!dark) } }) {
                             Icon(Icons.Default.SettingsBrightness, contentDescription = "تغییر پوسته")
