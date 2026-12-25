@@ -1,6 +1,7 @@
 package ir.cctvacademy.nativeapp.content
 
 import android.content.Context
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -45,11 +46,15 @@ object NativeContentRepository {
                                 .use { ContentFixtureReader.readBundle(it.readText()) }
                             ContentFixtureReader.mergeBundles(current, additional)
                         }
-                }.getOrNull()
+                }.getOrElse { error ->
+                    if (error is CancellationException) throw error
+                    null
+                }
             }
 
             cachedBundle = result
-            loadAttempted = true
+            // A failed load must not poison the cache for the process lifetime.
+            loadAttempted = result != null
             result
         }
     }
