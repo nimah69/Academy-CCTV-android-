@@ -392,7 +392,7 @@ private fun ChapterScreen(number: Int, nav: androidx.navigation.NavHostControlle
     val fixtureTopics = fixtureGroup?.topicIds.orEmpty().mapNotNull { id ->
         bundle?.topics?.firstOrNull { it.id == id }
     }.sortedBy { it.displayOrder }.map { topic ->
-        Triple(topic.id, topic.learningNumber?.toString() ?: topic.displayLabel, topic.title)
+        Triple(topic.id, topic.learningNumber?.toString() ?: topic.displayLabel.takeUnless { it.isBlank() || it.matches(Regex("[A-Za-z]+[-_]?[0-9]+")) } ?: "—", topic.title)
     }
     // A present source group is authoritative, including an intentionally empty topic list.
     val topics = if (fixtureGroup != null) fixtureTopics else {
