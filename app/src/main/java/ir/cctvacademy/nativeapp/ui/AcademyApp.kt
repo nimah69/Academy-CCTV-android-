@@ -46,6 +46,27 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Boolean) {
+    val context = LocalContext.current
+    var loadAttempt by remember { mutableIntStateOf(0) }
+    var contentReady by remember { mutableStateOf(ir.cctvacademy.nativeapp.content.NativeContentRepository.cachedOrNull() != null) }
+    var loadFinished by remember { mutableStateOf(contentReady) }
+    LaunchedEffect(context, loadAttempt) {
+        if (!contentReady) {
+            loadFinished = false
+            contentReady = ir.cctvacademy.nativeapp.content.NativeContentRepository.load(context) != null
+            loadFinished = true
+        }
+    }
+    if (!contentReady) {
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            if (!loadFinished) CircularProgressIndicator()
+            else Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text("بارگذاری محتوای آموزشی ناموفق بود.")
+                Button(onClick = { loadFinished = false; loadAttempt++ }) { Text("تلاش مجدد") }
+            }
+        }
+        return
+    }
     val nav = rememberNavController()
     val scope = rememberCoroutineScope()
     val backStackEntry by nav.currentBackStackEntryAsState()
@@ -1037,7 +1058,7 @@ fun PracticeScreen(repo: AcademyRepository, selectedPracticeId: String? = null, 
         val selected = selectedPracticeId?.let {
             ir.cctvacademy.nativeapp.content.resolvePracticeReference(it, sourcePractices)
         }
-        val mapped = sourcePractices.map { it.toPracticeItem() }
+        val mapped = sourcePractices.filter { it.type != ir.cctvacademy.nativeapp.content.PracticeType.SPOT }.map { it.toPracticeItem() }
         if (selectedPracticeId == null) mapped else mapped.filter { it.id == selected?.id }
     }
     var typeFilter by rememberSaveable { mutableStateOf("all") }
