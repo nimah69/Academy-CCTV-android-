@@ -159,3 +159,9 @@ Commit مبنا در شروع این مرحله: `0a9da63512dd540989b461989827c7
 7. مهاجرت انبوه موضوعات، تغییر Schema، PR و Merge انجام نشده‌اند.
 
 این مرحله زیرساخت و نمونه‌های منتخب را گسترش می‌دهد، اما تا رفع موارد باز بالا نباید به‌عنوان تأیید کامل مهاجرت یا مجوز مهاجرت انبوه تلقی شود.
+
+## 8) نتیجه CI پس از اصلاح تست‌ها (2026-12-25)
+
+اجرای [51818192242](https://github.com/nimah69/Academy-CCTV-android-/actions/runs/51818192242) برای commit `81b65842efeda87a9c67f330b1427c7a8881704e` موفق شد. مراحل اعتبارسنجی محتوا، کامپایل، تست JVM، Lint، ساخت APK، بررسی metadata و تست instrumentation روی emulator موفق بودند. Artifact با نام `cctv-academy-native-debug-apk` در زمان بررسی موجود بود.
+
+انتظارات قدیمی تست‌های `PracticeAndLabFlowTest.kt` و `PrototypeAcceptanceTest.kt` اصلاح شدند. موفقیت CI جایگزین آزمون بصری و عملکرد روی گوشی واقعی نیست. انتقال داده LocalStorage همچنان نیازمند Export صریح است.
