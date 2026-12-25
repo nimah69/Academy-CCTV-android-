@@ -507,9 +507,6 @@ private fun appendixPlainText(blocks: List<ir.cctvacademy.nativeapp.content.Cont
             is ir.cctvacademy.nativeapp.content.TableBlock -> block.rows.joinToString("\n") { row -> row.joinToString(" | ") { it.text } }
             is ir.cctvacademy.nativeapp.content.CalloutBlock -> listOfNotNull(block.label, block.text, appendixPlainText(block.children)).filter { it.isNotBlank() }.joinToString("\n")
             is ir.cctvacademy.nativeapp.content.ContainerBlock -> listOf(block.text, appendixPlainText(block.children)).filter { it.isNotBlank() }.joinToString("\n")
-            is ir.cctvacademy.nativeapp.content.CodeBlock -> matches(block.code)
-            is ir.cctvacademy.nativeapp.content.InlineCodeBlock -> matches(block.code)
-            is ir.cctvacademy.nativeapp.content.FormulaBlock -> matches(block.expression)
             is ir.cctvacademy.nativeapp.content.ListBlock -> block.items.joinToString("\n")
             is ir.cctvacademy.nativeapp.content.RichTextBlock -> block.segments.joinToString("") { it.text }
             is ir.cctvacademy.nativeapp.content.CodeBlock -> block.code
