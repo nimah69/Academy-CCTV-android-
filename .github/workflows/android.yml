@@ -64,6 +64,7 @@ jobs:
           python tools/build_chapter_03.py
           python tools/build_chapters_04_06.py
           python tools/build_chapters.py
+          python tools/ci/check_chapters_15_18.py
 
       - name: Validate sanitized Native content fixture against JSON Schema
         run: |
