@@ -1074,7 +1074,7 @@ fun PracticeScreen(repo: AcademyRepository, selectedPracticeId: String? = null, 
             items(visible, key = { it.id }) { item ->
                 val topicId = bundle?.practices?.firstOrNull { it.id == item.id }?.topicId
                 val destination = bundle?.topics?.firstOrNull { it.sourceHtmlId == topicId && it.blocks.isNotEmpty() }?.id
-                PracticeCard(item, repo, progressById[item.id], progressLoaded, destination, onOpenTopic)
+                PracticeCard(item, repo, progressById[item.id], progressLoaded, destination, onOpenTopic, onReset = { progressById = progressById - item.id })
             }
         }
     }
@@ -1087,14 +1087,17 @@ private fun PracticeCard(
     initialProgress: PracticeProgress?,
     progressLoaded: Boolean,
     destination: String?,
-    onOpenTopic: (String) -> Unit
+    onOpenTopic: (String) -> Unit,
+    onReset: () -> Unit
 ) {
     val scope = rememberCoroutineScope()
-    val shuffled = rememberSaveable(item.id) { item.options.indices.shuffled() }
-    var selected by rememberSaveable(item.id) { mutableStateOf(setOf<Int>()) }
-    var numeric by rememberSaveable(item.id) { mutableStateOf("") }
-    var order by rememberSaveable(item.id) { mutableStateOf(item.options.indices.shuffled()) }
-    var spot by rememberSaveable(item.id) { mutableStateOf<String?>(null) }
+    var confirmReset by remember { mutableStateOf(false) }
+    var attempt by remember { mutableIntStateOf(0) }
+    val shuffled = rememberSaveable(item.id, attempt) { item.options.indices.shuffled() }
+    var selected by rememberSaveable(item.id, attempt) { mutableStateOf(setOf<Int>()) }
+    var numeric by rememberSaveable(item.id, attempt) { mutableStateOf("") }
+    var order by rememberSaveable(item.id, attempt) { mutableStateOf(item.options.indices.shuffled()) }
+    var spot by rememberSaveable(item.id, attempt) { mutableStateOf<String?>(null) }
     var savedProgress by rememberSaveable(item.id, initialProgress) { mutableStateOf(initialProgress) }
     var checked by rememberSaveable(item.id, initialProgress) { mutableStateOf(initialProgress != null) }
     var correct by rememberSaveable(item.id, initialProgress) { mutableStateOf(initialProgress?.correct == true) }
@@ -1146,6 +1149,23 @@ private fun PracticeCard(
                 }
             }, enabled = progressLoaded && !checked && when(item.type) { "single" -> selected.isNotEmpty(); "multi" -> selected.isNotEmpty(); "numeric" -> numeric.isNotBlank(); "order" -> true; "spot" -> false; else -> false }) { Text("بررسی پاسخ") }
             if (checked) {
+                TextButton(onClick = { confirmReset = true }) { Text("پاسخ دوباره") }
+                if (confirmReset) AlertDialog(
+                    onDismissRequest = { confirmReset = false },
+                    title = { Text("پاک کردن نتیجه این تمرین؟") },
+                    confirmButton = { TextButton(onClick = {
+                        scope.launch {
+                            repo.resetPractice(item.id)
+                            savedProgress = null
+                            checked = false
+                            correct = false
+                            attempt++
+                            onReset()
+                            confirmReset = false
+                        }
+                    }) { Text("تأیید") } },
+                    dismissButton = { TextButton(onClick = { confirmReset = false }) { Text("انصراف") } }
+                )
                 if (savedProgress?.correct == null) {
                     Text("پاسخ قبلاً ثبت شده؛ نتیجه آن در نسخه قبلی ذخیره نشده است.", fontWeight = FontWeight.SemiBold)
                 } else {
