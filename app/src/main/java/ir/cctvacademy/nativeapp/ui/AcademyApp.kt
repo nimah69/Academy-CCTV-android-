@@ -1214,12 +1214,28 @@ private fun AcademySearchScreen(nav: androidx.navigation.NavHostController) {
         finished = true
     }
     fun normalized(value: String) = value.trim().lowercase().replace('ي', 'ی').replace('ك', 'ک').replace('\u200c', ' ')
+    fun blockMatches(block: ir.cctvacademy.nativeapp.content.ContentBlock, term: String): Boolean {
+        fun matches(value: String) = normalized(value).contains(term)
+        return when (block) {
+            is ir.cctvacademy.nativeapp.content.HeadingBlock -> matches(block.text)
+            is ir.cctvacademy.nativeapp.content.ParagraphBlock -> matches(block.text)
+            is ir.cctvacademy.nativeapp.content.TextFragmentBlock -> matches(block.text)
+            is ir.cctvacademy.nativeapp.content.RichTextBlock -> matches(block.segments.joinToString("") { it.text })
+            is ir.cctvacademy.nativeapp.content.ListBlock -> block.items.any { matches(it) }
+            is ir.cctvacademy.nativeapp.content.TableBlock -> block.rows.any { row -> row.any { matches(it.text) } }
+            is ir.cctvacademy.nativeapp.content.CalloutBlock -> matches(block.text) || block.children.any { blockMatches(it, term) }
+            is ir.cctvacademy.nativeapp.content.ContainerBlock -> matches(block.text) || block.children.any { blockMatches(it, term) }
+            is ir.cctvacademy.nativeapp.content.UnknownHtmlBlock -> matches(block.text)
+            is ir.cctvacademy.nativeapp.content.ChecklistBlock -> matches(block.text)
+            else -> false
+        }
+    }
     val term = normalized(query)
-    val topics = remember(bundle, term) { if (term.isEmpty()) emptyList() else bundle?.topics.orEmpty().filter { normalized(it.title + " " + it.displayLabel).contains(term) } }
+    val topics = remember(bundle, term) { if (term.isEmpty()) emptyList() else bundle?.topics.orEmpty().filter { normalized(it.title + " " + it.displayLabel).contains(term) || it.blocks.any { block -> blockMatches(block, term) } } }
     val appendices = remember(bundle, term) { if (term.isEmpty()) emptyList() else bundle?.appendices.orEmpty().filter { normalized(it.title + " " + it.displayLabel).contains(term) } }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item {
-            Text("جست‌وجوی عنوان درس و پیوست", style = MaterialTheme.typography.titleLarge)
+            Text("جست‌وجوی درس و پیوست", style = MaterialTheme.typography.titleLarge)
             OutlinedTextField(query, { query = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, label = { Text("عبارت جست‌وجو") })
         }
         if (!finished) item { Text("در حال بارگذاری…") }
