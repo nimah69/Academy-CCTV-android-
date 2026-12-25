@@ -21,7 +21,9 @@ private val handWrittenLessons = setOf("t381", "t15", "t383")
 @Composable
 fun LessonNavigationBar(currentId: String, nav: NavHostController) {
     val context = LocalContext.current
-    var bundle by remember(context) { mutableStateOf<ContentBundle?>(null) }
+    // Start from the cache: at the end of a LazyColumn, a footer that is first empty and then grows is
+    // scrolled out, disposed and recreated empty again, so the list never becomes idle.
+    var bundle by remember(context) { mutableStateOf<ContentBundle?>(NativeContentRepository.cachedOrNull()) }
     LaunchedEffect(context) {
         bundle = NativeContentRepository.load(context)
     }

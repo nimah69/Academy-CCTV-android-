@@ -21,6 +21,9 @@ object NativeContentRepository {
     @Volatile
     private var cachedBundle: ContentBundle? = null
 
+    /** The bundle if it is already loaded, so a first composition can use it without a frame of no content. */
+    fun cachedOrNull(): ContentBundle? = cachedBundle
+
     suspend fun load(context: Context): ContentBundle? {
         if (loadAttempted) return cachedBundle
 
