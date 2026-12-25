@@ -305,8 +305,6 @@ def convert_practices(index:dict[str,Any], topic_records:list[dict[str,Any]]) ->
             kind=str(p.get("y",""))
             if kind not in {"single","multi","numeric","order","spot"}:
                 continue
-            if p.get("g"):
-                continue  # picture-based exercise: visual content is excluded from the app
             answer=p.get("a")
             if kind in {"multi","order"} and not isinstance(answer,list): continue
             if kind=="single" and not isinstance(answer,int): continue
@@ -457,7 +455,8 @@ def convert(index:dict[str,Any], html_path:Path, chapter:str|None, topic_filter:
         topics.append({"native_id":tid,"source_html_id":tid,"source_ref":f"#{tid}","chapter_group_title":str(ch.get("title","")),"display_label":str(t.get("display_label","")),"learning_number":t.get("learning_number"),"title":str(t.get("title","")),"display_order_in_chapter":item["topic_order"],"source_order_in_index":item["topic_order"],"source_content_html_sha256":sha(content),"element_counts":t.get("element_counts",{}),"blocks":[]})
     topic_ids=selected_topic_ids(selected)
     quizzes=convert_quizzes(index,topic_ids)
-    practices=convert_practices(index,selected)
+    # Picture-based (SVG) exercises are excluded from the app together with all visual content.
+    practices=[p for p in convert_practices(index,selected) if not p["uninterpreted_source_fields"].get("g")]
     labs=convert_labs(index,topic_ids)
     references=convert_internal_references(index,topic_ids)
     contents={str(x["topic"].get("html_id") or x["topic"].get("id")):str(x["topic"].get("content_html","")) for x in selected if "topic" in x}
