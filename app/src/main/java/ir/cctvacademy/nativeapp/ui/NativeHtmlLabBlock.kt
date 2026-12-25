@@ -21,6 +21,8 @@ import ir.cctvacademy.nativeapp.domain.*
 @Composable
 fun NativeHtmlLabBlock(lab: AcademyLab) {
     when (lab.source.sourceRef) {
+        "#t224 .lab[1]" -> EnvironmentChoiceLab(lab, false)
+        "#t238 .lab[1]" -> EnvironmentChoiceLab(lab, true)
         "#t119 .lab[1]" -> CameraTypeHtmlLab(lab)
         "#t127 .lab[1]" -> ChapterCalculatorLab(lab, "t127")
         "#t130 .lab[1]" -> ChapterCalculatorLab(lab, "t130")
@@ -265,4 +267,49 @@ internal fun LabResultText(result: SourceLabResult) {
         },
         style = MaterialTheme.typography.bodyMedium,
     )
+}
+
+/** Choice exercises copied from the source HTML (HVAC and enclosure ratings). */
+@Composable
+private fun EnvironmentChoiceLab(lab: AcademyLab, enclosure: Boolean) {
+    val labels = if (enclosure) listOf("اتاق اداری داخلی", "محوطه بیرونی با باران", "ورودی مدرسه (خطر تخریب)")
+        else listOf("اتاق اداری با ۲ کارمند", "اتاق سرور با ۱۰ تجهیز فعال", "دیتاسنتر با ۱۰۰ سرور")
+    val options = if (enclosure) listOf(listOf("IP20 / IK08", "IP66 / IK10"),
+        listOf("IP20 / IK08", "IP66 / IK10"), listOf("IP20 / IK08", "IP66 / IK10"))
+        else listOf(listOf("HVAC", "CRAC"), listOf("HVAC", "CRAC"), listOf("HVAC", "CRAH"))
+    val expected = if (enclosure) listOf(0, 1, 1) else listOf(0, 1, 1)
+    val values = rememberSaveable(lab.id, saver = StringStateListSaver) { mutableStateListOf("", "", "") }
+    var score by rememberSaveable(lab.id) { mutableIntStateOf(-1) }
+    HtmlLabCard(lab) {
+        Text(if (enclosure) "ابتدا نوع مواجهه، دما، خوردگی و خطر ضربه را مشخص کن؛ گزینه‌های IP/IK زیر فقط نمونه آموزشی‌اند و نسخه ثابت طراحی نیستند."
+            else "برای هر سناریو، سیستم سرمایش مناسب انتخاب کن.")
+        labels.forEachIndexed { index, label ->
+            var expanded by remember { mutableStateOf(false) }
+            Text(label, fontWeight = FontWeight.Medium)
+            Box {
+                OutlinedButton(onClick = { expanded = true }) { Text(values[index].ifEmpty { "—" }) }
+                DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+                    (listOf("—") + options[index]).forEach { option ->
+                        DropdownMenuItem(text = { Text(option) }, onClick = {
+                            values[index] = if (option == "—") "" else option
+                            score = -1
+                            expanded = false
+                        })
+                    }
+                }
+            }
+        }
+        Button(onClick = { score = labels.indices.count { values[it] == options[it][expected[it]] } }) { Text("بررسی") }
+        if (score >= 0) {
+            Text(if (score == 3) "✓ همه درست" else "$score از ۳ درست",
+                color = if (score == 3) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)
+            Text(if (enclosure) {
+                if (score == 3) "اتاق اداری → IP20/IK08 · بیرون → IP66/IK10 · مدرسه → IP66/IK10 (خطر تخریب)."
+                else "داخل → IP20/IK08 کافی. بیرون و محیط پرخطر → IP66/IK10."
+            } else {
+                if (score == 3) "اتاق اداری → HVAC · اتاق سرور → CRAC · دیتاسنتر بزرگ → CRAH."
+                else "اتاق اداری → HVAC · اتاق سرور → CRAC (کمپرسور) · دیتاسنتر بزرگ → CRAH (آب سرد)."
+            })
+        }
+    }
 }
