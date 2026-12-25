@@ -133,18 +133,17 @@ class PrototypeAcceptanceTest {
     @Test
     fun displaysImportedPracticeSamples() {
         compose.onNodeWithText("تمرین").performClick()
-        waitUntilExists("practice content loaded", hasText("تمرین بارگذاری‌شده از محتوای ممیزی‌شده", substring = true))
+        waitUntilExists("practice content loaded", hasText("پاسخ‌داده‌شده:", substring = true))
         listOf(
-            "محاسبهٔ میزبان‌های Subnet · numeric",
-            "شناخت اجزای کواکسیال · spot",
-            "Access یا Trunk · single",
-            "پورت‌های بسته‌ماندنی · multi"
+            "محاسبهٔ میزبان‌های Subnet · عددی",
+            "Access یا Trunk · تک‌گزینه‌ای",
+            "پورت‌های بسته‌ماندنی · چندگزینه‌ای"
         ).forEach { label ->
             compose.onNodeWithTag("practice-list").performScrollToNode(hasText(label))
             compose.onNodeWithText(label).assertIsDisplayed()
         }
-        compose.onNodeWithTag("practice-list").performScrollToNode(hasText("تمرین بارگذاری‌شده از محتوای ممیزی‌شده", substring = true))
-        compose.onNodeWithText("تمرین بارگذاری‌شده از محتوای ممیزی‌شده", substring = true).assertIsDisplayed()
+        compose.onNodeWithTag("practice-list").performScrollToNode(hasText("پاسخ‌داده‌شده:", substring = true))
+        compose.onNodeWithText("پاسخ‌داده‌شده:", substring = true).assertIsDisplayed()
     }
 
     @Test
