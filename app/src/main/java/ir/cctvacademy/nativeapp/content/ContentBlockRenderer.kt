@@ -182,7 +182,7 @@ fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = empt
                 else -> ReferencePending(block.id, block.source.sourceRef, "آزمایشگاه مرجع", "موتور Native این آزمایشگاه هنوز مهاجرت نشده است.")
             }
         }
-        is OmittedBlock -> ReferencePending(block.id, block.source.sourceRef, "بخش اجرا نشده", block.reason)
+        is OmittedBlock -> Unit // Visual content is excluded from the native app without a placeholder.
         is UnknownHtmlBlock -> if (block.text.isNotBlank()) Text(block.text, modifier = sourceModifier, style = MaterialTheme.typography.bodyMedium)
     }
 }

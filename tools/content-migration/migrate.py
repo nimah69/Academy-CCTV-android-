@@ -305,6 +305,8 @@ def convert_practices(index:dict[str,Any], topic_records:list[dict[str,Any]]) ->
             kind=str(p.get("y",""))
             if kind not in {"single","multi","numeric","order","spot"}:
                 continue
+            if p.get("g"):
+                continue  # picture-based exercise: visual content is excluded from the app
             answer=p.get("a")
             if kind in {"multi","order"} and not isinstance(answer,list): continue
             if kind=="single" and not isinstance(answer,int): continue

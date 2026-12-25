@@ -108,7 +108,6 @@ private fun CableTesterLab(sourceRef: String, title: String) {
             }
         }
         item?.let { Text(it.explanation, style = MaterialTheme.typography.bodyMedium) }
-        Text("نمایش ثابت؛ توالی چراغ‌ها و انیمیشن HTML عمداً اجرا نمی‌شود.", style = MaterialTheme.typography.labelSmall)
     }
 }
 
