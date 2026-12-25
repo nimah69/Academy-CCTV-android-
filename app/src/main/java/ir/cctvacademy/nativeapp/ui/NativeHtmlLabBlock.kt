@@ -21,6 +21,8 @@ import ir.cctvacademy.nativeapp.domain.*
 @Composable
 fun NativeHtmlLabBlock(lab: AcademyLab) {
     when (lab.source.sourceRef) {
+        "#t309 .lab[1]" -> Chapter19to22Calculator(lab, true)
+        "#t322 .lab[1]" -> Chapter19to22Calculator(lab, false)
         "#t224 .lab[1]" -> EnvironmentChoiceLab(lab, false)
         "#t238 .lab[1]" -> EnvironmentChoiceLab(lab, true)
         "#t119 .lab[1]" -> CameraTypeHtmlLab(lab)
