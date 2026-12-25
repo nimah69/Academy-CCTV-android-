@@ -46,7 +46,7 @@ fun InterviewQuestionsScreen(nav: NavHostController) {
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Text("پیوست ح — سؤال‌های مصاحبه با پاسخ‌های کوتاه", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-            Text("ابتدا خودت پاسخ بده، سپس پاسخ پیشنهادی را بخوان.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("روش مطالعه: اول سؤال را ببین، خودت جواب بده، سپس پاسخ را بخوان. اگر جوابت را نگفتی، یعنی هنوز آماده نیستی.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             OutlinedTextField(
                 value = query, onValueChange = { query = it }, modifier = Modifier.fillMaxWidth(),
                 label = { Text("جست‌وجو در سؤال، پاسخ، فصل و موضوع") }, singleLine = true
@@ -60,6 +60,11 @@ fun InterviewQuestionsScreen(nav: NavHostController) {
                 contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
+                item {
+                    Text("آموزش برای مبتدی وقتی تصویر نداریم، از برق و چراغ لینک شروع کن؛ سپس کابل و PoE را با ابزار مناسب بسنج، IP و دسترسی شبکه را بررسی کن و بعد سراغ سرویس تصویر، تنظیمات و NVR برو. هر مرحله باید با نتیجه آزمون تأیید شود، نه با تعویض حدسی قطعه.", style = MaterialTheme.typography.bodyMedium)
+                    Text("راهنمای پاسخ به پرسش‌های حوزه نهم: در پاسخ فنی، فقط تعریف اصطلاح کافی نیست؛ معماری، فرض‌ها، آزمون میدانی، نتیجه قابل ثبت، محدودیت مدل/اپراتور و اقدام امن بعدی را نیز بیان کن. پاسخ‌هایی که IP عمومی، باند، پورت یا سازگاری یکسان را برای همه مدل‌ها فرض می‌کنند، نیازمند اصلاح‌اند.", style = MaterialTheme.typography.bodyMedium)
+                    TextButton(onClick = { nav.navigate("appendix/apI") }) { Text("برای «چطور بگویم؟» و الگوی ۹مرحله‌ای عیب‌یابی: پیوست ط") }
+                }
                 itemsIndexed(filtered, key = { _, item -> item.id }) { index, item ->
                     if (index == 0 || filtered[index - 1].chapter != item.chapter) {
                         Surface(color = MaterialTheme.colorScheme.secondaryContainer, shape = MaterialTheme.shapes.medium) {
