@@ -17,12 +17,11 @@ import ir.cctvacademy.nativeapp.domain.lessonNeighbors
 /** Lessons with a hand-written screen that are not part of the content fixture. */
 private val handWrittenLessons = setOf("t381", "t15", "t383")
 
-/** Previous/next buttons shown at the end of every lesson and appendix, as in the HTML. */
+/** Previous / index / next keys pinned below every lesson and appendix. */
 @Composable
 fun LessonNavigationBar(currentId: String, nav: NavHostController) {
     val context = LocalContext.current
-    // Start from the cache: at the end of a LazyColumn, a footer that is first empty and then grows is
-    // scrolled out, disposed and recreated empty again, so the list never becomes idle.
+    // Start from the cache so the bar is there on the first frame.
     var bundle by remember(context) { mutableStateOf<ContentBundle?>(NativeContentRepository.cachedOrNull()) }
     LaunchedEffect(context) {
         bundle = NativeContentRepository.load(context)
@@ -40,26 +39,28 @@ fun LessonNavigationBar(currentId: String, nav: NavHostController) {
         nav.navigate(route) { current?.let { popUpTo(it) { inclusive = true } } }
     }
 
-    Column(Modifier.fillMaxWidth()) {
     Row(
-        Modifier.fillMaxWidth().padding(vertical = 8.dp).testTag("lesson-nav"),
-        horizontalArrangement = Arrangement.SpaceBetween,
+        Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp).testTag("lesson-nav"),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        neighbors.previous?.let { id ->
-            OutlinedButton(onClick = { open(id) }, modifier = Modifier.testTag("lesson-previous")) { Text("→ قبلی") }
-        } ?: Spacer(Modifier)
-        neighbors.next?.let { id ->
-            OutlinedButton(onClick = { open(id) }, modifier = Modifier.testTag("lesson-next")) { Text("بعدی ←") }
-        } ?: Spacer(Modifier)
-    }
-    OutlinedButton(
-        onClick = {
-            val route = chapter?.let { "chapter/$it" } ?: "home"
-            if (!nav.popBackStack(route, inclusive = false)) {
-                nav.navigate(route) { launchSingleTop = true }
-            }
-        },
-        modifier = Modifier.fillMaxWidth().testTag("lesson-index")
-    ) { Text("فهرست") }
+        OutlinedButton(
+            onClick = { neighbors.previous?.let(::open) },
+            enabled = neighbors.previous != null,
+            modifier = Modifier.weight(1f).testTag("lesson-previous"),
+        ) { Text("→ قبلی") }
+        OutlinedButton(
+            onClick = {
+                val route = chapter?.let { "chapter/$it" } ?: "home"
+                if (!nav.popBackStack(route, inclusive = false)) {
+                    nav.navigate(route) { launchSingleTop = true }
+                }
+            },
+            modifier = Modifier.weight(1f).testTag("lesson-index"),
+        ) { Text("فهرست") }
+        OutlinedButton(
+            onClick = { neighbors.next?.let(::open) },
+            enabled = neighbors.next != null,
+            modifier = Modifier.weight(1f).testTag("lesson-next"),
+        ) { Text("بعدی ←") }
     }
 }

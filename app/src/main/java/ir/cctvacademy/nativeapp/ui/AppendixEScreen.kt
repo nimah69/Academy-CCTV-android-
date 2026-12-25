@@ -16,12 +16,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavHostController
 import ir.cctvacademy.nativeapp.content.*
 import java.util.Locale
 
 @Composable
-fun AppendixEScreen(nav: NavHostController) {
+fun AppendixEScreen() {
     val context = LocalContext.current
     var loadedContent by remember(context) { mutableStateOf<AppendixEContent?>(null) }
     var contentLoaded by remember(context) { mutableStateOf(false) }
@@ -150,7 +149,6 @@ fun AppendixEScreen(nav: NavHostController) {
         items(cards, key = { it.id }) { card ->
             AppendixEChallengeCard(card)
         }
-        item(key = "lesson-nav") { LessonNavigationBar("apE", nav) }
         if (cards.isEmpty()) item { Text("چالشی با این فیلترها پیدا نشد.") }
     }
 }

@@ -10,13 +10,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavHostController
 import ir.cctvacademy.nativeapp.content.PackagedInterviewQuestions
 import ir.cctvacademy.nativeapp.content.filterInterviewQuestions
 import ir.cctvacademy.nativeapp.data.SeedData
 
 @Composable
-fun InterviewQuestionsScreen(nav: NavHostController) {
+fun InterviewQuestionsScreen() {
     val context = LocalContext.current
     var questions by remember(context) { mutableStateOf<List<ir.cctvacademy.nativeapp.content.InterviewQuestion>?>(null) }
     var topicIds by remember(context) { mutableStateOf(SeedData.topics.map { it.id }.toSet()) }
@@ -85,7 +84,6 @@ fun InterviewQuestionsScreen(nav: NavHostController) {
                         }
                     }
                 }
-                item(key = "lesson-nav") { LessonNavigationBar("apH", nav) }
             }
         }
     }

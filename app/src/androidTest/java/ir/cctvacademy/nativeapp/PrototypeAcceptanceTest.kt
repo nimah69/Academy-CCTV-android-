@@ -113,24 +113,20 @@ class PrototypeAcceptanceTest {
     }
 
     @Test
-    fun movesToNextAndPreviousLessonFromTheEndOfALesson() {
+    fun movesToNextAndPreviousLessonWithThePinnedKeys() {
         val title = "انواع بدنه: Dome، Bullet، Turret، Box"
         waitAndScrollTo("home-list", "فصل ۹ — انواع دوربین و PTZ")
         compose.onNodeWithText("فصل ۹ — انواع دوربین و PTZ").performClick()
         waitUntilExists("chapter loaded", hasText(title))
         compose.onNodeWithText(title).performClick()
 
-        awaitStage("scroll to lesson navigation") {
-            runCatching { compose.onNodeWithTag("topic-content-list").performScrollToNode(hasTestTag("lesson-nav")) }.isSuccess
-        }
-        compose.onNodeWithTag("lesson-previous").performScrollTo().performClick()
+        // The keys are pinned below the lesson, so they are reachable without scrolling.
+        waitUntilExists("lesson navigation shown", hasTestTag("lesson-nav"))
+        compose.onNodeWithTag("lesson-previous").assertIsDisplayed().performClick()
         // The lesson before chapter 9 is the last migrated lesson of chapter 8 (t99).
         waitUntilExists("previous lesson opened", hasText("چرا چهره فرد نزدیک دوربین در شب سفید می‌شود؟"))
 
-        awaitStage("scroll to navigation of previous lesson") {
-            runCatching { compose.onNodeWithTag("topic-content-list").performScrollToNode(hasTestTag("lesson-nav")) }.isSuccess
-        }
-        compose.onNodeWithTag("lesson-next").performScrollTo().performClick()
+        compose.onNodeWithTag("lesson-next").assertIsDisplayed().performClick()
         waitUntilExists("returned to the first lesson", hasText(title))
     }
 

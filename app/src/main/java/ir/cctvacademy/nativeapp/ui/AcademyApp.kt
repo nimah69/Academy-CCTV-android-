@@ -124,18 +124,31 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
                     ChapterScreen(it.arguments?.getInt("number") ?: 1, nav, repo)
                 }
                 composable("topic/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) {
-                    TopicScreen(it.arguments?.getString("id") ?: "t109", nav, repo)
+                    val topicId = it.arguments?.getString("id") ?: "t109"
+                    WithLessonNavigation(topicId, nav) { TopicScreen(topicId, nav, repo) }
                 }
                 composable("appendix/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) {
                     val appendixId = it.arguments?.getString("id") ?: "apA"
-                    when (appendixId) {
-                        "apH" -> InterviewQuestionsScreen(nav)
-                        "apE" -> AppendixEScreen(nav)
-                        else -> AppendixScreen(appendixId, nav)
+                    WithLessonNavigation(appendixId, nav) {
+                        when (appendixId) {
+                            "apH" -> InterviewQuestionsScreen()
+                            "apE" -> AppendixEScreen()
+                            else -> AppendixScreen(appendixId, nav)
+                        }
                     }
                 }
             }
         }
+    }
+}
+
+/** Keeps the previous / index / next keys visible below every lesson and appendix. */
+@Composable
+private fun WithLessonNavigation(id: String, nav: androidx.navigation.NavHostController, content: @Composable () -> Unit) {
+    Column(Modifier.fillMaxSize()) {
+        Box(Modifier.weight(1f).fillMaxWidth()) { content() }
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        LessonNavigationBar(id, nav)
     }
 }
 
@@ -633,12 +646,10 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
                 Text("محتوای این پیوست هنوز به Native منتقل نشده است؛ محتوای مرجع حفظ شده است.")
             }
         }
-        item(key = "lesson-nav") { LessonNavigationBar(id, nav) }
     }
 }
 @Composable
 private fun TopicScreen(id: String, nav: androidx.navigation.NavHostController, repo: AcademyRepository) {
-    val footer: @Composable () -> Unit = { LessonNavigationBar(id, nav) }
     LaunchedEffect(id) { repo.markVisited(id) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -723,13 +734,12 @@ private fun TopicScreen(id: String, nav: androidx.navigation.NavHostController, 
                             )
                         }
                     }
-                    item(key = "lesson-nav") { footer() }
                 }
             } else when (id) {
-                "t381" -> SubnetTopicScreen(topic?.title, footer)
-                "t15" -> ChecklistTopicScreen(footer)
-                "t383" -> MacTopicScreen(topic?.title, footer)
-                else -> SimpleTopic("موضوع " + id, "این موضوع در فهرست نمونه موجود نیست.", footer = footer)
+                "t381" -> SubnetTopicScreen(topic?.title)
+                "t15" -> ChecklistTopicScreen()
+                "t383" -> MacTopicScreen(topic?.title)
+                else -> SimpleTopic("موضوع " + id, "این موضوع در فهرست نمونه موجود نیست.")
             }
         }
     }
@@ -740,12 +750,10 @@ private fun SimpleTopic(
     title: String,
     body: String,
     pageTitle: String? = null,
-    footer: @Composable () -> Unit = {},
 ) {
     AcademyArticleColumn {
         AcademyArticleHeading(title, pageTitle)
         AcademyArticleBody(body)
-        footer()
     }
 }
 
@@ -843,14 +851,13 @@ private fun BodyTypeLab() {
 }
 
 @Composable
-private fun SubnetTopicScreen(pageTitle: String?, footer: @Composable () -> Unit) {
+private fun SubnetTopicScreen(pageTitle: String?) {
     AcademyArticleColumn {
         AcademyArticleHeading("CIDR و ساب‌نت‌بندی: محاسبه شبکه، Broadcast و تعداد میزبان", pageTitle)
         AcademyArticleBody("در پروژه‌های بزرگ، یک شبکهٔ /24 با ۲۵۴ آدرس کافی نیست یا لازم است دوربین‌ها، NVR و مدیریت در بخش‌های جدا باشند. هر زیرشبکه یک مرز اعتماد است که می‌توان برایش ACL نوشت. اگر ماسک را اشتباه بنویسی، دو دستگاه کنار هم همدیگر را «شبکهٔ دیگر» می‌بینند.")
         AcademyArticleBody("تعداد میزبان قابل‌استفاده = 2^(32−n) − 2 (آدرس شبکه و Broadcast کم می‌شوند). اندازه بلوک = 256 − mask.")
         SubnetReferenceTable()
         SubnetLabCard()
-        footer()
     }
 }
 
@@ -942,13 +949,12 @@ private fun PingSimulatorCard() {
 }
 
 @Composable
-private fun ChecklistTopicScreen(footer: @Composable () -> Unit) {
+private fun ChecklistTopicScreen() {
     AcademyArticleColumn {
         AcademyArticleHeading("عیب‌یابی: Ping موفق، ولی تصویر در NVR نیست — ۱۲ مورد")
         AcademyArticleBody("Ping فقط نشان می‌دهد مسیر شبکه تا IP برقرار است؛ پورت، احراز هویت و تنظیمات Stream جداگانه بررسی می‌شوند.")
         AcademyArticleBody("موارد PDF: نام کاربری و رمز عبور، پورت سرویس، پروتکل ارتباطی، ONVIF، سازگاری دوربین و NVR، تنظیمات Stream، پهنای باند، Firewall، ACL، Firmware، تنظیمات Codec و وضعیت سرویس‌های دوربین.")
         PingChecklistCard()
-        footer()
     }
 }
 
@@ -972,12 +978,11 @@ private fun PingChecklistCard() {
 }
 
 @Composable
-private fun MacTopicScreen(pageTitle: String?, footer: @Composable () -> Unit) {
+private fun MacTopicScreen(pageTitle: String?) {
     AcademyArticleColumn {
         AcademyArticleHeading("سوئیچ مدیریتی و غیرمدیریتی و جدول MAC", pageTitle)
         AcademyArticleBody("Switch در جدول MAC می‌نویسد هر آدرس MAC پشت کدام پورت است. با دیدن MAC مبدأ هر فریم، آن را به پورت ورودی نسبت می‌دهد؛ مقصد ناشناخته یا Broadcast به همه پورت‌ها (جز ورودی) Flood می‌شود.")
         MacSimulatorCard()
-        footer()
     }
 }
 
