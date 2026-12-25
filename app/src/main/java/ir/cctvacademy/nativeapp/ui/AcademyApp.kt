@@ -239,7 +239,7 @@ private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: Academy
                         Icon(Icons.Default.MenuBook, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(34.dp))
                     }
                     Text(
-                        "پیشرفت موضوعات موجود در نمونه  ·  ${visitedIds.size} از ${totalSampleTopics}",
+                        "موضوعات بازدیدشده  ·  ${visitedIds.size} از ${totalSampleTopics}",
                         color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.82f),
                         style = MaterialTheme.typography.bodySmall
                     )
@@ -280,7 +280,7 @@ private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: Academy
                 AcademyMetric(
                     modifier = Modifier.weight(1f),
                     value = visitedIds.size.toString(),
-                    label = "مطالعه‌شده",
+                    label = "بازدیدشده",
                     icon = { Icon(Icons.Default.CheckCircle, contentDescription = null) }
                 )
             }
@@ -726,7 +726,7 @@ private fun TopicScreen(id: String, nav: androidx.navigation.NavHostController, 
             )
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Icon(Icons.Default.CheckCircle, contentDescription = null, tint = MaterialTheme.colorScheme.tertiary, modifier = Modifier.size(15.dp))
-                Text("وضعیت مطالعه در این بازدید ثبت می‌شود", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("بازدید از این موضوع ثبت می‌شود؛ به معنی اتمام مطالعه نیست.", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
