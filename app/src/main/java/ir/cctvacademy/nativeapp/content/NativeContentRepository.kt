@@ -38,7 +38,7 @@ object NativeContentRepository {
                         .use { ContentFixtureReader.readBundle(it.readText()) }
                     // Existing audited samples take precedence over generated chapter bundles.
                     val names = assets.list("").orEmpty().toSet()
-                    listOf("chapter1-t2-native.json", "chapter-01-native.json", "chapter-02-native.json", "chapter-03-native.json", "chapter-04-native.json", "chapter-05-native.json", "chapter-06-native.json", "chapter-07-native.json", "chapter-08-native.json", "chapter-09-native.json", "chapter-10-native.json")
+                    listOf("chapter1-t2-native.json", "chapter-01-native.json", "chapter-02-native.json", "chapter-03-native.json", "chapter-04-native.json", "chapter-05-native.json", "chapter-06-native.json", "chapter-07-native.json", "chapter-08-native.json", "chapter-09-native.json", "chapter-10-native.json", "chapter-11-native.json")
                         .filter { it in names }
                         .fold(base) { current, name ->
                             val additional = assets.open(name).bufferedReader(Charsets.UTF_8)
