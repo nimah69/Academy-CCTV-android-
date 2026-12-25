@@ -39,6 +39,8 @@ fun NativeHtmlLabBlock(lab: AcademyLab) {
         "#t31 .lab[1]" -> PortModeHtmlLab(lab)
         "#t32 .lab[1]" -> QosHtmlLab(lab)
         "#t53 .lab[1]" -> RemoteAccessHtmlLab(lab)
+        "#t71 .lab[1]" -> BitrateStorageHtmlLab(lab)
+        "#t76 .lab[1]" -> CodecStorageHtmlLab(lab)
         else -> Text("Renderer بومی این آزمایشگاه HTML هنوز پیاده‌سازی نشده است: ${lab.source.sourceRef}")
     }
 }

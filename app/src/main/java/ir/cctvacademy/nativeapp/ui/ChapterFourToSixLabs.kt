@@ -21,7 +21,7 @@ private val portChoices = listOf("access" to "Access", "trunk" to "Trunk")
 private val macDevices = listOf("1" to "دوربین ۱ (پورت ۱)", "2" to "دوربین ۲ (پورت ۲)", "3" to "NVR (پورت ۳)", "4" to "لپ‌تاپ (پورت ۴)")
 
 @Composable
-private fun NumberField(value: String, label: String, onChange: (String) -> Unit) {
+internal fun NumberField(value: String, label: String, onChange: (String) -> Unit) {
     OutlinedTextField(
         value, onChange, label = { Text(label) }, modifier = Modifier.fillMaxWidth(), singleLine = true,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),

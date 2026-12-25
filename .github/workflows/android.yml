@@ -57,12 +57,13 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate chapter 1 to 6 native content from audited source
+      - name: Generate chapter native content from audited source
         run: |
           python tools/build_chapter_01.py
           python tools/build_chapter_02.py
           python tools/build_chapter_03.py
           python tools/build_chapters_04_06.py
+          python tools/build_chapters.py
 
       - name: Validate sanitized Native content fixture against JSON Schema
         run: |
