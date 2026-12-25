@@ -70,11 +70,11 @@ class PracticeAndLabFlowTest {
         // route argument, practice screen, answer evaluator, and Room repository.
         compose.onNodeWithText("رفتن به تمرین").performClick()
         compose.waitUntil(10_000) {
-            compose.onAllNodesWithText("محاسبهٔ میزبان‌های Subnet · numeric")
+            compose.onAllNodesWithText("محاسبهٔ میزبان‌های Subnet · عددی")
                 .fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithText("تمرین مرتبط با درس").assertIsDisplayed()
-        compose.onNodeWithText("محاسبهٔ میزبان‌های Subnet · numeric").assertIsDisplayed()
+        compose.onNodeWithText("محاسبهٔ میزبان‌های Subnet · عددی").assertIsDisplayed()
 
         compose.onNode(hasSetTextAction()).performTextInput("30")
         compose.waitUntil(10_000) {
