@@ -4,7 +4,7 @@ import json
 import re
 from pathlib import Path
 
-root = Path(__file__).resolve().parents[1]
+root = Path(__file__).resolve().parents[2]
 src = (root / "source/index.html").read_text(encoding="utf-8")
 engine = (root / "app/src/main/java/ir/cctvacademy/nativeapp/domain/GeneratedLabEngines.kt").read_text(encoding="utf-8")
 loader = (root / "app/src/main/java/ir/cctvacademy/nativeapp/content/NativeContentRepository.kt").read_text(encoding="utf-8")
