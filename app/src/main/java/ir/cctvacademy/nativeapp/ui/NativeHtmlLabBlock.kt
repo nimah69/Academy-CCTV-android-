@@ -21,6 +21,13 @@ import ir.cctvacademy.nativeapp.domain.*
 @Composable
 fun NativeHtmlLabBlock(lab: AcademyLab) {
     when (lab.source.sourceRef) {
+        "#t127 .lab[1]" -> ChapterCalculatorLab(lab, "t127")
+        "#t130 .lab[1]" -> ChapterCalculatorLab(lab, "t130")
+        "#t380 .lab[1]" -> ChapterCalculatorLab(lab, "t380")
+        "#t161 .lab[1]" -> ChapterCalculatorLab(lab, "t161")
+        "#t175 .lab[1]" -> ChapterCalculatorLab(lab, "t175")
+        "#t194 .lab[1]" -> ChapterCalculatorLab(lab, "t194")
+        "#t183 .lab[1]" -> ChapterCalculatorLab(lab, "t183")
 
         "#t5 .lab[1]" -> PrivatePublicHtmlLab(lab)
         "#t7 .lab[1]" -> SameSubnetHtmlLab(lab)
