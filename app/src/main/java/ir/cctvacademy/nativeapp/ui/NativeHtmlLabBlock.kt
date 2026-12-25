@@ -43,6 +43,7 @@ fun NativeHtmlLabBlock(lab: AcademyLab) {
         "#t76 .lab[1]" -> CodecStorageHtmlLab(lab)
         "#t80 .lab[1]" -> FocalLengthHtmlLab(lab)
         "#t83 .lab[1]" -> FixedVarifocalHtmlLab(lab)
+        "#t114 .lab[1]" -> DoriHtmlLab(lab)
         else -> Text("Renderer بومی این آزمایشگاه HTML هنوز پیاده‌سازی نشده است: ${lab.source.sourceRef}")
     }
 }
