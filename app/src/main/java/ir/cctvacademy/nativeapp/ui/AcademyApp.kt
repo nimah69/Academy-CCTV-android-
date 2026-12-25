@@ -1257,50 +1257,47 @@ private fun PracticeCard(
 private fun AcademySearchScreen(nav: androidx.navigation.NavHostController) {
     val context = LocalContext.current
     var query by rememberSaveable { mutableStateOf("") }
-    var bundle by remember(context) { mutableStateOf<ir.cctvacademy.nativeapp.content.ContentBundle?>(null) }
+    var entries by remember(context) { mutableStateOf<List<SearchEntry>?>(null) }
     var attempt by remember { mutableIntStateOf(0) }
     var finished by remember { mutableStateOf(false) }
     LaunchedEffect(context, attempt) {
         finished = false
-        bundle = ir.cctvacademy.nativeapp.content.NativeContentRepository.load(context)
+        val bundle = ir.cctvacademy.nativeapp.content.NativeContentRepository.load(context)
+        entries = bundle?.let { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { buildSearchIndex(it, context.assets::open) } }
         finished = true
     }
-    fun normalized(value: String) = value.trim().lowercase().replace('ي', 'ی').replace('ك', 'ک').replace('\u200c', ' ')
-    fun blockMatches(block: ir.cctvacademy.nativeapp.content.ContentBlock, term: String): Boolean {
-        fun matches(value: String) = normalized(value).contains(term)
-        return when (block) {
-            is ir.cctvacademy.nativeapp.content.CodeBlock -> matches(block.code)
-            is ir.cctvacademy.nativeapp.content.InlineCodeBlock -> matches(block.code)
-            is ir.cctvacademy.nativeapp.content.FormulaBlock -> matches(block.expression)
-            is ir.cctvacademy.nativeapp.content.HeadingBlock -> matches(block.text)
-            is ir.cctvacademy.nativeapp.content.ParagraphBlock -> matches(block.text)
-            is ir.cctvacademy.nativeapp.content.TextFragmentBlock -> matches(block.text)
-            is ir.cctvacademy.nativeapp.content.RichTextBlock -> matches(block.segments.joinToString("") { it.text })
-            is ir.cctvacademy.nativeapp.content.ListBlock -> block.items.any { matches(it) }
-            is ir.cctvacademy.nativeapp.content.TableBlock -> block.rows.any { row -> row.any { matches(it.text) } }
-            is ir.cctvacademy.nativeapp.content.CalloutBlock -> matches(block.text) || block.children.any { blockMatches(it, term) }
-            is ir.cctvacademy.nativeapp.content.ContainerBlock -> matches(block.text) || block.children.any { blockMatches(it, term) }
-            is ir.cctvacademy.nativeapp.content.UnknownHtmlBlock -> matches(block.text)
-            is ir.cctvacademy.nativeapp.content.ChecklistBlock -> matches(block.text)
-            else -> false
-        }
-    }
-    val term = normalized(query)
-    val topics = remember(bundle, term) { if (term.isEmpty()) emptyList() else bundle?.topics.orEmpty().filter { normalized(it.title + " " + it.displayLabel).contains(term) || it.blocks.any { block -> blockMatches(block, term) } } }
-    val appendices = remember(bundle, term) { if (term.isEmpty()) emptyList() else bundle?.appendices.orEmpty().filter { normalized(it.title + " " + it.displayLabel).contains(term) || it.blocks.any { block -> blockMatches(block, term) } } }
+    val results = remember(entries, query) { searchEntries(entries.orEmpty(), query) }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item {
             Text("جست‌وجوی درس و پیوست", style = MaterialTheme.typography.titleLarge)
             OutlinedTextField(query, { query = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, label = { Text("عبارت جست‌وجو") })
         }
         if (!finished) item { Text("در حال بارگذاری…") }
-        else if (bundle == null) item { Button(onClick = { attempt++ }) { Text("تلاش مجدد") } }
-        else if (term.isNotEmpty() && topics.isEmpty() && appendices.isEmpty()) item { Text("نتیجه‌ای یافت نشد.") }
-        items(topics, key = { it.id }) { topic ->
-            TextButton(onClick = { nav.navigate("topic/" + android.net.Uri.encode(topic.id)) }) { Text(topic.displayLabel + " · " + topic.title) }
-        }
-        items(appendices, key = { it.id }) { appendix ->
-            TextButton(onClick = { nav.navigate("appendix/" + android.net.Uri.encode(appendix.id)) }) { Text(appendix.displayLabel + " · " + appendix.title) }
+        else if (entries == null) item { Button(onClick = { attempt++ }) { Text("تلاش مجدد") } }
+        else if (normalizeSearch(query).length >= 2 && results.isEmpty()) item { Text("نتیجه‌ای یافت نشد.") }
+        items(results, key = { it.route }) { entry ->
+            TextButton(onClick = { nav.navigate(entry.route) }) { Text(entry.label) }
         }
     }
+}
+
+/** Lessons (with their quizzes) from the bundle, appendices from their packaged assets. */
+private fun buildSearchIndex(
+    bundle: ir.cctvacademy.nativeapp.content.ContentBundle,
+    open: (String) -> java.io.InputStream,
+): List<SearchEntry> {
+    val quizzes = bundle.quizzes.groupBy { it.topicId }
+    val topics = bundle.topics.map { topic ->
+        val quizText = quizzes[topic.sourceHtmlId].orEmpty().joinToString(" ") { (listOf(it.question, it.explanation) + it.options).joinToString(" ") }
+        SearchEntry(
+            "topic/" + android.net.Uri.encode(topic.id), topic.displayLabel + " · " + topic.title, "",
+            appendixPlainText(topic.blocks) + " " + quizText,
+        )
+    }
+    val appendices = SeedData.appendices.map { ref ->
+        val asset = packagedAppendixAssets[ref.id] ?: if (ref.id == "apE") "appendix-e-native" else "appendix-h-interview-native"
+        val body = ir.cctvacademy.nativeapp.content.PackagedAppendixLoader.loadFirstValid(asset, open, ::jsonSearchText).orEmpty()
+        SearchEntry("appendix/" + ref.id, appendixDisplayLabel(ref.id) + " · " + ref.title, "", body)
+    }
+    return topics + appendices
 }
