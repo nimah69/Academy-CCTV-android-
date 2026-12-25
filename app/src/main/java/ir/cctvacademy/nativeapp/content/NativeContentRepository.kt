@@ -7,7 +7,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
-/** Process-wide cache. Only complete bundles are published; failed assets can be retried. */
+/** Process-wide cache. Partial bundles remain usable; failed assets can be retried. */
 object NativeContentRepository {
     private val loadMutex = Mutex()
     @Volatile private var cachedBundle: ContentBundle? = null
@@ -42,7 +42,7 @@ object NativeContentRepository {
                 if (failures.isEmpty()) {
                     cachedBundle = result
                     result
-                } else null
+                } else result
             }
         }
     }
