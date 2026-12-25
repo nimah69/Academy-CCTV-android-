@@ -274,7 +274,7 @@ private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: Academy
                 AcademyMetric(
                     modifier = Modifier.weight(1f),
                     value = totalSampleTopics.toString(),
-                    label = "موضوع نمونه",
+                    label = "موضوع آموزشی",
                     icon = { Icon(Icons.Default.Article, contentDescription = null) }
                 )
                 AcademyMetric(
@@ -1038,7 +1038,7 @@ private fun MacSimulatorCard() {
 @Composable
 private fun LabsScreen() {
     LazyColumn(Modifier.fillMaxSize().testTag("labs-list"), contentPadding = PaddingValues(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        item { Text("آزمایشگاه‌های نمونه", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold) }
+        item { Text("آزمایشگاه‌ها", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold) }
         item { SubnetLabCard() }
         item { PingSimulatorCard() }
         item { MacSimulatorCard() }
