@@ -54,6 +54,7 @@ data class PracticeItem(
  val options:List<String> = emptyList(),val answerIndices:List<Int> = emptyList(),
  val numericAnswer:Double? = null,val tolerance:Double = 0.0,val unit:String = "",
  val spotAnswer:String? = null,val explanation:String,val commonError:String,
+ val level:Int = 0,val bankNumber:Int = 0,
 )
 fun validatePractice(item:PracticeItem,selected:Set<Int> = emptySet(),numericInput:String = "",order:List<Int> = emptyList(),spot:String? = null):Boolean = when(item.type) {
  "single","multi" -> selected==item.answerIndices.toSet()
@@ -100,5 +101,6 @@ fun ir.cctvacademy.nativeapp.content.AcademyPractice.toPracticeItem(): PracticeI
         answerIndices = answerIndices, numericAnswer = numericAnswer,
         tolerance = tolerance, unit = unit, spotAnswer = spotAnswer,
         explanation = explanation, commonError = commonError,
+        level = level, bankNumber = bankNumber,
     )
 }

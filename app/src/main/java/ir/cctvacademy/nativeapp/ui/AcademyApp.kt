@@ -1067,37 +1067,86 @@ fun PracticeScreen(repo: AcademyRepository, selectedPracticeId: String? = null, 
     var statusFilter by rememberSaveable { mutableStateOf("all") }
     var progressById by remember { mutableStateOf<Map<String, PracticeProgress>>(emptyMap()) }
     var progressLoaded by remember { mutableStateOf(false) }
+    var bankFilter by rememberSaveable { mutableIntStateOf(0) }
+    var levelFilter by rememberSaveable { mutableIntStateOf(0) }
+    var keepVisible by remember { mutableStateOf<Set<String>>(emptySet()) }
+    var resetGeneration by rememberSaveable { mutableIntStateOf(0) }
+    var confirmResetAll by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
     LaunchedEffect(practices) {
         if (practices.isNotEmpty()) {
             progressById = repo.practiceProgresses(practices.map { it.id })
         }
         progressLoaded = true
     }
-    val visible = practices.filter { (typeFilter == "all" || it.type == typeFilter) && (statusFilter == "all" || (statusFilter == "done") == (progressById[it.id]?.answered == true)) }
+    val filter = if (selectedPracticeId == null) PracticeFilter(bankFilter, levelFilter, typeFilter, statusFilter) else PracticeFilter()
+    val answeredIds = progressById.filterValues { it.answered }.keys
+    val visible = filterPractices(practices, filter, answeredIds, keepVisible)
+    val banks = remember(practices) { practices.map { it.bankNumber }.filter { it > 0 }.distinct().sorted() }
+    // Like the HTML source, clearing answers applies to the whole selected category.
+    val resettable = practices.filter { (filter.bank == 0 || it.bankNumber == filter.bank) && it.id in answeredIds }.map { it.id }
+    val graded = visible.mapNotNull { progressById[it.id]?.correct }
+    val percent = if (graded.isEmpty()) 0 else Math.round(graded.count { it } * 100f / graded.size)
+    if (confirmResetAll) AlertDialog(
+        onDismissRequest = { confirmResetAll = false },
+        title = { Text("پاسخ‌های این تمرین‌ها پاک شود؟") },
+        text = { Text((if (filter.bank == 0) "همهٔ دسته‌ها" else "دستهٔ ${filter.bank}") + " · ${resettable.size} پاسخ. پیشرفت سایر بخش‌ها حفظ می‌شود.") },
+        confirmButton = { TextButton(onClick = {
+            confirmResetAll = false
+            val ids = resettable
+            scope.launch {
+                repo.resetPractices(ids)
+                progressById = progressById - ids.toSet()
+                keepVisible = emptySet()
+                resetGeneration++
+            }
+        }) { Text("تأیید") } },
+        dismissButton = { TextButton(onClick = { confirmResetAll = false }) { Text("انصراف") } }
+    )
     LazyColumn(Modifier.fillMaxSize().testTag("practice-list"), contentPadding = PaddingValues(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item {
             Text(if (selectedPracticeId == null) "تمرین‌های آکادمی" else "تمرین مرتبط با درس", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             Text("${visible.size} از ${practices.size} تمرین · پاسخ‌داده‌شده: ${progressById.values.count { it.answered }}", style = MaterialTheme.typography.bodySmall)
             if (selectedPracticeId == null) {
+                Text("درصد درست در فهرست فعلی: $percent٪", style = MaterialTheme.typography.bodySmall)
                 Row(Modifier.horizontalScroll(rememberScrollState())) {
-                    listOf("all" to "همه", "single" to "تک‌گزینه‌ای", "multi" to "چندگزینه‌ای", "numeric" to "عددی", "order" to "ترتیبی", "spot" to "تصویری").forEach { (key, label) ->
-                        FilterChip(selected = typeFilter == key, onClick = { typeFilter = key }, label = { Text(label) })
+                    (listOf(0) + banks).forEach { bank ->
+                        FilterChip(selected = bankFilter == bank, onClick = { bankFilter = bank; keepVisible = emptySet() }, label = { Text(if (bank == 0) "همه دسته‌ها" else "دستهٔ $bank") })
+                    }
+                }
+                if (bankFilter != 0) {
+                    bundle?.topics?.firstOrNull { it.sourceHtmlId == "t${363 + bankFilter}" }?.let { Text(it.title, style = MaterialTheme.typography.bodySmall) }
+                }
+                Row(Modifier.horizontalScroll(rememberScrollState())) {
+                    listOf(0 to "همهٔ سطح‌ها", 1 to "مبتدی", 2 to "متوسط", 3 to "پیشرفته").forEach { (level, label) ->
+                        FilterChip(selected = levelFilter == level, onClick = { levelFilter = level; keepVisible = emptySet() }, label = { Text(label) })
+                    }
+                }
+                Row(Modifier.horizontalScroll(rememberScrollState())) {
+                    listOf("all" to "همه", "single" to "تک‌گزینه‌ای", "multi" to "چندگزینه‌ای", "numeric" to "عددی", "order" to "ترتیبی").forEach { (key, label) ->
+                        FilterChip(selected = typeFilter == key, onClick = { typeFilter = key; keepVisible = emptySet() }, label = { Text(label) })
                     }
                 }
                 Row {
                     listOf("all" to "همه", "done" to "پاسخ‌داده", "pending" to "بدون پاسخ").forEach { (key, label) ->
-                        FilterChip(selected = statusFilter == key, onClick = { statusFilter = key }, label = { Text(label) })
+                        FilterChip(selected = statusFilter == key, onClick = { statusFilter = key; keepVisible = emptySet() }, label = { Text(label) })
                     }
                 }
+                TextButton(onClick = { confirmResetAll = true }, enabled = resettable.isNotEmpty()) { Text("پاک‌کردن پاسخ‌ها") }
             }
         }
         if (visible.isEmpty()) {
             item { Text(if (selectedPracticeId == null) "تمرینی برای نمایش در بسته محتوای فعلی وجود ندارد." else "تمرین ارجاع‌شده در بسته محتوای فعلی پیدا نشد.") }
         } else {
-            items(visible, key = { it.id }) { item ->
+            // A new key after a bulk reset drops the saved card state.
+            items(visible, key = { "${it.id}:$resetGeneration" }) { item ->
                 val topicId = bundle?.practices?.firstOrNull { it.id == item.id }?.topicId
                 val destination = bundle?.topics?.firstOrNull { it.sourceHtmlId == topicId && it.blocks.isNotEmpty() }?.id
-                PracticeCard(item, repo, progressById[item.id], progressLoaded, destination, onOpenTopic, onReset = { progressById = progressById - item.id })
+                PracticeCard(
+                    item, repo, progressById[item.id], progressLoaded, destination, onOpenTopic,
+                    onAnswered = { progress -> keepVisible = keepVisible + item.id; progressById = progressById + (item.id to progress) },
+                    onReset = { progressById = progressById - item.id },
+                )
             }
         }
     }
@@ -1111,6 +1160,7 @@ private fun PracticeCard(
     progressLoaded: Boolean,
     destination: String?,
     onOpenTopic: (String) -> Unit,
+    onAnswered: (PracticeProgress) -> Unit,
     onReset: () -> Unit
 ) {
     val scope = rememberCoroutineScope()
@@ -1167,8 +1217,9 @@ private fun PracticeCard(
                 if (!checked) {
                     correct=validatePractice(item,selected,numeric,order,spot)
                     checked=true
-                    savedProgress=PracticeProgress(item.id,true,correct)
-                    scope.launch { repo.markPracticeAnswered(item.id,correct) }
+                    val progress = PracticeProgress(item.id,true,correct)
+                    savedProgress=progress
+                    scope.launch { repo.markPracticeAnswered(item.id,correct); onAnswered(progress) }
                 }
             }, enabled = progressLoaded && !checked && when(item.type) { "single" -> selected.isNotEmpty(); "multi" -> selected.isNotEmpty(); "numeric" -> numeric.isNotBlank(); "order" -> true; "spot" -> false; else -> false }) { Text("بررسی پاسخ") }
             if (checked) {
