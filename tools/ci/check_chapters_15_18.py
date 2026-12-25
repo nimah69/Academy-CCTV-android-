@@ -17,7 +17,7 @@ for topic, js, threshold in [("t214", "RACK_ITEMS", 60), ("t239", "FINAL_ITEMS",
     start = engine.index('ChecklistSpec("#' + topic + ' .lab[1]"')
     end = engine.index('ChecklistSpec(', start + 1)
     spec = engine[start:end]
-    native = re.search(r"listOf\((.*?)\)", spec, re.S)
+    native = re.search(r"listOf\((.*?)\),\s*warningThreshold", spec, re.S)
     assert native, topic
     values = json.loads("[" + native.group(1) + "]")
     assert values == items, (topic, values, items)
