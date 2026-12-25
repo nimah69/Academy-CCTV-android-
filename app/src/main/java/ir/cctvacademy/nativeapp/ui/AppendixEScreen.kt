@@ -102,7 +102,7 @@ fun AppendixEScreen(nav: NavHostController) {
                         Text("افت ≈ ${String.format(Locale.US, "%.1f", result.percent)}٪")
                         Text("ولتاژ دوربین ≈ ${String.format(Locale.US, "%.2f", result.cameraVoltageV)} ولت", fontWeight = FontWeight.Bold)
                     }
-                    Text("محاسبه با مقاومت مس خالص ۰٫۰۱۷۵ و مسیر رفت‌وبرگشت انجام می‌شود. کابل CCA مقاومت بیشتری دارد. حد مجاز را از دیتاشیت بگیر و در خود دوربین با IR روشن اندازه بگیر.", style = MaterialTheme.typography.bodySmall)
+                    Text("محاسبه با مقاومت مس خالص (۰٫۰۱۷۵ اهم‌میلی‌متر²/متر) و مسیر رفت‌وبرگشت. کابل CCA مقاومت بیشتری دارد. حد مجاز ولتاژ را از دیتاشیت دوربین بگیر و در خود دوربین با IR روشن بسنج.", style = MaterialTheme.typography.bodySmall)
                 }
             }
         }
