@@ -62,6 +62,7 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
             if (!loadFinished) CircularProgressIndicator()
             else Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text("بارگذاری محتوای آموزشی ناموفق بود.")
+                Text(ir.cctvacademy.nativeapp.content.NativeContentRepository.failedAssets.joinToString("\n"), style = MaterialTheme.typography.bodySmall)
                 Button(onClick = { loadFinished = false; loadAttempt++ }) { Text("تلاش مجدد") }
             }
         }
