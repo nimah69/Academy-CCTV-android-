@@ -14,6 +14,8 @@ android {
   versionCode = 1
   versionName = "0.1.0-prototype"
   testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+  // A hung UI test must fail with its stack trace instead of stalling the whole CI step.
+  testInstrumentationRunnerArguments["timeout_msec"] = "120000"
  }
  buildFeatures { compose = true }
  compileOptions {

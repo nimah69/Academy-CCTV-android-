@@ -206,7 +206,7 @@ jobs:
             adb logcat -v threadtime > "$RUNNER_TEMP/android-logcat.txt" 2>&1 &
             LOGCAT_PID=$!
             trap 'kill "$LOGCAT_PID" 2>/dev/null || true' EXIT
-            timeout --signal=TERM --kill-after=30s 18m gradle --no-daemon :app:connectedDebugAndroidTest --info
+            adb logcat -v time -s TestRunner:I AndroidRuntime:E & LIVE_PID=$!; timeout --signal=TERM --kill-after=30s 18m gradle --no-daemon :app:connectedDebugAndroidTest --info; rc=$?; kill $LIVE_PID; exit $rc
 
 
       - name: Upload Android test reports
