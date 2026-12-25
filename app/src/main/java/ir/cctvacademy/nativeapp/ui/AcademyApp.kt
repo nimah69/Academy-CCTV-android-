@@ -76,6 +76,7 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
                         }
                     },
                     actions = {
+                        TextButton(onClick = { nav.navigate("search") { launchSingleTop = true } }) { Text("جست‌وجو") }
                         IconButton(onClick = { scope.launch { settings.setDarkMode(!dark) } }) {
                             Icon(Icons.Default.SettingsBrightness, contentDescription = "تغییر پوسته")
                         }
@@ -115,6 +116,7 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
         ) { padding ->
             NavHost(navController = nav, startDestination = "home", modifier = Modifier.padding(padding).imePadding()) {
                 composable("home") { HomeScreen(nav, repo) }
+                composable("search") { AcademySearchScreen(nav) }
                 composable("practice") { PracticeScreen(repo, onOpenTopic = { id -> nav.navigate("topic/" + android.net.Uri.encode(id)) }) }
                 composable("practice/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) {
                     PracticeScreen(repo, it.arguments?.getString("id"), onOpenTopic = { id -> nav.navigate("topic/" + android.net.Uri.encode(id)) })
@@ -1038,6 +1040,8 @@ fun PracticeScreen(repo: AcademyRepository, selectedPracticeId: String? = null, 
         val mapped = sourcePractices.map { it.toPracticeItem() }
         if (selectedPracticeId == null) mapped else mapped.filter { it.id == selected?.id }
     }
+    var typeFilter by rememberSaveable { mutableStateOf("all") }
+    var statusFilter by rememberSaveable { mutableStateOf("all") }
     var progressById by remember { mutableStateOf<Map<String, PracticeProgress>>(emptyMap()) }
     var progressLoaded by remember { mutableStateOf(false) }
     LaunchedEffect(practices) {
@@ -1046,15 +1050,28 @@ fun PracticeScreen(repo: AcademyRepository, selectedPracticeId: String? = null, 
         }
         progressLoaded = true
     }
+    val visible = practices.filter { (typeFilter == "all" || it.type == typeFilter) && (statusFilter == "all" || (statusFilter == "done") == (progressById[it.id]?.answered == true)) }
     LazyColumn(Modifier.fillMaxSize().testTag("practice-list"), contentPadding = PaddingValues(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item {
             Text(if (selectedPracticeId == null) "تمرین‌های آکادمی" else "تمرین مرتبط با درس", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-            Text("${practices.size} تمرین بارگذاری‌شده از محتوای ممیزی‌شده", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("${visible.size} از ${practices.size} تمرین · پاسخ‌داده‌شده: ${progressById.values.count { it.answered }}", style = MaterialTheme.typography.bodySmall)
+            if (selectedPracticeId == null) {
+                Row(Modifier.horizontalScroll(rememberScrollState())) {
+                    listOf("all" to "همه", "single" to "تک‌گزینه‌ای", "multi" to "چندگزینه‌ای", "numeric" to "عددی", "order" to "ترتیبی", "spot" to "تصویری").forEach { (key, label) ->
+                        FilterChip(selected = typeFilter == key, onClick = { typeFilter = key }, label = { Text(label) })
+                    }
+                }
+                Row {
+                    listOf("all" to "همه", "done" to "پاسخ‌داده", "pending" to "بدون پاسخ").forEach { (key, label) ->
+                        FilterChip(selected = statusFilter == key, onClick = { statusFilter = key }, label = { Text(label) })
+                    }
+                }
+            }
         }
-        if (practices.isEmpty()) {
+        if (visible.isEmpty()) {
             item { Text(if (selectedPracticeId == null) "تمرینی برای نمایش در بسته محتوای فعلی وجود ندارد." else "تمرین ارجاع‌شده در بسته محتوای فعلی پیدا نشد.") }
         } else {
-            items(practices, key = { it.id }) { item ->
+            items(visible, key = { it.id }) { item ->
                 val topicId = bundle?.practices?.firstOrNull { it.id == item.id }?.topicId
                 val destination = bundle?.topics?.firstOrNull { it.sourceHtmlId == topicId && it.blocks.isNotEmpty() }?.id
                 PracticeCard(item, repo, progressById[item.id], progressLoaded, destination, onOpenTopic)
@@ -1083,7 +1100,7 @@ private fun PracticeCard(
     var correct by rememberSaveable(item.id, initialProgress) { mutableStateOf(initialProgress?.correct == true) }
     AcademyArticleSurface {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(item.title + " · " + item.type, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
+            Text(item.title + " · " + when (item.type) { "single" -> "تک‌گزینه‌ای"; "multi" -> "چندگزینه‌ای"; "numeric" -> "عددی"; "order" -> "ترتیبی"; "spot" -> "تصویری"; else -> item.type }, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
             Text(item.question, fontWeight = FontWeight.Bold)
             if (destination != null) {
                 TextButton(onClick = { onOpenTopic(destination) }) { Text("مشاهده درس مرتبط") }
@@ -1118,7 +1135,7 @@ private fun PracticeCard(
                         }
                     }
                 }
-                "spot" -> Text("Spot exercise disabled until an educational image is added.")
+                "spot" -> Text("این تمرین به تصویر آموزشی نیاز دارد و فعلاً قابل پاسخ‌گویی نیست.")
             }
             Button(onClick = {
                 if (!checked) {
@@ -1141,3 +1158,36 @@ private fun PracticeCard(
     }
 }
 
+
+@Composable
+private fun AcademySearchScreen(nav: androidx.navigation.NavHostController) {
+    val context = LocalContext.current
+    var query by rememberSaveable { mutableStateOf("") }
+    var bundle by remember(context) { mutableStateOf<ir.cctvacademy.nativeapp.content.ContentBundle?>(null) }
+    var attempt by remember { mutableIntStateOf(0) }
+    var finished by remember { mutableStateOf(false) }
+    LaunchedEffect(context, attempt) {
+        finished = false
+        bundle = ir.cctvacademy.nativeapp.content.NativeContentRepository.load(context)
+        finished = true
+    }
+    fun normalized(value: String) = value.trim().lowercase().replace('ي', 'ی').replace('ك', 'ک').replace('\u200c', ' ')
+    val term = normalized(query)
+    val topics = remember(bundle, term) { if (term.isEmpty()) emptyList() else bundle?.topics.orEmpty().filter { normalized(it.title + " " + it.displayLabel).contains(term) } }
+    val appendices = remember(bundle, term) { if (term.isEmpty()) emptyList() else bundle?.appendices.orEmpty().filter { normalized(it.title + " " + it.displayLabel).contains(term) } }
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        item {
+            Text("جست‌وجوی عنوان درس و پیوست", style = MaterialTheme.typography.titleLarge)
+            OutlinedTextField(query, { query = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, label = { Text("عبارت جست‌وجو") })
+        }
+        if (!finished) item { Text("در حال بارگذاری…") }
+        else if (bundle == null) item { Button(onClick = { attempt++ }) { Text("تلاش مجدد") } }
+        else if (term.isNotEmpty() && topics.isEmpty() && appendices.isEmpty()) item { Text("نتیجه‌ای یافت نشد.") }
+        items(topics, key = { it.id }) { topic ->
+            TextButton(onClick = { nav.navigate("topic/" + android.net.Uri.encode(topic.id)) }) { Text(topic.displayLabel + " · " + topic.title) }
+        }
+        items(appendices, key = { it.id }) { appendix ->
+            TextButton(onClick = { nav.navigate("appendix/" + android.net.Uri.encode(appendix.id)) }) { Text(appendix.displayLabel + " · " + appendix.title) }
+        }
+    }
+}
