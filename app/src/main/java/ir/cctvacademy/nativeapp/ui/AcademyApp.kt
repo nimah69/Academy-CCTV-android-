@@ -1232,7 +1232,7 @@ private fun AcademySearchScreen(nav: androidx.navigation.NavHostController) {
     }
     val term = normalized(query)
     val topics = remember(bundle, term) { if (term.isEmpty()) emptyList() else bundle?.topics.orEmpty().filter { normalized(it.title + " " + it.displayLabel).contains(term) || it.blocks.any { block -> blockMatches(block, term) } } }
-    val appendices = remember(bundle, term) { if (term.isEmpty()) emptyList() else bundle?.appendices.orEmpty().filter { normalized(it.title + " " + it.displayLabel).contains(term) } }
+    val appendices = remember(bundle, term) { if (term.isEmpty()) emptyList() else bundle?.appendices.orEmpty().filter { normalized(it.title + " " + it.displayLabel).contains(term) || it.blocks.any { block -> blockMatches(block, term) } } }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item {
             Text("جست‌وجوی درس و پیوست", style = MaterialTheme.typography.titleLarge)
