@@ -22,7 +22,7 @@ class ChapterCalculatorEnginesTest {
         assertEquals(SourceLabTone.ERROR,calc("t380","","1","10").tone)
     }
     @Test fun storage() {
-        assertTrue(calc("t161","10","4","30","10").text.contains("۸TB").not())
+        assertTrue(calc("t161","10","4","30","10").text.contains("۴×۸TB"))
         assertTrue(calc("t161","10","4","30","10").text.contains("14.26"))
         assertEquals(SourceLabTone.ERROR,calc("t161","10","4","30","101").tone)
     }
