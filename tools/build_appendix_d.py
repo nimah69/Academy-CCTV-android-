@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Build the source-derived Native Appendix D asset; source files are read-only."""
-import argparse, gzip, hashlib, json
+import argparse, gzip, hashlib, json, sys
 from pathlib import Path
 from bs4 import BeautifulSoup, NavigableString, Tag
-EXPECTED_HTML_SHA = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from source_inputs import SOURCE_HTML_SHA, load_index  # noqa: E402
 def sha(value): return hashlib.sha256(value.encode("utf-8")).hexdigest()
 def clean(tag):
     clone = BeautifulSoup(str(tag), "html.parser")
@@ -14,11 +15,8 @@ def clean(tag):
             elif attr == "href" and str(node.get(attr, "")).lower().startswith(("http://", "https://")): node.attrs.pop(attr, None)
     return str(clone)
 def plain(node): return node.get_text(" ", strip=True)
-def build(source_index, index_html, output):
-    html_sha = hashlib.sha256(Path(index_html).read_bytes()).hexdigest()
-    if html_sha != EXPECTED_HTML_SHA: raise SystemExit(f"index.html SHA-256 mismatch: {html_sha}")
-    index = json.loads(Path(source_index).read_text(encoding="utf-8"))
-    if index.get("source", {}).get("sha256") != EXPECTED_HTML_SHA: raise SystemExit("source-index.json source SHA mismatch")
+def build(source_index, output):
+    index = load_index(source_index)
     app = next(item for item in index["appendices"] if item["html_id"] == "apD")
     soup = BeautifulSoup(app["content_html"], "html.parser")
     def make(node, path):
@@ -73,12 +71,12 @@ def build(source_index, index_html, output):
         elif href.lower().startswith(("http://","https://")): refs.append({"kind":"external","href":href,"label":label,"target_exists":False})
     data = {"native_id":"appendix:apD","source_html_id":"apD","source_ref":"#apD","display_label":app["display_label"],
             "title":app["title"],"display_order":next(i for i,item in enumerate(index["appendices"],1) if item["html_id"]=="apD"),
-            "source_content_html_sha256":sha(app["content_html"]),"source_html_sha256":html_sha,"blocks":blocks,"references":refs}
+            "source_content_html_sha256":sha(app["content_html"]),"source_html_sha256":SOURCE_HTML_SHA,"blocks":blocks,"references":refs}
     target=Path(output); target.parent.mkdir(parents=True,exist_ok=True)
     with target.open("wb") as raw:
         with gzip.GzipFile(filename="",mode="wb",fileobj=raw,mtime=0,compresslevel=9) as stream:
             stream.write(json.dumps(data,ensure_ascii=False,separators=(",",":")).encode("utf-8"))
     print(json.dumps({"output":str(target),"blocks":len(blocks),"content_sha256":data["source_content_html_sha256"]},ensure_ascii=False))
 if __name__ == "__main__":
-    p=argparse.ArgumentParser(); p.add_argument("--index-html",required=True); p.add_argument("--source-index",required=True); p.add_argument("--output",required=True)
-    a=p.parse_args(); build(a.source_index,a.index_html,a.output)
+    p=argparse.ArgumentParser(); p.add_argument("--source-index",required=True); p.add_argument("--output",required=True)
+    a=p.parse_args(); build(a.source_index,a.output)

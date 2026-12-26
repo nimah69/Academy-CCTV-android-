@@ -43,10 +43,7 @@ class ManifestTests(unittest.TestCase):
             "chapters": [{"title": "A", "topic_ids": ["t1", "t2"]}],
             "topics": [{"html_id": "t1"}, {"html_id": "t2"}],
         }
-        with tempfile.TemporaryDirectory() as tmp:
-            html = Path(tmp) / "index.html"
-            html.write_text("<html/>", encoding="utf-8")
-            manifest = module.build_manifest(index, html, {"topics": [{"native_id": "t1"}]})
+        manifest = module.build_manifest(index, {"topics": [{"native_id": "t1"}]})
         self.assertEqual("PARTIAL", manifest["inventory"]["chapters"][0]["migration"]["status"])
         self.assertEqual(1, manifest["inventory"]["chapters"][0]["migration"]["converted_topics"])
 
@@ -66,11 +63,11 @@ class ManifestTests(unittest.TestCase):
         self.assertEqual("appendix-i-native.json.gz", module.appendix_asset_name("apI"))
 
     def test_appendix_commands_route_to_correct_adapters(self):
-        html, index, output = Path("index.html"), Path("source-index.json"), Path("out.json.gz")
-        self.assertIn("build_appendix_e.py", module.appendix_builder_command("apE", html, index, output)[1])
-        self.assertEqual(["--index-html", "index.html", "--output", "out.json.gz"],
-                         module.appendix_builder_command("apH", html, index, output)[2:])
-        self.assertIn("--appendix", module.appendix_builder_command("apC", html, index, output))
+        index, output = Path("source-index.json"), Path("out.json.gz")
+        self.assertIn("build_appendix_e.py", module.appendix_builder_command("apE", index, output)[1])
+        self.assertEqual(["--output", "out.json.gz"],
+                         module.appendix_builder_command("apH", index, output)[2:])
+        self.assertIn("--appendix", module.appendix_builder_command("apC", index, output))
 
     def test_generic_appendix_validation_checks_identity(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -81,6 +78,18 @@ class ManifestTests(unittest.TestCase):
             result = module.validate_generic_appendix(asset, "apB")
         self.assertEqual("PASS", result["status"])
         self.assertEqual("appendix:apB", result["native_id"])
+
+    def test_appendices_rebuild_without_html_and_match_the_app(self):
+        # B, C, G and I are left out: their packaged assets never matched the generic builder.
+        source_index = module.ROOT / "source" / "source-index.json"
+        assets = module.ROOT / "app" / "src" / "main" / "assets"
+        with tempfile.TemporaryDirectory() as tmp:
+            for html_id in ("apA", "apD", "apE", "apF", "apH"):
+                name = module.appendix_asset_name(html_id)
+                built = Path(tmp) / name
+                module.run_checked(module.appendix_builder_command(html_id, source_index, built), html_id)
+                with gzip.open(built) as new, gzip.open(assets / name) as packaged:
+                    self.assertTrue(new.read() == packaged.read(), f"{html_id} differs from the packaged asset")
 
 
 if __name__ == "__main__":

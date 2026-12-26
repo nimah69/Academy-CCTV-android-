@@ -4,8 +4,9 @@
 
 ## ورودی‌های مرجع
 
-- `index.html`: منبع اصلی و تغییرناپذیر محتوای آموزشی.
-- `source-index.json`: نمایه ممیزی‌شده و استخراج‌شده از همان HTML.
+- `source/source-index.json`: نمایه ممیزی‌شده و مرجع محتوای آموزشی.
+- `source/data/glossary.json` و `source/data/interview.json`: آرایه‌های واژه‌نامه و پرسش‌های مصاحبه که در نمایه نیستند؛ عیناً از HTML استخراج شده‌اند.
+- `index.html` بازنشسته شده و فقط در تاریخچه Git است؛ هیچ ابزاری به آن نیاز ندارد.
 - نقطه ورود واحد: `tools/migrate.py`.
 - موتور تبدیل درس‌ها و داده‌ها: `tools/content-migration/migrate.py`.
 - آداپترهای اختصاصی پیوست‌ها در یک Registry مرکزی ثبت شده‌اند؛ اجرای روزمره فقط از نقطه ورود واحد انجام می‌شود.
@@ -20,23 +21,23 @@ python -m pip install -r tools/requirements-migration.txt
 
 ```bash
 # نمایش همه فصل‌ها، درس‌ها و پیوست‌ها به ترتیب منبع
-python tools/migrate.py plan --source-index source-index.json
+python tools/migrate.py plan --source-index source/source-index.json
 
 # تبدیل کل دوره و ساخت همه پیوست‌ها در یک اجرا
-python tools/migrate.py migrate --source-index source-index.json --html index.html --output-dir build/migration
+python tools/migrate.py migrate --source-index source/source-index.json --output-dir build/migration
 
 # اعتبارسنجی مجدد بسته، manifest و تمام پیوست‌ها
-python tools/migrate.py validate --source-index source-index.json --html index.html --output-dir build/migration
+python tools/migrate.py validate --source-index source/source-index.json --output-dir build/migration
 ```
 
 ## مسیر مرکزی پیوست‌ها
 
 موتور شناسه‌های پیوست را از نمایه می‌خواند و بر اساس Registry آداپتر انتخاب می‌کند:
 
-- apA: واژه‌نامه پویا؛ استخراج داده واژه‌نامه از JavaScript با آداپتر اختصاصی.
+- apA: واژه‌نامه پویا؛ داده واژه‌نامه از `source/data/glossary.json` با آداپتر اختصاصی.
 - apD: جدول‌ها، فرم‌ها و ارجاعات با آداپتر اختصاصی.
 - apE: داده‌های سناریوها و محاسبات با آداپتر اختصاصی.
-- apH: بانک پرسش‌های مصاحبه؛ داده‌های آرایه INTERVIEW استخراج می‌شود، نه اجرای اسکریپت.
+- apH: بانک پرسش‌های مصاحبه؛ داده از `source/data/interview.json` خوانده می‌شود.
 - سایر پیوست‌ها: آداپتر محتوای ایستا.
 - اعتبارسنج‌های اختصاصی موجود پس از تولید هر دارایی اجرا می‌شوند؛ برای پیوست بدون اعتبارسنج اختصاصی، کنترل عمومی gzip/JSON و هویت انجام می‌شود.
 
@@ -50,7 +51,7 @@ python tools/migrate.py validate --source-index source-index.json --html index.h
 
 ## قرارداد صحت
 
-1. هش HTML باید با هش ثبت‌شده در نمایه منبع برابر باشد.
+1. هش منبع ثبت‌شده در نمایه و هش فایل‌های `source/data/` باید با مقادیر ممیزی‌شده برابر باشد.
 2. ترتیب درس‌ها دقیقاً از `chapters[].topic_ids` پیروی می‌کند.
 3. ترتیب پیوست‌ها دقیقاً از آرایه `appendices[]` پیروی می‌کند.
 4. هیچ درس، آزمون، تمرین، آزمایشگاه، پیوست، سناریو یا ارجاعی نباید بی‌صدا حذف شود.

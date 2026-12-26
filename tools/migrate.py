@@ -103,20 +103,18 @@ def appendix_asset_name(html_id: str) -> str:
     return f"appendix-{html_id[-1].lower()}{suffix}-native.json.gz"
 
 
-def appendix_builder_command(html_id: str, html: Path, source_index: Path, output: Path) -> list[str]:
+def appendix_builder_command(html_id: str, source_index: Path, output: Path) -> list[str]:
     py = sys.executable
     script, mode = SPECIAL_APPENDIX_BUILDERS.get(html_id, ("build_appendix_static.py", "static"))
     target = TOOLS / script
     if mode == "positional":
-        return [py, str(target), str(html), str(output)]
+        return [py, str(target), str(source_index), str(output)]
     if mode == "interview":
-        return [py, str(target), "--index-html", str(html), "--output", str(output)]
-    if mode == "glossary":
-        return [py, str(target), "--index-html", str(html), "--source-index", str(source_index), "--output", str(output)]
-    if html_id == "apD":
-        return [py, str(target), "--index-html", str(html), "--source-index", str(source_index), "--output", str(output)]
-    return [py, str(target), "--appendix", html_id, "--index-html", str(html),
-            "--source-index", str(source_index), "--output", str(output)]
+        return [py, str(target), "--output", str(output)]
+    command = [py, str(target)]
+    if script == "build_appendix_static.py":
+        command += ["--appendix", html_id]
+    return command + ["--source-index", str(source_index), "--output", str(output)]
 
 
 def appendix_validator_command(html_id: str, asset: Path) -> list[str] | None:
@@ -150,7 +148,7 @@ def validate_generic_appendix(asset: Path, html_id: str) -> dict[str, Any]:
     return {"status": "PASS", "native_id": data["native_id"]}
 
 
-def build_appendices(index: dict[str, Any], html: Path, source_index: Path,
+def build_appendices(index: dict[str, Any], source_index: Path,
                      output_dir: Path) -> list[dict[str, Any]]:
     appendix_dir = output_dir / "appendices"
     appendix_dir.mkdir(parents=True, exist_ok=True)
@@ -160,7 +158,7 @@ def build_appendices(index: dict[str, Any], html: Path, source_index: Path,
         if not html_id:
             raise ValueError("Appendix without stable html_id in source-index")
         asset = appendix_dir / appendix_asset_name(html_id)
-        command = appendix_builder_command(html_id, html, source_index, asset)
+        command = appendix_builder_command(html_id, source_index, asset)
         builder_output = run_checked(command, f"build {html_id}")
         validator = appendix_validator_command(html_id, asset)
         if validator:
@@ -170,7 +168,7 @@ def build_appendices(index: dict[str, Any], html: Path, source_index: Path,
             validation = validate_generic_appendix(asset, html_id)
         results.append({
             "html_id": html_id, "title": str(item.get("title", "")),
-            "asset": str(asset.relative_to(ROOT)), "sha256": digest(asset),
+            "asset": str(asset.relative_to(output_dir)), "sha256": digest(asset),
             "bytes": asset.stat().st_size, "builder": Path(command[1]).name,
             "validator": Path(validator[1]).name if validator else "generic-gzip-json",
             "status": "PASS", "build_output": builder_output[-600:], "validation": validation,
@@ -178,8 +176,9 @@ def build_appendices(index: dict[str, Any], html: Path, source_index: Path,
     return results
 
 
-def build_manifest(index: dict[str, Any], html_path: Path, bundle: dict[str, Any] | None = None,
-                   appendix_results: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+def build_manifest(index: dict[str, Any], bundle: dict[str, Any] | None = None,
+                   appendix_results: list[dict[str, Any]] | None = None,
+                   source_index: Path | None = None) -> dict[str, Any]:
     data = inventory(index)
     converted_ids = [str(x.get("native_id")) for x in (bundle or {}).get("topics", [])]
     converted = set(converted_ids)
@@ -197,8 +196,8 @@ def build_manifest(index: dict[str, Any], html_path: Path, bundle: dict[str, Any
         appendix["migration_status"] = "CONVERTED" if appendix["source_id"] in passed_appendices else "PENDING"
     return {
         "manifest_version": 2,
-        "source": {"html_file": html_path.name, "html_sha256": digest(html_path),
-                   "index_file": "source-index.json",
+        "source": {"index_file": "source-index.json",
+                   "index_sha256": digest(source_index) if source_index else None,
                    "index_html_sha256": index.get("source", {}).get("sha256")
                        or index.get("counts", {}).get("html_sha256")},
         "policy": {
@@ -229,12 +228,7 @@ def command_plan(args: argparse.Namespace) -> int:
 
 def command_migrate(args: argparse.Namespace) -> int:
     index = read_json(args.source_index)
-    html_hash = digest(args.html)
-    expected_hash = index.get("source", {}).get("sha256") or index.get("counts", {}).get("html_sha256")
-    if expected_hash and html_hash != expected_hash:
-        raise ValueError(f"Source HTML SHA-256 mismatch: expected {expected_hash}, got {html_hash}")
-
-    bundle = ENGINE.convert(index, args.html, None, None)
+    bundle = ENGINE.convert(index, None, None, None)
     validation = ENGINE.validate(index, bundle)
     if validation["status"] == "FAILED":
         raise ValueError("Bundle validation failed: " + "; ".join(validation["errors"]))
@@ -247,8 +241,8 @@ def command_migrate(args: argparse.Namespace) -> int:
     bundle_path = args.output_dir / "course.json"
     manifest_path = args.output_dir / "manifest.json"
     bundle_path.write_text(json.dumps(bundle, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    appendix_results = build_appendices(index, args.html, args.source_index, args.output_dir)
-    manifest = build_manifest(index, args.html, bundle, appendix_results)
+    appendix_results = build_appendices(index, args.source_index, args.output_dir)
+    manifest = build_manifest(index, bundle, appendix_results, args.source_index)
     manifest["migration"]["bundle_sha256"] = digest(bundle_path)
     manifest["migration"]["validation"] = validation
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -256,7 +250,7 @@ def command_migrate(args: argparse.Namespace) -> int:
     print(json.dumps({
         "status": manifest["migration"]["status"],
         "bundle": str(bundle_path), "manifest": str(manifest_path),
-        "source_sha256": html_hash, "bundle_sha256": manifest["migration"]["bundle_sha256"],
+        "source_sha256": manifest["source"]["index_html_sha256"], "bundle_sha256": manifest["migration"]["bundle_sha256"],
         "inventory": manifest["inventory"]["totals"],
         "appendices": [{"id": x["html_id"], "status": x["status"], "asset": x["asset"]} for x in appendix_results],
         "validation": validation,
@@ -276,8 +270,8 @@ def command_validate(args: argparse.Namespace) -> int:
     errors = list(validation["errors"])
     if manifest.get("migration", {}).get("bundle_sha256") != digest(bundle_path):
         errors.append("Bundle hash does not match manifest")
-    if manifest.get("source", {}).get("html_sha256") != digest(args.html):
-        errors.append("Source HTML hash does not match manifest")
+    if manifest.get("source", {}).get("index_sha256") != digest(args.source_index):
+        errors.append("source-index.json hash does not match manifest")
     expected_ids = expected_topic_order(index)
     actual_ids = [str(x.get("native_id")) for x in bundle.get("topics", [])]
     if actual_ids != expected_ids:
@@ -314,7 +308,6 @@ def main() -> int:
     for name, func in (("migrate", command_migrate), ("validate", command_validate)):
         cmd = sub.add_parser(name, help=f"{name} the complete course and all appendices")
         cmd.add_argument("--source-index", required=True, type=Path)
-        cmd.add_argument("--html", required=True, type=Path)
         cmd.add_argument("--output-dir", type=Path, default=Path("build/migration"))
         cmd.set_defaults(func=func)
     args = parser.parse_args()

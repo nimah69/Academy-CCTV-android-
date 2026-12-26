@@ -2,8 +2,8 @@
 """Build the Native Appendix A (glossary) asset from the authoritative source files.
 
 Inputs (never modified):
-  --index-html    original index.html (GLOSSARY array is extracted from it verbatim)
-  --source-index  audited source-index.json (static appendix HTML for apA)
+  --source-index     audited source-index.json (static appendix HTML for apA)
+  source/data/glossary.json   the GLOSSARY records, verbatim
 Output:
   app/src/main/assets/appendix-a-native.json.gz  (deterministic gzip, mtime 0)
 
@@ -12,50 +12,17 @@ The interactive scaffolding of the source (search box, filter bar, counter, empt
 NOT exported as blocks; the Native UI renders these controls itself. Source JavaScript is not shipped.
 """
 from __future__ import annotations
-import argparse, gzip, hashlib, json, re, sys
+import argparse, gzip, hashlib, json, sys
 from pathlib import Path
 from bs4 import BeautifulSoup
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_content_samples import make_blocks, sha  # noqa: E402
+from source_inputs import SOURCE_HTML_SHA, load_data, load_index  # noqa: E402
 
-EXPECTED_HTML_SHA = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039"
 EXPECTED_TERMS = 221
+EXPECTED_GLOSSARY_SHA = "8e1af5ab5a58f791d8d51809b87fd8a086a1afdc4dfb0d901f1b6172d18d36ae"
 FIELDS = {"en", "fa", "def", "cat"}
-ESCAPES = {"n": "\n", "t": "\t", "r": "\r", "'": "'", '"': '"', "\\": "\\", "/": "/"}
-
-
-def decode_js_string(body: str) -> str:
-    out, i = [], 0
-    while i < len(body):
-        ch = body[i]
-        if ch != "\\":
-            out.append(ch); i += 1; continue
-        nxt = body[i + 1]
-        if nxt == "u":
-            out.append(chr(int(body[i + 2:i + 6], 16))); i += 6
-        elif nxt in ESCAPES:
-            out.append(ESCAPES[nxt]); i += 2
-        else:
-            raise ValueError(f"Unsupported JS escape \\{nxt}")
-    return "".join(out)
-
-
-def extract_glossary(html: str) -> list[dict]:
-    start = html.index("var GLOSSARY = [")
-    end = html.index("\n];", start)
-    body = html[start + len("var GLOSSARY = ["):end]
-    body = "\n".join(line for line in body.splitlines() if not line.lstrip().startswith("//"))
-    entries = []
-    # each record is one {...} object whose values are single-quoted JS strings
-    for record in re.finditer(r"\{((?:[^{}']|'(?:\\.|[^'\\])*')*)\}", body):
-        fields = {}
-        for m in re.finditer(r"([A-Za-z_][A-Za-z0-9_]*)\s*:\s*'((?:\\.|[^'\\])*)'", record.group(1)):
-            fields[m.group(1)] = decode_js_string(m.group(2))
-        if set(fields) != FIELDS:
-            raise ValueError(f"Unexpected GLOSSARY record fields: {sorted(fields)}")
-        entries.append(fields)
-    return entries
 
 
 def glossary_sha(entries: list[dict]) -> str:
@@ -66,20 +33,17 @@ def glossary_sha(entries: list[dict]) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--index-html", required=True)
     ap.add_argument("--source-index", required=True)
     ap.add_argument("--output", required=True)
     args = ap.parse_args()
 
-    raw = Path(args.index_html).read_bytes()
-    html_sha = hashlib.sha256(raw).hexdigest()
-    if html_sha != EXPECTED_HTML_SHA:
-        raise SystemExit(f"index.html SHA-256 mismatch: {html_sha}")
-    glossary = extract_glossary(raw.decode("utf-8"))
-    if len(glossary) != EXPECTED_TERMS:
-        raise SystemExit(f"Expected {EXPECTED_TERMS} glossary terms, got {len(glossary)}")
+    d = load_index(args.source_index)
+    glossary = load_data("glossary.json")
+    if len(glossary) != EXPECTED_TERMS or any(set(e) != FIELDS for e in glossary):
+        raise SystemExit("Unexpected glossary records")
+    if glossary_sha(glossary) != EXPECTED_GLOSSARY_SHA:
+        raise SystemExit("Glossary digest mismatch")
 
-    d = json.loads(Path(args.source_index).read_text(encoding="utf-8"))
     appendix = next(x for x in d["appendices"] if x["html_id"] == "apA")
     soup = BeautifulSoup(appendix["content_html"], "html.parser")
 
@@ -116,7 +80,7 @@ def main() -> None:
         "display_label": appendix["display_label"], "title": appendix["title"],
         "display_order": next(i for i, x in enumerate(d["appendices"], 1) if x["html_id"] == "apA"),
         "source_content_html_sha256": sha(appendix["content_html"]),
-        "source_html_sha256": html_sha,
+        "source_html_sha256": SOURCE_HTML_SHA,
         "blocks": blocks,
         "glossary_insert_index": insert_index,
         "glossary_categories": categories,

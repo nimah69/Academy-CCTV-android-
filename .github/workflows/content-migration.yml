@@ -6,6 +6,11 @@ on:
       - "tools/content-migration/**"
       - "tools/migrate.py"
       - "tools/test_migrate.py"
+      - "tools/build_appendix_*.py"
+      - "tools/validate_appendix_*.py"
+      - "tools/source_inputs.py"
+      - "source/**"
+      - "app/src/main/assets/appendix-*"
       - "docs/MIGRATION.md"
       - ".github/workflows/content-migration.yml"
   workflow_dispatch:
