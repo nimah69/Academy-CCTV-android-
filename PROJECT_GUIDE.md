@@ -1,4 +1,4 @@
-> **به‌روزرسانی ۲۰۲۶-۱۲-۲۶:** همهٔ کار در `main` یکپارچه شد و شاخه‌های فرعی حذف شدند (برچسب‌های `archive/*`). ارجاع‌های پایین به `prototype/native-compose-phase1` تاریخی‌اند.
+> **به‌روزرسانی ۲۰۲۶-۱۲-۲۶:** همهٔ کار برنامه در `main` یکپارچه شد و توسعه از این پس روی `main` است. ارجاع‌های پایین به `prototype/native-compose-phase1` تاریخی‌اند.
 
 | 2026-12-21 | ChatGPT | رفع ناسازگاری متادیتای جدول و افزودن تست | `ContentFixtureReader.kt`, `ContentFixtureReaderTest.kt` | CI Run 260 موفق؛ Instrumentation اجرا نشده | `a8458d66aef96d3e9ed2b8567238ec073767a23e` |# راهنمای مشترک و وضعیت پروژه آکادمی CCTV
 
