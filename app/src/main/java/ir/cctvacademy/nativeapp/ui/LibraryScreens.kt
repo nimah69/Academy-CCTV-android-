@@ -6,6 +6,9 @@ import android.net.Uri
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -55,12 +58,18 @@ internal fun BookmarkButton(topicId: String) {
     val context = LocalContext.current
     val prefs = remember(context) { uiPrefs(context) }
     var bookmarked by remember(topicId) { mutableStateOf(topicId in prefs.getStringSet("bookmarks", emptySet()).orEmpty()) }
-    TextButton(onClick = {
+    IconButton(onClick = {
         val ids = prefs.getStringSet("bookmarks", emptySet()).orEmpty().toMutableSet()
         if (bookmarked) ids.remove(topicId) else ids.add(topicId)
         prefs.edit().putStringSet("bookmarks", ids).apply()
         bookmarked = !bookmarked
-    }) { Text(if (bookmarked) "حذف نشان" else "نشان‌گذاری") }
+    }) {
+        Icon(
+            if (bookmarked) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
+            contentDescription = if (bookmarked) "حذف نشان" else "نشان‌گذاری",
+            tint = MaterialTheme.colorScheme.primary
+        )
+    }
 }
 
 /** The "bookmarks" and "history" lists. */

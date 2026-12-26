@@ -19,6 +19,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.onFirst
@@ -90,14 +91,27 @@ class PrototypeAcceptanceTest {
         openChapterNine()
         waitUntilExists("chapter loaded", hasText(title))
         compose.onNodeWithText(title).performClick()
-        waitUntilExists("bookmark key shown", hasText("نشان‌گذاری") or hasText("حذف نشان"))
+        waitUntilExists("bookmark key shown", hasContentDescription("نشان‌گذاری") or hasContentDescription("حذف نشان"))
         // A bookmark saved by an earlier run stays; only add it when missing.
-        if (compose.onAllNodes(hasText("نشان‌گذاری")).fetchSemanticsNodes().isNotEmpty()) {
-            compose.onNodeWithText("نشان‌گذاری").performClick()
+        if (compose.onAllNodes(hasContentDescription("نشان‌گذاری")).fetchSemanticsNodes().isNotEmpty()) {
+            compose.onNodeWithContentDescription("نشان‌گذاری").performClick()
         }
+        waitUntilExists("bookmark saved", hasContentDescription("حذف نشان"))
         compose.onNodeWithTag("nav-menu").performClick()
         compose.onNodeWithText("نشان‌ها").performClick()
         waitUntilExists("bookmark listed", hasText(title))
+    }
+
+    @Test
+    fun lessonShowsKeyNoteAndQuickIndexJumpsToTheQuiz() {
+        openChapterNine()
+        val title = "انواع بدنه: Dome، Bullet، Turret، Box"
+        waitUntilExists("chapter loaded", hasText(title))
+        compose.onNodeWithText(title).performClick()
+        waitUntilExists("key note shown", hasTestTag("lesson-key-note"))
+        compose.onNodeWithTag("lesson-sections").performScrollToNode(hasText("آزمون"))
+        compose.onNodeWithText("آزمون").performClick()
+        waitUntilExists("quiz reached", SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton))
     }
 
     @Test

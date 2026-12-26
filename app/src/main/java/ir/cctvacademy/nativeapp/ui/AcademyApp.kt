@@ -500,46 +500,34 @@ private fun TopicScreen(id: String, nav: androidx.navigation.NavHostController, 
         quizResultsLoaded = true
     }
     val topic = SeedData.topics.firstOrNull { it.id == id }
-    val chapter = topic?.let { item -> SeedData.chapters.firstOrNull { it.number == item.chapter } }
+    val chapterTitle = contentBundle?.chapterGroups?.firstOrNull { id in it.topicIds }?.title
+        ?: topic?.let { item -> SeedData.chapters.firstOrNull { it.number == item.chapter } }?.title
+    val title = topic?.title ?: fixtureTopic?.title ?: when (id) {
+        "t109" -> "انواع بدنه: Dome، Bullet، Turret، Box"
+        "t381" -> "CIDR و ساب‌نت‌بندی"
+        "t14" -> "Ping"
+        "t15" -> "عیب‌یابی Ping و NVR"
+        "t383" -> "سوئیچ و جدول MAC"
+        "t382" -> "Router و مسیریابی"
+        else -> "موضوع $id"
+    }
+    val sections = remember(fixtureTopic, title) { fixtureTopic?.let { lessonSections(it.blocks, title) }.orEmpty() }
+    val keyNote = remember(fixtureTopic) { fixtureTopic?.let { lessonKeyNote(it.blocks) } }
+    val listState = remember(id) { androidx.compose.foundation.lazy.LazyListState() }
+    // The key note is the first list item, so block positions shift by one when it is shown.
+    fun jumpTo(blockIndex: Int) { scope.launch { listState.scrollToItem(blockIndex + if (keyNote != null) 1 else 0) } }
     Column(Modifier.fillMaxSize()) {
-        Column(
-            Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 6.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            BookmarkButton(id)
-            Text(
-                "آکادمی  /  ${chapter?.title?.substringBefore("—")?.trim() ?: "مطالعه"}  /  موضوع",
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.primary,
-                maxLines = 1
-            )
-            Text(
-                topic?.title ?: fixtureTopic?.title ?: when (id) {
-                    "t109" -> "انواع بدنه: Dome، Bullet، Turret، Box"
-                    "t381" -> "CIDR و ساب‌نت‌بندی"
-                    "t14" -> "Ping"
-                    "t15" -> "عیب‌یابی Ping و NVR"
-                    "t383" -> "سوئیچ و جدول MAC"
-                    "t382" -> "Router و مسیریابی"
-                    else -> "موضوع $id"
-                },
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold,
-                maxLines = 3,
-                overflow = TextOverflow.Ellipsis
-            )
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Icon(Icons.Default.CheckCircle, contentDescription = null, tint = MaterialTheme.colorScheme.tertiary, modifier = Modifier.size(15.dp))
-                Text("بازدید از این موضوع ثبت می‌شود؛ به معنی اتمام مطالعه نیست.", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        }
+        LessonHeader(id, chapterTitle ?: "مطالعه", title, sections) { jumpTo(it.blockIndex) }
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Box(Modifier.weight(1f).fillMaxWidth()) {
             if (fixtureTopic != null) {
                 LazyColumn(
-                    modifier = Modifier.fillMaxSize().padding(14.dp).testTag("topic-content-list"),
+                    state = listState,
+                    modifier = Modifier.fillMaxSize().testTag("topic-content-list"),
+                    contentPadding = PaddingValues(14.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
+                    keyNote?.let { note -> item(key = "key-note") { KeyNoteCard(note) { jumpTo(note.blockIndex) } } }
                     items(
                         fixtureTopic.blocks,
                         key = { it.id }
@@ -561,6 +549,9 @@ private fun TopicScreen(id: String, nav: androidx.navigation.NavHostController, 
                                 } }
                             )
                         }
+                    }
+                    item(key = "visit-note") {
+                        Text("بازدید از این موضوع ثبت می‌شود؛ به معنی اتمام مطالعه نیست.", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
             } else when (id) {

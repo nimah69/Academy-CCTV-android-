@@ -1,5 +1,6 @@
 package ir.cctvacademy.nativeapp.content
 
+import androidx.compose.foundation.BorderStroke
 import ir.cctvacademy.nativeapp.ui.AcademyButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -208,7 +209,7 @@ private fun RichTextContent(block: RichTextBlock, modifier: Modifier) {
 @Composable
 private fun CodeSurface(value: String, modifier: Modifier, id: String) {
     CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
-        Surface(modifier = modifier, color = MaterialTheme.colorScheme.surfaceVariant, shape = RoundedCornerShape(10.dp)) {
+        Surface(modifier = modifier, color = MaterialTheme.colorScheme.surfaceContainerLowest, shape = RoundedCornerShape(8.dp)) {
             Text(value, Modifier.padding(12.dp).testTag("code-$id"), fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Start)
         }
     }
@@ -250,15 +251,19 @@ private fun NativeTable(block: TableBlock, modifier: Modifier) {
 
 @Composable
 private fun CalloutSurface(block: CalloutBlock, modifier: Modifier, labs: Map<String, AcademyLab>, quizzes: Map<String, AcademyQuiz>, quizResults: Map<String, Boolean>, quizResultsLoaded: Boolean, onQuizAnswered: (AcademyQuiz, Boolean) -> Unit) {
-    val background = when (block.style) {
-        CalloutStyle.ALERT, CalloutStyle.TRAP -> MaterialTheme.colorScheme.errorContainer
-        CalloutStyle.TIP -> MaterialTheme.colorScheme.tertiaryContainer
-        CalloutStyle.EXAMPLE -> MaterialTheme.colorScheme.secondaryContainer
-        else -> MaterialTheme.colorScheme.surfaceVariant
+    val accent = when (block.style) {
+        CalloutStyle.ALERT, CalloutStyle.TRAP -> MaterialTheme.colorScheme.error
+        CalloutStyle.TIP, CalloutStyle.EXAMPLE -> MaterialTheme.colorScheme.tertiary
+        else -> MaterialTheme.colorScheme.primary
     }
-    Card(modifier = modifier, colors = CardDefaults.cardColors(containerColor = background)) {
+    val warning = block.style == CalloutStyle.ALERT || block.style == CalloutStyle.TRAP
+    Card(
+        modifier = modifier,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, if (warning) accent else MaterialTheme.colorScheme.outlineVariant)
+    ) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            block.label?.let { Text(it, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold) }
+            block.label?.let { Text(it, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = accent) }
             if (block.children.isEmpty()) {
                 if (block.text.isNotBlank()) Text(block.text, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Start)
             } else {
