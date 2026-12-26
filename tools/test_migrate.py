@@ -1,0 +1,87 @@
+import gzip
+import json
+import tempfile
+import unittest
+from pathlib import Path
+import importlib.util
+
+SCRIPT = Path(__file__).with_name("migrate.py")
+SPEC = importlib.util.spec_from_file_location("unified_migrate", SCRIPT)
+module = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(module)
+
+
+class ManifestTests(unittest.TestCase):
+    def test_inventory_preserves_chapter_and_topic_order(self):
+        index = {
+            "chapters": [
+                {"title": "فصل یک", "topic_ids": ["t1", "t2"]},
+                {"title": "فصل دو", "topic_ids": ["t3"]},
+            ],
+            "topics": [
+                {"html_id": "t1", "learning_number": 1},
+                {"html_id": "t2", "learning_number": 2},
+                {"html_id": "t3", "learning_number": 3},
+            ],
+            "quizzes": [{"topic_html_id": "t2"}],
+            "labs": [{"topic_html_id": "t3"}],
+            "practice_banks": [{"items": [{"t": 3}, {"t": 1}]}],
+            "appendices": [{"html_id": "apA"}],
+            "case_scenarios": [{}, {}],
+            "internal_links": [{}, {}, {}],
+        }
+        data = module.inventory(index)
+        self.assertEqual(["t1", "t2"], data["chapters"][0]["topic_ids"])
+        self.assertEqual(["t3"], data["chapters"][1]["topic_ids"])
+        self.assertEqual({"topics": 3, "quizzes": 1, "practices": 2, "labs": 1}, {
+            key: data["totals"][key] for key in ("topics", "quizzes", "practices", "labs")
+        })
+
+    def test_manifest_marks_only_fully_present_chapters_converted(self):
+        index = {
+            "source": {"sha256": "abc"},
+            "chapters": [{"title": "A", "topic_ids": ["t1", "t2"]}],
+            "topics": [{"html_id": "t1"}, {"html_id": "t2"}],
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            html = Path(tmp) / "index.html"
+            html.write_text("<html/>", encoding="utf-8")
+            manifest = module.build_manifest(index, html, {"topics": [{"native_id": "t1"}]})
+        self.assertEqual("PARTIAL", manifest["inventory"]["chapters"][0]["migration"]["status"])
+        self.assertEqual(1, manifest["inventory"]["chapters"][0]["migration"]["converted_topics"])
+
+    def test_appendix_registry_covers_special_and_generic_modes(self):
+        index = {"appendices": [{"html_id": x, "title": x} for x in
+                                ("apA", "apB", "apC", "apD", "apE", "apF", "apG", "apH", "apI")]}
+        plan = module.inventory(index)["appendices"]
+        self.assertEqual(9, len(plan))
+        self.assertEqual("build_appendix_a.py", plan[0]["builder"])
+        self.assertEqual("build_appendix_static.py", plan[1]["builder"])
+        self.assertEqual("build_appendix_h.py", plan[7]["builder"])
+        self.assertEqual("validate_appendix_h.py", plan[7]["validator"])
+
+    def test_appendix_asset_names_are_stable(self):
+        self.assertEqual("appendix-a-native.json.gz", module.appendix_asset_name("apA"))
+        self.assertEqual("appendix-h-interview-native.json.gz", module.appendix_asset_name("apH"))
+        self.assertEqual("appendix-i-native.json.gz", module.appendix_asset_name("apI"))
+
+    def test_appendix_commands_route_to_correct_adapters(self):
+        html, index, output = Path("index.html"), Path("source-index.json"), Path("out.json.gz")
+        self.assertIn("build_appendix_e.py", module.appendix_builder_command("apE", html, index, output)[1])
+        self.assertEqual(["--index-html", "index.html", "--output", "out.json.gz"],
+                         module.appendix_builder_command("apH", html, index, output)[2:])
+        self.assertIn("--appendix", module.appendix_builder_command("apC", html, index, output))
+
+    def test_generic_appendix_validation_checks_identity(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            asset = Path(tmp) / "apB.json.gz"
+            with gzip.open(asset, "wt", encoding="utf-8") as stream:
+                json.dump({"native_id": "appendix:apB", "source_html_id": "apB",
+                           "source_html_sha256": "abc"}, stream)
+            result = module.validate_generic_appendix(asset, "apB")
+        self.assertEqual("PASS", result["status"])
+        self.assertEqual("appendix:apB", result["native_id"])
+
+
+if __name__ == "__main__":
+    unittest.main()
