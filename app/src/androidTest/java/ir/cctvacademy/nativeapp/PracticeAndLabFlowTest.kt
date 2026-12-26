@@ -11,6 +11,9 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -69,6 +72,10 @@ class PracticeAndLabFlowTest {
         // supplies a test-only reference while exercising the production renderer,
         // route argument, practice screen, answer evaluator, and Room repository.
         compose.onNodeWithText("رفتن به تمرین").performClick()
+        compose.waitUntil(10_000) {
+            compose.onAllNodesWithTag("practice-list").fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag("practice-list").performScrollToNode(hasText("محاسبهٔ میزبان‌های Subnet · عددی"))
         compose.waitUntil(10_000) {
             compose.onAllNodesWithText("محاسبهٔ میزبان‌های Subnet · عددی")
                 .fetchSemanticsNodes().isNotEmpty()
