@@ -30,14 +30,26 @@ private val lightTones = mapOf(
     SectionKind.SECURITY to Tone(Color(0xFFFFF1D6), Color(0xFF92400E)),
     SectionKind.EXTRA to Tone(Color(0xFFDEF4F4), Color(0xFF0F6468)),
     SectionKind.SOURCE to Tone(Color(0xFFFFFFFF), Color(0xFF334155)),
-    SectionKind.QUIZ to Tone(Color(0xFFE8E9FF), Color(0xFF3730A3)),
+    SectionKind.QUIZ to Tone(Color(0xFFF4E4FF), Color(0xFF7924A3)),
     SectionKind.LAB to Tone(Color(0xFFDCF2FB), Color(0xFF075985))
 )
 
-/** Colours for a section in the light theme; null in the dark theme, which keeps its own look. */
+private val darkTones = mapOf(
+    SectionKind.WHY to Tone(Color(0xFF172C51), Color(0xFF93B7FF)),
+    SectionKind.WARNING to Tone(Color(0xFF481F26), Color(0xFFFFAAA6)),
+    SectionKind.EXAMPLE to Tone(Color(0xFF183B2B), Color(0xFF86D9A2)),
+    SectionKind.BEGINNER to Tone(Color(0xFF33234D), Color(0xFFC6A5FF)),
+    SectionKind.SECURITY to Tone(Color(0xFF432F16), Color(0xFFFFD087)),
+    SectionKind.EXTRA to Tone(Color(0xFF153B3D), Color(0xFF7CDBD8)),
+    SectionKind.SOURCE to Tone(Color(0xFF252D3A), Color(0xFFCBD5E1)),
+    SectionKind.QUIZ to Tone(Color(0xFF39234B), Color(0xFFE4A8FF)),
+    SectionKind.LAB to Tone(Color(0xFF123B46), Color(0xFF77D8F2))
+)
+
+/** Section colours for both themes. */
 @Composable
 internal fun lightTone(kind: SectionKind): Tone? =
-    if (MaterialTheme.colorScheme.background.luminance() > 0.5f) lightTones.getValue(kind) else null
+    if (MaterialTheme.colorScheme.background.luminance() > 0.5f) lightTones.getValue(kind) else darkTones.getValue(kind)
 
 /** A thick bar on the reading-start edge. */
 internal fun Modifier.startStripe(color: Color): Modifier = drawBehind {
@@ -46,7 +58,7 @@ internal fun Modifier.startStripe(color: Color): Modifier = drawBehind {
     drawRect(color, Offset(x, 0f), Size(width, size.height))
 }
 
-/** An icon on a coloured square in the light theme, a plain accent icon in the dark one. */
+/** An icon on a coloured square in either theme. */
 @Composable
 internal fun IconBadge(icon: ImageVector, kind: SectionKind) {
     val tone = lightTone(kind)
