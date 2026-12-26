@@ -11,8 +11,8 @@ android {
   applicationId = "ir.cctvacademy.nativeapp"
   minSdk = 26
   targetSdk = 35
-  versionCode = 1
-  versionName = "0.1.0-prototype"
+  versionCode = 2
+  versionName = "1.0.0"
   testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   // A hung UI test must fail with its stack trace instead of stalling the whole CI step.
   testInstrumentationRunnerArguments["timeout_msec"] = "120000"
@@ -27,6 +27,15 @@ android {
    storePassword = keystorePassword
    keyAlias = "academy"
    keyPassword = keystorePassword
+  }
+ }
+ buildTypes {
+  release {
+   isMinifyEnabled = true
+   isShrinkResources = true
+   // Same key as debug (the stable CI key when present), so either APK updates the other.
+   signingConfig = signingConfigs.getByName("debug")
+   proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
   }
  }
  buildFeatures { compose = true }

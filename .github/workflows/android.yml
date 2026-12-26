@@ -175,13 +175,35 @@ jobs:
           echo "APK size: $(stat -c '%s' "$APK") bytes"
           "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | tee "$RUNNER_TEMP/apk-badging.txt"
           grep -F "package: name='ir.cctvacademy.nativeapp'" "$RUNNER_TEMP/apk-badging.txt"
-          grep -F "versionCode='1' versionName='0.1.0-prototype'" "$RUNNER_TEMP/apk-badging.txt"
+          grep -F "versionCode='2' versionName='1.0.0'" "$RUNNER_TEMP/apk-badging.txt"
           grep -F "sdkVersion:'26'" "$RUNNER_TEMP/apk-badging.txt"
           if [[ -n "${SIGNING_KEYSTORE_PATH:-}" ]]; then
             "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$APK" | tee "$RUNNER_TEMP/apk-certs.txt"
             grep -F "SHA-256 digest: e748109003844d2e09f4066284407d91d35ff6ad212ac72be63e024b4520cf13" "$RUNNER_TEMP/apk-certs.txt"
           fi
           cp "$RUNNER_TEMP/apk-badging.txt" app/build/outputs/apk/debug/apk-metadata.txt
+
+      - name: Verify release APK
+        if: steps.changes.outputs.full_validation == 'true'
+        shell: bash
+        run: |
+          APK="app/build/outputs/apk/release/app-release.apk"
+          test -s "$APK"
+          echo "Release APK size: $(stat -c '%s' "$APK") bytes"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | grep -F "versionCode='2' versionName='1.0.0'"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$APK" | tee "$RUNNER_TEMP/release-certs.txt"
+          if [[ -n "${SIGNING_KEYSTORE_PATH:-}" ]]; then
+            grep -F "SHA-256 digest: e748109003844d2e09f4066284407d91d35ff6ad212ac72be63e024b4520cf13" "$RUNNER_TEMP/release-certs.txt"
+          fi
+
+      - name: Upload release APK artifact
+        if: steps.changes.outputs.full_validation == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: cctv-academy-release-apk
+          path: app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 90
 
       - name: Upload debug APK artifact
         if: steps.changes.outputs.full_validation == 'true'
@@ -228,7 +250,7 @@ jobs:
             adb logcat -v threadtime > "$RUNNER_TEMP/android-logcat.txt" 2>&1 &
             LOGCAT_PID=$!
             trap 'kill "$LOGCAT_PID" 2>/dev/null || true' EXIT
-            adb logcat -v time -s TestRunner:I AndroidRuntime:E & LIVE_PID=$!; timeout --signal=TERM --kill-after=30s 18m gradle --no-daemon :app:connectedDebugAndroidTest --info; rc=$?; kill $LIVE_PID; exit $rc
+            adb logcat -v time -s TestRunner:I AndroidRuntime:E & LIVE_PID=$!; timeout --signal=TERM --kill-after=30s 18m gradle --no-daemon :app:connectedDebugAndroidTest --info; rc=$?; kill $LIVE_PID; [ $rc -eq 0 ] || exit $rc; bash tools/ci/smoke_release.sh
 
 
       - name: List failed tests as annotations
