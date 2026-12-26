@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the native bundles of chapters 7 and later from the audited source; never execute source JS."""
+"""Build the native bundles of chapters 7 and later from the audited source-index JSON; never execute source JS."""
 import importlib.util
 import json
 import sys
@@ -43,7 +43,7 @@ def attach_practice_banks(index, bundle):
 def main():
     index = engine.load_json(ROOT / "source/source-index.json")
     for number in CHAPTERS:
-        bundle = engine.convert(index, ROOT / "source/index.html", str(number), None)
+        bundle = engine.convert(index, None, str(number), None)
         report = engine.validate(index, bundle)
         if report["errors"]:
             raise RuntimeError(json.dumps(report, ensure_ascii=False))

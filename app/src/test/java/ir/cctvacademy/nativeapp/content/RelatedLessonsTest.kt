@@ -1,6 +1,7 @@
 package ir.cctvacademy.nativeapp.content
 
 import java.io.File
+import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -11,15 +12,27 @@ class RelatedLessonsTest {
         assertEquals(1, relatedLessonLinks("درس‌های مرتبط: موضوع ۳۶۲ · موضوع ۳۶", labels).size)
     }
 
-    /** Every "موضوع N" link of the source HTML must resolve to the same lesson in the app. */
-    @Test fun everySourceLessonLinkResolves() {
+    /** Every topic link recorded in source-index.json must resolve to the same native lesson. */
+    @Test fun everyIndexedLessonLinkResolves() {
         val topics = File("src/main/assets").listFiles { file -> file.name.startsWith("chapter") && file.name.endsWith(".json") }!!
             .flatMap { ContentFixtureReader.readTopics(it.readText()).values }
-        val index = lessonNumberIndex(topics)
-        val anchors = Regex("""<a [^>]*href="#(t\d+)"[^>]*>\s*(موضوع [۰-۹]+)\s*</a>""")
-            .findAll(File("../source/index.html").readText()).toList()
-        assertTrue(anchors.isNotEmpty())
-        anchors.forEach { assertEquals(it.groupValues[2], it.groupValues[1], index[it.groupValues[2]]) }
+        val lessonIndex = lessonNumberIndex(topics)
+        val links = JSONObject(File("../source/source-index.json").readText())
+            .getJSONArray("internal_links")
+        val topicLinks = (0 until links.length()).mapNotNull { i ->
+            val link = links.getJSONObject(i)
+            val href = link.optString("href")
+            val target = link.optString("target_id")
+            val label = link.optString("label")
+            if (Regex("#t\\d+").matches(href) && Regex("موضوع [۰-۹]+").matches(label)) {
+                Triple(href.removePrefix("#"), target, label)
+            } else null
+        }
+        assertTrue(topicLinks.isNotEmpty())
+        topicLinks.forEach { (hrefTarget, target, label) ->
+            assertEquals(hrefTarget, target)
+            assertEquals(label, target, lessonIndex[label])
+        }
     }
 
     /** Removing the bottom list of appendix G is safe only if every reference has an inline link. */
