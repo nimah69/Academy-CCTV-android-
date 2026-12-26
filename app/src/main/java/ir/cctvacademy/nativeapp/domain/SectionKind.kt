@@ -10,11 +10,13 @@ fun sectionKind(style: CalloutStyle?, label: String?): SectionKind {
     val name = label.orEmpty().trim()
     fun starts(vararg prefixes: String) = prefixes.any { name.startsWith(it) }
     return when {
+        starts("متن کامل PDF", "متن منبع") -> SectionKind.SOURCE
+        starts("چرا مهم") -> SectionKind.WHY
+        starts("تکمیل", "نکته", "ارتباط") -> SectionKind.EXTRA
         style == CalloutStyle.TRAP || style == CalloutStyle.ALERT || starts("دام") -> SectionKind.WARNING
         starts("آزمایشگاه") -> SectionKind.LAB
         starts("آزمون", "تمرین") -> SectionKind.QUIZ
         style == CalloutStyle.EXAMPLE || starts("مثال", "سناریوی آموزشی", "کارگاه", "جدول") -> SectionKind.EXAMPLE
-        starts("چرا مهم") -> SectionKind.WHY
         starts("آموزش برای مبتدی", "واژه", "پیش‌نیاز") -> SectionKind.BEGINNER
         style == CalloutStyle.SECTION || starts("تحلیل امنیتی", "سناریوی تخصصی") -> SectionKind.SECURITY
         style == CalloutStyle.TIP || style == CalloutStyle.NOTE || starts("تکمیل", "نکته", "ارتباط") -> SectionKind.EXTRA
