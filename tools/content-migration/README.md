@@ -1,16 +1,16 @@
 # CCTV Academy content migration tool
 
-Python 3.10+; standard library only. The tool reads the source index and the exact
-HTML file supplied by the operator. It never executes source JavaScript, downloads
+Python 3.10+; standard library only. The tool reads the audited source index; the retired
+source HTML is not needed (`--html` stays optional, to re-check an archived copy). It never executes source JavaScript, downloads
 remote media, or silently drops unsupported elements.
 
 ## Commands
 
 \`\`\`bash
-python tools/content-migration/migrate.py audit --source-index /path/source-index.json --html /path/index.html
-python tools/content-migration/migrate.py audit --source-index /path/source-index.json --chapter 1
-python tools/content-migration/migrate.py convert --source-index /path/source-index.json --html /path/index.html --chapter 1 --output build/chapter-1.json
-python tools/content-migration/migrate.py validate --source-index /path/source-index.json --html /path/index.html --output build/chapter-1.json
+python tools/content-migration/migrate.py audit --source-index source/source-index.json
+python tools/content-migration/migrate.py audit --source-index source/source-index.json --chapter 1
+python tools/content-migration/migrate.py convert --source-index source/source-index.json --chapter 1 --output build/chapter-1.json
+python tools/content-migration/migrate.py validate --source-index source/source-index.json --output build/chapter-1.json
 python -m unittest discover -s tools/content-migration -p 'test_*.py'
 \`\`\`
 
@@ -27,8 +27,8 @@ combined with a chapter filter.
 * Unknown elements and visual assets are retained as explicit review records, not silently discarded.
 * Structural adapters now convert quizzes, all five practice answer kinds, lab controls
   and script references, appendices, case-scenario records, and internal references.
-* Appendix A glossary records/categories are still generated from source JavaScript and
-  are explicitly marked NEEDS_REVIEW; visual assets and native equivalents for scripts
+* Appendix A glossary records and the appendix H questions come from `source/data/`;
+  visual assets and native equivalents for scripts
   still require a dedicated media/interaction migration stage.
 * A partial import is always NEEDS_REVIEW; a successful JSON write is not a claim that
   educational content is fully migrated.

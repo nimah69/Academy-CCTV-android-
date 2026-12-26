@@ -571,7 +571,6 @@ def main():
         if a.command=="audit":
             report=audit(index,a.html,a.chapter,a.topic)
         else:
-            if not a.html: raise ValueError("--html is required for convert/validate to verify the source hash")
             if a.command=="convert":
                 report=convert(index,a.html,a.chapter,a.topic)
                 if a.output: a.output.parent.mkdir(parents=True,exist_ok=True); a.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
