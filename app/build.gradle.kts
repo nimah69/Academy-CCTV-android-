@@ -17,6 +17,18 @@ android {
   // A hung UI test must fail with its stack trace instead of stalling the whole CI step.
   testInstrumentationRunnerArguments["timeout_msec"] = "120000"
  }
+ // Stable signing key supplied by CI secrets, so a new APK installs over the old one and keeps user data.
+ // Without it (local builds, forks) the default debug key is used.
+ val keystorePath = System.getenv("SIGNING_KEYSTORE_PATH")
+ if (!keystorePath.isNullOrBlank()) {
+  val keystorePassword = System.getenv("SIGNING_PASSWORD")
+  signingConfigs.getByName("debug") {
+   storeFile = file(keystorePath)
+   storePassword = keystorePassword
+   keyAlias = "academy"
+   keyPassword = keystorePassword
+  }
+ }
  buildFeatures { compose = true }
  compileOptions {
   sourceCompatibility = JavaVersion.VERSION_17

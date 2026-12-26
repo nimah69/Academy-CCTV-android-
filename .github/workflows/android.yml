@@ -118,6 +118,21 @@ jobs:
         if: steps.changes.outputs.android_changed == 'true' || steps.changes.outputs.full_validation == 'true'
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
+      - name: Prepare stable signing key
+        if: steps.changes.outputs.full_validation == 'true' && github.event_name != 'pull_request'
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+          KEY_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          if [[ -z "$KEYSTORE_BASE64" || -z "$KEY_PASSWORD" ]]; then
+            echo "::warning::Signing secrets are not set; this APK uses a temporary debug key and cannot update an installed app."
+            exit 0
+          fi
+          printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > "$RUNNER_TEMP/academy-release.p12"
+          echo "SIGNING_KEYSTORE_PATH=$RUNNER_TEMP/academy-release.p12" >> "$GITHUB_ENV"
+          echo "SIGNING_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
+
       - name: Verify native app has no external image loading
         if: steps.changes.outputs.android_changed == 'true' || steps.changes.outputs.full_validation == 'true'
         shell: bash
@@ -162,6 +177,10 @@ jobs:
           grep -F "package: name='ir.cctvacademy.nativeapp'" "$RUNNER_TEMP/apk-badging.txt"
           grep -F "versionCode='1' versionName='0.1.0-prototype'" "$RUNNER_TEMP/apk-badging.txt"
           grep -F "sdkVersion:'26'" "$RUNNER_TEMP/apk-badging.txt"
+          if [[ -n "${SIGNING_KEYSTORE_PATH:-}" ]]; then
+            "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$APK" | tee "$RUNNER_TEMP/apk-certs.txt"
+            grep -F "SHA-256 digest: e748109003844d2e09f4066284407d91d35ff6ad212ac72be63e024b4520cf13" "$RUNNER_TEMP/apk-certs.txt"
+          fi
           cp "$RUNNER_TEMP/apk-badging.txt" app/build/outputs/apk/debug/apk-metadata.txt
 
       - name: Upload debug APK artifact
