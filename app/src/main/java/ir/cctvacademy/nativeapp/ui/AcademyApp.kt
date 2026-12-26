@@ -265,6 +265,14 @@ private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: Academy
             }
         }
         item {
+            OutlinedButton(
+                onClick = { nav.navigate("search") { launchSingleTop = true } },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("جست‌وجوی سریع در آکادمی")
+            }
+        }
+        item {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 AcademyMetric(
                     modifier = Modifier.weight(1f),
