@@ -74,6 +74,16 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
     val currentRoute = backStackEntry?.destination?.route.orEmpty()
     val rootTag = if (LocalLayoutDirection.current == LayoutDirection.Rtl) "academy-root-rtl" else "academy-root-ltr"
 
+    val prefs = remember(context) { context.getSharedPreferences("academy_ui", android.content.Context.MODE_PRIVATE) }
+    var uiVersion by remember { mutableIntStateOf(0) }
+    DisposableEffect(prefs) {
+        val listener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ -> uiVersion++ }
+        prefs.registerOnSharedPreferenceChangeListener(listener)
+        onDispose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
+    }
+    val fontScale = prefs.getFloat("font_scale", 1f)
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(density.density, density.fontScale * fontScale)) {
     CompositionLocalProvider(LocalRippleConfiguration provides null) {
         Scaffold(
             modifier = Modifier.testTag(rootTag),
@@ -122,6 +132,12 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
                         label = { Text("خانه") }
                     )
                     NavigationBarItem(
+                        selected = currentRoute == "learning",
+                        onClick = { nav.navigate("learning") { launchSingleTop = true } },
+                        icon = { Icon(Icons.Default.MenuBook, contentDescription = null) },
+                        label = { Text("آموزش") }
+                    )
+                    NavigationBarItem(
                         selected = currentRoute == "practice" || currentRoute.startsWith("practice/"),
                         onClick = { nav.navigate("practice") { launchSingleTop = true } },
                         icon = { Icon(Icons.Default.Book, contentDescription = null) },
@@ -134,11 +150,22 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
                         icon = { Icon(Icons.Default.Science, contentDescription = null) },
                         label = { Text("آزمایشگاه") }
                     )
+                    NavigationBarItem(
+                        selected = currentRoute in listOf("more", "bookmarks", "history", "settings"),
+                        onClick = { nav.navigate("more") { launchSingleTop = true } },
+                        icon = { Icon(Icons.Default.Description, contentDescription = null) },
+                        label = { Text("بیشتر") }
+                    )
                 }
             }
         ) { padding ->
             NavHost(navController = nav, startDestination = "home", modifier = Modifier.padding(padding).imePadding()) {
                 composable("home") { HomeScreen(nav, repo) }
+                composable("learning") { AcademyLibrary(nav, "learning", repo) }
+                composable("more") { AcademyLibrary(nav, "more", repo) }
+                composable("bookmarks") { AcademyLibrary(nav, "bookmarks", repo) }
+                composable("history") { AcademyLibrary(nav, "history", repo) }
+                composable("settings") { AcademyLibrary(nav, "settings", repo) }
                 composable("search") { AcademySearchScreen(nav) }
                 composable("practice") { PracticeScreen(repo, onOpenTopic = { id -> nav.navigate("topic/" + android.net.Uri.encode(id)) }) }
                 composable("practice/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) {
@@ -164,6 +191,7 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
                 }
             }
         }
+    }
     }
 }
 
@@ -705,6 +733,14 @@ private fun TopicScreen(id: String, nav: androidx.navigation.NavHostController, 
             Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 6.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
+            val bookmarkPrefs = LocalContext.current.getSharedPreferences("academy_ui", android.content.Context.MODE_PRIVATE)
+            var bookmarked by remember(id) { mutableStateOf(id in bookmarkPrefs.getStringSet("bookmarks", emptySet()).orEmpty()) }
+            TextButton(onClick = {
+                val ids = bookmarkPrefs.getStringSet("bookmarks", emptySet()).orEmpty().toMutableSet()
+                if (bookmarked) ids.remove(id) else ids.add(id)
+                bookmarkPrefs.edit().putStringSet("bookmarks", ids).apply()
+                bookmarked = !bookmarked
+            }) { Text(if (bookmarked) "حذف نشان" else "نشان‌گذاری") }
             Text(
                 "آکادمی  /  ${chapter?.title?.substringBefore("—")?.trim() ?: "مطالعه"}  /  موضوع",
                 style = MaterialTheme.typography.labelSmall,
@@ -1326,6 +1362,58 @@ private fun DashboardShortcuts(nav: androidx.navigation.NavHostController) {
                 }
             } else if (key in selected) {
                 OutlinedButton(onClick = { nav.navigate(key) { launchSingleTop = true } }, modifier = Modifier.fillMaxWidth()) { Text(label) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun AcademyLibrary(nav: androidx.navigation.NavHostController, page: String, repo: AcademyRepository) {
+    val context = LocalContext.current
+    val prefs = remember { context.getSharedPreferences("academy_ui", android.content.Context.MODE_PRIVATE) }
+    var scale by remember { mutableFloatStateOf(prefs.getFloat("font_scale", 1f)) }
+    var table by remember { mutableStateOf(prefs.getBoolean("table", false)) }
+    var bundle by remember { mutableStateOf<ir.cctvacademy.nativeapp.content.ContentBundle?>(null) }
+    var ids by remember { mutableStateOf<List<String>>(emptyList()) }
+    LaunchedEffect(page) {
+        bundle = ir.cctvacademy.nativeapp.content.NativeContentRepository.load(context)
+        val topics = bundle?.topics.orEmpty()
+        ids = when (page) {
+            "bookmarks" -> prefs.getStringSet("bookmarks", emptySet()).orEmpty().toList()
+            "history" -> topics.mapNotNull { t -> repo.topicProgress(t.id)?.takeIf { it.visited }?.let { t.id to it.updatedAt } }.sortedByDescending { it.second }.map { it.first }
+            else -> emptyList()
+        }
+    }
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        when (page) {
+            "more" -> {
+                item { Text("بیشتر", style = MaterialTheme.typography.headlineMedium) }
+                items(listOf("bookmarks" to "نشان‌ها", "history" to "تاریخچه", "settings" to "تنظیمات", "search" to "جست‌وجو")) { entry ->
+                    OutlinedButton(onClick = { nav.navigate(entry.first) }, modifier = Modifier.fillMaxWidth()) { Text(entry.second) }
+                }
+            }
+            "settings" -> {
+                item { Text("اندازه متن: " + (scale * 100).toInt() + "٪") }
+                item { Slider(value = scale, onValueChange = { scale = it; prefs.edit().putFloat("font_scale", it).apply() }, valueRange = 0.85f..1.4f) }
+            }
+            "learning" -> {
+                item { Text("آموزش", style = MaterialTheme.typography.headlineMedium) }
+                item { TextButton(onClick = { nav.navigate("search") }) { Text("جست‌وجوی موضوع") } }
+                item { TextButton(onClick = { table = !table; prefs.edit().putBoolean("table", table).apply() }) { Text(if (table) "نمای کارت" else "نمای فهرست") } }
+                items(SeedData.chapters) { ch ->
+                    Surface(modifier = Modifier.fillMaxWidth().clickable { nav.navigate("chapter/" + ch.number) }, shape = MaterialTheme.shapes.medium, tonalElevation = if (table) 0.dp else 2.dp) {
+                        Text(ch.number.toString() + " · " + ch.title, Modifier.padding(if (table) 8.dp else 16.dp))
+                    }
+                }
+            }
+            else -> {
+                item { Text(if (page == "bookmarks") "نشان‌ها" else "تاریخچه", style = MaterialTheme.typography.headlineMedium) }
+                if (ids.isEmpty()) item { Text("موردی برای نمایش نیست.") }
+                items(ids) { id ->
+                    TextButton(onClick = { nav.navigate("topic/" + android.net.Uri.encode(id)) }) {
+                        Text(bundle?.topics?.firstOrNull { it.id == id }?.title ?: SeedData.topics.firstOrNull { it.id == id }?.title ?: id)
+                    }
+                }
             }
         }
     }
