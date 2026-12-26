@@ -18,7 +18,7 @@ internal fun Chapter19to22Calculator(lab: AcademyLab, poe: Boolean) {
         OutlinedTextField(a, { a = it; result = "" }, label = { Text(if (poe) "تعداد دوربین" else "فاصلهٔ هدف (متر)") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
         OutlinedTextField(b, { b = it; result = "" }, label = { Text(if (poe) "توان هر دوربین (وات)" else "زاویهٔ افقی HFOV (درجه)") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
         OutlinedTextField(c, { c = it; result = "" }, label = { Text(if (poe) "حاشیهٔ اطمینان (٪)" else "پیکسل افقی دوربین") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-        Button(onClick = {
+        AcademyButton(onClick = {
             val x = a.toDoubleOrNull(); val y = b.toDoubleOrNull(); val z = c.toDoubleOrNull()
             result = if (x == null || y == null || z == null || !x.isFinite() || !y.isFinite() || !z.isFinite()) "ورودی‌ها معتبر نیستند."
             else if (poe) {

@@ -15,7 +15,7 @@ class MainActivity:ComponentActivity() {
   val repo=AcademyRepository(db.academyDao())
   val settings=SettingsRepository(applicationContext)
   setContent {
-   val dark by settings.darkMode.collectAsState(initial=false)
+   val dark by settings.darkMode.collectAsState(initial=true)
    AcademyTheme(dark) {
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) { AcademyApp(repo,settings,dark) }
    }

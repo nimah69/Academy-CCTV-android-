@@ -28,7 +28,7 @@ internal fun ChapterCalculatorLab(lab: AcademyLab,id:String) {
             if(field.select == null) NumberField(values[i],field.label) { values[i]=it; result=null }
             else Choices(field.label,lab.choices(field.select),values[i]) { values[i]=it; result=null }
         }
-        Button(onClick={result=ChapterCalculatorEngines.calculate(id,values.toList())}) { Text(if(id=="t380") "ارزیابی" else "محاسبه") }
+        AcademyButton(onClick={result=ChapterCalculatorEngines.calculate(id,values.toList())}) { Text(if(id=="t380") "ارزیابی" else "محاسبه") }
         result?.let { LabResultText(it) }
     }
 }

@@ -33,7 +33,7 @@ fun NativeQuizBlock(quiz: AcademyQuiz, savedAnswer: Boolean?, answerLoaded: Bool
                     Text(option, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
                 }
             }
-            Button(onClick = {
+            AcademyButton(onClick = {
                 if (!answered && selected >= 0) {
                     answered = true
                     onAnswered(quiz, correct)

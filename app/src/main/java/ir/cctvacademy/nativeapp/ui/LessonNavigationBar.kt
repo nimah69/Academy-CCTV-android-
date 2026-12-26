@@ -50,7 +50,7 @@ fun LessonNavigationBar(currentId: String, nav: NavHostController) {
         ) { Text("→ قبلی") }
         OutlinedButton(
             onClick = {
-                val route = chapter?.let { "chapter/$it" } ?: "home"
+                val route = chapter?.let { "chapter/$it" } ?: "menu"
                 if (!nav.popBackStack(route, inclusive = false)) {
                     nav.navigate(route) { launchSingleTop = true }
                 }

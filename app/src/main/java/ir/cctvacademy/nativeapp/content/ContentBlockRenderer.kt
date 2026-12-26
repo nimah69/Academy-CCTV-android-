@@ -1,5 +1,6 @@
 package ir.cctvacademy.nativeapp.content
 
+import ir.cctvacademy.nativeapp.ui.AcademyButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
@@ -164,7 +165,7 @@ fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = empt
                     Text("تمرین مرتبط", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                     Text("شناسهٔ تمرین: ${block.practiceId}", style = MaterialTheme.typography.bodyMedium)
                     if (openPractice != null) {
-                        Button(onClick = { openPractice(block.practiceId) }, modifier = Modifier.testTag("open-practice-${block.id}")) {
+                        AcademyButton(onClick = { openPractice(block.practiceId) }, modifier = Modifier.testTag("open-practice-${block.id}")) {
                             Text("رفتن به تمرین")
                         }
                     } else {

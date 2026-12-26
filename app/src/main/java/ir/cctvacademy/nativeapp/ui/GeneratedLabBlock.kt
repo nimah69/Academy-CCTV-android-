@@ -119,7 +119,7 @@ private fun TroubleshootingWizardLab(sourceRef: String, title: String) {
             is WizardNode.Question -> {
                 Text(current.value.prompt, fontWeight = FontWeight.Bold)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(onClick = { node = GeneratedLabEngines.wizardAnswer(current.value.key, true) }) { Text("بله") }
+                    AcademyButton(onClick = { node = GeneratedLabEngines.wizardAnswer(current.value.key, true) }) { Text("بله") }
                     OutlinedButton(onClick = { node = GeneratedLabEngines.wizardAnswer(current.value.key, false) }) { Text("خیر") }
                 }
             }

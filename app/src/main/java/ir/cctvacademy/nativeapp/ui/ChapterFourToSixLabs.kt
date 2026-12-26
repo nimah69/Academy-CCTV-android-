@@ -57,7 +57,7 @@ private fun SingleChoiceLab(lab: AcademyLab, htmlId: String, label: String, init
     var result by rememberSaveable(lab.id) { mutableStateOf<SourceLabResult?>(null) }
     HtmlLabCard(lab) {
         Choices(label, lab.choices(htmlId), selected) { selected = it; result = null }
-        Button(onClick = { result = evaluate(selected) }) { Text(button) }
+        AcademyButton(onClick = { result = evaluate(selected) }) { Text(button) }
         result?.let { LabResultText(it) }
     }
 }
@@ -72,7 +72,7 @@ internal fun UplinkHtmlLab(lab: AcademyLab) {
         NumberField(count, "تعداد دوربین") { count = it; result = null }
         NumberField(bitrate, "Bitrate هر دوربین (Mbps)") { bitrate = it; result = null }
         NumberField(uplink, "ظرفیت Uplink (Mbps)") { uplink = it; result = null }
-        Button(onClick = { result = Engines.uplink(count, bitrate, uplink) }) { Text("محاسبه") }
+        AcademyButton(onClick = { result = Engines.uplink(count, bitrate, uplink) }) { Text("محاسبه") }
         result?.let { LabResultText(it) }
     }
 }
@@ -85,7 +85,7 @@ internal fun PoeStandardHtmlLab(lab: AcademyLab) {
     HtmlLabCard(lab) {
         NumberField(watts, "توان دوربین (وات)") { watts = it; result = null }
         Choices("استاندارد سوئیچ", lab.choices("ps-std"), standard) { standard = it; result = null }
-        Button(onClick = { result = Engines.poeStandard(watts, standard) }) { Text("بررسی") }
+        AcademyButton(onClick = { result = Engines.poeStandard(watts, standard) }) { Text("بررسی") }
         result?.let { LabResultText(it) }
     }
 }
@@ -102,7 +102,7 @@ internal fun PoeBudgetHtmlLab(lab: AcademyLab) {
         NumberField(watts, "توان تخصیص‌یافته به هر دوربین از بودجه PSE (وات)") { watts = it; result = null }
         NumberField(budget, "ظرفیت PoE سوئیچ (وات)") { budget = it; result = null }
         NumberField(margin, "حاشیه طراحی انتخابی (درصد)") { margin = it; result = null }
-        Button(onClick = { result = Engines.poeBudget(count, watts, budget, margin) }) { Text("محاسبه") }
+        AcademyButton(onClick = { result = Engines.poeBudget(count, watts, budget, margin) }) { Text("محاسبه") }
         result?.let { LabResultText(it) }
     }
 }
@@ -119,7 +119,7 @@ internal fun VlanAssignmentHtmlLab(lab: AcademyLab) {
         Choices("دوربین ۲", vlanChoices, second) { second = it; result = null }
         Choices("کاربر PC", vlanChoices, user) { user = it; result = null }
         Choices("NVR", vlanChoices, nvr) { nvr = it; result = null }
-        Button(onClick = { result = Engines.vlanAssignment(listOf(first, second, user, nvr)) }) { Text("بررسی") }
+        AcademyButton(onClick = { result = Engines.vlanAssignment(listOf(first, second, user, nvr)) }) { Text("بررسی") }
         result?.let { LabResultText(it) }
     }
 }
@@ -138,7 +138,7 @@ internal fun PortModeHtmlLab(lab: AcademyLab) {
         Choices("دوربین به سوئیچ", portChoices, camera) { camera = it; result = null }
         Choices("سوئیچ طبقه ۱ به سوئیچ مرکزی", portChoices, uplink) { uplink = it; result = null }
         Choices("NVR به سوئیچ", portChoices, nvr) { nvr = it; result = null }
-        Button(onClick = { result = Engines.portModes(camera, uplink, nvr) }) { Text("بررسی") }
+        AcademyButton(onClick = { result = Engines.portModes(camera, uplink, nvr) }) { Text("بررسی") }
         result?.let { LabResultText(it) }
     }
 }
@@ -161,7 +161,7 @@ internal fun MacTableHtmlLab(lab: AcademyLab) {
     HtmlLabCard(lab) {
         Choices("مبدأ", macDevices, source) { source = it }
         Choices("مقصد", macDevices, destination) { destination = it }
-        Button(onClick = {
+        AcademyButton(onClick = {
             val (next, text) = Engines.macSend(source.toInt(), destination.toInt(), learned.map { it.digitToInt() }.toSet())
             learned = next.sorted().joinToString("")
             output = text

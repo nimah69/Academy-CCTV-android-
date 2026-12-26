@@ -17,7 +17,7 @@ internal fun FocalLengthHtmlLab(lab: AcademyLab) {
     HtmlLabCard(lab) {
         Choices("فاصله کانونی (mm)", lab.choices("fl-lens"), lens) { lens = it; result = null }
         NumberField(distance, "فاصله تا هدف (متر)") { distance = it; result = null }
-        Button(onClick = { result = Engines.focalLength(lens, distance) }) { Text("محاسبه") }
+        AcademyButton(onClick = { result = Engines.focalLength(lens, distance) }) { Text("محاسبه") }
         result?.let { LabResultText(it) }
     }
 }
@@ -32,7 +32,7 @@ internal fun FixedVarifocalHtmlLab(lab: AcademyLab) {
         Choices("سناریو ۱: نصب در انبار، فاصله دقیق معلوم نیست", lensTypes, warehouse) { warehouse = it; result = null }
         Choices("سناریو ۲: نصب در ورودی، فاصله دقیق ۵ متر", lensTypes, entrance) { entrance = it; result = null }
         Choices("سناریو ۳: پروژه بزرگ ۵۰ دوربین، فاصله‌ها متفاوت", lensTypes, project) { project = it; result = null }
-        Button(onClick = { result = Engines.fixedOrVarifocal(listOf(warehouse, entrance, project)) }) { Text("بررسی") }
+        AcademyButton(onClick = { result = Engines.fixedOrVarifocal(listOf(warehouse, entrance, project)) }) { Text("بررسی") }
         result?.let { LabResultText(it) }
     }
 }

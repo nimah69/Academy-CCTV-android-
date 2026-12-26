@@ -88,7 +88,7 @@ private fun PrivatePublicHtmlLab(lab: AcademyLab) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
             OutlinedTextField(ip, { ip = it; result = null }, label = { Text("IP Address") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
         }
-        Button(onClick = { result = SourceHtmlLabEngines.classifyPrivatePublicIp(ip) }) { Text("تشخیص") }
+        AcademyButton(onClick = { result = SourceHtmlLabEngines.classifyPrivatePublicIp(ip) }) { Text("تشخیص") }
         result?.let { LabResultText(it) }
     }
 }
@@ -106,7 +106,7 @@ private fun SameSubnetHtmlLab(lab: AcademyLab) {
             OutlinedTextField(nvr, { nvr = it; result = null }, label = { Text("IP NVR") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
         }
         PrefixSelector(prefix, prefixes) { prefix = it; result = null }
-        Button(onClick = { result = SourceHtmlLabEngines.sameSubnet(camera, nvr, prefix) }) { Text("بررسی") }
+        AcademyButton(onClick = { result = SourceHtmlLabEngines.sameSubnet(camera, nvr, prefix) }) { Text("بررسی") }
         result?.let { LabResultText(it) }
     }
 }
@@ -123,7 +123,7 @@ private fun GatewayHtmlLab(lab: AcademyLab) {
             OutlinedTextField(second, { second = it; result = null }, label = { Text("IP دستگاه ۲") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
         }
         PrefixSelector(prefix, listOf(24, 25, 16)) { prefix = it; result = null }
-        Button(onClick = { result = SourceHtmlLabEngines.gatewayRequired(first, second, prefix) }) { Text("تحلیل") }
+        AcademyButton(onClick = { result = SourceHtmlLabEngines.gatewayRequired(first, second, prefix) }) { Text("تحلیل") }
         result?.let { LabResultText(it) }
     }
 }
@@ -151,7 +151,7 @@ private fun SubnetCalculatorHtmlLab(lab: AcademyLab) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
             OutlinedTextField(ip, { ip = it }, label = { Text("IP Address") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
             OutlinedTextField(prefix, { prefix = it }, label = { Text("Prefix (۰ تا ۳۲)") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), modifier = Modifier.fillMaxWidth(), singleLine = true)
-            Button(onClick = { result = SourceHtmlLabEngines.subnetCalculator(ip, prefix) }) { Text("محاسبه") }
+            AcademyButton(onClick = { result = SourceHtmlLabEngines.subnetCalculator(ip, prefix) }) { Text("محاسبه") }
             Text(result, modifier = Modifier.fillMaxWidth())
         }
     }
@@ -181,7 +181,7 @@ private fun PingHtmlLab(lab: AcademyLab) {
                 }
             }
         }
-        Button(onClick = { result = SourceHtmlLabEngines.ping(ip, condition) }) { Text("شبیه‌سازی Ping") }
+        AcademyButton(onClick = { result = SourceHtmlLabEngines.ping(ip, condition) }) { Text("شبیه‌سازی Ping") }
         result?.let { LabResultText(it) }
     }
 }
@@ -211,7 +211,7 @@ private fun CameraBodyHtmlLab(lab: AcademyLab) {
                 }
             }
         }
-        Button(onClick = { result = SourceHtmlLabEngines.cameraBodyPicker(values[0], values[1], values[2]) }) { Text("بررسی") }
+        AcademyButton(onClick = { result = SourceHtmlLabEngines.cameraBodyPicker(values[0], values[1], values[2]) }) { Text("بررسی") }
         result?.let { LabResultText(it) }
     }
 }
@@ -228,7 +228,7 @@ private fun RouterHtmlLab(lab: AcademyLab) {
             OutlinedTextField(prefix, { prefix = it }, label = { Text("Prefix") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), modifier = Modifier.fillMaxWidth(), singleLine = true)
             OutlinedTextField(destination, { destination = it }, label = { Text("IP مقصد") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
         }
-        Button(onClick = { result = SourceHtmlLabEngines.routerRoute(source, prefix, destination) }) { Text("بررسی") }
+        AcademyButton(onClick = { result = SourceHtmlLabEngines.routerRoute(source, prefix, destination) }) { Text("بررسی") }
         LabResultText(result)
     }
 }
@@ -253,7 +253,7 @@ private fun MtuHtmlLab(lab: AcademyLab) {
                 }
             }
         }
-        Button(onClick = { result = SourceHtmlLabEngines.mtuCheck(size, mtu) }) { Text("بررسی") }
+        AcademyButton(onClick = { result = SourceHtmlLabEngines.mtuCheck(size, mtu) }) { Text("بررسی") }
         result?.let { LabResultText(it) }
     }
 }
@@ -301,7 +301,7 @@ private fun EnvironmentChoiceLab(lab: AcademyLab, enclosure: Boolean) {
                 }
             }
         }
-        Button(onClick = { score = labels.indices.count { values[it] == options[it][expected[it]] } }) { Text("بررسی") }
+        AcademyButton(onClick = { score = labels.indices.count { values[it] == options[it][expected[it]] } }) { Text("بررسی") }
         if (score >= 0) {
             Text(if (score == 3) "✓ همه درست" else "$score از ۳ درست",
                 color = if (score == 3) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)

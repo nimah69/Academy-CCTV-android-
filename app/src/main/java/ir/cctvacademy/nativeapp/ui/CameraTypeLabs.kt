@@ -16,7 +16,7 @@ internal fun CameraTypeHtmlLab(lab: AcademyLab) {
         Choices("ورودی ساختمان (هدف: شناسایی چهره)", lab.choices("pt1"), a) { a = it; result = null }
         Choices("پارکینگ (هدف: پوشش کامل، روز و شب)", lab.choices("pt2"), b) { b = it; result = null }
         Choices("محوطه وسیع (هدف: پایش کلی)", lab.choices("pt3"), c) { c = it; result = null }
-        Button(onClick = { result = CameraTypeLabEngine.evaluate(listOf(a,b,c)) }) { Text("بررسی") }
+        AcademyButton(onClick = { result = CameraTypeLabEngine.evaluate(listOf(a,b,c)) }) { Text("بررسی") }
         result?.let { LabResultText(it) }
     }
 }

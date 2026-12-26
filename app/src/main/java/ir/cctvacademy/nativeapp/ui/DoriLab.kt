@@ -28,7 +28,7 @@ internal fun DoriHtmlLab(lab: AcademyLab) {
         NumberField(distance, "فاصله (متر)") { distance = it; result = null }
         Choices("فاصله کانونی لنز (mm)", lab.choices("dr-lens"), lens) { lens = it; result = null }
         Choices("اندازه حسگر", sensorWidths, sensor) { sensor = it; result = null }
-        Button(onClick = { result = DoriLabEngine.calculate(resolution, distance, lens, sensor) }) { Text("محاسبه") }
+        AcademyButton(onClick = { result = DoriLabEngine.calculate(resolution, distance, lens, sensor) }) { Text("محاسبه") }
         result?.let { LabResultText(it) }
     }
 }

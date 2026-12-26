@@ -24,7 +24,7 @@ private fun StorageLab(
         NumberField(count, "تعداد دوربین") { count = it; result = null }
         NumberField(bitrate, bitrateLabel) { bitrate = it; result = null }
         NumberField(days, "تعداد روز") { days = it; result = null }
-        Button(onClick = { result = evaluate(count, bitrate, days) }) { Text(button) }
+        AcademyButton(onClick = { result = evaluate(count, bitrate, days) }) { Text(button) }
         result?.let { LabResultText(it) }
     }
 }

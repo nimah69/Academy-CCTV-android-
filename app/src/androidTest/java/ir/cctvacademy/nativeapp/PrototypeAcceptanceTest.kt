@@ -19,6 +19,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.isEnabled
@@ -64,12 +65,46 @@ class PrototypeAcceptanceTest {
         }
     }
 
+    private fun openChapterNine() {
+        compose.onNodeWithTag("nav-topics").performClick()
+        waitAndScrollTo("topics-list", "فصل ۹ — انواع دوربین و PTZ")
+        compose.onNodeWithText("فصل ۹ — انواع دوربین و PTZ").performClick()
+    }
+
+    @Test
+    fun quickSearchChipAndShortcutOpenTheirScreens() {
+        compose.onNodeWithTag("chip-Ping").performClick()
+        waitUntilExists("search opened with the chip query", hasSetTextAction() and hasText("Ping"))
+        waitUntilExists("search results shown", hasTestTag("search-result"))
+
+        compose.onNodeWithTag("nav-home").performClick()
+        waitUntilExists("home shown again", hasTestTag("home-list"))
+        compose.onNodeWithTag("home-list").performScrollToNode(hasTestTag("shortcut-ports"))
+        compose.onNodeWithTag("shortcut-ports").performClick()
+        waitUntilExists("ports appendix opened", hasTestTag("lesson-nav"))
+    }
+
+    @Test
+    fun bookmarkedLessonIsListedFromTheMenu() {
+        val title = "انواع بدنه: Dome، Bullet، Turret، Box"
+        openChapterNine()
+        waitUntilExists("chapter loaded", hasText(title))
+        compose.onNodeWithText(title).performClick()
+        waitUntilExists("bookmark key shown", hasText("نشان‌گذاری") or hasText("حذف نشان"))
+        // A bookmark saved by an earlier run stays; only add it when missing.
+        if (compose.onAllNodes(hasText("نشان‌گذاری")).fetchSemanticsNodes().isNotEmpty()) {
+            compose.onNodeWithText("نشان‌گذاری").performClick()
+        }
+        compose.onNodeWithTag("nav-menu").performClick()
+        compose.onNodeWithText("نشان‌ها").performClick()
+        waitUntilExists("bookmark listed", hasText(title))
+    }
+
     @Test
     fun opensHomeChapterRealLessonAndQuiz() {
         compose.onNodeWithText("آکادمی CCTV").assertIsDisplayed()
         compose.onNodeWithTag("academy-root-rtl").assertIsDisplayed()
-        waitAndScrollTo("home-list", "فصل ۹ — انواع دوربین و PTZ")
-        compose.onNodeWithText("فصل ۹ — انواع دوربین و PTZ").performClick()
+        openChapterNine()
         waitUntilExists("chapter loaded: real lesson title", hasText("انواع بدنه: Dome، Bullet، Turret، Box"))
         compose.onAllNodesWithText("انواع بدنه: Dome، Bullet، Turret، Box").assertCountEquals(1)
         compose.onNodeWithText("انواع بدنه: Dome، Bullet، Turret، Box").assertIsDisplayed().performClick()
@@ -93,8 +128,7 @@ class PrototypeAcceptanceTest {
     // Lazy lists dispose off-screen items; lab input must still be there after scrolling back.
     @Test
     fun keepsLabSelectionAfterScrollingAwayAndBack() {
-        waitAndScrollTo("home-list", "فصل ۹ — انواع دوربین و PTZ")
-        compose.onNodeWithText("فصل ۹ — انواع دوربین و PTZ").performClick()
+        openChapterNine()
         waitUntilExists("chapter loaded", hasText("انواع بدنه: Dome، Bullet، Turret، Box"))
         compose.onNodeWithText("انواع بدنه: Dome، Bullet، Turret، Box").performClick()
         val labField = hasText("ورودی داخل ساختمان")
@@ -115,8 +149,7 @@ class PrototypeAcceptanceTest {
     @Test
     fun movesToNextAndPreviousLessonWithThePinnedKeys() {
         val title = "انواع بدنه: Dome، Bullet، Turret، Box"
-        waitAndScrollTo("home-list", "فصل ۹ — انواع دوربین و PTZ")
-        compose.onNodeWithText("فصل ۹ — انواع دوربین و PTZ").performClick()
+        openChapterNine()
         waitUntilExists("chapter loaded", hasText(title))
         compose.onNodeWithText(title).performClick()
 
@@ -148,7 +181,8 @@ class PrototypeAcceptanceTest {
 
     @Test
     fun subnetPingMacAndChecklistWorkOnDevice() {
-        compose.onNodeWithTag("nav-labs").performClick()
+        compose.onNodeWithTag("nav-menu").performClick()
+        compose.onNodeWithTag("menu-labs").performClick()
         compose.onNodeWithTag("labs-list").performScrollToNode(hasText("محاسبه"))
         compose.onNodeWithText("محاسبه").performClick()
         compose.onNodeWithTag("labs-list").performScrollToNode(hasText("Network: 192.168.10.64", substring = true))
@@ -178,9 +212,12 @@ class PrototypeAcceptanceTest {
             context.packageManager.checkPermission(Manifest.permission.INTERNET, context.packageName)
         )
         runBlocking { SettingsRepository(context).setDarkMode(false) }
+        // Click only once the screen shows the stored value.
+        waitUntilExists("light theme applied", hasTestTag("theme-light"))
         compose.onNodeWithContentDescription("تغییر پوسته").performClick()
         compose.waitUntil(5_000) { runBlocking { SettingsRepository(context).darkMode.first() } }
         assertTrue(runBlocking { SettingsRepository(context).darkMode.first() })
+        waitUntilExists("dark theme applied", hasTestTag("theme-dark"))
         compose.onNodeWithContentDescription("تغییر پوسته").performClick()
         compose.waitUntil(5_000) { !runBlocking { SettingsRepository(context).darkMode.first() } }
         assertFalse(runBlocking { SettingsRepository(context).darkMode.first() })
@@ -216,7 +253,9 @@ class PrototypeAcceptanceTest {
         val widthDp = context.resources.displayMetrics.widthPixels / context.resources.displayMetrics.density
         assertTrue("Expected a compact phone viewport, got $widthDp dp", widthDp <= 430f)
         compose.onNodeWithText("آکادمی CCTV").assertIsDisplayed()
-        compose.onNodeWithTag("home-list").performScrollToNode(hasText("فصل‌ها · 27 فصل"))
+        compose.onNodeWithTag("home-search").assertIsDisplayed()
+        compose.onNodeWithTag("nav-topics").performClick()
+        waitUntilExists("topics shown", hasText("فصل‌ها · 27 فصل"))
         compose.onNodeWithText("فصل‌ها · 27 فصل").assertIsDisplayed()
     }
 

@@ -20,6 +20,7 @@ import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Terminal
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Science
 import androidx.compose.material.icons.filled.SettingsBrightness
 import androidx.compose.material3.*
@@ -63,7 +64,7 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
             else Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text("بارگذاری محتوای آموزشی ناموفق بود.")
                 Text(ir.cctvacademy.nativeapp.content.NativeContentRepository.failedAssets.joinToString("\n"), style = MaterialTheme.typography.bodySmall)
-                Button(onClick = { loadFinished = false; loadAttempt++ }) { Text("تلاش مجدد") }
+                AcademyButton(onClick = { loadFinished = false; loadAttempt++ }) { Text("تلاش مجدد") }
             }
         }
         return
@@ -74,17 +75,7 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
     val currentRoute = backStackEntry?.destination?.route.orEmpty()
     val rootTag = if (LocalLayoutDirection.current == LayoutDirection.Rtl) "academy-root-rtl" else "academy-root-ltr"
 
-    val prefs = remember(context) { context.getSharedPreferences("academy_ui", android.content.Context.MODE_PRIVATE) }
-    var uiVersion by remember { mutableIntStateOf(0) }
-    DisposableEffect(prefs) {
-        val listener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ -> uiVersion++ }
-        prefs.registerOnSharedPreferenceChangeListener(listener)
-        onDispose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
-    }
-    val fontScale = prefs.getFloat("font_scale", 1f)
-    val density = androidx.compose.ui.platform.LocalDensity.current
-    CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(density.density, density.fontScale * fontScale)) {
-    CompositionLocalProvider(LocalRippleConfiguration provides null) {
+    ReaderTextScale { CompositionLocalProvider(LocalRippleConfiguration provides null) {
         Scaffold(
             modifier = Modifier.testTag(rootTag),
             containerColor = MaterialTheme.colorScheme.background,
@@ -107,10 +98,18 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
                             }
                         }
                     },
+                    navigationIcon = {
+                        IconButton(onClick = { nav.navigate("menu") { popUpTo("home"); launchSingleTop = true } }) {
+                            Icon(Icons.Default.Menu, contentDescription = "منو")
+                        }
+                    },
                     actions = {
                         if (ir.cctvacademy.nativeapp.content.NativeContentRepository.failedAssets.isNotEmpty()) { TextButton(onClick = { (context as? android.app.Activity)?.recreate() }) { Text("محتوای ناقص؛ تلاش مجدد") } }
-                        TextButton(onClick = { nav.navigate("search") { launchSingleTop = true } }) { Text("جست‌وجو") }
-                        IconButton(onClick = { scope.launch { settings.setDarkMode(!dark) } }) {
+                        if (currentRoute != "home") TextButton(onClick = { nav.navigate("search") { launchSingleTop = true } }) { Text("جست‌وجو") }
+                        IconButton(
+                            onClick = { scope.launch { settings.setDarkMode(!dark) } },
+                            modifier = Modifier.testTag(if (dark) "theme-dark" else "theme-light")
+                        ) {
                             Icon(Icons.Default.SettingsBrightness, contentDescription = "تغییر پوسته")
                         }
                     },
@@ -122,51 +121,30 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
             },
             bottomBar = {
                 NavigationBar(
-                    containerColor = MaterialTheme.colorScheme.surface,
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
                     tonalElevation = 0.dp
                 ) {
-                    NavigationBarItem(
-                        selected = currentRoute == "home" || currentRoute.startsWith("chapter/") || currentRoute.startsWith("topic/") || currentRoute.startsWith("appendix/"),
-                        onClick = { nav.navigate("home") { popUpTo("home") { inclusive = true }; launchSingleTop = true } },
-                        icon = { Icon(Icons.Default.Home, contentDescription = null) },
-                        label = { Text("خانه") }
-                    )
-                    NavigationBarItem(
-                        selected = currentRoute == "learning",
-                        onClick = { nav.navigate("learning") { launchSingleTop = true } },
-                        icon = { Icon(Icons.Default.MenuBook, contentDescription = null) },
-                        label = { Text("آموزش") }
-                    )
-                    NavigationBarItem(
-                        selected = currentRoute == "practice" || currentRoute.startsWith("practice/"),
-                        onClick = { nav.navigate("practice") { launchSingleTop = true } },
-                        icon = { Icon(Icons.Default.Book, contentDescription = null) },
-                        label = { Text("تمرین") }
-                    )
-                    NavigationBarItem(
-                        modifier = Modifier.testTag("nav-labs"),
-                        selected = currentRoute == "labs",
-                        onClick = { nav.navigate("labs") { launchSingleTop = true } },
-                        icon = { Icon(Icons.Default.Science, contentDescription = null) },
-                        label = { Text("آزمایشگاه") }
-                    )
-                    NavigationBarItem(
-                        selected = currentRoute in listOf("more", "bookmarks", "history", "settings"),
-                        onClick = { nav.navigate("more") { launchSingleTop = true } },
-                        icon = { Icon(Icons.Default.Description, contentDescription = null) },
-                        label = { Text("بیشتر") }
-                    )
+                    mainTabs.forEach { tab ->
+                        NavigationBarItem(
+                            modifier = Modifier.testTag("nav-" + tab.route),
+                            selected = tab.owns(currentRoute),
+                            onClick = { nav.navigate(tab.route) { popUpTo("home"); launchSingleTop = true } },
+                            icon = { Icon(tab.icon, contentDescription = null) },
+                            label = { Text(tab.label) }
+                        )
+                    }
                 }
             }
         ) { padding ->
             NavHost(navController = nav, startDestination = "home", modifier = Modifier.padding(padding).imePadding()) {
-                composable("home") { HomeScreen(nav, repo) }
-                composable("learning") { AcademyLibrary(nav, "learning", repo) }
-                composable("more") { AcademyLibrary(nav, "more", repo) }
-                composable("bookmarks") { AcademyLibrary(nav, "bookmarks", repo) }
-                composable("history") { AcademyLibrary(nav, "history", repo) }
-                composable("settings") { AcademyLibrary(nav, "settings", repo) }
-                composable("search") { AcademySearchScreen(nav) }
+                composable("home") { HomeScreen(nav, repo, settings) }
+                composable("topics") { TopicsScreen(nav, repo) }
+                composable("menu") { MenuScreen(nav, dark) { scope.launch { settings.setDarkMode(it) } } }
+                composable("bookmarks") { SavedTopicsScreen(nav, repo, history = false) }
+                composable("history") { SavedTopicsScreen(nav, repo, history = true) }
+                composable("search?q={q}", arguments = listOf(navArgument("q") { type = NavType.StringType; defaultValue = "" })) {
+                    AcademySearchScreen(nav, it.arguments?.getString("q").orEmpty())
+                }
                 composable("practice") { PracticeScreen(repo, onOpenTopic = { id -> nav.navigate("topic/" + android.net.Uri.encode(id)) }) }
                 composable("practice/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) {
                     PracticeScreen(repo, it.arguments?.getString("id"), onOpenTopic = { id -> nav.navigate("topic/" + android.net.Uri.encode(id)) })
@@ -191,8 +169,7 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
                 }
             }
         }
-    }
-    }
+    } }
 }
 
 /** Keeps the previous / index / next keys visible below every lesson and appendix. */
@@ -202,210 +179,6 @@ private fun WithLessonNavigation(id: String, nav: androidx.navigation.NavHostCon
         Box(Modifier.weight(1f).fillMaxWidth()) { content() }
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         LessonNavigationBar(id, nav)
-    }
-}
-
-@Composable
-private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: AcademyRepository) {
-    val context = LocalContext.current
-    var contentBundle by remember(context) { mutableStateOf<ir.cctvacademy.nativeapp.content.ContentBundle?>(null) }
-    LaunchedEffect(context) {
-        contentBundle = ir.cctvacademy.nativeapp.content.NativeContentRepository.load(context)
-    }
-    val sourceChapters = contentBundle?.chapterGroups
-        ?.filter { it.kind == ir.cctvacademy.nativeapp.content.GroupKind.CHAPTER }
-        ?.sortedBy { it.displayOrder }
-        .orEmpty()
-    val sourceTopics = contentBundle?.topics.orEmpty()
-    val availableChapterNumbers = sourceChapters.map { it.displayOrder }.toSet()
-    val chapterRows = SeedData.chapters.map { chapter ->
-        val sourceGroup = sourceChapters.firstOrNull { it.displayOrder == chapter.number }
-        Triple(chapter.number, sourceGroup?.title ?: chapter.title, sourceGroup?.topicIds.orEmpty())
-    }
-    var visitedIds by remember { mutableStateOf<Set<String>>(emptySet()) }
-    var recentTopicId by remember { mutableStateOf<String?>(null) }
-    LaunchedEffect(contentBundle) {
-        val allTopicIds = (sourceTopics.map { it.id } + SeedData.topics.filter { it.chapter !in availableChapterNumbers }.map { it.id }).distinct()
-        visitedIds = repo.visitedTopicIds(allTopicIds)
-        recentTopicId = repo.latestVisitedTopic()?.topicId?.takeIf { id -> allTopicIds.contains(id) }
-    }
-    val totalSampleTopics = sourceTopics.size + SeedData.topics.count { it.chapter !in availableChapterNumbers }
-    val progress = if (totalSampleTopics == 0) 0f else visitedIds.size.toFloat() / totalSampleTopics
-
-    LazyColumn(
-        modifier = Modifier.fillMaxSize().testTag("home-list"),
-        contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 10.dp, bottom = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        item {
-            Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
-                Text("CCTV  /  NETWORK  /  SECURITY", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
-                Text("دانش فنی، از نصب تا عیب‌یابی", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-                Text(
-                    "مرجع یادگیری سامانه‌های نظارت تصویری و زیرساخت امنیت فیزیکی",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        }
-        item {
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = MaterialTheme.shapes.large,
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary)
-            ) {
-                Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(if (recentTopicId == null) "مسیر یادگیری را آغاز کن" else "به مطالعه ادامه بده", color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.78f), style = MaterialTheme.typography.labelLarge)
-                            Text(
-                                recentTopicId?.let { id -> sourceTopics.firstOrNull { it.id == id }?.title ?: SeedData.topics.firstOrNull { it.id == id }?.title } ?: "از مبانی شبکه و CCTV شروع کن",
-                                color = MaterialTheme.colorScheme.onPrimary,
-                                style = MaterialTheme.typography.titleLarge,
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
-                        Icon(Icons.Default.MenuBook, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(34.dp))
-                    }
-                    Text(
-                        "موضوعات بازدیدشده  ·  ${visitedIds.size} از ${totalSampleTopics}",
-                        color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.82f),
-                        style = MaterialTheme.typography.bodySmall
-                    )
-                    LinearProgressIndicator(
-                        progress = { progress },
-                        modifier = Modifier.fillMaxWidth().height(5.dp),
-                        color = MaterialTheme.colorScheme.tertiary,
-                        trackColor = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.20f)
-                    )
-                    Button(
-                        onClick = { nav.navigate("topic/" + (recentTopicId ?: SeedData.topics.firstOrNull()?.id ?: "t109")) },
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = MaterialTheme.colorScheme.onPrimary,
-                            contentColor = MaterialTheme.colorScheme.primary
-                        ),
-                        shape = MaterialTheme.shapes.small
-                    ) {
-                        Text(if (recentTopicId == null) "شروع مطالعه" else "ادامه مطالعه")
-                        Icon(Icons.Default.ChevronLeft, contentDescription = null)
-                    }
-                }
-            }
-        }
-        item { DashboardShortcuts(nav) }
-        item {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                AcademyMetric(
-                    modifier = Modifier.weight(1f),
-                    value = chapterRows.size.toString(),
-                    label = "فصل آموزشی",
-                    icon = { Icon(Icons.Default.MenuBook, contentDescription = null) }
-                )
-                AcademyMetric(
-                    modifier = Modifier.weight(1f),
-                    value = totalSampleTopics.toString(),
-                    label = "موضوع آموزشی",
-                    icon = { Icon(Icons.Default.Article, contentDescription = null) }
-                )
-                AcademyMetric(
-                    modifier = Modifier.weight(1f),
-                    value = visitedIds.size.toString(),
-                    label = "بازدیدشده",
-                    icon = { Icon(Icons.Default.CheckCircle, contentDescription = null) }
-                )
-            }
-        }
-        item {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                    Text("مسیرهای اصلی", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                    Text("تمرین دانش و کار با ابزارهای شبکه", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-            }
-        }
-        item {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                AcademyQuickAction(
-                    modifier = Modifier.weight(1f),
-                    title = "تمرین‌ها",
-                    subtitle = "۵ نوع تمرین",
-                    icon = { Icon(Icons.Default.FactCheck, contentDescription = null) },
-                    onClick = { nav.navigate("practice") }
-                )
-                AcademyQuickAction(
-                    modifier = Modifier.weight(1f),
-                    title = "آزمایشگاه",
-                    subtitle = "۳ شبیه‌ساز",
-                    icon = { Icon(Icons.Default.Terminal, contentDescription = null) },
-                    onClick = { nav.navigate("labs") }
-                )
-            }
-        }
-        item {
-            Text("فصل‌ها · ${chapterRows.size} فصل", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-        }
-        items(chapterRows, key = { it.first }) { chapter ->
-            val chapterNumber = chapter.first
-            val chapterTitle = chapter.second
-            val chapterTopics = if (chapter.third.isNotEmpty()) chapter.third.mapNotNull { id -> sourceTopics.firstOrNull { it.id == id }?.id } else SeedData.topics.filter { it.chapter == chapterNumber }.map { it.id }
-            val completed = chapterTopics.count { it in visitedIds }
-            val chapterProgress = if (chapterTopics.isEmpty()) 0f else completed.toFloat() / chapterTopics.size
-            Surface(
-                modifier = Modifier.fillMaxWidth().clickable { nav.navigate("chapter/" + chapterNumber) },
-                shape = MaterialTheme.shapes.medium,
-                color = MaterialTheme.colorScheme.surface,
-                tonalElevation = 1.dp,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f))
-            ) {
-                Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Surface(shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.secondaryContainer, modifier = Modifier.size(30.dp)) {
-                            Box(contentAlignment = Alignment.Center) {
-                                Text(chapterNumber.toString().padStart(2, '0'), color = MaterialTheme.colorScheme.onSecondaryContainer, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
-                            }
-                        }
-                        Spacer(Modifier.width(9.dp))
-                        Text(chapterTitle, modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, maxLines = 3, overflow = TextOverflow.Ellipsis)
-                        Icon(Icons.Default.ChevronLeft, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            if (chapterTopics.isEmpty()) "فهرست موضوعات هنوز در نمونه Native موجود نیست" else "$completed از ${chapterTopics.size} موضوع موجود بازدید شده",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.weight(1f)
-                        )
-                        if (chapterTopics.isNotEmpty()) Text("${(chapterProgress * 100).toInt()}٪", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
-                    }
-                    if (chapterTopics.isNotEmpty()) {
-                        LinearProgressIndicator(
-                            progress = { chapterProgress },
-                            modifier = Modifier.fillMaxWidth().height(3.dp),
-                            color = MaterialTheme.colorScheme.tertiary,
-                            trackColor = MaterialTheme.colorScheme.surfaceVariant
-                        )
-                    }
-                }
-            }
-        }
-        item {
-            Text("پیوست‌های مرجع", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 4.dp))
-        }
-        items(SeedData.appendices, key = { it.id }) { appendix ->
-            Surface(
-                modifier = Modifier.fillMaxWidth().clickable { nav.navigate("appendix/" + appendix.id) },
-                shape = MaterialTheme.shapes.medium,
-                color = MaterialTheme.colorScheme.surface,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f))
-            ) {
-                Row(Modifier.padding(15.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Default.Description, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                    Spacer(Modifier.width(12.dp))
-                    Text("${appendixDisplayLabel(appendix.id)} — ${appendix.title}", modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-                    Icon(Icons.Default.ChevronLeft, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-            }
-        }
     }
 }
 
@@ -522,7 +295,7 @@ private val packagedAppendixAssets = mapOf(
     "apI" to "appendix-i-native",
 )
 
-private fun appendixDisplayLabel(id: String): String {
+internal fun appendixDisplayLabel(id: String): String {
     val labels = mapOf("apA" to "پیوست الف", "apB" to "پیوست ب", "apC" to "پیوست ج", "apD" to "پیوست د", "apE" to "پیوست ه", "apF" to "پیوست و", "apG" to "پیوست ز", "apH" to "پیوست ح", "apI" to "پیوست ط")
     return labels[id] ?: "پیوست"
 }
@@ -733,14 +506,7 @@ private fun TopicScreen(id: String, nav: androidx.navigation.NavHostController, 
             Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 6.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            val bookmarkPrefs = LocalContext.current.getSharedPreferences("academy_ui", android.content.Context.MODE_PRIVATE)
-            var bookmarked by remember(id) { mutableStateOf(id in bookmarkPrefs.getStringSet("bookmarks", emptySet()).orEmpty()) }
-            TextButton(onClick = {
-                val ids = bookmarkPrefs.getStringSet("bookmarks", emptySet()).orEmpty().toMutableSet()
-                if (bookmarked) ids.remove(id) else ids.add(id)
-                bookmarkPrefs.edit().putStringSet("bookmarks", ids).apply()
-                bookmarked = !bookmarked
-            }) { Text(if (bookmarked) "حذف نشان" else "نشان‌گذاری") }
+            BookmarkButton(id)
             Text(
                 "آکادمی  /  ${chapter?.title?.substringBefore("—")?.trim() ?: "مطالعه"}  /  موضوع",
                 style = MaterialTheme.typography.labelSmall,
@@ -845,7 +611,7 @@ private fun Topic109Screen(repo: AcademyRepository, pageTitle: String?) {
                         Text(option)
                     }
                 }
-                Button(onClick = {
+                AcademyButton(onClick = {
                     if (!quizDone && quizChoice >= 0) {
                         quizDone = true
                         scope.launch { repo.recordQuiz("t109", quizChoice == 0) }
@@ -900,7 +666,7 @@ private fun BodyTypeLab() {
                     }
                 }
             }
-            Button(onClick = {
+            AcademyButton(onClick = {
                 val correct = expected.indices.count { values[it] == expected[it] }
                 result = if (correct == 3) """✓ همه درست
 ورودی داخل: Dome · محوطه بیرونی: Bullet · صندوق: Turret"""
@@ -957,7 +723,7 @@ private fun SubnetLabCard() {
             Text("آدرس IPv4 و طول پیشوند را وارد کن.")
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) { OutlinedTextField(ip, { ip = it }, label = { Text("IP Address") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), modifier = Modifier.fillMaxWidth()) }
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) { OutlinedTextField(prefix, { prefix = it }, label = { Text("Prefix (۰ تا ۳۲)") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), modifier = Modifier.fillMaxWidth()) }
-            Button(onClick = { result = calculateSubnet(ip, prefix.trim().substringBefore(".").toIntOrNull() ?: -1) }) { Text("محاسبه") }
+            AcademyButton(onClick = { result = calculateSubnet(ip, prefix.trim().substringBefore(".").toIntOrNull() ?: -1) }) { Text("محاسبه") }
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                 result?.let {
                     val lines = buildList {
@@ -1002,7 +768,7 @@ private fun PingSimulatorCard() {
                     PingCondition.values().forEachIndexed { index, value -> DropdownMenuItem(text = { Text(labels[index]) }, onClick = { condition = value; expanded = false }) }
                 }
             }
-            Button(onClick = { result = simulatePing(ip, condition) }) { Text("شبیه‌سازی Ping") }
+            AcademyButton(onClick = { result = simulatePing(ip, condition) }) { Text("شبیه‌سازی Ping") }
             result?.let { AcademyArticleSurface(containerColor = MaterialTheme.colorScheme.surfaceVariant) {
                 Column(Modifier.padding(10.dp)) { Text(it.headline, fontWeight = FontWeight.Bold); Text(it.detail) }
             } }
@@ -1063,7 +829,7 @@ private fun MacSimulatorCard() {
             Text("مقصد")
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(4.dp)) { names.forEachIndexed { i, label -> FilterChip(selected = destination == i+1, onClick = { destination=i+1 }, label = { Text(label.take(8)) }) } }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = { val step=sendMacFrame(state,source,destination); state=step.state; message=step.message }) { Text("ارسال فریم") }
+                AcademyButton(onClick = { val step=sendMacFrame(state,source,destination); state=step.state; message=step.message }) { Text("ارسال فریم") }
                 OutlinedButton(onClick = { state=MacState(); message="جدول پاک شد." }) { Text("پاک‌کردن جدول") }
             }
             Text(message, fontWeight = FontWeight.SemiBold)
@@ -1250,7 +1016,7 @@ private fun PracticeCard(
                 }
                 "spot" -> Text("این تمرین به تصویر آموزشی نیاز دارد و فعلاً قابل پاسخ‌گویی نیست.")
             }
-            Button(onClick = {
+            AcademyButton(onClick = {
                 if (!checked) {
                     correct=validatePractice(item,selected,numeric,order,spot)
                     checked=true
@@ -1291,9 +1057,9 @@ private fun PracticeCard(
 
 
 @Composable
-private fun AcademySearchScreen(nav: androidx.navigation.NavHostController) {
+private fun AcademySearchScreen(nav: androidx.navigation.NavHostController, initialQuery: String) {
     val context = LocalContext.current
-    var query by rememberSaveable { mutableStateOf("") }
+    var query by rememberSaveable { mutableStateOf(initialQuery) }
     var entries by remember(context) { mutableStateOf<List<SearchEntry>?>(null) }
     var attempt by remember { mutableIntStateOf(0) }
     var finished by remember { mutableStateOf(false) }
@@ -1310,10 +1076,10 @@ private fun AcademySearchScreen(nav: androidx.navigation.NavHostController) {
             OutlinedTextField(query, { query = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, label = { Text("عبارت جست‌وجو") })
         }
         if (!finished) item { Text("در حال بارگذاری…") }
-        else if (entries == null) item { Button(onClick = { attempt++ }) { Text("تلاش مجدد") } }
+        else if (entries == null) item { AcademyButton(onClick = { attempt++ }) { Text("تلاش مجدد") } }
         else if (normalizeSearch(query).length >= 2 && results.isEmpty()) item { Text("نتیجه‌ای یافت نشد.") }
         items(results, key = { it.route }) { entry ->
-            TextButton(onClick = { nav.navigate(entry.route) }) { Text(entry.label) }
+            TextButton(onClick = { nav.navigate(entry.route) }, modifier = Modifier.testTag("search-result")) { Text(entry.label) }
         }
     }
 }
@@ -1337,84 +1103,4 @@ private fun buildSearchIndex(
         SearchEntry("appendix/" + ref.id, appendixDisplayLabel(ref.id) + " · " + ref.title, "", body)
     }
     return topics + appendices
-}
-
-@Composable
-private fun DashboardShortcuts(nav: androidx.navigation.NavHostController) {
-    val context = LocalContext.current
-    val prefs = remember { context.getSharedPreferences("academy_ui", android.content.Context.MODE_PRIVATE) }
-    val labels = linkedMapOf("search" to "جست‌وجو", "practice" to "تمرین", "labs" to "آزمایشگاه")
-    var selected by remember { mutableStateOf(prefs.getStringSet("shortcuts", labels.keys).orEmpty().toSet()) }
-    var editing by remember { mutableStateOf(false) }
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("میان‌برها", Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
-            TextButton(onClick = { editing = !editing }) { Text(if (editing) "پایان" else "ویرایش") }
-        }
-        labels.forEach { (key, label) ->
-            if (editing) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Checkbox(checked = key in selected, onCheckedChange = { checked ->
-                        selected = if (checked) selected + key else selected - key
-                        prefs.edit().putStringSet("shortcuts", selected).apply()
-                    })
-                    Text(label)
-                }
-            } else if (key in selected) {
-                OutlinedButton(onClick = { nav.navigate(key) { launchSingleTop = true } }, modifier = Modifier.fillMaxWidth()) { Text(label) }
-            }
-        }
-    }
-}
-
-@Composable
-private fun AcademyLibrary(nav: androidx.navigation.NavHostController, page: String, repo: AcademyRepository) {
-    val context = LocalContext.current
-    val prefs = remember { context.getSharedPreferences("academy_ui", android.content.Context.MODE_PRIVATE) }
-    var scale by remember { mutableFloatStateOf(prefs.getFloat("font_scale", 1f)) }
-    var table by remember { mutableStateOf(prefs.getBoolean("table", false)) }
-    var bundle by remember { mutableStateOf<ir.cctvacademy.nativeapp.content.ContentBundle?>(null) }
-    var ids by remember { mutableStateOf<List<String>>(emptyList()) }
-    LaunchedEffect(page) {
-        bundle = ir.cctvacademy.nativeapp.content.NativeContentRepository.load(context)
-        val topics = bundle?.topics.orEmpty()
-        ids = when (page) {
-            "bookmarks" -> prefs.getStringSet("bookmarks", emptySet()).orEmpty().toList()
-            "history" -> topics.mapNotNull { t -> repo.topicProgress(t.id)?.takeIf { it.visited }?.let { t.id to it.updatedAt } }.sortedByDescending { it.second }.map { it.first }
-            else -> emptyList()
-        }
-    }
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        when (page) {
-            "more" -> {
-                item { Text("بیشتر", style = MaterialTheme.typography.headlineMedium) }
-                items(listOf("bookmarks" to "نشان‌ها", "history" to "تاریخچه", "settings" to "تنظیمات", "search" to "جست‌وجو")) { entry ->
-                    OutlinedButton(onClick = { nav.navigate(entry.first) }, modifier = Modifier.fillMaxWidth()) { Text(entry.second) }
-                }
-            }
-            "settings" -> {
-                item { Text("اندازه متن: " + (scale * 100).toInt() + "٪") }
-                item { Slider(value = scale, onValueChange = { scale = it; prefs.edit().putFloat("font_scale", it).apply() }, valueRange = 0.85f..1.4f) }
-            }
-            "learning" -> {
-                item { Text("آموزش", style = MaterialTheme.typography.headlineMedium) }
-                item { TextButton(onClick = { nav.navigate("search") }) { Text("جست‌وجوی موضوع") } }
-                item { TextButton(onClick = { table = !table; prefs.edit().putBoolean("table", table).apply() }) { Text(if (table) "نمای کارت" else "نمای فهرست") } }
-                items(SeedData.chapters) { ch ->
-                    Surface(modifier = Modifier.fillMaxWidth().clickable { nav.navigate("chapter/" + ch.number) }, shape = MaterialTheme.shapes.medium, tonalElevation = if (table) 0.dp else 2.dp) {
-                        Text(ch.number.toString() + " · " + ch.title, Modifier.padding(if (table) 8.dp else 16.dp))
-                    }
-                }
-            }
-            else -> {
-                item { Text(if (page == "bookmarks") "نشان‌ها" else "تاریخچه", style = MaterialTheme.typography.headlineMedium) }
-                if (ids.isEmpty()) item { Text("موردی برای نمایش نیست.") }
-                items(ids) { id ->
-                    TextButton(onClick = { nav.navigate("topic/" + android.net.Uri.encode(id)) }) {
-                        Text(bundle?.topics?.firstOrNull { it.id == id }?.title ?: SeedData.topics.firstOrNull { it.id == id }?.title ?: id)
-                    }
-                }
-            }
-        }
-    }
 }
