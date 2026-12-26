@@ -988,7 +988,7 @@ private fun PracticeCard(
     var correct by rememberSaveable(item.id, initialProgress) { mutableStateOf(initialProgress?.correct == true) }
     AcademyArticleSurface {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(item.title + " · " + when (item.type) { "single" -> "تک‌گزینه‌ای"; "multi" -> "چندگزینه‌ای"; "numeric" -> "عددی"; "order" -> "ترتیبی"; "spot" -> "تصویری"; else -> "نوع نامشخص" }, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
+            Text(item.title + " · " + when (item.type) { "single" -> "تک‌گزینه‌ای"; "multi" -> "چندگزینه‌ای"; "numeric" -> "عددی"; "order" -> "ترتیبی"; "spot" -> "تصویری"; else -> "نوع نامشخص" }, modifier = Modifier.testTag("practice-card-${item.id}"), color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
             Text(item.question, fontWeight = FontWeight.Bold)
             if (destination != null) {
                 TextButton(onClick = { onOpenTopic(destination) }) { Text("مشاهده درس مرتبط") }
