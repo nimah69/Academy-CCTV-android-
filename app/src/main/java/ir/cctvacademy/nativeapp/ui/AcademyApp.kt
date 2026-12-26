@@ -264,14 +264,7 @@ private fun HomeScreen(nav: androidx.navigation.NavHostController, repo: Academy
                 }
             }
         }
-        item {
-            OutlinedButton(
-                onClick = { nav.navigate("search") { launchSingleTop = true } },
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text("جست‌وجوی سریع در آکادمی")
-            }
-        }
+        item { DashboardShortcuts(nav) }
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 AcademyMetric(
@@ -1308,4 +1301,32 @@ private fun buildSearchIndex(
         SearchEntry("appendix/" + ref.id, appendixDisplayLabel(ref.id) + " · " + ref.title, "", body)
     }
     return topics + appendices
+}
+
+@Composable
+private fun DashboardShortcuts(nav: androidx.navigation.NavHostController) {
+    val context = LocalContext.current
+    val prefs = remember { context.getSharedPreferences("academy_ui", android.content.Context.MODE_PRIVATE) }
+    val labels = linkedMapOf("search" to "جست‌وجو", "practice" to "تمرین", "labs" to "آزمایشگاه")
+    var selected by remember { mutableStateOf(prefs.getStringSet("shortcuts", labels.keys).orEmpty().toSet()) }
+    var editing by remember { mutableStateOf(false) }
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("میان‌برها", Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
+            TextButton(onClick = { editing = !editing }) { Text(if (editing) "پایان" else "ویرایش") }
+        }
+        labels.forEach { (key, label) ->
+            if (editing) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Checkbox(checked = key in selected, onCheckedChange = { checked ->
+                        selected = if (checked) selected + key else selected - key
+                        prefs.edit().putStringSet("shortcuts", selected).apply()
+                    })
+                    Text(label)
+                }
+            } else if (key in selected) {
+                OutlinedButton(onClick = { nav.navigate(key) { launchSingleTop = true } }, modifier = Modifier.fillMaxWidth()) { Text(label) }
+            }
+        }
+    }
 }
