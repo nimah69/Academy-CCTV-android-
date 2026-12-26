@@ -29,7 +29,7 @@ private val lightTones = mapOf(
     SectionKind.BEGINNER to Tone(Color(0xFFF0E9FF), Color(0xFF6D28D9)),
     SectionKind.SECURITY to Tone(Color(0xFFFFF1D6), Color(0xFF92400E)),
     SectionKind.EXTRA to Tone(Color(0xFFDEF4F4), Color(0xFF0F6468)),
-    SectionKind.SOURCE to Tone(Color(0xFFFFFFFF), Color(0xFF334155)),
+    SectionKind.SOURCE to Tone(Color(0xFFF0E8D8), Color(0xFF76551D)),
     SectionKind.QUIZ to Tone(Color(0xFFF4E4FF), Color(0xFF7924A3)),
     SectionKind.LAB to Tone(Color(0xFFDCF2FB), Color(0xFF075985))
 )
@@ -41,7 +41,7 @@ private val darkTones = mapOf(
     SectionKind.BEGINNER to Tone(Color(0xFF33234D), Color(0xFFC6A5FF)),
     SectionKind.SECURITY to Tone(Color(0xFF432F16), Color(0xFFFFD087)),
     SectionKind.EXTRA to Tone(Color(0xFF153B3D), Color(0xFF7CDBD8)),
-    SectionKind.SOURCE to Tone(Color(0xFF252D3A), Color(0xFFCBD5E1)),
+    SectionKind.SOURCE to Tone(Color(0xFF382E20), Color(0xFFF3CF8C)),
     SectionKind.QUIZ to Tone(Color(0xFF39234B), Color(0xFFE4A8FF)),
     SectionKind.LAB to Tone(Color(0xFF123B46), Color(0xFF77D8F2))
 )
