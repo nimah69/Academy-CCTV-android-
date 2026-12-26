@@ -14,6 +14,7 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -75,13 +76,13 @@ class PracticeAndLabFlowTest {
         compose.waitUntil(10_000) {
             compose.onAllNodesWithTag("practice-list").fetchSemanticsNodes().isNotEmpty()
         }
-        compose.onNodeWithTag("practice-list").performScrollToNode(hasText("محاسبهٔ میزبان‌های Subnet · عددی"))
+        compose.onNodeWithTag("practice-list").performScrollToNode(hasTestTag("practice-card-practice:p7-3"))
         compose.waitUntil(10_000) {
-            compose.onAllNodesWithText("محاسبهٔ میزبان‌های Subnet · عددی")
+            compose.onAllNodesWithTag("practice-card-practice:p7-3")
                 .fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithText("تمرین مرتبط با درس").assertIsDisplayed()
-        compose.onNodeWithText("محاسبهٔ میزبان‌های Subnet · عددی").assertIsDisplayed()
+        compose.onNodeWithTag("practice-card-practice:p7-3").assertIsDisplayed()
 
         compose.onNode(hasSetTextAction()).performTextInput("30")
         compose.waitUntil(10_000) {
