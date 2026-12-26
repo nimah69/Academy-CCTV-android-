@@ -19,6 +19,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasAnyDescendant
@@ -110,8 +111,40 @@ class PrototypeAcceptanceTest {
         compose.onNodeWithText(title).performClick()
         waitUntilExists("key note shown", hasTestTag("lesson-key-note"))
         compose.onNodeWithTag("lesson-sections").performScrollToNode(hasText("آزمون"))
-        compose.onNodeWithText("آزمون").performClick()
+        compose.onNode(hasText("آزمون") and hasAnyAncestor(hasTestTag("lesson-sections"))).performClick()
         waitUntilExists("quiz reached", SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton))
+    }
+
+    @Test
+    fun examShowsItsResultOnlyAfterFinishing() {
+        compose.onNodeWithTag("nav-quiz").performClick()
+        waitUntilExists("quiz setup shown", hasTestTag("quiz-start") and isEnabled())
+        compose.onNodeWithText("امتحانی").performClick()
+        compose.onNodeWithTag("quiz-list").performScrollToNode(hasTestTag("quiz-start"))
+        compose.onNodeWithTag("quiz-start").performClick()
+        waitUntilExists("first question", hasText("سؤال 1 از 10"))
+        compose.onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton)).onFirst()
+            .performScrollTo().performClick()
+        compose.onAllNodes(hasTestTag("quiz-score")).assertCountEquals(0)
+        compose.onNodeWithTag("quiz-list").performScrollToNode(hasTestTag("quiz-finish"))
+        compose.onNodeWithTag("quiz-finish").performClick()
+        compose.onNodeWithText("تمام شود").performClick()
+        waitUntilExists("score shown", hasTestTag("quiz-score"))
+    }
+
+    @Test
+    fun practiceQuizGradesEachAnswer() {
+        compose.onNodeWithTag("nav-quiz").performClick()
+        waitUntilExists("quiz setup shown", hasTestTag("quiz-start") and isEnabled())
+        compose.onNodeWithTag("quiz-list").performScrollToNode(hasTestTag("quiz-start"))
+        compose.onNodeWithTag("quiz-start").performClick()
+        waitUntilExists("first question", hasText("سؤال 1 از 10"))
+        compose.onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton)).onFirst()
+            .performScrollTo().performClick()
+        compose.onNodeWithTag("quiz-list").performScrollToNode(hasTestTag("quiz-next"))
+        compose.onNodeWithText("ثبت پاسخ").performClick()
+        compose.onNodeWithTag("quiz-list").performScrollToNode(hasText("بعدی"))
+        compose.onNodeWithText("بعدی").assertIsDisplayed()
     }
 
     @Test
@@ -179,7 +212,8 @@ class PrototypeAcceptanceTest {
 
     @Test
     fun displaysImportedPracticeSamples() {
-        compose.onNodeWithText("تمرین").performClick()
+        compose.onNodeWithTag("nav-menu").performClick()
+        compose.onNodeWithTag("menu-practice").performClick()
         waitUntilExists("practice content loaded", hasText("پاسخ‌داده‌شده:", substring = true))
         listOf(
             "محاسبهٔ میزبان‌های Subnet · عددی",

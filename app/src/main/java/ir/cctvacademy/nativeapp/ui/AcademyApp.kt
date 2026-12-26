@@ -70,6 +70,7 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
         return
     }
     val nav = rememberNavController()
+    val quizSession = rememberQuizSessionHolder()
     val scope = rememberCoroutineScope()
     val backStackEntry by nav.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route.orEmpty()
@@ -140,6 +141,7 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
                 composable("home") { HomeScreen(nav, repo, settings) }
                 composable("topics") { TopicsScreen(nav, repo) }
                 composable("menu") { MenuScreen(nav, dark) { scope.launch { settings.setDarkMode(it) } } }
+                composable("quiz") { QuizScreen(nav, repo, quizSession) }
                 composable("bookmarks") { SavedTopicsScreen(nav, repo, history = false) }
                 composable("history") { SavedTopicsScreen(nav, repo, history = true) }
                 composable("search?q={q}", arguments = listOf(navArgument("q") { type = NavType.StringType; defaultValue = "" })) {

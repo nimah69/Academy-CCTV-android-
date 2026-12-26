@@ -14,6 +14,6 @@ internal class MainTab(val route: String, val label: String, val icon: ImageVect
 internal val mainTabs = listOf(
     MainTab("home", "خانه", Icons.Default.Home),
     MainTab("topics", "موضوعات", Icons.Default.MenuBook, listOf("chapter/", "topic/")),
-    MainTab("practice", "تمرین", Icons.Default.FactCheck, listOf("practice/")),
-    MainTab("menu", "منو", Icons.Default.Menu, listOf("labs", "appendix/", "bookmarks", "history"))
+    MainTab("quiz", "آزمون", Icons.Default.FactCheck),
+    MainTab("menu", "منو", Icons.Default.Menu, listOf("practice", "labs", "appendix/", "bookmarks", "history"))
 )

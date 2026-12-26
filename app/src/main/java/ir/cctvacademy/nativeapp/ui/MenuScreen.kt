@@ -23,7 +23,7 @@ internal fun MenuScreen(nav: NavHostController, dark: Boolean, setDark: (Boolean
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         item { MenuRow("آزمایشگاه‌ها", Icons.Default.Science, Modifier.testTag("menu-labs")) { nav.navigate("labs") } }
-        item { MenuRow("تمرین‌ها", Icons.Default.FactCheck) { nav.navigate("practice") { popUpTo("home"); launchSingleTop = true } } }
+        item { MenuRow("تمرین‌ها", Icons.Default.FactCheck, Modifier.testTag("menu-practice")) { nav.navigate("practice") } }
         item { MenuRow("نشان‌ها", Icons.Default.Bookmark) { nav.navigate("bookmarks") } }
         item { MenuRow("تاریخچه", Icons.Default.History) { nav.navigate("history") } }
         item { Text("پیوست‌ها و فرم‌ها", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp)) }
