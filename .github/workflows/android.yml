@@ -1,13 +1,13 @@
-name: Android prototype CI
+name: Android CI
 on:
   push:
-    branches: [prototype/native-compose-phase1]
+    branches: [main]
   pull_request:
-    branches: [prototype/native-compose-phase1]
+    branches: [main]
   workflow_dispatch:
 
 concurrency:
-  group: cctv-native-prototype-${{ github.ref }}
+  group: cctv-native-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -181,7 +181,6 @@ jobs:
             "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$APK" | tee "$RUNNER_TEMP/apk-certs.txt"
             grep -F "SHA-256 digest: e748109003844d2e09f4066284407d91d35ff6ad212ac72be63e024b4520cf13" "$RUNNER_TEMP/apk-certs.txt"
           fi
-          cp "$RUNNER_TEMP/apk-badging.txt" app/build/outputs/apk/debug/apk-metadata.txt
 
       - name: Verify release APK
         if: steps.changes.outputs.full_validation == 'true'
@@ -204,17 +203,6 @@ jobs:
           path: app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 90
-
-      - name: Upload debug APK artifact
-        if: steps.changes.outputs.full_validation == 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: cctv-academy-native-debug-apk
-          path: |
-            app/build/outputs/apk/debug/app-debug.apk
-            app/build/outputs/apk/debug/apk-metadata.txt
-          if-no-files-found: error
-          retention-days: 30
 
       - name: Enable KVM for Android emulator
         if: steps.changes.outputs.full_validation == 'true'

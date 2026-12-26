@@ -502,6 +502,10 @@ private fun TopicScreen(id: String, nav: androidx.navigation.NavHostController, 
     val fixtureLabs = remember(contentBundle) { contentBundle?.labs?.associateBy { it.source.sourceRef }.orEmpty() }
     val fixtureQuizzes = remember(contentBundle) { contentBundle?.quizzes?.associateBy { it.id }.orEmpty() }
     val fixtureTopic = fixtureTopics[id]
+    val lessonNumbers = remember(contentBundle) { ir.cctvacademy.nativeapp.content.lessonNumberIndex(contentBundle?.topics.orEmpty()) }
+    val lessonLinks = remember(lessonNumbers, id) {
+        lessonNumbers.filterValues { it != id }.mapValues { (_, target) -> { nav.navigate("topic/$target") } }
+    }
     val quizResults = remember(id) { mutableStateMapOf<String, Boolean>() }
     var quizResultsLoaded by remember(id) { mutableStateOf(false) }
     LaunchedEffect(id, contentBundle) {
@@ -562,7 +566,8 @@ private fun TopicScreen(id: String, nav: androidx.navigation.NavHostController, 
                         CompositionLocalProvider(
                             ir.cctvacademy.nativeapp.content.LocalPracticeNavigator provides { practiceId ->
                                 nav.navigate("practice/${android.net.Uri.encode(practiceId)}")
-                            }
+                            },
+                            ir.cctvacademy.nativeapp.content.LocalRelatedLessons provides lessonLinks
                         ) {
                             ir.cctvacademy.nativeapp.content.NativeContentBlock(
                                 block,

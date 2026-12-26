@@ -1,13 +1,16 @@
 package ir.cctvacademy.nativeapp.content
 
-/** Source paragraphs that carry their own lesson links, e.g. under each appendix scenario. */
-private const val RELATED_LESSONS_PREFIX = "درس‌های مرتبط"
+/** The source links a lesson by its printed number, "موضوع N", which differs from its html id. */
 private val lessonLabel = Regex("موضوع [۰-۹]+")
 
-/** Positions of the linkable lesson labels inside one related-lessons paragraph. */
+/** Positions of the linkable lesson labels inside one piece of text. */
 fun relatedLessonLinks(text: String, labels: Set<String>): List<IntRange> =
-    if (!text.startsWith(RELATED_LESSONS_PREFIX)) emptyList()
-    else lessonLabel.findAll(text).filter { it.value in labels }.map { it.range }.toList()
+    lessonLabel.findAll(text).filter { it.value in labels }.map { it.range }.toList()
+
+/** "موضوع N" -> topic id, taken from each topic's source display label. */
+fun lessonNumberIndex(topics: List<AcademyTopic>): Map<String, String> = buildMap {
+    topics.forEach { topic -> lessonLabel.find(topic.displayLabel)?.let { put(it.value, topic.id) } }
+}
 
 /** Every label that is shown as a link somewhere inside [blocks]. */
 fun inlineLessonLabels(blocks: List<ContentBlock>, labels: Set<String>): Set<String> = buildSet {

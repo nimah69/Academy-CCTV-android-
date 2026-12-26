@@ -1,7 +1,7 @@
 name: Content migration tool CI
 on:
   pull_request:
-    branches: [prototype/native-compose-phase1]
+    branches: [main]
     paths:
       - "tools/content-migration/**"
       - "tools/migrate.py"

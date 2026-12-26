@@ -33,6 +33,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.style.TextDecoration
@@ -75,8 +76,8 @@ fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = empt
                 else -> MaterialTheme.typography.titleMedium
             }, fontWeight = FontWeight.Bold)
         }
-        is ParagraphBlock -> ParagraphContent(block.text, sourceModifier)
-        is TextFragmentBlock -> if (block.text.isNotBlank()) Text(block.text, modifier = sourceModifier, style = MaterialTheme.typography.bodyMedium)
+        is ParagraphBlock -> Text(linkLessons(block.text), modifier = sourceModifier, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Start)
+        is TextFragmentBlock -> if (block.text.isNotBlank()) Text(linkLessons(block.text), modifier = sourceModifier, style = MaterialTheme.typography.bodyMedium)
         is RichTextBlock -> RichTextContent(block, sourceModifier)
         is SourceMetadataBlock -> Text(block.text, modifier = sourceModifier, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         is InlineCodeBlock -> CodeSurface(block.code, sourceModifier, block.id)
@@ -95,7 +96,7 @@ fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = empt
         is CalloutBlock -> CalloutSurface(block, sourceModifier, labs, quizzes, quizResults, quizResultsLoaded, onQuizAnswered)
         is ListBlock -> Column(sourceModifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
             block.items.forEachIndexed { index, item ->
-                Text(if (block.ordered) "${index + 1}. $item" else "• $item", style = MaterialTheme.typography.bodyMedium)
+                Text(linkLessons(if (block.ordered) "${index + 1}. $item" else "• $item"), style = MaterialTheme.typography.bodyMedium)
             }
         }
         is ContainerBlock -> {
@@ -194,24 +195,29 @@ fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = empt
             }
         }
         is OmittedBlock -> Unit // Visual content is excluded from the native app without a placeholder.
-        is UnknownHtmlBlock -> if (block.text.isNotBlank()) Text(block.text, modifier = sourceModifier, style = MaterialTheme.typography.bodyMedium)
+        is UnknownHtmlBlock -> if (block.text.isNotBlank()) Text(linkLessons(block.text), modifier = sourceModifier, style = MaterialTheme.typography.bodyMedium)
     }
 }
 
 
+/** Turns every known "موضوع N" inside [text] into a link to that lesson. */
 @Composable
-private fun ParagraphContent(text: String, modifier: Modifier) {
+private fun linkLessons(text: AnnotatedString): AnnotatedString {
     val lessons = LocalRelatedLessons.current
+    val ranges = relatedLessonLinks(text.text, lessons.keys)
+    if (ranges.isEmpty()) return text
     val linkStyle = TextLinkStyles(SpanStyle(color = MaterialTheme.colorScheme.primary, textDecoration = TextDecoration.Underline))
-    val annotated = buildAnnotatedString {
+    return buildAnnotatedString {
         append(text)
-        relatedLessonLinks(text, lessons.keys).forEach { range ->
-            val label = text.substring(range)
+        ranges.forEach { range ->
+            val label = text.text.substring(range)
             addLink(LinkAnnotation.Clickable(label, linkStyle) { lessons[label]?.invoke() }, range.first, range.last + 1)
         }
     }
-    Text(annotated, modifier = modifier, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Start)
 }
+
+@Composable
+private fun linkLessons(text: String): AnnotatedString = linkLessons(AnnotatedString(text))
 
 @Composable
 private fun RichTextContent(block: RichTextBlock, modifier: Modifier) {
@@ -226,7 +232,7 @@ private fun RichTextContent(block: RichTextBlock, modifier: Modifier) {
             }
         }
     }
-    Text(annotated, modifier = modifier, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Start)
+    Text(linkLessons(annotated), modifier = modifier, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Start)
 }
 
 @Composable
@@ -257,7 +263,7 @@ private fun NativeTable(block: TableBlock, modifier: Modifier) {
                         color = if (cell.header) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceVariant,
                     ) {
                         Text(
-                            cell.text,
+                            linkLessons(cell.text),
                             Modifier.padding(horizontal = 9.dp, vertical = 10.dp),
                             fontWeight = if (cell.header || rowIndex == 0) FontWeight.Bold else FontWeight.Normal,
                             style = MaterialTheme.typography.bodySmall,
@@ -293,7 +299,7 @@ private fun CalloutSurface(block: CalloutBlock, modifier: Modifier, labs: Map<St
         ) {
             block.label?.let { Text(it, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = accent) }
             if (block.children.isEmpty()) {
-                if (block.text.isNotBlank()) Text(block.text, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Start)
+                if (block.text.isNotBlank()) Text(linkLessons(block.text), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Start)
             } else {
                 CalloutChildren(block.children, labs, quizzes, quizResults, quizResultsLoaded, onQuizAnswered)
             }
@@ -301,7 +307,9 @@ private fun CalloutSurface(block: CalloutBlock, modifier: Modifier, labs: Map<St
     }
 }
 
-private fun isInlineFragment(block: ContentBlock): Boolean = block is TextFragmentBlock || block is RichTextBlock
+// A lesson link that the source keeps as its own element still belongs to the surrounding sentence.
+private fun isInlineFragment(block: ContentBlock): Boolean = block is TextFragmentBlock || block is RichTextBlock ||
+    (block is UnknownHtmlBlock && block.text.trim().let { relatedLessonLinks(it, setOf(it)).isNotEmpty() })
 
 private fun groupInlineRuns(blocks: List<ContentBlock>): List<List<ContentBlock>> {
     val groups = mutableListOf<MutableList<ContentBlock>>()
@@ -332,6 +340,8 @@ private fun InlineRun(parts: List<ContentBlock>) {
             parts.forEach { part ->
                 if (part is TextFragmentBlock) {
                     append(part.text)
+                } else if (part is UnknownHtmlBlock) {
+                    append(part.text)
                 } else if (part is RichTextBlock) {
                     part.segments.forEach { segment ->
                         if (segment.isCode) {
@@ -343,7 +353,7 @@ private fun InlineRun(parts: List<ContentBlock>) {
         }
     }
     Text(
-        annotated,
+        linkLessons(annotated),
         modifier = Modifier.fillMaxWidth().testTag("content-${first.id}").semantics { contentDescription = first.source.sourceRef },
         style = MaterialTheme.typography.bodyMedium,
         textAlign = TextAlign.Start,
