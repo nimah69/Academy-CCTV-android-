@@ -434,14 +434,29 @@ def make_reference_block(topic_id:str, kind:str, record:dict[str,Any], ordinal:i
         "raw_sha256":sha(ref),"native_ref_id":record["native_id"]}
 
 
-def convert(index:dict[str,Any], html_path:Path, chapter:str|None, topic_filter:str|None) -> dict[str,Any]:
+def convert(index:dict[str,Any], html_path:Path|None, chapter:str|None, topic_filter:str|None) -> dict[str,Any]:
     selected=source_topics(index,chapter,topic_filter)
     counts=index.get("counts",{})
-    html_bytes=html_path.read_bytes()
-    source_hash=hashlib.sha256(html_bytes).hexdigest()
-    expected=counts.get("html_sha256")
-    if expected and expected!=source_hash:
-        raise ValueError(f"HTML SHA-256 mismatch: index={expected}, actual={source_hash}")
+    source_meta=index.get("source",{})
+    expected=counts.get("html_sha256") or source_meta.get("sha256")
+    indexed_hash=source_meta.get("sha256") or expected
+    if expected and indexed_hash and expected!=indexed_hash:
+        raise ValueError(f"source-index HTML hash metadata mismatch: counts={expected}, source={indexed_hash}")
+    if html_path is not None:
+        html_bytes=html_path.read_bytes()
+        source_hash=hashlib.sha256(html_bytes).hexdigest()
+        source_bytes=len(html_bytes)
+        source_filename=html_path.name
+        if expected and expected!=source_hash:
+            raise ValueError(f"HTML SHA-256 mismatch: index={expected}, actual={source_hash}")
+    else:
+        source_hash=str(indexed_hash or "")
+        if not re.fullmatch(r"[a-f0-9]{64}",source_hash):
+            raise ValueError("source-index is missing a valid audited HTML SHA-256")
+        source_bytes=source_meta.get("bytes",counts.get("html_bytes"))
+        if not isinstance(source_bytes,int) or source_bytes<0:
+            raise ValueError("source-index is missing the audited HTML byte count")
+        source_filename=str(source_meta.get("filename") or "source-index.json")
     groups=[]; topics=[]; review=[]
     for ci,ch in enumerate(index.get("chapters",[]),1):
         title=str(ch.get("title","")); ids=[str(x) for x in ch.get("topic_ids",[]) or []]
@@ -485,7 +500,7 @@ def convert(index:dict[str,Any], html_path:Path, chapter:str|None, topic_filter:
     source_inventory={"appendices":len(index.get("appendices",[])),"quizzes":len(index.get("quizzes",[])),
         "practice_banks":len(index.get("practice_banks",[])),"practices":sum(len(b.get("items",[])) for b in index.get("practice_banks",[])),
         "labs":len(index.get("labs",[])),"scenarios":len(index.get("case_scenarios",[])),"internal_references":len(index.get("internal_links",[]))}
-    bundle={"schema_version":SCHEMA_VERSION,"source":{"filename":html_path.name,"sha256":source_hash,"bytes":len(html_bytes)},
+    bundle={"schema_version":SCHEMA_VERSION,"source":{"filename":source_filename,"sha256":source_hash,"bytes":source_bytes},
         "fixture_scope":{"chapter_filter":chapter,"topic_filter":topic_filter,"topic_ids":[t["native_id"] for t in topics]},
         "chapter_groups":groups,"topics":topics,"appendices":appendices,"quizzes":quizzes,"practices":practices,"labs":labs,
         "scenarios":scenarios,"internal_references":references,

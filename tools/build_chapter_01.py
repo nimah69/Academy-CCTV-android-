@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build chapter bundles from the audited source; never execute source JS."""
+"""Build chapter bundles from the audited source-index JSON; never execute source JS."""
 import importlib.util
 import json
 import sys
@@ -15,7 +15,7 @@ spec.loader.exec_module(engine)
 
 def main():
     index = engine.load_json(ROOT / "source/source-index.json")
-    bundle = engine.convert(index, ROOT / "source/index.html", "1", None)
+    bundle = engine.convert(index, None, "1", None)
     report = engine.validate(index, bundle)
     if report["errors"]:
         raise RuntimeError(json.dumps(report, ensure_ascii=False))

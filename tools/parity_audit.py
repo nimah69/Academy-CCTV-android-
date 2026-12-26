@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Offline parity audit: source HTML  <->  source-index.json  <->  native content fixture.
+"""Offline parity audit: source-index.json <-> native content fixture.
 
 Read-only. Standard library only. Usage:
-  python3 tools/parity_audit.py --html source/index.html --index source/source-index.json \
-      --fixture app/src/main/assets/content-samples-v1.json [--json report.json]
+  python3 tools/parity_audit.py --index source/source-index.json \
+      --fixture app/src/main/assets/content-samples-v1.json [--html archived-index.html] [--json report.json]
 
 Exit code 0 = no hard failure, 1 = at least one FAIL.
-Layer A checks that source-index.json faithfully describes index.html.
+Layer A is an optional archival HTML-to-index audit and runs only when --html is supplied.
 Layer B checks that every item present in the fixture matches source-index.json.
 Layer C (only for chapters listed in fixture_scope.chapters) checks structure per topic:
 topic order, tables / static diagrams / motion / images / quiz refs / lab refs / internal links
@@ -126,7 +126,7 @@ def layer_a(src, idx, raw_html_bytes):
     (info if drift == 0 else warn)(f"A8 content_html faithfulness: {drift} of {len(idx['topics'])+len(idx['appendices'])} sections drift")
 
 
-def layer_b(src, idx, fx):
+def layer_b(idx, fx):
     by_topic = {t["html_id"]: t for t in idx["topics"] + idx["appendices"]}
     quiz_by_ref = {q["source_ref"]: q for q in idx["quizzes"]}
     prac_by_id = {p["id"]: p for p in idx["practices"]}
@@ -370,17 +370,20 @@ def layer_c(idx, fx):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--html", required=True)
+    ap.add_argument("--html", help="Optional archived HTML file for the archival Layer A audit")
     ap.add_argument("--index", required=True)
     ap.add_argument("--fixture", required=True)
     ap.add_argument("--json")
     args = ap.parse_args()
-    raw = open(args.html, "rb").read()
-    src = raw.decode("utf-8")
     idx = json.load(open(args.index, encoding="utf-8"))
     fx = json.load(open(args.fixture, encoding="utf-8"))
-    layer_a(src, idx, raw)
-    layer_b(src, idx, fx)
+    if args.html:
+        raw = open(args.html, "rb").read()
+        src = raw.decode("utf-8")
+        layer_a(src, idx, raw)
+    else:
+        info("Layer A skipped: no archived HTML supplied; source-index to native-fixture checks remain active.")
+    layer_b(idx, fx)
     layer_c(idx, fx)
     for label, bucket in (("PASS/INFO", INFO), ("WARN", WARNS), ("FAIL", FAILS)):
         print(f"\n== {label} ({len(bucket)})")
