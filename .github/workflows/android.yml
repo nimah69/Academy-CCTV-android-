@@ -6,9 +6,11 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# A newer push replaces the run of the same pull request only. Runs on main never cancel
+# each other, so skipping a docs-only push can never drop the build of an earlier code push.
 concurrency:
-  group: cctv-native-${{ github.ref }}
-  cancel-in-progress: true
+  group: cctv-native-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -22,6 +24,8 @@ jobs:
         with:
           fetch-depth: 0
 
+      # Levels: docs = Python checks only; test = + unit tests; code = + lint;
+      # full = + signed release APK and emulator tests. Unknown paths count as full.
       - name: Classify changed files
         id: changes
         shell: bash
@@ -31,26 +35,27 @@ jobs:
           BEFORE_SHA: ${{ github.event.before }}
           HEAD_SHA: ${{ github.sha }}
         run: |
-          if [[ "$EVENT_NAME" == "workflow_dispatch" || "$EVENT_NAME" == "push" ]]; then
-            echo "android_changed=true" >> "$GITHUB_OUTPUT"
-            echo "full_validation=true" >> "$GITHUB_OUTPUT"
-            exit 0
+          level=full
+          base="$BEFORE_SHA"
+          [[ "$EVENT_NAME" == "pull_request" ]] && base="$BASE_SHA"
+          if [[ "$EVENT_NAME" != "workflow_dispatch" ]] && changed="$(git diff --no-renames --name-only "$base" "$HEAD_SHA")"; then
+            printf '%s\n' "$changed"
+            docs='^(docs/|[^/]*[.]md$|tools/image-uploader[.]html$|tools/content-migration/README[.]md$)'
+            content='^(source/|app/src/test/|tools/build_|tools/content-migration/|tools/source_inputs[.]py$)'
+            code='^app/src/main/(java|res)/'
+            rest="$(grep -Ev "$docs" <<< "$changed" || true)"
+            if [[ -z "$rest" ]]; then
+              level=docs
+            elif [[ "$EVENT_NAME" == "pull_request" ]]; then
+              if ! grep -Evq "$content" <<< "$rest"; then
+                level=test
+              elif ! grep -Evq "$content|$code" <<< "$rest"; then
+                level=code
+              fi
+            fi
           fi
-
-          changed="$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")"
-          printf '%s\n' "$changed"
-
-          if grep -Eq '^(app/src/(main/java|main/res|main/assets|test|androidTest)/|app/build.gradle.kts$|build.gradle.kts$|settings.gradle.kts$|gradle.properties$|gradle/|gradlew$|gradlew.bat$)' <<< "$changed"; then
-            echo "android_changed=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "android_changed=false" >> "$GITHUB_OUTPUT"
-          fi
-
-          if grep -Eq '^(app/src/main/AndroidManifest.xml$|app/src/main/assets/|app/src/androidTest/|app/build.gradle.kts$|build.gradle.kts$|settings.gradle.kts$|gradle.properties$|gradle/|gradlew$|gradlew.bat$|tools/ci/|.github/workflows/)' <<< "$changed"; then
-            echo "full_validation=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "full_validation=false" >> "$GITHUB_OUTPUT"
-          fi
+          echo "Validation level: $level"
+          echo "level=$level" >> "$GITHUB_OUTPUT"
 
       - name: Set up Python for content validation
         uses: actions/setup-python@v5
@@ -99,42 +104,42 @@ jobs:
         run: python tools/validate_appendix_h.py app/src/main/assets/appendix-h-interview-native.json.gz
 
       - uses: actions/setup-java@v4
-        if: steps.changes.outputs.android_changed == 'true' || steps.changes.outputs.full_validation == 'true'
+        if: steps.changes.outputs.level != 'docs'
         with:
           distribution: temurin
           java-version: "17"
 
       - uses: gradle/actions/setup-gradle@v4
-        if: steps.changes.outputs.android_changed == 'true' || steps.changes.outputs.full_validation == 'true'
+        if: steps.changes.outputs.level != 'docs'
         with:
           gradle-version: "8.9"
 
       - uses: android-actions/setup-android@v3
-        if: steps.changes.outputs.android_changed == 'true' || steps.changes.outputs.full_validation == 'true'
+        if: steps.changes.outputs.level != 'docs'
         with:
           packages: platform-tools
 
       - name: Install Android SDK platform
-        if: steps.changes.outputs.android_changed == 'true' || steps.changes.outputs.full_validation == 'true'
+        if: steps.changes.outputs.level != 'docs'
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Prepare stable signing key
-        if: steps.changes.outputs.full_validation == 'true' && github.event_name != 'pull_request'
+        if: steps.changes.outputs.level == 'full' && github.event_name != 'pull_request'
         shell: bash
         env:
           KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
           KEY_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
         run: |
           if [[ -z "$KEYSTORE_BASE64" || -z "$KEY_PASSWORD" ]]; then
-            echo "::warning::Signing secrets are not set; this APK uses a temporary debug key and cannot update an installed app."
-            exit 0
+            echo "::error::Signing secrets are not set; refusing to publish an APK that cannot update the installed app."
+            exit 1
           fi
           printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > "$RUNNER_TEMP/academy-release.p12"
           echo "SIGNING_KEYSTORE_PATH=$RUNNER_TEMP/academy-release.p12" >> "$GITHUB_ENV"
           echo "SIGNING_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
 
       - name: Verify native app has no external image loading
-        if: steps.changes.outputs.android_changed == 'true' || steps.changes.outputs.full_validation == 'true'
+        if: steps.changes.outputs.level != 'docs'
         shell: bash
         run: |
           if grep -RniE 'upload[.]wikimedia[.]org|https?://[^" ]+[.](png|jpe?g|webp|gif)|coil-kt|SubcomposeAsyncImage|AsyncImage|android[.]permission[.]INTERNET|ImageRequest' app/src/main app/build.gradle.kts; then
@@ -142,70 +147,37 @@ jobs:
             exit 1
           fi
 
-      - name: Compile and run JVM unit tests (fast PR validation)
-        if: steps.changes.outputs.android_changed == 'true' && steps.changes.outputs.full_validation != 'true'
-        run: gradle --no-daemon :app:testDebugUnitTest
+      - name: Run unit tests
+        if: steps.changes.outputs.level == 'test'
+        run: gradle --no-daemon --build-cache :app:testDebugUnitTest
 
-      - name: Compile Kotlin and KSP
-        if: steps.changes.outputs.full_validation == 'true'
-        run: gradle --no-daemon :app:kspDebugKotlin :app:compileDebugKotlin
+      - name: Run unit tests and lint
+        if: steps.changes.outputs.level == 'code'
+        run: gradle --no-daemon --build-cache :app:testDebugUnitTest :app:lintDebug
 
-      - name: Build debug APK
-        if: steps.changes.outputs.full_validation == 'true'
-        run: gradle --no-daemon :app:assembleDebug
-
-      - name: Run JVM unit tests
-        if: steps.changes.outputs.full_validation == 'true'
-        run: gradle --no-daemon :app:testDebugUnitTest
-
-      - name: Run Android Lint
-        if: steps.changes.outputs.full_validation == 'true'
-        run: gradle --no-daemon :app:lintDebug
-
-      - name: Run complete Android build
-        if: steps.changes.outputs.full_validation == 'true'
-        run: gradle --no-daemon :app:build
-
-      - name: Verify APK package metadata
-        if: steps.changes.outputs.full_validation == 'true'
-        shell: bash
-        run: |
-          APK="app/build/outputs/apk/debug/app-debug.apk"
-          test -s "$APK"
-          echo "APK size: $(stat -c '%s' "$APK") bytes"
-          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | tee "$RUNNER_TEMP/apk-badging.txt"
-          grep -F "package: name='ir.cctvacademy.nativeapp'" "$RUNNER_TEMP/apk-badging.txt"
-          grep -F "versionCode='2' versionName='1.0.0'" "$RUNNER_TEMP/apk-badging.txt"
-          grep -F "sdkVersion:'26'" "$RUNNER_TEMP/apk-badging.txt"
-          if [[ -n "${SIGNING_KEYSTORE_PATH:-}" ]]; then
-            "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$APK" | tee "$RUNNER_TEMP/apk-certs.txt"
-            grep -F "SHA-256 digest: e748109003844d2e09f4066284407d91d35ff6ad212ac72be63e024b4520cf13" "$RUNNER_TEMP/apk-certs.txt"
-          fi
+      # One Gradle invocation, so compilation and KSP are shared instead of repeated.
+      - name: Build release APK, run unit tests and lint
+        if: steps.changes.outputs.level == 'full'
+        run: gradle --no-daemon --build-cache :app:assembleRelease :app:testDebugUnitTest :app:lintDebug
 
       - name: Verify release APK
-        if: steps.changes.outputs.full_validation == 'true'
+        if: steps.changes.outputs.level == 'full'
         shell: bash
         run: |
           APK="app/build/outputs/apk/release/app-release.apk"
           test -s "$APK"
           echo "Release APK size: $(stat -c '%s' "$APK") bytes"
-          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | grep -F "versionCode='2' versionName='1.0.0'"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | tee "$RUNNER_TEMP/apk-badging.txt"
+          grep -F "package: name='ir.cctvacademy.nativeapp'" "$RUNNER_TEMP/apk-badging.txt"
+          grep -F "versionCode='2' versionName='1.0.0'" "$RUNNER_TEMP/apk-badging.txt"
+          grep -F "sdkVersion:'26'" "$RUNNER_TEMP/apk-badging.txt"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$APK" | tee "$RUNNER_TEMP/release-certs.txt"
           if [[ -n "${SIGNING_KEYSTORE_PATH:-}" ]]; then
             grep -F "SHA-256 digest: e748109003844d2e09f4066284407d91d35ff6ad212ac72be63e024b4520cf13" "$RUNNER_TEMP/release-certs.txt"
           fi
 
-      - name: Upload release APK artifact
-        if: steps.changes.outputs.full_validation == 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: cctv-academy-release-apk
-          path: app/build/outputs/apk/release/app-release.apk
-          if-no-files-found: error
-          retention-days: 90
-
       - name: Enable KVM for Android emulator
-        if: steps.changes.outputs.full_validation == 'true'
+        if: steps.changes.outputs.level == 'full'
         shell: bash
         run: |
           if [ -e /dev/kvm ]; then
@@ -222,7 +194,7 @@ jobs:
           fi
 
       - name: Run Android instrumentation tests on emulator
-        if: steps.changes.outputs.full_validation == 'true'
+        if: steps.changes.outputs.level == 'full'
         uses: reactivecircus/android-emulator-runner@v2
         timeout-minutes: 18
         with:
@@ -241,12 +213,21 @@ jobs:
             adb logcat -v time -s TestRunner:I AndroidRuntime:E & LIVE_PID=$!; timeout --signal=TERM --kill-after=30s 18m gradle --no-daemon :app:connectedDebugAndroidTest --info; rc=$?; kill $LIVE_PID; [ $rc -eq 0 ] || exit $rc; bash tools/ci/smoke_release.sh
 
 
+      - name: Upload release APK artifact
+        if: success() && steps.changes.outputs.level == 'full' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: cctv-academy-release-apk
+          path: app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 90
+
       - name: List failed tests as annotations
-        if: failure() && steps.changes.outputs.full_validation == 'true'
+        if: failure() && steps.changes.outputs.level != 'docs'
         run: python3 tools/ci/annotate_test_failures.py app/build
 
       - name: Upload Android test reports
-        if: always() && steps.changes.outputs.full_validation == 'true'
+        if: failure() && steps.changes.outputs.level == 'full'
         uses: actions/upload-artifact@v4
         with:
           name: android-test-reports
