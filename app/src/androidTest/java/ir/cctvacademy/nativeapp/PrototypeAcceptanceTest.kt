@@ -109,6 +109,8 @@ class PrototypeAcceptanceTest {
         val title = "انواع بدنه: Dome، Bullet، Turret، Box"
         waitUntilExists("chapter loaded", hasText(title))
         compose.onNodeWithText(title).performClick()
+        waitUntilExists("lesson list", hasTestTag("topic-content-list"))
+        compose.onNodeWithTag("topic-content-list").performScrollToIndex(0)
         waitUntilExists("key note shown", hasTestTag("lesson-key-note"))
         compose.onNodeWithTag("lesson-sections").performScrollToNode(hasText("آزمون"))
         compose.onNode(hasText("آزمون") and hasAnyAncestor(hasTestTag("lesson-sections"))).performClick()
