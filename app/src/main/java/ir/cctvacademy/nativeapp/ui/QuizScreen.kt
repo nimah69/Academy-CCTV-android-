@@ -84,16 +84,19 @@ private fun QuizSetup(repo: AcademyRepository, quizzes: Map<String, AcademyQuiz>
     var chapter by rememberSaveable { mutableIntStateOf(0) }
     var count by rememberSaveable { mutableIntStateOf(10) }
     var picking by remember { mutableStateOf(false) }
-    val pool = remember(catalog.chapters, quizzes, chapter) {
+    var wrongOnly by rememberSaveable { mutableStateOf(false) }
+    var wrongIds by remember { mutableStateOf<Set<String>?>(null) }
+    LaunchedEffect(repo) { wrongIds = repo.wrongQuizIds() }
+    val pool = remember(catalog.chapters, quizzes, chapter, wrongOnly, wrongIds) {
         val topicIds = catalog.chapters.firstOrNull { it.number == chapter }?.topicIds?.toSet()
-        quizzes.values.filter { topicIds == null || it.topicId in topicIds }.map { it.id }
+        quizzes.values.filter { (topicIds == null || it.topicId in topicIds) && (!wrongOnly || it.id in wrongIds.orEmpty()) }.map { it.id }
     }
     QuizColumn {
         item { Text("آزمون", style = MaterialTheme.typography.titleLarge) }
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(selected = !exam, onClick = { exam = false }, label = { Text("تمرینی") })
-                FilterChip(selected = exam, onClick = { exam = true }, label = { Text("امتحانی") })
+                FilterChip(selected = exam, onClick = { exam = true; wrongOnly = false }, label = { Text("امتحانی") })
             }
         }
         item {
@@ -102,6 +105,9 @@ private fun QuizSetup(repo: AcademyRepository, quizzes: Map<String, AcademyQuiz>
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+        }
+        item {
+            FilterChip(selected = wrongOnly, onClick = { wrongOnly = !wrongOnly; if (wrongOnly) exam = false }, label = { Text("فقط پاسخ‌های نادرست درس‌ها") })
         }
         item {
             Box {
@@ -123,7 +129,8 @@ private fun QuizSetup(repo: AcademyRepository, quizzes: Map<String, AcademyQuiz>
                 }
             }
         }
-        item { Text("${pool.size} سؤال در این محدوده", style = MaterialTheme.typography.bodySmall) }
+        item { Text(if (wrongOnly && wrongIds == null) "در حال بارگذاری…" else "${pool.size} سؤال در این محدوده", style = MaterialTheme.typography.bodySmall) }
+        if (wrongOnly && wrongIds != null && pool.isEmpty()) item { Text("در این محدوده پاسخ نادرستی از درس‌ها ثبت نشده است.") }
         item {
             AcademyButton(
                 onClick = { onStart(newQuizSession(if (exam) QuizMode.EXAM else QuizMode.PRACTICE, pool, count.takeIf { it > 0 })) },

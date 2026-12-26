@@ -21,6 +21,7 @@ interface AcademyDao {
  @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun putQuiz(item: QuizProgress)
  @Query("SELECT * FROM quiz_progress WHERE topicId = :id") suspend fun quiz(id: String): QuizProgress?
  @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun insertQuizAnswer(item: QuizAnswerProgress): Long
+ @Query("SELECT * FROM quiz_answer_progress WHERE correct = 0 ORDER BY answeredAt DESC") suspend fun wrongQuizAnswers(): List<QuizAnswerProgress>
  @Query("SELECT * FROM quiz_answer_progress WHERE quizId = :id") suspend fun quizAnswer(id: String): QuizAnswerProgress?
  @Query("SELECT * FROM quiz_answer_progress WHERE quizId IN (:ids)") suspend fun quizAnswers(ids: List<String>): List<QuizAnswerProgress>
  @Query("UPDATE quiz_progress SET correct = correct + :correctDelta, total = total + 1 WHERE topicId = :topicId") suspend fun incrementQuizSummary(topicId: String, correctDelta: Int)
@@ -67,6 +68,7 @@ class AcademyRepository(private val dao: AcademyDao) {
   dao.putQuiz(QuizProgress(id, (old?.correct ?: 0) + if (correct) 1 else 0, (old?.total ?: 0) + 1))
  }
  suspend fun quizProgress(id: String): QuizProgress? = dao.quiz(id)
+ suspend fun wrongQuizIds(): Set<String> = dao.wrongQuizAnswers().map { it.quizId }.toSet()
  suspend fun quizAnswer(id: String): QuizAnswerProgress? = dao.quizAnswer(id)
  suspend fun quizAnswers(ids: List<String>): Map<String, QuizAnswerProgress> =
   if (ids.isEmpty()) emptyMap() else dao.quizAnswers(ids).associateBy { it.quizId }

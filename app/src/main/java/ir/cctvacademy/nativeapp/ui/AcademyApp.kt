@@ -1,5 +1,7 @@
 package ir.cctvacademy.nativeapp.ui
 
+import kotlinx.coroutines.flow.collectLatest
+
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
@@ -516,6 +518,20 @@ private fun TopicScreen(id: String, nav: androidx.navigation.NavHostController, 
     val sections = remember(fixtureTopic, title) { fixtureTopic?.let { lessonSections(it.blocks, title) }.orEmpty() }
     val keyNote = remember(fixtureTopic) { fixtureTopic?.let { lessonKeyNote(it.blocks) } }
     val listState = remember(id) { androidx.compose.foundation.lazy.LazyListState() }
+    val readerPrefs = remember(context) { uiPrefs(context) }
+    LaunchedEffect(id, fixtureTopic) {
+        if (fixtureTopic != null) {
+            val lastIndex = fixtureTopic.blocks.size + (if (keyNote != null) 1 else 0)
+            val index = readerPrefs.getInt("reader_index_$id", 0).coerceIn(0, lastIndex)
+            val offset = readerPrefs.getInt("reader_offset_$id", 0).coerceAtLeast(0)
+            listState.scrollToItem(index, offset)
+            androidx.compose.runtime.snapshotFlow { listState.firstVisibleItemIndex to listState.firstVisibleItemScrollOffset }
+                .collectLatest { (i, o) ->
+                    kotlinx.coroutines.delay(400)
+                    readerPrefs.edit().putInt("reader_index_$id", i).putInt("reader_offset_$id", o).apply()
+                }
+        }
+    }
     // The key note is the first list item, so block positions shift by one when it is shown.
     fun jumpTo(blockIndex: Int) { scope.launch { listState.scrollToItem(blockIndex + if (keyNote != null) 1 else 0) } }
     Column(Modifier.fillMaxSize()) {
