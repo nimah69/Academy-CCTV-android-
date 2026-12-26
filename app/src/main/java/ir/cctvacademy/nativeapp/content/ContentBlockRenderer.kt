@@ -33,6 +33,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.style.TextAlign
@@ -46,6 +49,9 @@ val LocalFormCardPrinter = compositionLocalOf<((ContainerBlock, Map<String, Int>
 
 /** Lesson-scoped navigation callback for opening the exact referenced practice. */
 val LocalPracticeNavigator = compositionLocalOf<((String) -> Unit)?> { null }
+
+/** Lesson label -> open action, used to link "related lessons" paragraphs where the source has them. */
+val LocalRelatedLessons = compositionLocalOf<Map<String, () -> Unit>> { emptyMap() }
 
 /** Native Compose renderer for source-derived content blocks. The input list is rendered in source order. */
 @Composable
@@ -69,7 +75,7 @@ fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = empt
                 else -> MaterialTheme.typography.titleMedium
             }, fontWeight = FontWeight.Bold)
         }
-        is ParagraphBlock -> Text(block.text, modifier = sourceModifier, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Start)
+        is ParagraphBlock -> ParagraphContent(block.text, sourceModifier)
         is TextFragmentBlock -> if (block.text.isNotBlank()) Text(block.text, modifier = sourceModifier, style = MaterialTheme.typography.bodyMedium)
         is RichTextBlock -> RichTextContent(block, sourceModifier)
         is SourceMetadataBlock -> Text(block.text, modifier = sourceModifier, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -193,6 +199,20 @@ fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = empt
     }
 }
 
+
+@Composable
+private fun ParagraphContent(text: String, modifier: Modifier) {
+    val lessons = LocalRelatedLessons.current
+    val linkStyle = TextLinkStyles(SpanStyle(color = MaterialTheme.colorScheme.primary, textDecoration = TextDecoration.Underline))
+    val annotated = buildAnnotatedString {
+        append(text)
+        relatedLessonLinks(text, lessons.keys).forEach { range ->
+            val label = text.substring(range)
+            addLink(LinkAnnotation.Clickable(label, linkStyle) { lessons[label]?.invoke() }, range.first, range.last + 1)
+        }
+    }
+    Text(annotated, modifier = modifier, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Start)
+}
 
 @Composable
 private fun RichTextContent(block: RichTextBlock, modifier: Modifier) {

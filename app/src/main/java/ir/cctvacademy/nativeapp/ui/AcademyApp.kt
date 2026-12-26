@@ -360,6 +360,17 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
             }
         }
     }
+    val lessonReferences = currentAppendix?.references.orEmpty().filter { reference ->
+        reference.kind == "internal" && reference.targetExists && reference.targetId != null &&
+            (bundle?.topics?.any { it.id == reference.targetId } == true || SeedData.topics.any { it.id == reference.targetId })
+    }
+    val relatedLessons = lessonReferences.associate { reference ->
+        reference.label to { nav.navigate("topic/${reference.targetId}") }
+    }
+    // References already linked inside the text are not repeated at the bottom.
+    val inlineLabels = remember(currentAppendix, lessonReferences) {
+        ir.cctvacademy.nativeapp.content.inlineLessonLabels(currentAppendix?.blocks.orEmpty(), lessonReferences.map { it.label }.toSet())
+    }
     LazyColumn(
         modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp),
         contentPadding = PaddingValues(vertical = 16.dp),
@@ -391,7 +402,8 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
             items(items = firstBlocks.filterNot { it is ir.cctvacademy.nativeapp.content.OmittedBlock }, key = { "block-${it.id}" }) { block ->
                 CompositionLocalProvider(
                     ir.cctvacademy.nativeapp.content.LocalChecklistStates provides checklistStates,
-                    ir.cctvacademy.nativeapp.content.LocalFormCardPrinter provides printFormCard
+                    ir.cctvacademy.nativeapp.content.LocalFormCardPrinter provides printFormCard,
+                    ir.cctvacademy.nativeapp.content.LocalRelatedLessons provides relatedLessons
                 ) { ir.cctvacademy.nativeapp.content.NativeContentBlock(block) }
             }
             if (currentAppendix.glossary.isNotEmpty()) {
@@ -401,7 +413,8 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
                 items(items = remainingBlocks.filterNot { it is ir.cctvacademy.nativeapp.content.OmittedBlock }, key = { "block-${it.id}" }) { block ->
                     CompositionLocalProvider(
                         ir.cctvacademy.nativeapp.content.LocalChecklistStates provides checklistStates,
-                        ir.cctvacademy.nativeapp.content.LocalFormCardPrinter provides printFormCard
+                        ir.cctvacademy.nativeapp.content.LocalFormCardPrinter provides printFormCard,
+                        ir.cctvacademy.nativeapp.content.LocalRelatedLessons provides relatedLessons
                     ) { ir.cctvacademy.nativeapp.content.NativeContentBlock(block) }
                 }
             }
@@ -454,7 +467,7 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
                     }
                 }
             }
-            items(items = currentAppendix.references) { reference ->
+            items(items = currentAppendix.references.filterNot { it.kind == "internal" && it.label in inlineLabels }) { reference ->
                 when (reference.kind) {
                     "internal" -> {
                         val targetAvailable = reference.targetExists && reference.targetId != null &&
