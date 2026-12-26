@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Check native checklist structure and chapter bundle availability after HTML retirement."""
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -10,12 +11,12 @@ loader = (root / "app/src/main/java/ir/cctvacademy/nativeapp/content/NativeConte
 renderer = (root / "app/src/main/java/ir/cctvacademy/nativeapp/content/ContentBlockRenderer.kt").read_text(encoding="utf-8")
 index = json.loads((root / "source/source-index.json").read_text(encoding="utf-8"))
 
-# source-index.json preserves the generated lab's title/description and topic text,
-# but not the JavaScript-created checklist arrays. Therefore this check verifies
-# native checklist wiring and invariants; it deliberately does not claim HTML parity.
-for topic, container_id, threshold, expected_items in [
-    ("t214", "rack-list", 60, 8),
-    ("t239", "final-list", 70, 15),
+# source-index.json does not hold the JavaScript-created checklist arrays. Their
+# exact text is pinned here as SHA-256 of the arrays RACK_ITEMS and FINAL_ITEMS in
+# the retired source/index.html (see Git history, commit bf19e89^).
+for topic, container_id, threshold, expected_sha in [
+    ("t214", "rack-list", 60, "40d4ce9c608a4bb0c82a42981e8801de48da76efd61d8176587a1c39615e8c23"),
+    ("t239", "final-list", 70, "fea88bd913be299f4b8ccdd228baf5a6dc9416e0fd9497a0f222a21cb2c8b02d"),
 ]:
     lab = next((x for x in index["labs"] if x["source_ref"] == f"#{topic} .lab[1]"), None)
     assert lab, topic
@@ -30,7 +31,8 @@ for topic, container_id, threshold, expected_items in [
     native = re.search(r"listOf\((.*?)\),\s*warningThreshold", spec, re.S)
     assert native, topic
     values = json.loads("[" + native.group(1) + "]")
-    assert len(values) == expected_items, (topic, len(values), expected_items)
+    actual_sha = hashlib.sha256(json.dumps(values, ensure_ascii=False).encode()).hexdigest()
+    assert actual_sha == expected_sha, (topic, "checklist text differs from the audited source", values)
     assert f"warningThreshold = {threshold}" in spec, topic
 
 assert "LabCategory.JAVASCRIPT_GENERATED -> ir.cctvacademy.nativeapp.ui.GeneratedLabBlock(lab)" in renderer
@@ -42,5 +44,4 @@ for n in range(15, 19):
     assert [t["native_id"] for t in bundle["topics"]] == expected, n
     assert expected, n
 
-print("Native checklist structure, thresholds, routing and chapter 15–18 topic order verified.")
-print("NOTE: source-index.json does not contain the original JS-generated checklist arrays; exact source-array parity is not verifiable after HTML retirement.")
+print("Checklist text, thresholds, routing and chapter 15–18 topic order verified.")
