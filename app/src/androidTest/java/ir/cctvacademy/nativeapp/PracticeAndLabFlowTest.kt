@@ -76,6 +76,10 @@ class PracticeAndLabFlowTest {
         compose.waitUntil(10_000) {
             compose.onAllNodesWithTag("practice-list").fetchSemanticsNodes().isNotEmpty()
         }
+        // The list exists before the asynchronous content bundle is loaded.
+        compose.waitUntil(20_000) {
+            compose.onAllNodesWithTag("practice-card-practice:p7-3").fetchSemanticsNodes().isNotEmpty()
+        }
         compose.onNodeWithTag("practice-list").performScrollToNode(hasTestTag("practice-card-practice:p7-3"))
         compose.waitUntil(10_000) {
             compose.onAllNodesWithTag("practice-card-practice:p7-3")
