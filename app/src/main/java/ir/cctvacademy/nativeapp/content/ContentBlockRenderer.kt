@@ -1,5 +1,9 @@
 package ir.cctvacademy.nativeapp.content
 
+import ir.cctvacademy.nativeapp.ui.startStripe
+import ir.cctvacademy.nativeapp.ui.lightTone
+import ir.cctvacademy.nativeapp.domain.sectionKind
+import ir.cctvacademy.nativeapp.domain.SectionKind
 import androidx.compose.foundation.BorderStroke
 import ir.cctvacademy.nativeapp.ui.AcademyButton
 import androidx.compose.foundation.background
@@ -251,18 +255,23 @@ private fun NativeTable(block: TableBlock, modifier: Modifier) {
 
 @Composable
 private fun CalloutSurface(block: CalloutBlock, modifier: Modifier, labs: Map<String, AcademyLab>, quizzes: Map<String, AcademyQuiz>, quizResults: Map<String, Boolean>, quizResultsLoaded: Boolean, onQuizAnswered: (AcademyQuiz, Boolean) -> Unit) {
-    val accent = when (block.style) {
+    val kind = sectionKind(block.style, block.label)
+    val tone = lightTone(kind)
+    val warning = kind == SectionKind.WARNING
+    val accent = tone?.accent ?: when (block.style) {
         CalloutStyle.ALERT, CalloutStyle.TRAP -> MaterialTheme.colorScheme.error
         CalloutStyle.TIP, CalloutStyle.EXAMPLE -> MaterialTheme.colorScheme.tertiary
         else -> MaterialTheme.colorScheme.primary
     }
-    val warning = block.style == CalloutStyle.ALERT || block.style == CalloutStyle.TRAP
     Card(
         modifier = modifier,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, if (warning) accent else MaterialTheme.colorScheme.outlineVariant)
+        colors = CardDefaults.cardColors(containerColor = tone?.container ?: MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, if (tone != null) accent.copy(alpha = 0.45f) else if (warning) accent else MaterialTheme.colorScheme.outlineVariant)
     ) {
-        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(
+            Modifier.fillMaxWidth().then(if (tone != null) Modifier.startStripe(accent) else Modifier).padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
             block.label?.let { Text(it, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = accent) }
             if (block.children.isEmpty()) {
                 if (block.text.isNotBlank()) Text(block.text, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Start)

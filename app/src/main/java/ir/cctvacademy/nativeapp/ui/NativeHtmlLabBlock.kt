@@ -62,7 +62,7 @@ fun NativeHtmlLabBlock(lab: AcademyLab) {
 
 @Composable
 internal fun HtmlLabCard(lab: AcademyLab, content: @Composable ColumnScope.() -> Unit) {
-    Card(Modifier.fillMaxWidth().padding(vertical = 4.dp).semantics { contentDescription = lab.source.sourceRef }) {
+    Card(Modifier.fillMaxWidth().padding(vertical = 4.dp).semantics { contentDescription = lab.source.sourceRef }, colors = labCardColors()) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(labHeading(lab.title, lab.controls.isNotEmpty()), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             content()

@@ -1,5 +1,6 @@
 package ir.cctvacademy.nativeapp.ui
 
+import ir.cctvacademy.nativeapp.domain.sectionKind
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -51,7 +52,10 @@ internal fun LessonHeader(
         if (sections.size > 1) {
             LazyRow(Modifier.fillMaxWidth().testTag("lesson-sections"), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(sections, key = { it.label }) { section ->
+                    val tone = lightTone(sectionKind(null, section.label))
                     AssistChip(
+                        colors = if (tone == null) AssistChipDefaults.assistChipColors()
+                        else AssistChipDefaults.assistChipColors(containerColor = tone.container, labelColor = tone.accent),
                         onClick = { onSection(section) },
                         label = { Text(section.label, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 180.dp)) }
                     )

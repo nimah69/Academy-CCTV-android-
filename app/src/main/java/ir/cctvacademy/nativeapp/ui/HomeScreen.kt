@@ -1,5 +1,6 @@
 package ir.cctvacademy.nativeapp.ui
 
+import ir.cctvacademy.nativeapp.domain.SectionKind
 import android.net.Uri
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -25,17 +26,17 @@ import ir.cctvacademy.nativeapp.data.AcademyRepository
 import ir.cctvacademy.nativeapp.data.SettingsRepository
 import kotlinx.coroutines.launch
 
-private class Shortcut(val id: String, val label: String, val route: String, val icon: ImageVector)
+private class Shortcut(val id: String, val label: String, val route: String, val icon: ImageVector, val kind: SectionKind)
 
 private val allShortcuts = listOf(
-    Shortcut("ports", "پورت‌ها", "appendix/apB", Icons.Default.Lan),
-    Shortcut("calculators", "محاسبه‌گرها", "labs", Icons.Default.Calculate),
-    Shortcut("challenges", "چالش‌ها", "appendix/apE", Icons.Default.Build),
-    Shortcut("glossary", "واژه‌نامه", "appendix/apA", Icons.Default.MenuBook),
-    Shortcut("quickref", "مرجع میدانی", "appendix/apD", Icons.Default.Bolt),
-    Shortcut("forms", "فرم و چک‌لیست", "appendix/apC", Icons.Default.Checklist),
-    Shortcut("interview", "سؤال مصاحبه", "appendix/apH", Icons.Default.QuestionAnswer),
-    Shortcut("practice", "تمرین‌ها", "practice", Icons.Default.FactCheck)
+    Shortcut("ports", "پورت‌ها", "appendix/apB", Icons.Default.Lan, SectionKind.LAB),
+    Shortcut("calculators", "محاسبه‌گرها", "labs", Icons.Default.Calculate, SectionKind.EXTRA),
+    Shortcut("challenges", "چالش‌ها", "appendix/apE", Icons.Default.Build, SectionKind.SECURITY),
+    Shortcut("glossary", "واژه‌نامه", "appendix/apA", Icons.Default.MenuBook, SectionKind.BEGINNER),
+    Shortcut("quickref", "مرجع میدانی", "appendix/apD", Icons.Default.Bolt, SectionKind.WARNING),
+    Shortcut("forms", "فرم و چک‌لیست", "appendix/apC", Icons.Default.Checklist, SectionKind.EXAMPLE),
+    Shortcut("interview", "سؤال مصاحبه", "appendix/apH", Icons.Default.QuestionAnswer, SectionKind.WHY),
+    Shortcut("practice", "تمرین‌ها", "practice", Icons.Default.FactCheck, SectionKind.QUIZ)
 )
 private val defaultShortcuts = setOf("ports", "calculators", "challenges", "glossary")
 
@@ -73,10 +74,10 @@ internal fun HomeScreen(nav: NavHostController, repo: AcademyRepository, setting
         }
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.height(IntrinsicSize.Min)) {
-                PathCard("مسیر تازه‌کار", "از مبانی، قدم‌به‌قدم", Icons.Default.School, Modifier.weight(1f).fillMaxHeight()) {
+                PathCard("مسیر تازه‌کار", "از مبانی، قدم‌به‌قدم", Icons.Default.School, SectionKind.EXAMPLE, Modifier.weight(1f).fillMaxHeight()) {
                     nav.navigate("topics") { popUpTo("home"); launchSingleTop = true }
                 }
-                PathCard("مسیر باتجربه", "عیب‌یابی و مرجع سریع", Icons.Default.Build, Modifier.weight(1f).fillMaxHeight()) { search("") }
+                PathCard("مسیر باتجربه", "عیب‌یابی و مرجع سریع", Icons.Default.Build, SectionKind.SECURITY, Modifier.weight(1f).fillMaxHeight()) { search("") }
             }
         }
         item {
@@ -121,7 +122,7 @@ internal fun HomeScreen(nav: NavHostController, repo: AcademyRepository, setting
                 row.forEach { shortcut ->
                     HomeCard(onClick = { nav.navigate(shortcut.route) }, modifier = Modifier.weight(1f).testTag("shortcut-" + shortcut.id)) {
                         Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Icon(shortcut.icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                            IconBadge(shortcut.icon, shortcut.kind)
                             Spacer(Modifier.width(10.dp))
                             Text(shortcut.label, style = MaterialTheme.typography.titleSmall)
                         }
@@ -157,10 +158,10 @@ internal fun HomeScreen(nav: NavHostController, repo: AcademyRepository, setting
 }
 
 @Composable
-private fun PathCard(title: String, subtitle: String, icon: ImageVector, modifier: Modifier, onClick: () -> Unit) {
+private fun PathCard(title: String, subtitle: String, icon: ImageVector, kind: SectionKind, modifier: Modifier, onClick: () -> Unit) {
     HomeCard(onClick = onClick, modifier = modifier) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+            IconBadge(icon, kind)
             Text(title, style = MaterialTheme.typography.titleSmall)
             Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }

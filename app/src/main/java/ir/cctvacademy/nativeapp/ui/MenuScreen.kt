@@ -1,5 +1,6 @@
 package ir.cctvacademy.nativeapp.ui
 
+import ir.cctvacademy.nativeapp.domain.SectionKind
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -22,13 +23,13 @@ internal fun MenuScreen(nav: NavHostController, dark: Boolean, setDark: (Boolean
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        item { MenuRow("آزمایشگاه‌ها", Icons.Default.Science, Modifier.testTag("menu-labs")) { nav.navigate("labs") } }
-        item { MenuRow("تمرین‌ها", Icons.Default.FactCheck, Modifier.testTag("menu-practice")) { nav.navigate("practice") } }
-        item { MenuRow("نشان‌ها", Icons.Default.Bookmark) { nav.navigate("bookmarks") } }
-        item { MenuRow("تاریخچه", Icons.Default.History) { nav.navigate("history") } }
+        item { MenuRow("آزمایشگاه‌ها", Icons.Default.Science, SectionKind.LAB, Modifier.testTag("menu-labs")) { nav.navigate("labs") } }
+        item { MenuRow("تمرین‌ها", Icons.Default.FactCheck, SectionKind.QUIZ, Modifier.testTag("menu-practice")) { nav.navigate("practice") } }
+        item { MenuRow("نشان‌ها", Icons.Default.Bookmark, SectionKind.SECURITY) { nav.navigate("bookmarks") } }
+        item { MenuRow("تاریخچه", Icons.Default.History, SectionKind.EXTRA) { nav.navigate("history") } }
         item { Text("پیوست‌ها و فرم‌ها", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp)) }
         items(SeedData.appendices, key = { it.id }) { appendix ->
-            MenuRow("${appendixDisplayLabel(appendix.id)} — ${appendix.title}", Icons.Default.Description) { nav.navigate("appendix/" + appendix.id) }
+            MenuRow("${appendixDisplayLabel(appendix.id)} — ${appendix.title}", Icons.Default.Description, SectionKind.WHY) { nav.navigate("appendix/" + appendix.id) }
         }
         item { Text("تنظیمات", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp)) }
         item {
@@ -44,10 +45,10 @@ internal fun MenuScreen(nav: NavHostController, dark: Boolean, setDark: (Boolean
 }
 
 @Composable
-private fun MenuRow(label: String, icon: ImageVector, modifier: Modifier = Modifier, onClick: () -> Unit) {
+private fun MenuRow(label: String, icon: ImageVector, kind: SectionKind, modifier: Modifier = Modifier, onClick: () -> Unit) {
     HomeCard(onClick = onClick, modifier = modifier.fillMaxWidth()) {
         Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+            IconBadge(icon, kind)
             Spacer(Modifier.width(12.dp))
             Text(label, modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
         }

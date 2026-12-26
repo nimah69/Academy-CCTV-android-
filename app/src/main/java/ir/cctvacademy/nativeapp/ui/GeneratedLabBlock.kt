@@ -33,7 +33,7 @@ fun GeneratedLabBlock(lab: ir.cctvacademy.nativeapp.content.AcademyLab) {
 
 @Composable
 private fun LabSurface(title: String, sourceRef: String, content: @Composable ColumnScope.() -> Unit) {
-    Card(Modifier.fillMaxWidth().padding(vertical = 4.dp).semantics { contentDescription = sourceRef }, shape = RoundedCornerShape(14.dp)) {
+    Card(Modifier.fillMaxWidth().padding(vertical = 4.dp).semantics { contentDescription = sourceRef }, shape = RoundedCornerShape(8.dp), colors = labCardColors()) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             content()

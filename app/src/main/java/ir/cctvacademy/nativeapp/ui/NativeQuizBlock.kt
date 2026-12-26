@@ -1,5 +1,6 @@
 package ir.cctvacademy.nativeapp.ui
 
+import ir.cctvacademy.nativeapp.domain.SectionKind
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -23,7 +24,7 @@ fun NativeQuizBlock(quiz: AcademyQuiz, savedAnswer: Boolean?, answerLoaded: Bool
     val correct = if (selected == -2) savedAnswer == true else selected in quiz.correctOptionIndexes
     Card(
         Modifier.fillMaxWidth().semantics { contentDescription = quiz.source.sourceRef },
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+        colors = CardDefaults.cardColors(containerColor = lightTone(SectionKind.QUIZ)?.container ?: MaterialTheme.colorScheme.surfaceVariant),
     ) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(quiz.question, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)

@@ -1,5 +1,6 @@
 package ir.cctvacademy.nativeapp.ui
 
+import ir.cctvacademy.nativeapp.domain.SectionKind
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -13,6 +14,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import ir.cctvacademy.nativeapp.data.AcademyRepository
+
+private val chapterKinds = listOf(SectionKind.WHY, SectionKind.EXAMPLE, SectionKind.BEGINNER, SectionKind.SECURITY, SectionKind.LAB, SectionKind.WARNING)
 
 @Composable
 internal fun TopicsScreen(nav: NavHostController, repo: AcademyRepository) {
@@ -37,10 +40,12 @@ internal fun TopicsScreen(nav: NavHostController, repo: AcademyRepository) {
             val done = chapter.topicIds.count { it in catalog.visitedIds }
             val total = chapter.topicIds.size
             val open = { nav.navigate("chapter/" + chapter.number) }
+            val tone = lightTone(chapterKinds[(chapter.number - 1) % chapterKinds.size])
+            val stripe = if (tone == null) Modifier else Modifier.startStripe(tone.accent)
             if (table) {
                 Column {
                     HomeCard(onClick = open, modifier = Modifier.fillMaxWidth()) {
-                        Row(Modifier.padding(horizontal = 10.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(Modifier.then(stripe).padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(chapter.title, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
                             Text("$done/$total", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                         }
@@ -48,12 +53,13 @@ internal fun TopicsScreen(nav: NavHostController, repo: AcademyRepository) {
                 }
             } else {
                 HomeCard(onClick = open, modifier = Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Column(Modifier.fillMaxWidth().then(stripe).padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(chapter.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                         Text("$done از $total موضوع بازدید شده", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         LinearProgressIndicator(
                             progress = { if (total == 0) 0f else done.toFloat() / total },
-                            modifier = Modifier.fillMaxWidth().height(3.dp),
+                            modifier = Modifier.fillMaxWidth().height(if (tone == null) 3.dp else 5.dp),
+                            color = tone?.accent ?: MaterialTheme.colorScheme.primary,
                             trackColor = MaterialTheme.colorScheme.surfaceVariant
                         )
                     }
