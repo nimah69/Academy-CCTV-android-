@@ -380,10 +380,6 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
             Text("${appendixDisplayLabel(id)} — ${currentAppendix?.title ?: SeedData.appendices.firstOrNull { it.id == id }?.title ?: id}",
                 style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         }
-        item(key = "appendix-source-id") {
-            Text("شناسه مرجع HTML: $id", style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
         if (currentAppendix != null) {
             item(key = "appendix-share") {
                 TextButton(onClick = {

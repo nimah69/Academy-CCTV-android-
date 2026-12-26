@@ -174,7 +174,6 @@ fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = empt
             Card(modifier = sourceModifier, shape = RoundedCornerShape(14.dp)) {
                 Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("تمرین مرتبط", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                    Text("شناسهٔ تمرین: ${block.practiceId}", style = MaterialTheme.typography.bodyMedium)
                     if (openPractice != null) {
                         AcademyButton(onClick = { openPractice(block.practiceId) }, modifier = Modifier.testTag("open-practice-${block.id}")) {
                             Text("رفتن به تمرین")
