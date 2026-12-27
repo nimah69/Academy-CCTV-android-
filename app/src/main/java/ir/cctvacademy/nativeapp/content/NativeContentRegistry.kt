@@ -6,16 +6,30 @@ interface NativeContentPack {
 }
 
 /**
- * Bulk chapter packs generated offline from source-index.
- * Chapter 1 is split into A–D only for manageable source files; registry merges them.
- * Legacy JSON remains temporary fallback for unmigrated chapters only.
+ * Full native Chapter 1: every topic pack owns complete audited text/blocks/quizzes/practices.
+ * No runtime JSON for these IDs. Generated from source-index offline.
  */
 object NativeContentRegistry {
     private val packs: List<NativeContentPack> = listOf(
-        ChapterOneNativePackA,
-        ChapterOneNativePackB,
-        ChapterOneNativePackC,
-        ChapterOneNativePackD,
+        ChapterOneTopic_t1Pack,
+        ChapterOneTopic_t2Pack,
+        ChapterOneTopic_t3Pack,
+        ChapterOneTopic_t10Pack,
+        ChapterOneTopic_t5Pack,
+        ChapterOneTopic_t6Pack,
+        ChapterOneTopic_t7Pack,
+        ChapterOneTopic_t381Pack,
+        ChapterOneTopic_t8Pack,
+        ChapterOneTopic_t382Pack,
+        ChapterOneTopic_t9Pack,
+        ChapterOneTopic_t11Pack,
+        ChapterOneTopic_t12Pack,
+        ChapterOneTopic_t137Pack,
+        ChapterOneTopic_t138Pack,
+        ChapterOneTopic_t13Pack,
+        ChapterOneTopic_t14Pack,
+        ChapterOneTopic_t15Pack,
+        ChapterOneTopic_t4Pack,
     )
 
     fun load(): ContentBundle? = merge(packs)
