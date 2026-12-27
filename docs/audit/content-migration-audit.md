@@ -57,3 +57,10 @@
 `NativeContentRepository` ابتدا داده‌های قدیمی را بارگذاری می‌کند و سپس `ContentBundleMerger.merge(native, legacy)` را اجرا می‌کند. چون ادغام، رکوردهای تکراری را از آرگومان اول نگه می‌دارد، محتوای Native برای شناسه `t1` اولویت دارد و سایر درس‌های قدیمی حفظ می‌شوند.
 
 تست `NativeLessonParityTest` برابری مدل Native با خروجی Parser قدیمی را پس از حذف `safeRawHtml` بررسی می‌کند. این تست هنوز اجرا نشده است؛ بنابراین برابری فعلاً «دارای آزمون نوشته‌شده، اجرا‌نشده» است.
+
+
+## درس دوم Native
+
+درس `t2` با عنوان «LAN و WAN» در `ChapterOneLessonTwoPack.kt` ثبت شده است. بسته ۱۰ بلوک محتوا و دو سؤال آزمون دارد. یک شکل منبع در داده قدیمی با وضعیت نیازمند مسیر رسانه Native ثبت شده بود؛ این مورد در مدل Kotlin به‌صورت `OmittedBlock` حفظ شده تا حذف رسانه پنهان نشود.
+
+تست `NativeLessonParityTest.lessonTwoMatchesLegacyParserAndPreservesItsOmittedFigure` تطبیق ساختار و دو سؤال آزمون را تعریف می‌کند؛ اجرای تست هنوز تأیید نشده است.
