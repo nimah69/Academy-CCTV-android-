@@ -1,10 +1,10 @@
 {
-  "audit_version": "1.0",
+  "audit_version": "1.1",
   "repository": "nimah69/Academy-CCTV-android-",
   "branch": "audit/native-migration-baseline",
-  "baseline_commit": "8a72af1729e22cd71866e94ca4805d6f4dc17ccf",
+  "baseline_commit": "8491ab01cfffcf93a2abd3505d2227edd9b55bcd",
   "audit_date": "2026-12-28",
-  "scope": "repository structure and selected Runtime/Build paths; no build or tests executed",
+  "scope": "repository structure, Runtime loaders, CI workflow; no build or tests executed on this branch",
   "source_of_truth_status": "partially_native_with_legacy_fallback",
   "observed": {
     "source_index": {
@@ -28,6 +28,7 @@
       "path": "app/src/main/java/ir/cctvacademy/nativeapp/content/PackagedAppendixLoader.kt",
       "status": "reads JSON and JSON.GZ"
     },
+    "independence_audit": "docs/audit/native-independence-audit.md",
     "chapter_builders": [
       "tools/build_chapter_01.py",
       "tools/build_chapter_02.py",
@@ -42,13 +43,12 @@
       "B": "app/src/main/assets/appendix-b-native.json.gz",
       "C": "app/src/main/assets/appendix-c-native.json.gz",
       "D": "app/src/main/assets/appendix-d-native.json.gz",
-      "E": "custom Kotlin model/reader and UI",
+      "E": "custom Kotlin model/reader and UI (still JSON-backed)",
       "F": "app/src/main/assets/appendix-f-native.json.gz",
       "G": "app/src/main/assets/appendix-g-native.json.gz",
       "H": "app/src/main/assets/appendix-h-interview-native.json.gz",
       "I": "app/src/main/assets/appendix-i-native.json.gz"
     },
-    "lab_renderer_dispatch_refs": 34,
     "html_print_helper": "app/src/main/java/ir/cctvacademy/nativeapp/content/FormCardPrintHtml.kt",
     "legacy_html_file": "not present in audited Git tree; source hash retained in migration tooling/data"
   },
@@ -63,7 +63,8 @@
     "tables": 99,
     "operational_challenges_appendix_E": 141,
     "design_scenarios_appendix_G": 18,
-    "internal_links": 734
+    "internal_links": 734,
+    "chapter_1_lessons": 19
   },
   "not_verified": {
     "scientific_accuracy": "not reviewed",
@@ -80,7 +81,6 @@
   "safety_constraints": {
     "main_modified": false,
     "prototype_native_compose_phase1_modified": false,
-    "runtime_code_modified": false,
     "legacy_files_deleted": false
   },
   "native_registry_status": {
@@ -89,10 +89,7 @@
     "bundle_merger": "app/src/main/java/ir/cctvacademy/nativeapp/content/ContentBundleMerger.kt",
     "registered_pack_count": 2,
     "migrated_content": {
-      "topics": [
-        "t1",
-        "t2"
-      ],
+      "topics": ["t1", "t2"],
       "titles": {
         "t1": "شبکه چیست + چرا کارشناس CCTV باید شبکه بداند",
         "t2": "LAN و WAN"
@@ -128,5 +125,11 @@
     "tests_executed": false,
     "migrated_topic_count": 2,
     "legacy_json_runtime_dependency": "still present for all unmigrated content"
-  }
+  },
+  "next_priority": [
+    "Migrate remaining Chapter 1 lessons (t3, t10, t5, t6, t7, t381, t8, t382, t9, t11, t12, t137, t138, t13, t14, t15, t4)",
+    "Migrate one complete appendix pack to pure Kotlin",
+    "Add unit test that fails when legacy JSON is required for registered content",
+    "Split CI: historical migration job vs pure Native APK job"
+  ]
 }
