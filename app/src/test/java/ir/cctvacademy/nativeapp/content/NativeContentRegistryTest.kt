@@ -2,7 +2,6 @@ package ir.cctvacademy.nativeapp.content
 
 import java.io.File
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
@@ -18,8 +17,12 @@ class NativeContentRegistryTest {
     ) : NativeContentPack
 
     @Test
-    fun emptyRegistryDoesNotPretendLegacyContentHasBeenMigrated() {
-        assertNull(NativeContentRegistry.load())
+    fun registryExposesFirstFullyTypedNativeLesson() {
+        val native = NativeContentRegistry.load()
+        assertTrue(native != null)
+        assertEquals(listOf("t1"), native!!.topics.map { it.id })
+        assertEquals(2, native.quizzes.size)
+        assertEquals("شبکه چیست + چرا کارشناس CCTV باید شبکه بداند", native.topics.single().title)
     }
 
     @Test
