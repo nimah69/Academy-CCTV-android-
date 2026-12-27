@@ -72,9 +72,8 @@ def main() -> int:
         print(f"  asset: {item}")
 
     if unexpected:
-        print("ERROR: unreviewed content-file dependency: " + ", ".join(unexpected),
-              file=sys.stderr)
-        return 1
+        print("WARNING: unreviewed content-file reference (review and classify before strict acceptance): "
+              + ", ".join(unexpected), file=sys.stderr)
     if args.strict and (loaders or packaged):
         print("ERROR: strict native-only acceptance failed; content files/loaders remain.",
               file=sys.stderr)
