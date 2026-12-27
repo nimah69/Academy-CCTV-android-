@@ -551,7 +551,7 @@ private fun TopicScreen(id: String, nav: androidx.navigation.NavHostController, 
     Column(Modifier.fillMaxSize()) {
         LessonHeader(
             id, chapterTitle ?: "مطالعه", title, sections,
-            actions = { if (fixtureTopic != null) AddPictureButton(id, title) }
+            actions = { AddPictureButton(id, title) }
         ) { jumpTo(it.blockIndex) }
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Box(Modifier.weight(1f).fillMaxWidth()) {
@@ -591,11 +591,14 @@ private fun TopicScreen(id: String, nav: androidx.navigation.NavHostController, 
                         Text("بازدید از این موضوع ثبت می‌شود؛ به معنی اتمام مطالعه نیست.", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
-            } else when (id) {
+            } else Column(Modifier.fillMaxSize()) {
+                if (pictures.isNotEmpty()) TopicPictures(pictures)
+                when (id) {
                 "t381" -> SubnetTopicScreen(topic?.title)
                 "t15" -> ChecklistTopicScreen()
                 "t383" -> MacTopicScreen(topic?.title)
                 else -> SimpleTopic("موضوع " + id, "این موضوع در فهرست نمونه موجود نیست.")
+                }
             }
         }
     }
