@@ -82,5 +82,15 @@
     "prototype_native_compose_phase1_modified": false,
     "runtime_code_modified": false,
     "legacy_files_deleted": false
+  },
+  "native_registry_status": {
+    "contract": "implemented",
+    "registry_file": "app/src/main/java/ir/cctvacademy/nativeapp/content/NativeContentRegistry.kt",
+    "pack_contract": "NativeContentPack",
+    "bundle_merger": "app/src/main/java/ir/cctvacademy/nativeapp/content/ContentBundleMerger.kt",
+    "registered_pack_count": 0,
+    "repository_behavior": "prefers native registry; falls back to legacy JSON fixtures while registry is empty",
+    "tests_added": "app/src/test/java/ir/cctvacademy/nativeapp/content/NativeContentRegistryTest.kt",
+    "tests_executed": false
   }
 }
