@@ -255,10 +255,10 @@ class PrototypeAcceptanceTest {
     }
 
     @Test
-    fun themeTogglePersistsAndAppHasNoInternetPermission() {
+    fun themeTogglePersistsAndInternetIsGrantedForPictureUpload() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         assertEquals(
-            PackageManager.PERMISSION_DENIED,
+            PackageManager.PERMISSION_GRANTED,
             context.packageManager.checkPermission(Manifest.permission.INTERNET, context.packageName)
         )
         runBlocking { SettingsRepository(context).setDarkMode(false) }

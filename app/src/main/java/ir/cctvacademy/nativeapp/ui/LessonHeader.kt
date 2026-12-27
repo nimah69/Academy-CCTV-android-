@@ -27,6 +27,7 @@ internal fun LessonHeader(
     location: String,
     title: String,
     sections: List<LessonSection>,
+    actions: @Composable () -> Unit = {},
     onSection: (LessonSection) -> Unit
 ) {
     Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 2.dp, bottom = 4.dp)) {
@@ -39,6 +40,7 @@ internal fun LessonHeader(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
+            actions()
             TextSizeButtons()
             BookmarkButton(topicId)
         }

@@ -27,7 +27,6 @@ import androidx.compose.material.icons.filled.Science
 import androidx.compose.material.icons.filled.SettingsBrightness
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -531,7 +530,7 @@ private fun TopicScreen(id: String, nav: androidx.navigation.NavHostController, 
     }
     val sections = remember(fixtureTopic, title) { fixtureTopic?.let { lessonSections(it.blocks, title) }.orEmpty() }
     val keyNote = remember(fixtureTopic) { fixtureTopic?.let { lessonKeyNote(it.blocks) } }
-    val pictures = remember(id) { loadTopicPictures(context)[id].orEmpty() }
+    val pictures = rememberLessonPictures(id)
     val listState = remember(id) { androidx.compose.foundation.lazy.LazyListState() }
     val readerPrefs = remember(context) { uiPrefs(context) }
     LaunchedEffect(id, fixtureTopic) {
@@ -550,7 +549,10 @@ private fun TopicScreen(id: String, nav: androidx.navigation.NavHostController, 
     // The key note is the first list item, so block positions shift by one when it is shown.
     fun jumpTo(blockIndex: Int) { scope.launch { listState.scrollToItem(blockIndex + (if (keyNote != null) 1 else 0) + (if (pictures.isNotEmpty()) 1 else 0)) } }
     Column(Modifier.fillMaxSize()) {
-        LessonHeader(id, chapterTitle ?: "مطالعه", title, sections) { jumpTo(it.blockIndex) }
+        LessonHeader(
+            id, chapterTitle ?: "مطالعه", title, sections,
+            actions = { if (fixtureTopic != null) AddPictureButton(id, title) }
+        ) { jumpTo(it.blockIndex) }
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Box(Modifier.weight(1f).fillMaxWidth()) {
             if (fixtureTopic != null) {
@@ -1129,31 +1131,4 @@ private fun buildSearchIndex(
         SearchEntry("appendix/" + ref.id, appendixDisplayLabel(ref.id) + " · " + ref.title, "", body)
     }
     return topics + appendices
-}
-
-@Composable
-private fun TopicPictures(pictures: List<TopicPicture>) {
-    val context = LocalContext.current
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        pictures.forEach { picture ->
-            val number = picture.number
-            val bitmap = remember(context, number) {
-                runCatching {
-                    context.assets.open(picture.fileName).use { android.graphics.BitmapFactory.decodeStream(it)?.asImageBitmap() }
-                }.getOrNull()
-            }
-            if (bitmap != null) {
-                Card(modifier = Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        androidx.compose.foundation.Image(
-                            bitmap = bitmap, contentDescription = picture.title,
-                            modifier = Modifier.fillMaxWidth().heightIn(max = 320.dp),
-                            contentScale = androidx.compose.ui.layout.ContentScale.Fit
-                        )
-                        Text(picture.title, style = MaterialTheme.typography.bodyMedium)
-                    }
-                }
-            }
-        }
-    }
 }

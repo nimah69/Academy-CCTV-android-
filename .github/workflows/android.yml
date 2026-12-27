@@ -142,8 +142,13 @@ jobs:
         if: steps.changes.outputs.level != 'docs'
         shell: bash
         run: |
-          if grep -RniE 'upload[.]wikimedia[.]org|https?://[^" ]+[.](png|jpe?g|webp|gif)|coil-kt|SubcomposeAsyncImage|AsyncImage|android[.]permission[.]INTERNET|ImageRequest' app/src/main app/build.gradle.kts; then
+          if grep -RniE 'upload[.]wikimedia[.]org|https?://[^" ]+[.](png|jpe?g|webp|gif)|coil-kt|SubcomposeAsyncImage|AsyncImage|ImageRequest' app/src/main app/build.gradle.kts; then
             echo "External image networking reference found"
+            exit 1
+          fi
+          # Network access is allowed in exactly one file: the GitHub picture upload.
+          if grep -RnE 'openConnection|HttpURLConnection|java[.]net[.]Socket' app/src/main | grep -v '/pictures/HttpsGitHubTransport[.]kt:'; then
+            echo "Network code outside the picture upload"
             exit 1
           fi
 
