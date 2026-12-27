@@ -9,7 +9,7 @@ object Chapter01T137Pack : NativeContentPack {
             schemaVersion = 1,
             sourceHtmlSha256 = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039",
             chapterGroups = listOf(
-                ChapterGroup("group:nav-01", "فصل ۱ — مبانی شبکه و آدرس‌دهی", 1, GroupKind.CHAPTER, listOf("t137"), SourceTrace("source-index:chapters[1]", "null", null)),
+                ChapterGroup("group:nav-01", "فصل ۱ — مبانی شبکه و آدرس‌دهی", 1, GroupKind.CHAPTER, listOf("t137"), SourceTrace("source-index:chapters[1]", null, null)),
             ),
             topics = listOf(
                 AcademyTopic(
@@ -34,52 +34,52 @@ object Chapter01T137Pack : NativeContentPack {
     }
 
     private fun block0(): ContentBlock =
-        TextFragmentBlock("block:t137:70cc1349aec33e09", 1, "1", SourceTrace("#t137 1", "null", "a80aaba8595185b97d0293b30b8628273287616ac70caf354e962189bb4a6091"), "فصل ۱ · موضوع ۱۴")
+        TextFragmentBlock("block:t137:70cc1349aec33e09", 1, "1", SourceTrace("#t137 1", null, "a80aaba8595185b97d0293b30b8628273287616ac70caf354e962189bb4a6091"), "فصل ۱ · موضوع ۱۴")
 
     private fun block1(): ContentBlock =
-        HeadingBlock("block:t137:b90ea0eacb5297a6", 2, "4", SourceTrace("#t137 4", "null", "9274d70185b028b788b585b0a744cb6212c3434851f9818106c9a07254621a1b"), 2, "IP Conflict", "")
+        HeadingBlock("block:t137:b90ea0eacb5297a6", 2, "4", SourceTrace("#t137 4", null, "9274d70185b028b788b585b0a744cb6212c3434851f9818106c9a07254621a1b"), 2, "IP Conflict", "")
 
     private fun block2(): ContentBlock =
-        CalloutBlock("block:t137:409c8ea2e5e30e4c", 3, "6", SourceTrace("#t137 6", "null", "4b9f6cb3e3dcda780dcb2b0c4ce2072da1d2054012888515ee9dacc43e5c16d5"), CalloutStyle.GENERIC, "متن کامل PDF — بخش سوم، سؤال ۲۳", "زمانی رخ می‌دهد که دو تجهیز در یک شبکه از یک IP یکسان استفاده کنند.\nاین وضعیت می‌تواند باعث اختلال ارتباطی شود.", listOf(
-                TextFragmentBlock("block:t137:42bda62085db33e4", 5, "6.2", SourceTrace("#t137 6.2", "null", "c35c8ace1e40e92e54e09b5953ca098e9b690a36c53da70ac8a583e30d68aa21"), "زمانی رخ می‌دهد که دو تجهیز در یک شبکه از یک IP یکسان استفاده کنند.\nاین وضعیت می‌تواند باعث اختلال ارتباطی شود."),
+        CalloutBlock("block:t137:409c8ea2e5e30e4c", 3, "6", SourceTrace("#t137 6", null, "4b9f6cb3e3dcda780dcb2b0c4ce2072da1d2054012888515ee9dacc43e5c16d5"), CalloutStyle.GENERIC, "متن کامل PDF — بخش سوم، سؤال ۲۳", "زمانی رخ می‌دهد که دو تجهیز در یک شبکه از یک IP یکسان استفاده کنند.\nاین وضعیت می‌تواند باعث اختلال ارتباطی شود.", listOf(
+                TextFragmentBlock("block:t137:42bda62085db33e4", 5, "6.2", SourceTrace("#t137 6.2", null, "c35c8ace1e40e92e54e09b5953ca098e9b690a36c53da70ac8a583e30d68aa21"), "زمانی رخ می‌دهد که دو تجهیز در یک شبکه از یک IP یکسان استفاده کنند.\nاین وضعیت می‌تواند باعث اختلال ارتباطی شود."),
             ))
 
     private fun block3(): ContentBlock =
-        CalloutBlock("block:t137:135734c40a8a8e98", 6, "8", SourceTrace("#t137 8", "null", "9bd0387124148cf6a1870cf67a1e18e7d1903c663a8bf834135329653639e111"), CalloutStyle.GENERIC, "چرا مهم است", "IP Conflict یکی از رایج‌ترین علل «دوربین گاهی کار می‌کند و گاهی نه» است و حتی در شبکهٔ ۲ دوربینی هم رخ می‌دهد. اغلب خطای پیکربندی است، اما می‌تواند عمدی هم باشد (قطع ضبط با جعل آدرس NVR یا دوربین)؛ پس هر تعارض باید ثبت و علتش بررسی شود، نه فقط رفع.", listOf(
-                TextFragmentBlock("block:t137:ab0e930f2fcd2926", 8, "8.2", SourceTrace("#t137 8.2", "null", "ac50c67bbb9a5aba5a70cebcb02eed42bd9ce1f20717d7ae01ad434c5976e974"), "IP Conflict یکی از رایج‌ترین علل «دوربین گاهی کار می‌کند و گاهی نه» است و حتی در شبکهٔ ۲ دوربینی هم رخ می‌دهد. اغلب خطای پیکربندی است، اما می‌تواند عمدی هم باشد (قطع ضبط با جعل آدرس NVR یا دوربین)؛ پس هر تعارض باید ثبت و علتش بررسی شود، نه فقط رفع."),
+        CalloutBlock("block:t137:135734c40a8a8e98", 6, "8", SourceTrace("#t137 8", null, "9bd0387124148cf6a1870cf67a1e18e7d1903c663a8bf834135329653639e111"), CalloutStyle.GENERIC, "چرا مهم است", "IP Conflict یکی از رایج‌ترین علل «دوربین گاهی کار می‌کند و گاهی نه» است و حتی در شبکهٔ ۲ دوربینی هم رخ می‌دهد. اغلب خطای پیکربندی است، اما می‌تواند عمدی هم باشد (قطع ضبط با جعل آدرس NVR یا دوربین)؛ پس هر تعارض باید ثبت و علتش بررسی شود، نه فقط رفع.", listOf(
+                TextFragmentBlock("block:t137:ab0e930f2fcd2926", 8, "8.2", SourceTrace("#t137 8.2", null, "ac50c67bbb9a5aba5a70cebcb02eed42bd9ce1f20717d7ae01ad434c5976e974"), "IP Conflict یکی از رایج‌ترین علل «دوربین گاهی کار می‌کند و گاهی نه» است و حتی در شبکهٔ ۲ دوربینی هم رخ می‌دهد. اغلب خطای پیکربندی است، اما می‌تواند عمدی هم باشد (قطع ضبط با جعل آدرس NVR یا دوربین)؛ پس هر تعارض باید ثبت و علتش بررسی شود، نه فقط رفع."),
             ))
 
     private fun block4(): ContentBlock =
-        OmittedBlock("block:t137:e4b60a5aef3435b5", 9, "10", SourceTrace("#t137 10", "null", "10d54cd230e34234fc0bed50dfd2548bad63a73254b12f532ea5ff6eee19e924"), "motion_excluded_by_native_policy")
+        OmittedBlock("block:t137:e4b60a5aef3435b5", 9, "10", SourceTrace("#t137 10", null, "10d54cd230e34234fc0bed50dfd2548bad63a73254b12f532ea5ff6eee19e924"), "motion_excluded_by_native_policy")
 
     private fun block5(): ContentBlock =
-        CalloutBlock("block:t137:1f636a950d05c3f3", 10, "12", SourceTrace("#t137 12", "null", "cc76eb144a677d973017ae10b79e55677d215c34d74a3457015d1de828327404"), CalloutStyle.TRAP, "دام رایج", "«IP Conflict فقط در شبکه بزرگ.» نه. حتی در ۲ دوربین هم ممکن است.", listOf(
-                TextFragmentBlock("block:t137:f6f291f21975c4f9", 12, "12.2", SourceTrace("#t137 12.2", "null", "536688993c9fa761b085ffa0ab79181b61a4952e01b8cb2535a853c430021fb5"), "«IP Conflict فقط در شبکه بزرگ.» نه. حتی در ۲ دوربین هم ممکن است."),
+        CalloutBlock("block:t137:1f636a950d05c3f3", 10, "12", SourceTrace("#t137 12", null, "cc76eb144a677d973017ae10b79e55677d215c34d74a3457015d1de828327404"), CalloutStyle.TRAP, "دام رایج", "«IP Conflict فقط در شبکه بزرگ.» نه. حتی در ۲ دوربین هم ممکن است.", listOf(
+                TextFragmentBlock("block:t137:f6f291f21975c4f9", 12, "12.2", SourceTrace("#t137 12.2", null, "536688993c9fa761b085ffa0ab79181b61a4952e01b8cb2535a853c430021fb5"), "«IP Conflict فقط در شبکه بزرگ.» نه. حتی در ۲ دوربین هم ممکن است."),
             ))
 
     private fun block6(): ContentBlock =
-        CalloutBlock("block:t137:76e6181296882e36", 13, "14", SourceTrace("#t137 14", "null", "f50d31ec8dab76b6481a7cd2c382372e68207a4472bb41be886d9a7bf5127331"), CalloutStyle.SECTION, "تحلیل امنیتی اختصاصی این موضوع", "دارایی: پیوستگی ضبط و ارتباط NVR با دوربین.\nتهدید و عامل: ایجاد عمدی تعارض IP برای قطع ضبط (حملهٔ DoS ساده) یا جعل IP.\nآسیب‌پذیری: دسترسی آزاد به پورت و IP بدون کنترل.\nپیامد: قطع تصویر یا ضبط ناقص بدون علت روشن.\nکنترل و روش پیاده‌سازی: Port Security، DAI، بازه‌بندی و ثبت آدرس‌ها؛ هشدار تغییر MAC برای یک IP.\nآزمون اثربخشی: در آزمایشگاه یک IP تکراری بساز و ببین چه هشدار یا لاگی ایجاد می‌شود.\nمدارک و شواهد: لاگ تعارض، هشدار پایش، گزارش حادثه.", listOf(
-                ListBlock("block:t137:525184730d78b0fe", 15, "14.2", SourceTrace("#t137 14.2", "null", "bc109b7a79aab53473ab20903e428ed19dc5fdf5bd2a32884bb00c8be2b45a1f"), false, listOf("دارایی: پیوستگی ضبط و ارتباط NVR با دوربین.", "تهدید و عامل: ایجاد عمدی تعارض IP برای قطع ضبط (حملهٔ DoS ساده) یا جعل IP.", "آسیب‌پذیری: دسترسی آزاد به پورت و IP بدون کنترل.", "پیامد: قطع تصویر یا ضبط ناقص بدون علت روشن.", "کنترل و روش پیاده‌سازی: Port Security، DAI، بازه‌بندی و ثبت آدرس‌ها؛ هشدار تغییر MAC برای یک IP.", "آزمون اثربخشی: در آزمایشگاه یک IP تکراری بساز و ببین چه هشدار یا لاگی ایجاد می‌شود.", "مدارک و شواهد: لاگ تعارض، هشدار پایش، گزارش حادثه.")),
+        CalloutBlock("block:t137:76e6181296882e36", 13, "14", SourceTrace("#t137 14", null, "f50d31ec8dab76b6481a7cd2c382372e68207a4472bb41be886d9a7bf5127331"), CalloutStyle.SECTION, "تحلیل امنیتی اختصاصی این موضوع", "دارایی: پیوستگی ضبط و ارتباط NVR با دوربین.\nتهدید و عامل: ایجاد عمدی تعارض IP برای قطع ضبط (حملهٔ DoS ساده) یا جعل IP.\nآسیب‌پذیری: دسترسی آزاد به پورت و IP بدون کنترل.\nپیامد: قطع تصویر یا ضبط ناقص بدون علت روشن.\nکنترل و روش پیاده‌سازی: Port Security، DAI، بازه‌بندی و ثبت آدرس‌ها؛ هشدار تغییر MAC برای یک IP.\nآزمون اثربخشی: در آزمایشگاه یک IP تکراری بساز و ببین چه هشدار یا لاگی ایجاد می‌شود.\nمدارک و شواهد: لاگ تعارض، هشدار پایش، گزارش حادثه.", listOf(
+                ListBlock("block:t137:525184730d78b0fe", 15, "14.2", SourceTrace("#t137 14.2", null, "bc109b7a79aab53473ab20903e428ed19dc5fdf5bd2a32884bb00c8be2b45a1f"), false, listOf("دارایی: پیوستگی ضبط و ارتباط NVR با دوربین.", "تهدید و عامل: ایجاد عمدی تعارض IP برای قطع ضبط (حملهٔ DoS ساده) یا جعل IP.", "آسیب‌پذیری: دسترسی آزاد به پورت و IP بدون کنترل.", "پیامد: قطع تصویر یا ضبط ناقص بدون علت روشن.", "کنترل و روش پیاده‌سازی: Port Security، DAI، بازه‌بندی و ثبت آدرس‌ها؛ هشدار تغییر MAC برای یک IP.", "آزمون اثربخشی: در آزمایشگاه یک IP تکراری بساز و ببین چه هشدار یا لاگی ایجاد می‌شود.", "مدارک و شواهد: لاگ تعارض، هشدار پایش، گزارش حادثه.")),
             ))
 
     private fun block7(): ContentBlock =
-        QuizBlock("block:t137:fa74b78d0bbe420a", 16, "15", SourceTrace("#t137 .exercise[1]", "null", "7e0edf2042aa9b5e05e559e10c612a1f8a41755a295107854cba1dc3557fb38b"), "quiz:7e0edf2042aa9b5e")
+        QuizBlock("block:t137:fa74b78d0bbe420a", 16, "15", SourceTrace("#t137 .exercise[1]", null, "7e0edf2042aa9b5e05e559e10c612a1f8a41755a295107854cba1dc3557fb38b"), "quiz:7e0edf2042aa9b5e")
 
     private fun block8(): ContentBlock =
-        CalloutBlock("block:t137:302e68134c155fcf", 17, "17", SourceTrace("#t137 17", "null", "48ed2c473bec60610126983b42be8e60ed23fd58b70b676d23d18a44ce3a46c4"), CalloutStyle.NOTE, null, "پیشگیری از IP Conflict در شبکه دوربینبرای IP ثابت دوربین‌ها محدوده مشخص و مستند تعیین کن و آن را با محدوده DHCP تداخل نده؛ در صورت پشتیبانی، Reservation را بر اساس MAC ثبت کن. پس از تعویض دوربین یا تغییر DHCP، فهرست IP، MAC و محل نصب را به‌روز کن. تغییر تصادفی IP بدون ثبت در نقشه می‌تواند تعارض تازه ایجاد کند.", listOf(
-                CalloutBlock("block:t137:bb44cc431d45b3be", 18, "17.1", SourceTrace("#t137 17.1", "null", "961ac73fe07d9b1e859363870e3356212825d180d21b5c5e1075847c7e4a1aee"), CalloutStyle.GENERIC, "پیشگیری از IP Conflict در شبکه دوربین", "برای IP ثابت دوربین‌ها محدوده مشخص و مستند تعیین کن و آن را با محدوده DHCP تداخل نده؛ در صورت پشتیبانی، Reservation را بر اساس MAC ثبت کن. پس از تعویض دوربین یا تغییر DHCP، فهرست IP، MAC و محل نصب را به‌روز کن. تغییر تصادفی IP بدون ثبت در نقشه می‌تواند تعارض تازه ایجاد کند.", listOf(
-                        TextFragmentBlock("block:t137:6549bbaf24e02a11", 20, "17.1.2", SourceTrace("#t137 17.1.2", "null", "c839fe5188fef27943874ed9a4ed2037d3e31fc6b0e3e647dc8bb95caaddeabb"), "برای IP ثابت دوربین‌ها محدوده مشخص و مستند تعیین کن و آن را با محدوده DHCP تداخل نده؛ در صورت پشتیبانی، Reservation را بر اساس MAC ثبت کن. پس از تعویض دوربین یا تغییر DHCP، فهرست IP، MAC و محل نصب را به‌روز کن. تغییر تصادفی IP بدون ثبت در نقشه می‌تواند تعارض تازه ایجاد کند."),
+        CalloutBlock("block:t137:302e68134c155fcf", 17, "17", SourceTrace("#t137 17", null, "48ed2c473bec60610126983b42be8e60ed23fd58b70b676d23d18a44ce3a46c4"), CalloutStyle.NOTE, null, "پیشگیری از IP Conflict در شبکه دوربینبرای IP ثابت دوربین‌ها محدوده مشخص و مستند تعیین کن و آن را با محدوده DHCP تداخل نده؛ در صورت پشتیبانی، Reservation را بر اساس MAC ثبت کن. پس از تعویض دوربین یا تغییر DHCP، فهرست IP، MAC و محل نصب را به‌روز کن. تغییر تصادفی IP بدون ثبت در نقشه می‌تواند تعارض تازه ایجاد کند.", listOf(
+                CalloutBlock("block:t137:bb44cc431d45b3be", 18, "17.1", SourceTrace("#t137 17.1", null, "961ac73fe07d9b1e859363870e3356212825d180d21b5c5e1075847c7e4a1aee"), CalloutStyle.GENERIC, "پیشگیری از IP Conflict در شبکه دوربین", "برای IP ثابت دوربین‌ها محدوده مشخص و مستند تعیین کن و آن را با محدوده DHCP تداخل نده؛ در صورت پشتیبانی، Reservation را بر اساس MAC ثبت کن. پس از تعویض دوربین یا تغییر DHCP، فهرست IP، MAC و محل نصب را به‌روز کن. تغییر تصادفی IP بدون ثبت در نقشه می‌تواند تعارض تازه ایجاد کند.", listOf(
+                        TextFragmentBlock("block:t137:6549bbaf24e02a11", 20, "17.1.2", SourceTrace("#t137 17.1.2", null, "c839fe5188fef27943874ed9a4ed2037d3e31fc6b0e3e647dc8bb95caaddeabb"), "برای IP ثابت دوربین‌ها محدوده مشخص و مستند تعیین کن و آن را با محدوده DHCP تداخل نده؛ در صورت پشتیبانی، Reservation را بر اساس MAC ثبت کن. پس از تعویض دوربین یا تغییر DHCP، فهرست IP، MAC و محل نصب را به‌روز کن. تغییر تصادفی IP بدون ثبت در نقشه می‌تواند تعارض تازه ایجاد کند."),
                     )),
             ))
 
     private fun block9(): ContentBlock =
-        PracticeBlock("block:t137:170d564a6894158d", 18, "generated.practice_ref.18", SourceTrace("practice-bank:1/items/p14-9", "null", "d8b399b72fd6e43a124745073056ce5b30d20012c2d05600ccba361f800208f9"), "practice:p14-9")
+        PracticeBlock("block:t137:170d564a6894158d", 18, "generated.practice_ref.18", SourceTrace("practice-bank:1/items/p14-9", null, "d8b399b72fd6e43a124745073056ce5b30d20012c2d05600ccba361f800208f9"), "practice:p14-9")
 
     private fun block10(): ContentBlock =
-        PracticeBlock("block:t137:3b85a5dddc243f44", 19, "generated.practice_ref.19", SourceTrace("practice-bank:7/items/p14-633", "null", "986a03816212ace7d6f26387aa029daed8161070aab600d5987bddef054aa7d7"), "practice:p14-633")
+        PracticeBlock("block:t137:3b85a5dddc243f44", 19, "generated.practice_ref.19", SourceTrace("practice-bank:7/items/p14-633", null, "986a03816212ace7d6f26387aa029daed8161070aab600d5987bddef054aa7d7"), "practice:p14-633")
 
     private fun quiz0(): AcademyQuiz =
-        AcademyQuiz("quiz:7e0edf2042aa9b5e", SourceTrace("#t137 .exercise[1]", "null", "ffaefe245612e06367480f75ab96c693e86313ff4d181a2fe126fa5520c375ab"), "t137", 1, "IP Conflict چه اثری دارد؟", listOf("افزایش خودکار توان PoE", "بهبود کیفیت تصویر هر دو دستگاه", "افزایش ظرفیت Storage در NVR", "ارتباط ناپایدار یا مختل"), listOf(3), "وقتی دو دستگاه از یک IP استفاده کنند، پاسخ‌های ARP ممکن است بین آن‌ها جابه‌جا شود و ارتباط ناپایدار شود. نشانه‌ها می‌تواند قطع‌و‌وصل یا دسترسی متناوب باشد.")
+        AcademyQuiz("quiz:7e0edf2042aa9b5e", SourceTrace("#t137 .exercise[1]", null, "ffaefe245612e06367480f75ab96c693e86313ff4d181a2fe126fa5520c375ab"), "t137", 1, "IP Conflict چه اثری دارد؟", listOf("افزایش خودکار توان PoE", "بهبود کیفیت تصویر هر دو دستگاه", "افزایش ظرفیت Storage در NVR", "ارتباط ناپایدار یا مختل"), listOf(3), "وقتی دو دستگاه از یک IP استفاده کنند، پاسخ‌های ARP ممکن است بین آن‌ها جابه‌جا شود و ارتباط ناپایدار شود. نشانه‌ها می‌تواند قطع‌و‌وصل یا دسترسی متناوب باشد.")
 
     private fun practice0(): AcademyPractice =
         AcademyPractice("practice:p14-9", SourceTrace("practice-bank:1/items/p14-9", null, null), "p14-9", 14, "t137", 1, 1, PracticeType.SINGLE, "تفسیر Ping", "Ping به دوربین Request timed out می‌دهد ولی چراغ دوربین روشن است. نتیجه؟", listOf("خرابی قطعی نیست؛ ICMP مسدود یا IP/مسیر اشتباه هم ممکن است", "دوربین احتمالاً خراب است؛ تعویض آن سریع‌ترین راه است", "کابل شبکه قطع است؛ بدون تست آن را عوض کنم", "NVR پر شده است؛ هارد را فرمت کنم"), PracticeAnswer.Single(0), "پاسخ‌ندادن Ping چند علت دارد؛ با arp، پورت وب و لینک سوئیچ تفکیک کن.", "نتیجه‌گیری سریع از یک تست باعث تعویض بی‌دلیل قطعه می‌شود.", null, emptyMap())

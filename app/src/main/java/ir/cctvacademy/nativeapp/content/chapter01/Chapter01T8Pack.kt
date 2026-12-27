@@ -9,7 +9,7 @@ object Chapter01T8Pack : NativeContentPack {
             schemaVersion = 1,
             sourceHtmlSha256 = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039",
             chapterGroups = listOf(
-                ChapterGroup("group:nav-01", "فصل ۱ — مبانی شبکه و آدرس‌دهی", 1, GroupKind.CHAPTER, listOf("t8"), SourceTrace("source-index:chapters[1]", "null", null)),
+                ChapterGroup("group:nav-01", "فصل ۱ — مبانی شبکه و آدرس‌دهی", 1, GroupKind.CHAPTER, listOf("t8"), SourceTrace("source-index:chapters[1]", null, null)),
             ),
             topics = listOf(
                 AcademyTopic(
@@ -34,59 +34,59 @@ object Chapter01T8Pack : NativeContentPack {
     }
 
     private fun block0(): ContentBlock =
-        TextFragmentBlock("block:t8:346d11fd1405b92b", 1, "1", SourceTrace("#t8 1", "null", "90744e04ba319c4053f1e47a834dc0d1547decf0d5a65478fbc384bac29a068a"), "فصل ۱ · موضوع ۹")
+        TextFragmentBlock("block:t8:346d11fd1405b92b", 1, "1", SourceTrace("#t8 1", null, "90744e04ba319c4053f1e47a834dc0d1547decf0d5a65478fbc384bac29a068a"), "فصل ۱ · موضوع ۹")
 
     private fun block1(): ContentBlock =
-        HeadingBlock("block:t8:ced676a8e7d247e4", 2, "4", SourceTrace("#t8 4", "null", "9cc6ee5b6dd2248a117bdea9525413ceadaa370360cdbfb1d86b7ca68337834b"), 2, "Default Gateway", "")
+        HeadingBlock("block:t8:ced676a8e7d247e4", 2, "4", SourceTrace("#t8 4", null, "9cc6ee5b6dd2248a117bdea9525413ceadaa370360cdbfb1d86b7ca68337834b"), 2, "Default Gateway", "")
 
     private fun block2(): ContentBlock =
-        CalloutBlock("block:t8:19a38c1e95fd61ff", 3, "6", SourceTrace("#t8 6", "null", "2654eb72543ad2ac08b00431f5c938af01d63c3917cccea37ada4cf3c9f59366"), CalloutStyle.GENERIC, "متن کامل PDF — بخش اول، سؤال ۹", "Gateway مسیر خروجی یک دستگاه برای ارتباط با شبکه‌های دیگر است.\nمثال:\nIP: 192.168.1.100\nGateway: 192.168.1.1", listOf(
-                TextFragmentBlock("block:t8:dc06f41b1693104e", 5, "6.2", SourceTrace("#t8 6.2", "null", "484340ad7145f6db9e6698d1f1cc9353e55afa0bc5cd3e74647630721b7b2353"), "Gateway مسیر خروجی یک دستگاه برای ارتباط با شبکه‌های دیگر است.\nمثال:\nIP: 192.168.1.100\nGateway: 192.168.1.1"),
+        CalloutBlock("block:t8:19a38c1e95fd61ff", 3, "6", SourceTrace("#t8 6", null, "2654eb72543ad2ac08b00431f5c938af01d63c3917cccea37ada4cf3c9f59366"), CalloutStyle.GENERIC, "متن کامل PDF — بخش اول، سؤال ۹", "Gateway مسیر خروجی یک دستگاه برای ارتباط با شبکه‌های دیگر است.\nمثال:\nIP: 192.168.1.100\nGateway: 192.168.1.1", listOf(
+                TextFragmentBlock("block:t8:dc06f41b1693104e", 5, "6.2", SourceTrace("#t8 6.2", null, "484340ad7145f6db9e6698d1f1cc9353e55afa0bc5cd3e74647630721b7b2353"), "Gateway مسیر خروجی یک دستگاه برای ارتباط با شبکه‌های دیگر است.\nمثال:\nIP: 192.168.1.100\nGateway: 192.168.1.1"),
             ))
 
     private fun block3(): ContentBlock =
-        CalloutBlock("block:t8:8fcb568bddecb9b8", 6, "8", SourceTrace("#t8 8", "null", "a86e8d70ed1a8fc9d2c2b54a0f4eab4b79f050bc8b4e8b72a415ffa7bb547a02"), CalloutStyle.GENERIC, "متن تکمیلی PDF (اصلاح‌شده)", "Gateway مسیری است که تجهیز برای رسیدن به شبکه‌های خارج از Subnet خودش به‌کار می‌برد. مثلاً: دوربین 192.168.1.20/24 با Gateway برابر 192.168.1.1، و NVR با 192.168.2.100/24 و Gateway برابر 192.168.2.1؛ روتر در هر زیرشبکه یک آدرس دارد. هر دستگاه فقط Gateway‌ای را می‌تواند به‌کار ببرد که در زیرشبکهٔ خودش باشد. اگر دوربین و NVR در یک شبکه باشند، Gateway برای ارتباط داخلی لازم نیست؛ برای دسترسی به شبکه‌های دیگر ضروری است.", listOf(
-                TextFragmentBlock("block:t8:56df3ae482babbb6", 8, "8.2", SourceTrace("#t8 8.2", "null", "9004387463427d82ac833a62fbea2c7c55ec070a1a09e1e724a4962671fd69a8"), "Gateway مسیری است که تجهیز برای رسیدن به شبکه‌های خارج از Subnet خودش به‌کار می‌برد. مثلاً: دوربین 192.168.1.20/24 با Gateway برابر 192.168.1.1، و NVR با 192.168.2.100/24 و Gateway برابر 192.168.2.1؛ روتر در هر زیرشبکه یک آدرس دارد. هر دستگاه فقط Gateway‌ای را می‌تواند به‌کار ببرد که در زیرشبکهٔ خودش باشد. اگر دوربین و NVR در یک شبکه باشند، Gateway برای ارتباط داخلی لازم نیست؛ برای دسترسی به شبکه‌های دیگر ضروری است."),
+        CalloutBlock("block:t8:8fcb568bddecb9b8", 6, "8", SourceTrace("#t8 8", null, "a86e8d70ed1a8fc9d2c2b54a0f4eab4b79f050bc8b4e8b72a415ffa7bb547a02"), CalloutStyle.GENERIC, "متن تکمیلی PDF (اصلاح‌شده)", "Gateway مسیری است که تجهیز برای رسیدن به شبکه‌های خارج از Subnet خودش به‌کار می‌برد. مثلاً: دوربین 192.168.1.20/24 با Gateway برابر 192.168.1.1، و NVR با 192.168.2.100/24 و Gateway برابر 192.168.2.1؛ روتر در هر زیرشبکه یک آدرس دارد. هر دستگاه فقط Gateway‌ای را می‌تواند به‌کار ببرد که در زیرشبکهٔ خودش باشد. اگر دوربین و NVR در یک شبکه باشند، Gateway برای ارتباط داخلی لازم نیست؛ برای دسترسی به شبکه‌های دیگر ضروری است.", listOf(
+                TextFragmentBlock("block:t8:56df3ae482babbb6", 8, "8.2", SourceTrace("#t8 8.2", null, "9004387463427d82ac833a62fbea2c7c55ec070a1a09e1e724a4962671fd69a8"), "Gateway مسیری است که تجهیز برای رسیدن به شبکه‌های خارج از Subnet خودش به‌کار می‌برد. مثلاً: دوربین 192.168.1.20/24 با Gateway برابر 192.168.1.1، و NVR با 192.168.2.100/24 و Gateway برابر 192.168.2.1؛ روتر در هر زیرشبکه یک آدرس دارد. هر دستگاه فقط Gateway‌ای را می‌تواند به‌کار ببرد که در زیرشبکهٔ خودش باشد. اگر دوربین و NVR در یک شبکه باشند، Gateway برای ارتباط داخلی لازم نیست؛ برای دسترسی به شبکه‌های دیگر ضروری است."),
             ))
 
     private fun block4(): ContentBlock =
-        CalloutBlock("block:t8:ff24bec94da284c5", 9, "10", SourceTrace("#t8 10", "null", "d2c9ad4ad6831a23927fc72b30de452831f65f66bd94fff1d309122a378a863a"), CalloutStyle.GENERIC, "چرا مهم است", "Gateway در خروجی شبکهٔ محلی مثل یک در است: دستگاه برای رسیدن به شبکه‌ای دیگر بسته را به آن می‌دهد، ولی برای ارتباط درون همان زیرشبکه معمولاً نیازی به آن ندارد. اگر Gateway اشتباه یا در دسترس نباشد، ارتباط با مقصدهای بیرون از زیرشبکه مختل می‌شود. Gateway نقطهٔ عبور همهٔ ترافیک خروجی است؛ جعل آن (مثلاً با ARP Spoofing) امکان شنود می‌دهد، پس فقط دستگاه‌هایی که نیاز دارند Gateway بگیرند.", listOf(
-                TextFragmentBlock("block:t8:c599d1919bb8578a", 11, "10.2", SourceTrace("#t8 10.2", "null", "59891bb5007e2fb442d6a7058cefbbf8538a2b7a3d9c478b042346b945d89a57"), "Gateway در خروجی شبکهٔ محلی مثل یک در است: دستگاه برای رسیدن به شبکه‌ای دیگر بسته را به آن می‌دهد، ولی برای ارتباط درون همان زیرشبکه معمولاً نیازی به آن ندارد. اگر Gateway اشتباه یا در دسترس نباشد، ارتباط با مقصدهای بیرون از زیرشبکه مختل می‌شود. Gateway نقطهٔ عبور همهٔ ترافیک خروجی است؛ جعل آن (مثلاً با ARP Spoofing) امکان شنود می‌دهد، پس فقط دستگاه‌هایی که نیاز دارند Gateway بگیرند."),
+        CalloutBlock("block:t8:ff24bec94da284c5", 9, "10", SourceTrace("#t8 10", null, "d2c9ad4ad6831a23927fc72b30de452831f65f66bd94fff1d309122a378a863a"), CalloutStyle.GENERIC, "چرا مهم است", "Gateway در خروجی شبکهٔ محلی مثل یک در است: دستگاه برای رسیدن به شبکه‌ای دیگر بسته را به آن می‌دهد، ولی برای ارتباط درون همان زیرشبکه معمولاً نیازی به آن ندارد. اگر Gateway اشتباه یا در دسترس نباشد، ارتباط با مقصدهای بیرون از زیرشبکه مختل می‌شود. Gateway نقطهٔ عبور همهٔ ترافیک خروجی است؛ جعل آن (مثلاً با ARP Spoofing) امکان شنود می‌دهد، پس فقط دستگاه‌هایی که نیاز دارند Gateway بگیرند.", listOf(
+                TextFragmentBlock("block:t8:c599d1919bb8578a", 11, "10.2", SourceTrace("#t8 10.2", null, "59891bb5007e2fb442d6a7058cefbbf8538a2b7a3d9c478b042346b945d89a57"), "Gateway در خروجی شبکهٔ محلی مثل یک در است: دستگاه برای رسیدن به شبکه‌ای دیگر بسته را به آن می‌دهد، ولی برای ارتباط درون همان زیرشبکه معمولاً نیازی به آن ندارد. اگر Gateway اشتباه یا در دسترس نباشد، ارتباط با مقصدهای بیرون از زیرشبکه مختل می‌شود. Gateway نقطهٔ عبور همهٔ ترافیک خروجی است؛ جعل آن (مثلاً با ARP Spoofing) امکان شنود می‌دهد، پس فقط دستگاه‌هایی که نیاز دارند Gateway بگیرند."),
             ))
 
     private fun block5(): ContentBlock =
-        LabBlock("block:t8:d94825b828ee1990", 12, "12", SourceTrace("#t8 .lab[1]", "null", "676e01973c9668a32afed12ec55437bf13e03ccd5468e703095cf19ee4fac8f7"), "lab:676e01973c9668a3")
+        LabBlock("block:t8:d94825b828ee1990", 12, "12", SourceTrace("#t8 .lab[1]", null, "676e01973c9668a32afed12ec55437bf13e03ccd5468e703095cf19ee4fac8f7"), "lab:676e01973c9668a3")
 
     private fun block6(): ContentBlock =
-        CalloutBlock("block:t8:25e655fe9b6cdb84", 13, "14", SourceTrace("#t8 14", "null", "83e57923cf50ee4f298cad2b881c3c4e6c0b2e76b6580d704af76d816755f3d8"), CalloutStyle.GENERIC, "تکمیلی — چه زمانی Gateway لازم است؟", "برای ارتباط با دستگاهی در همان زیرشبکه، معمولاً Gateway استفاده نمی‌شود؛ برای مقصد خارج از زیرشبکه، بسته به جدول مسیریابی به Gateway فرستاده می‌شود. آدرس Gateway باید در شبکه محلی قابل دسترسی باشد و مسیر برگشت نیز درست تنظیم شده باشد.", listOf(
-                TextFragmentBlock("block:t8:bc27e7eec33b9202", 15, "14.2", SourceTrace("#t8 14.2", "null", "5cec63658979bd4b17e2b06b64fb6701b2d32122653ca2fede9578ef52e1e5e0"), "برای ارتباط با دستگاهی در همان زیرشبکه، معمولاً Gateway استفاده نمی‌شود؛ برای مقصد خارج از زیرشبکه، بسته به جدول مسیریابی به Gateway فرستاده می‌شود. آدرس Gateway باید در شبکه محلی قابل دسترسی باشد و مسیر برگشت نیز درست تنظیم شده باشد."),
+        CalloutBlock("block:t8:25e655fe9b6cdb84", 13, "14", SourceTrace("#t8 14", null, "83e57923cf50ee4f298cad2b881c3c4e6c0b2e76b6580d704af76d816755f3d8"), CalloutStyle.GENERIC, "تکمیلی — چه زمانی Gateway لازم است؟", "برای ارتباط با دستگاهی در همان زیرشبکه، معمولاً Gateway استفاده نمی‌شود؛ برای مقصد خارج از زیرشبکه، بسته به جدول مسیریابی به Gateway فرستاده می‌شود. آدرس Gateway باید در شبکه محلی قابل دسترسی باشد و مسیر برگشت نیز درست تنظیم شده باشد.", listOf(
+                TextFragmentBlock("block:t8:bc27e7eec33b9202", 15, "14.2", SourceTrace("#t8 14.2", null, "5cec63658979bd4b17e2b06b64fb6701b2d32122653ca2fede9578ef52e1e5e0"), "برای ارتباط با دستگاهی در همان زیرشبکه، معمولاً Gateway استفاده نمی‌شود؛ برای مقصد خارج از زیرشبکه، بسته به جدول مسیریابی به Gateway فرستاده می‌شود. آدرس Gateway باید در شبکه محلی قابل دسترسی باشد و مسیر برگشت نیز درست تنظیم شده باشد."),
             ))
 
     private fun block7(): ContentBlock =
-        OmittedBlock("block:t8:44347319b1933523", 16, "16", SourceTrace("#t8 16", "null", "0003d9c59869ffe4d11bd15f77318a2ac39cb47788ea91e8950f31094b1fd4c1"), "motion_excluded_by_native_policy")
+        OmittedBlock("block:t8:44347319b1933523", 16, "16", SourceTrace("#t8 16", null, "0003d9c59869ffe4d11bd15f77318a2ac39cb47788ea91e8950f31094b1fd4c1"), "motion_excluded_by_native_policy")
 
     private fun block8(): ContentBlock =
-        CalloutBlock("block:t8:c030635ffa52eaf3", 17, "17", SourceTrace("#t8 17", "null", "5ea087d28e49e30ca6595ef71e4cc2e4b64a68b9ea0d6eeb9f64bd993bf9cab3"), CalloutStyle.SECTION, "تحلیل امنیتی اختصاصی این موضوع", "دارایی: مسیر خروج شبکه و مسیر ارتباط بین بخش‌ها.\nتهدید و عامل: جعل Gateway یا روتر جعلی برای شنود (Man-in-the-Middle)؛ ARP Spoofing.\nآسیب‌پذیری: تنظیم Gateway روی دستگاهی که به خارج از شبکه نیازی ندارد؛ نبود حفاظت ARP.\nپیامد: شنود یا تغییر تصویر؛ قطع ارتباط.\nکنترل و روش پیاده‌سازی: Gateway را فقط برای دستگاه‌هایی که نیاز دارند تنظیم کن؛ دوربین‌های بدون نیاز به اینترنت را بدون مسیر خروج یا با ACL خروجی نگه‌دار؛ فعال‌سازی DAI در صورت پشتیبانی.\nآزمون اثربخشی: جدول ARP چند دستگاه را بررسی کن: MAC مربوط به Gateway باید ثابت و شناخته‌شده باشد.\nمدارک و شواهد: جدول ARP نمونه، پیکربندی DAI، فهرست دستگاه‌های دارای Gateway.", listOf(
-                ListBlock("block:t8:ba1fee5d5dc0a989", 19, "17.2", SourceTrace("#t8 17.2", "null", "3e9ee005eeeb668f18fbc52799f3b52f302b5b149b941f6415dcbbf49cb06100"), false, listOf("دارایی: مسیر خروج شبکه و مسیر ارتباط بین بخش‌ها.", "تهدید و عامل: جعل Gateway یا روتر جعلی برای شنود (Man-in-the-Middle)؛ ARP Spoofing.", "آسیب‌پذیری: تنظیم Gateway روی دستگاهی که به خارج از شبکه نیازی ندارد؛ نبود حفاظت ARP.", "پیامد: شنود یا تغییر تصویر؛ قطع ارتباط.", "کنترل و روش پیاده‌سازی: Gateway را فقط برای دستگاه‌هایی که نیاز دارند تنظیم کن؛ دوربین‌های بدون نیاز به اینترنت را بدون مسیر خروج یا با ACL خروجی نگه‌دار؛ فعال‌سازی DAI در صورت پشتیبانی.", "آزمون اثربخشی: جدول ARP چند دستگاه را بررسی کن: MAC مربوط به Gateway باید ثابت و شناخته‌شده باشد.", "مدارک و شواهد: جدول ARP نمونه، پیکربندی DAI، فهرست دستگاه‌های دارای Gateway.")),
+        CalloutBlock("block:t8:c030635ffa52eaf3", 17, "17", SourceTrace("#t8 17", null, "5ea087d28e49e30ca6595ef71e4cc2e4b64a68b9ea0d6eeb9f64bd993bf9cab3"), CalloutStyle.SECTION, "تحلیل امنیتی اختصاصی این موضوع", "دارایی: مسیر خروج شبکه و مسیر ارتباط بین بخش‌ها.\nتهدید و عامل: جعل Gateway یا روتر جعلی برای شنود (Man-in-the-Middle)؛ ARP Spoofing.\nآسیب‌پذیری: تنظیم Gateway روی دستگاهی که به خارج از شبکه نیازی ندارد؛ نبود حفاظت ARP.\nپیامد: شنود یا تغییر تصویر؛ قطع ارتباط.\nکنترل و روش پیاده‌سازی: Gateway را فقط برای دستگاه‌هایی که نیاز دارند تنظیم کن؛ دوربین‌های بدون نیاز به اینترنت را بدون مسیر خروج یا با ACL خروجی نگه‌دار؛ فعال‌سازی DAI در صورت پشتیبانی.\nآزمون اثربخشی: جدول ARP چند دستگاه را بررسی کن: MAC مربوط به Gateway باید ثابت و شناخته‌شده باشد.\nمدارک و شواهد: جدول ARP نمونه، پیکربندی DAI، فهرست دستگاه‌های دارای Gateway.", listOf(
+                ListBlock("block:t8:ba1fee5d5dc0a989", 19, "17.2", SourceTrace("#t8 17.2", null, "3e9ee005eeeb668f18fbc52799f3b52f302b5b149b941f6415dcbbf49cb06100"), false, listOf("دارایی: مسیر خروج شبکه و مسیر ارتباط بین بخش‌ها.", "تهدید و عامل: جعل Gateway یا روتر جعلی برای شنود (Man-in-the-Middle)؛ ARP Spoofing.", "آسیب‌پذیری: تنظیم Gateway روی دستگاهی که به خارج از شبکه نیازی ندارد؛ نبود حفاظت ARP.", "پیامد: شنود یا تغییر تصویر؛ قطع ارتباط.", "کنترل و روش پیاده‌سازی: Gateway را فقط برای دستگاه‌هایی که نیاز دارند تنظیم کن؛ دوربین‌های بدون نیاز به اینترنت را بدون مسیر خروج یا با ACL خروجی نگه‌دار؛ فعال‌سازی DAI در صورت پشتیبانی.", "آزمون اثربخشی: جدول ARP چند دستگاه را بررسی کن: MAC مربوط به Gateway باید ثابت و شناخته‌شده باشد.", "مدارک و شواهد: جدول ARP نمونه، پیکربندی DAI، فهرست دستگاه‌های دارای Gateway.")),
             ))
 
     private fun block9(): ContentBlock =
-        QuizBlock("block:t8:2adddc2335a4f3e4", 20, "18", SourceTrace("#t8 .exercise[1]", "null", "8960dfcd779e01ff0a4e5f0155431732aa03d64c8065859c611cd0a3340d15ae"), "quiz:8960dfcd779e01ff")
+        QuizBlock("block:t8:2adddc2335a4f3e4", 20, "18", SourceTrace("#t8 .exercise[1]", null, "8960dfcd779e01ff0a4e5f0155431732aa03d64c8065859c611cd0a3340d15ae"), "quiz:8960dfcd779e01ff")
 
     private fun quiz0(): AcademyQuiz =
-        AcademyQuiz("quiz:8960dfcd779e01ff", SourceTrace("#t8 .exercise[1]", "null", "ad1e0336417d8b93e89d9a4ace56e1f0b900f9d0b89b72148fee9d46ab27ccdc"), "t8", 1, "دوربین و NVR در یک شبکه‌اند. برای دیدن همدیگر به Gateway نیاز دارند؟", listOf("بله، همیشه برای هر ارتباط", "فقط برای دوربین‌های 4K", "خیر؛ Gateway برای شبکه‌های دیگر است", "بله، چون بدون آن ARP کار نمی‌کند"), listOf(2), "وقتی دوربین و NVR در یک Subnet هستند، برای تبادل محلی مستقیم به Gateway نیاز ندارند؛ Gateway مسیر رسیدن به شبکه‌های دیگر را فراهم می‌کند.")
+        AcademyQuiz("quiz:8960dfcd779e01ff", SourceTrace("#t8 .exercise[1]", null, "ad1e0336417d8b93e89d9a4ace56e1f0b900f9d0b89b72148fee9d46ab27ccdc"), "t8", 1, "دوربین و NVR در یک شبکه‌اند. برای دیدن همدیگر به Gateway نیاز دارند؟", listOf("بله، همیشه برای هر ارتباط", "فقط برای دوربین‌های 4K", "خیر؛ Gateway برای شبکه‌های دیگر است", "بله، چون بدون آن ARP کار نمی‌کند"), listOf(2), "وقتی دوربین و NVR در یک Subnet هستند، برای تبادل محلی مستقیم به Gateway نیاز ندارند؛ Gateway مسیر رسیدن به شبکه‌های دیگر را فراهم می‌کند.")
 
     private fun lab0(): AcademyLab =
-        AcademyLab("lab:676e01973c9668a3", SourceTrace("#t8 .lab[1]", "null", "f5b6b07524864671a7b64349757f25e7da1678f6defff882d18aeb9c55e7fd1f"), "t8", 1, LabCategory.HTML_CONTROLS, "آزمایشگاه: آیا این دستگاه Gateway لازم دارد؟ IP دو دستگاه را وارد کن. IP دستگاه ۱ IP دستگاه ۲ Mask /24/25/16 تحلیل", listOf(
-                LabControl(5, "input", "gw-ip1", "null", "text", "192.168.1.50", emptyList()),
-                LabControl(8, "input", "gw-ip2", "null", "text", "192.168.1.200", emptyList()),
-                LabControl(11, "select", "gw-mask", "null", "null", "null", listOf(
+        AcademyLab("lab:676e01973c9668a3", SourceTrace("#t8 .lab[1]", null, "f5b6b07524864671a7b64349757f25e7da1678f6defff882d18aeb9c55e7fd1f"), "t8", 1, LabCategory.HTML_CONTROLS, "آزمایشگاه: آیا این دستگاه Gateway لازم دارد؟ IP دو دستگاه را وارد کن. IP دستگاه ۱ IP دستگاه ۲ Mask /24/25/16 تحلیل", listOf(
+                LabControl(5, "input", "gw-ip1", null, "text", "192.168.1.50", emptyList()),
+                LabControl(8, "input", "gw-ip2", null, "text", "192.168.1.200", emptyList()),
+                LabControl(11, "select", "gw-mask", null, null, null, listOf(
                     LabOption("24", "/24", true),
                     LabOption("25", "/25", false),
                     LabOption("16", "/16", false),
                 )),
-                LabControl(15, "button", "gw-btn", "null", "button", "null", emptyList()),
+                LabControl(15, "button", "gw-btn", null, "button", null, emptyList()),
             ), listOf("gw-res"), listOf(
-                LabScriptRef(8, "null", "8a18a317ffe27f39a6999b6739ddb32b0a9f01eeb858760bd310952e530450ad", 323239),
+                LabScriptRef(8, null, "8a18a317ffe27f39a6999b6739ddb32b0a9f01eeb858760bd310952e530450ad", 323239),
             ), safeRawHtml = "")
 }

@@ -9,7 +9,7 @@ object Chapter01T7Pack : NativeContentPack {
             schemaVersion = 1,
             sourceHtmlSha256 = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039",
             chapterGroups = listOf(
-                ChapterGroup("group:nav-01", "فصل ۱ — مبانی شبکه و آدرس‌دهی", 1, GroupKind.CHAPTER, listOf("t7"), SourceTrace("source-index:chapters[1]", "null", null)),
+                ChapterGroup("group:nav-01", "فصل ۱ — مبانی شبکه و آدرس‌دهی", 1, GroupKind.CHAPTER, listOf("t7"), SourceTrace("source-index:chapters[1]", null, null)),
             ),
             topics = listOf(
                 AcademyTopic(
@@ -34,24 +34,24 @@ object Chapter01T7Pack : NativeContentPack {
     }
 
     private fun block0(): ContentBlock =
-        TextFragmentBlock("block:t7:c2dc0df301f20db8", 1, "1", SourceTrace("#t7 1", "null", "924c1f6733f02505fbf7952cef8878ddc3c87e09fddf882b10a756dcd8a4a437"), "فصل ۱ · موضوع ۷")
+        TextFragmentBlock("block:t7:c2dc0df301f20db8", 1, "1", SourceTrace("#t7 1", null, "924c1f6733f02505fbf7952cef8878ddc3c87e09fddf882b10a756dcd8a4a437"), "فصل ۱ · موضوع ۷")
 
     private fun block1(): ContentBlock =
-        HeadingBlock("block:t7:25d7ecf30a7f9ca8", 2, "4", SourceTrace("#t7 4", "null", "49d3baac8dfeef55dc8054d7d7b7b2bed559016b26d22c86226ec77ae09f71df"), 2, "Subnet Mask", "")
+        HeadingBlock("block:t7:25d7ecf30a7f9ca8", 2, "4", SourceTrace("#t7 4", null, "49d3baac8dfeef55dc8054d7d7b7b2bed559016b26d22c86226ec77ae09f71df"), 2, "Subnet Mask", "")
 
     private fun block2(): ContentBlock =
-        CalloutBlock("block:t7:2f904c3bb4d69622", 3, "6", SourceTrace("#t7 6", "null", "1c4b6648b1938e84ece27336780c1809325fd148c135100b8e98cdec6d5a5b87"), CalloutStyle.GENERIC, "متن کامل PDF — بخش اول، سؤال ۸", "Subnet Mask مشخص می‌کند کدام قسمت IP مربوط به شبکه و کدام قسمت مربوط به Host است.\nمثال:\nIP: 192.168.1.100\nSubnet Mask: 255.255.255.0\nاین شبکه معمولاً به صورت /24 نیز نمایش داده می‌شود.", listOf(
-                TextFragmentBlock("block:t7:1a49b3aa49fb0211", 5, "6.2", SourceTrace("#t7 6.2", "null", "1aadf11d60d6a263f23431fdd971321ea9eef83e70e909937de5ddfd995fcaf6"), "Subnet Mask مشخص می‌کند کدام قسمت IP مربوط به شبکه و کدام قسمت مربوط به Host است.\nمثال:\nIP: 192.168.1.100\nSubnet Mask: 255.255.255.0\nاین شبکه معمولاً به صورت /24 نیز نمایش داده می‌شود."),
+        CalloutBlock("block:t7:2f904c3bb4d69622", 3, "6", SourceTrace("#t7 6", null, "1c4b6648b1938e84ece27336780c1809325fd148c135100b8e98cdec6d5a5b87"), CalloutStyle.GENERIC, "متن کامل PDF — بخش اول، سؤال ۸", "Subnet Mask مشخص می‌کند کدام قسمت IP مربوط به شبکه و کدام قسمت مربوط به Host است.\nمثال:\nIP: 192.168.1.100\nSubnet Mask: 255.255.255.0\nاین شبکه معمولاً به صورت /24 نیز نمایش داده می‌شود.", listOf(
+                TextFragmentBlock("block:t7:1a49b3aa49fb0211", 5, "6.2", SourceTrace("#t7 6.2", null, "1aadf11d60d6a263f23431fdd971321ea9eef83e70e909937de5ddfd995fcaf6"), "Subnet Mask مشخص می‌کند کدام قسمت IP مربوط به شبکه و کدام قسمت مربوط به Host است.\nمثال:\nIP: 192.168.1.100\nSubnet Mask: 255.255.255.0\nاین شبکه معمولاً به صورت /24 نیز نمایش داده می‌شود."),
             ))
 
     private fun block3(): ContentBlock =
-        CalloutBlock("block:t7:3d7bc70ef381d9d7", 6, "8", SourceTrace("#t7 8", "null", "e1ff0a25be9d6c77e5e288b687b45efb379687a760cc4d3d734953b3bdc9b8f0"), CalloutStyle.GENERIC, "چرا مهم است", "Mask مرز بخش شبکه و بخش دستگاه را در IP مشخص می‌کند، مثل تشخیص اینکه دو نشانی در یک محله‌اند یا نه (در /24 سه بخش اول آدرس شبکه است). اگر Mask اشتباه باشد، دستگاه مقصد محلی را شبکهٔ دیگر می‌بیند و ارتباط مختل می‌شود حتی با کابل سالم. Mask بزرگ‌تر از نیاز هم دامنهٔ Broadcast و سطح حمله را بزرگ می‌کند.", listOf(
-                TextFragmentBlock("block:t7:c317a245b8407d57", 8, "8.2", SourceTrace("#t7 8.2", "null", "b916fe425344f0ec38968ef7c6d4feff308b98a5000f3e88ca775a2f034c28bb"), "Mask مرز بخش شبکه و بخش دستگاه را در IP مشخص می‌کند، مثل تشخیص اینکه دو نشانی در یک محله‌اند یا نه (در /24 سه بخش اول آدرس شبکه است). اگر Mask اشتباه باشد، دستگاه مقصد محلی را شبکهٔ دیگر می‌بیند و ارتباط مختل می‌شود حتی با کابل سالم. Mask بزرگ‌تر از نیاز هم دامنهٔ Broadcast و سطح حمله را بزرگ می‌کند."),
+        CalloutBlock("block:t7:3d7bc70ef381d9d7", 6, "8", SourceTrace("#t7 8", null, "e1ff0a25be9d6c77e5e288b687b45efb379687a760cc4d3d734953b3bdc9b8f0"), CalloutStyle.GENERIC, "چرا مهم است", "Mask مرز بخش شبکه و بخش دستگاه را در IP مشخص می‌کند، مثل تشخیص اینکه دو نشانی در یک محله‌اند یا نه (در /24 سه بخش اول آدرس شبکه است). اگر Mask اشتباه باشد، دستگاه مقصد محلی را شبکهٔ دیگر می‌بیند و ارتباط مختل می‌شود حتی با کابل سالم. Mask بزرگ‌تر از نیاز هم دامنهٔ Broadcast و سطح حمله را بزرگ می‌کند.", listOf(
+                TextFragmentBlock("block:t7:c317a245b8407d57", 8, "8.2", SourceTrace("#t7 8.2", null, "b916fe425344f0ec38968ef7c6d4feff308b98a5000f3e88ca775a2f034c28bb"), "Mask مرز بخش شبکه و بخش دستگاه را در IP مشخص می‌کند، مثل تشخیص اینکه دو نشانی در یک محله‌اند یا نه (در /24 سه بخش اول آدرس شبکه است). اگر Mask اشتباه باشد، دستگاه مقصد محلی را شبکهٔ دیگر می‌بیند و ارتباط مختل می‌شود حتی با کابل سالم. Mask بزرگ‌تر از نیاز هم دامنهٔ Broadcast و سطح حمله را بزرگ می‌کند."),
             ))
 
     private fun block4(): ContentBlock =
-        CalloutBlock("block:t7:59b9e44ba0b95678", 9, "10", SourceTrace("#t7 10", "null", "91b7ab378c58b47296f7776692e149428f268ee603fce25b165910d8aa4c0d33"), CalloutStyle.EXAMPLE, "جدول Mask های رایج", "CIDR\nMask\nدستگاه\n/24\n255.255.255.0\n۲۵۴\n/25\n255.255.255.128\n۱۲۶\n/26\n255.255.255.192\n۶۲\n/27\n255.255.255.224\n۳۰", listOf(
-                TableBlock("block:t7:12f0ac53c28b9c79", 11, "10.3", SourceTrace("#t7 10.3", "null", "3c2f16a128b8b7413a29892f924ef06c61031179d26ba210f0b3d6b522dd6e64"), listOf(
+        CalloutBlock("block:t7:59b9e44ba0b95678", 9, "10", SourceTrace("#t7 10", null, "91b7ab378c58b47296f7776692e149428f268ee603fce25b165910d8aa4c0d33"), CalloutStyle.EXAMPLE, "جدول Mask های رایج", "CIDR\nMask\nدستگاه\n/24\n255.255.255.0\n۲۵۴\n/25\n255.255.255.128\n۱۲۶\n/26\n255.255.255.192\n۶۲\n/27\n255.255.255.224\n۳۰", listOf(
+                TableBlock("block:t7:12f0ac53c28b9c79", 11, "10.3", SourceTrace("#t7 10.3", null, "3c2f16a128b8b7413a29892f924ef06c61031179d26ba210f0b3d6b522dd6e64"), listOf(
                         listOf(
                             TableCell("CIDR", true, 1, 1),
                             TableCell("Mask", true, 1, 1),
@@ -81,38 +81,38 @@ object Chapter01T7Pack : NativeContentPack {
             ))
 
     private fun block5(): ContentBlock =
-        OmittedBlock("block:t7:2adbc8ebf4c11635", 12, "12", SourceTrace("#t7 12", "null", "02f857d5a238de4c6ef965fb05c03d224590ec98f8aafea0dc918c88849f6149"), "motion_excluded_by_native_policy")
+        OmittedBlock("block:t7:2adbc8ebf4c11635", 12, "12", SourceTrace("#t7 12", null, "02f857d5a238de4c6ef965fb05c03d224590ec98f8aafea0dc918c88849f6149"), "motion_excluded_by_native_policy")
 
     private fun block6(): ContentBlock =
-        LabBlock("block:t7:ae272de053db6d95", 13, "14", SourceTrace("#t7 .lab[1]", "null", "f125ea400af3783d4589affcf96032bf59f235f80a8e741ac5af132cc5197975"), "lab:f125ea400af3783d")
+        LabBlock("block:t7:ae272de053db6d95", 13, "14", SourceTrace("#t7 .lab[1]", null, "f125ea400af3783d4589affcf96032bf59f235f80a8e741ac5af132cc5197975"), "lab:f125ea400af3783d")
 
     private fun block7(): ContentBlock =
-        CalloutBlock("block:t7:3e4bb8b730ce8cfe", 14, "16", SourceTrace("#t7 16", "null", "eb9f9762e6225d52a9896db98c69ac0b54fa475ecf2d41c7674860a6874cdc82"), CalloutStyle.GENERIC, "تکمیلی — محاسبه زیرشبکه", "در شبکه IPv4 معمولی /24، آدرس شبکه و Broadcast قابل تخصیص به میزبان نیستند؛ بنابراین معمولاً ۲۵۴ آدرس میزبان قابل استفاده است. در طراحی، تعداد دوربین‌ها، NVR، درگاه مدیریت و رشد آینده را با هم بشمار و صرفاً از روی تعداد فعلی تصمیم نگیر.", listOf(
-                TextFragmentBlock("block:t7:e73c67510c5f7a0d", 16, "16.2", SourceTrace("#t7 16.2", "null", "d0c112a027f4ce0785610eceea1fd1a8193ec3d66f5d80c796b2374600716df2"), "در شبکه IPv4 معمولی /24، آدرس شبکه و Broadcast قابل تخصیص به میزبان نیستند؛ بنابراین معمولاً ۲۵۴ آدرس میزبان قابل استفاده است. در طراحی، تعداد دوربین‌ها، NVR، درگاه مدیریت و رشد آینده را با هم بشمار و صرفاً از روی تعداد فعلی تصمیم نگیر."),
+        CalloutBlock("block:t7:3e4bb8b730ce8cfe", 14, "16", SourceTrace("#t7 16", null, "eb9f9762e6225d52a9896db98c69ac0b54fa475ecf2d41c7674860a6874cdc82"), CalloutStyle.GENERIC, "تکمیلی — محاسبه زیرشبکه", "در شبکه IPv4 معمولی /24، آدرس شبکه و Broadcast قابل تخصیص به میزبان نیستند؛ بنابراین معمولاً ۲۵۴ آدرس میزبان قابل استفاده است. در طراحی، تعداد دوربین‌ها، NVR، درگاه مدیریت و رشد آینده را با هم بشمار و صرفاً از روی تعداد فعلی تصمیم نگیر.", listOf(
+                TextFragmentBlock("block:t7:e73c67510c5f7a0d", 16, "16.2", SourceTrace("#t7 16.2", null, "d0c112a027f4ce0785610eceea1fd1a8193ec3d66f5d80c796b2374600716df2"), "در شبکه IPv4 معمولی /24، آدرس شبکه و Broadcast قابل تخصیص به میزبان نیستند؛ بنابراین معمولاً ۲۵۴ آدرس میزبان قابل استفاده است. در طراحی، تعداد دوربین‌ها، NVR، درگاه مدیریت و رشد آینده را با هم بشمار و صرفاً از روی تعداد فعلی تصمیم نگیر."),
             ))
 
     private fun block8(): ContentBlock =
-        CalloutBlock("block:t7:90330e1885c5147f", 17, "18", SourceTrace("#t7 18", "null", "5e9fc78c0e18606c46c023c720066f931e9ccc8eafd531f7e6a1013713df45bb"), CalloutStyle.SECTION, "تحلیل امنیتی اختصاصی این موضوع", "دارایی: مرز منطقی شبکه‌ها؛ تعیین اینکه چه کسی هم‌دامنه است.\nتهدید و عامل: دسترسی ناخواستهٔ بین بازه‌ها؛ حمله با Broadcast در دامنهٔ بزرگ.\nآسیب‌پذیری: ماسک بزرگ‌تر از نیاز، یا ماسک نادرست روی یک دستگاه که رفتار مسیریابی را عوض می‌کند.\nپیامد: دامنهٔ Broadcast وسیع‌تر، سطح حملهٔ بیشتر، ارتباط غیرعمدی یا قطع ارتباط.\nکنترل و روش پیاده‌سازی: اندازهٔ زیرشبکه را متناسب با تعداد واقعی دستگاه‌ها و رشد برنامه‌ریزی‌شده انتخاب کن؛ هر زیرشبکه را یک حوزهٔ اعتماد بدان.\nآزمون اثربخشی: ماسک هر دستگاه را با طرح مقایسه کن؛ ارتباط بین بازه‌ها را مطابق ماتریس آزمون کن.\nمدارک و شواهد: جدول زیرشبکه‌ها، خروجی پیکربندی IP دستگاه‌ها.", listOf(
-                ListBlock("block:t7:c6e4022c996553a4", 19, "18.2", SourceTrace("#t7 18.2", "null", "3e8eee3fb8ecb151cd658dd49247db6bd5f6422986a0853beede6557f33dadeb"), false, listOf("دارایی: مرز منطقی شبکه‌ها؛ تعیین اینکه چه کسی هم‌دامنه است.", "تهدید و عامل: دسترسی ناخواستهٔ بین بازه‌ها؛ حمله با Broadcast در دامنهٔ بزرگ.", "آسیب‌پذیری: ماسک بزرگ‌تر از نیاز، یا ماسک نادرست روی یک دستگاه که رفتار مسیریابی را عوض می‌کند.", "پیامد: دامنهٔ Broadcast وسیع‌تر، سطح حملهٔ بیشتر، ارتباط غیرعمدی یا قطع ارتباط.", "کنترل و روش پیاده‌سازی: اندازهٔ زیرشبکه را متناسب با تعداد واقعی دستگاه‌ها و رشد برنامه‌ریزی‌شده انتخاب کن؛ هر زیرشبکه را یک حوزهٔ اعتماد بدان.", "آزمون اثربخشی: ماسک هر دستگاه را با طرح مقایسه کن؛ ارتباط بین بازه‌ها را مطابق ماتریس آزمون کن.", "مدارک و شواهد: جدول زیرشبکه‌ها، خروجی پیکربندی IP دستگاه‌ها.")),
+        CalloutBlock("block:t7:90330e1885c5147f", 17, "18", SourceTrace("#t7 18", null, "5e9fc78c0e18606c46c023c720066f931e9ccc8eafd531f7e6a1013713df45bb"), CalloutStyle.SECTION, "تحلیل امنیتی اختصاصی این موضوع", "دارایی: مرز منطقی شبکه‌ها؛ تعیین اینکه چه کسی هم‌دامنه است.\nتهدید و عامل: دسترسی ناخواستهٔ بین بازه‌ها؛ حمله با Broadcast در دامنهٔ بزرگ.\nآسیب‌پذیری: ماسک بزرگ‌تر از نیاز، یا ماسک نادرست روی یک دستگاه که رفتار مسیریابی را عوض می‌کند.\nپیامد: دامنهٔ Broadcast وسیع‌تر، سطح حملهٔ بیشتر، ارتباط غیرعمدی یا قطع ارتباط.\nکنترل و روش پیاده‌سازی: اندازهٔ زیرشبکه را متناسب با تعداد واقعی دستگاه‌ها و رشد برنامه‌ریزی‌شده انتخاب کن؛ هر زیرشبکه را یک حوزهٔ اعتماد بدان.\nآزمون اثربخشی: ماسک هر دستگاه را با طرح مقایسه کن؛ ارتباط بین بازه‌ها را مطابق ماتریس آزمون کن.\nمدارک و شواهد: جدول زیرشبکه‌ها، خروجی پیکربندی IP دستگاه‌ها.", listOf(
+                ListBlock("block:t7:c6e4022c996553a4", 19, "18.2", SourceTrace("#t7 18.2", null, "3e8eee3fb8ecb151cd658dd49247db6bd5f6422986a0853beede6557f33dadeb"), false, listOf("دارایی: مرز منطقی شبکه‌ها؛ تعیین اینکه چه کسی هم‌دامنه است.", "تهدید و عامل: دسترسی ناخواستهٔ بین بازه‌ها؛ حمله با Broadcast در دامنهٔ بزرگ.", "آسیب‌پذیری: ماسک بزرگ‌تر از نیاز، یا ماسک نادرست روی یک دستگاه که رفتار مسیریابی را عوض می‌کند.", "پیامد: دامنهٔ Broadcast وسیع‌تر، سطح حملهٔ بیشتر، ارتباط غیرعمدی یا قطع ارتباط.", "کنترل و روش پیاده‌سازی: اندازهٔ زیرشبکه را متناسب با تعداد واقعی دستگاه‌ها و رشد برنامه‌ریزی‌شده انتخاب کن؛ هر زیرشبکه را یک حوزهٔ اعتماد بدان.", "آزمون اثربخشی: ماسک هر دستگاه را با طرح مقایسه کن؛ ارتباط بین بازه‌ها را مطابق ماتریس آزمون کن.", "مدارک و شواهد: جدول زیرشبکه‌ها، خروجی پیکربندی IP دستگاه‌ها.")),
             ))
 
     private fun block9(): ContentBlock =
-        QuizBlock("block:t7:81e4ab300a10ca50", 20, "19", SourceTrace("#t7 .exercise[1]", "null", "257a7607334d92a5acbd379fd4114f91022f78a416170c486906bf9e76f2ee68"), "quiz:257a7607334d92a5")
+        QuizBlock("block:t7:81e4ab300a10ca50", 20, "19", SourceTrace("#t7 .exercise[1]", null, "257a7607334d92a5acbd379fd4114f91022f78a416170c486906bf9e76f2ee68"), "quiz:257a7607334d92a5")
 
     private fun block10(): ContentBlock =
-        QuizBlock("block:t7:25d81a8bf230503c", 21, "21", SourceTrace("#t7 .exercise[2]", "null", "e1b336f26ae44e62401189b9e942001474f09f9c65742072201b1167763d0e7d"), "quiz:e1b336f26ae44e62")
+        QuizBlock("block:t7:25d81a8bf230503c", 21, "21", SourceTrace("#t7 .exercise[2]", null, "e1b336f26ae44e62401189b9e942001474f09f9c65742072201b1167763d0e7d"), "quiz:e1b336f26ae44e62")
 
     private fun block11(): ContentBlock =
-        PracticeBlock("block:t7:37570af5426e5727", 22, "generated.practice_ref.22", SourceTrace("practice-bank:1/items/p7-3", "null", "0250050f45c39a8edd49abbeea45bf98741f32b6a5cef49f2e216085f35d9263"), "practice:p7-3")
+        PracticeBlock("block:t7:37570af5426e5727", 22, "generated.practice_ref.22", SourceTrace("practice-bank:1/items/p7-3", null, "0250050f45c39a8edd49abbeea45bf98741f32b6a5cef49f2e216085f35d9263"), "practice:p7-3")
 
     private fun block12(): ContentBlock =
-        PracticeBlock("block:t7:7e1c8b8ebf7598bd", 23, "generated.practice_ref.23", SourceTrace("practice-bank:1/items/p7-4", "null", "8406f90db241934d7d0c7a193587f6a04b59916c13d9973742a14370079bbec9"), "practice:p7-4")
+        PracticeBlock("block:t7:7e1c8b8ebf7598bd", 23, "generated.practice_ref.23", SourceTrace("practice-bank:1/items/p7-4", null, "8406f90db241934d7d0c7a193587f6a04b59916c13d9973742a14370079bbec9"), "practice:p7-4")
 
     private fun quiz0(): AcademyQuiz =
-        AcademyQuiz("quiz:257a7607334d92a5", SourceTrace("#t7 .exercise[1]", "null", "99bf90fcd7f3dfae1b93c9820558198a225f308f444d8454a6c3f4c9a2159282"), "t7", 1, "۱. دوربین 192.168.1.50/24 و NVR 192.168.1.200/24. در یک شبکه‌اند؟", listOf("فقط با اتصال مستقیم با کابل", "بله، هر دو 192.168.1.X با Mask /24", "بستگی به برند دوربین دارد", "خیر، چون عدد آخر IP متفاوت است"), listOf(1), "در /24، سه اکتت اول شناسه شبکه‌اند؛ هر دو آدرس به 192.168.1.0/24 تعلق دارند. کابل مستقیم یا برند سازنده، نتیجه محاسبه Subnet را عوض نمی‌کند.")
+        AcademyQuiz("quiz:257a7607334d92a5", SourceTrace("#t7 .exercise[1]", null, "99bf90fcd7f3dfae1b93c9820558198a225f308f444d8454a6c3f4c9a2159282"), "t7", 1, "۱. دوربین 192.168.1.50/24 و NVR 192.168.1.200/24. در یک شبکه‌اند؟", listOf("فقط با اتصال مستقیم با کابل", "بله، هر دو 192.168.1.X با Mask /24", "بستگی به برند دوربین دارد", "خیر، چون عدد آخر IP متفاوت است"), listOf(1), "در /24، سه اکتت اول شناسه شبکه‌اند؛ هر دو آدرس به 192.168.1.0/24 تعلق دارند. کابل مستقیم یا برند سازنده، نتیجه محاسبه Subnet را عوض نمی‌کند.")
 
     private fun quiz1(): AcademyQuiz =
-        AcademyQuiz("quiz:e1b336f26ae44e62", SourceTrace("#t7 .exercise[2]", "null", "2b04d5c30332dfa73c2720556c544830ee49d8bcfbd1dbd06e9ba4135dae7293"), "t7", 2, "۲. در شبکه /26 چند دستگاه قابل استفاده است؟", listOf("۶۲", "۳۰", "۲۵۴", "۱۲۶"), listOf(0), "در /26 شش بیت برای Host باقی می‌ماند؛ ۶۴ آدرس کل وجود دارد و در زیرشبکه معمولی ۶۲ آدرس میزبان قابل‌استفاده است، چون آدرس شبکه و Broadcast کنار گذاشته می‌شوند.")
+        AcademyQuiz("quiz:e1b336f26ae44e62", SourceTrace("#t7 .exercise[2]", null, "2b04d5c30332dfa73c2720556c544830ee49d8bcfbd1dbd06e9ba4135dae7293"), "t7", 2, "۲. در شبکه /26 چند دستگاه قابل استفاده است؟", listOf("۶۲", "۳۰", "۲۵۴", "۱۲۶"), listOf(0), "در /26 شش بیت برای Host باقی می‌ماند؛ ۶۴ آدرس کل وجود دارد و در زیرشبکه معمولی ۶۲ آدرس میزبان قابل‌استفاده است، چون آدرس شبکه و Broadcast کنار گذاشته می‌شوند.")
 
     private fun practice0(): AcademyPractice =
         AcademyPractice("practice:p7-3", SourceTrace("practice-bank:1/items/p7-3", null, null), "p7-3", 7, "t7", 1, 2, PracticeType.NUMERIC, "محاسبهٔ میزبان‌های Subnet", "در شبکهٔ 192.168.10.0/27 چند آدرس میزبان قابل‌استفاده وجود دارد؟", emptyList(), PracticeAnswer.Numeric(30.0, 0.0, "آدرس"), "/27 یعنی ۳۲ آدرس؛ آدرس شبکه و Broadcast کنار می‌روند، پس ۳۰ میزبان.", "فراموش‌کردن کم‌کردن آدرس شبکه و Broadcast (جواب ۳۲).", null, emptyMap())
@@ -121,17 +121,17 @@ object Chapter01T7Pack : NativeContentPack {
         AcademyPractice("practice:p7-4", SourceTrace("practice-bank:1/items/p7-4", null, null), "p7-4", 7, "t7", 1, 2, PracticeType.SINGLE, "هم‌شبکه بودن", "لپ‌تاپ 192.168.1.10/24 و دوربین 192.168.2.20/24 است. بدون روتر وضعیت چیست؟", listOf("هم‌شبکه نیستند؛ برای ارتباط به روتر یا تغییر IP نیاز است", "هم‌شبکه‌اند چون هر دو با 192.168 شروع می‌شوند و ماسک یکسان است", "هم‌شبکه‌اند چون ماسک هر دو یکسان است", "فقط پورت RTSP برای ارتباط مشکل دارد"), PracticeAnswer.Single(0), "با /24 سه بخش اول باید یکی باشد؛ 1 و 2 زیرشبکه‌های متفاوت‌اند.", "یکسان‌بودن ماسک یا پیشوند 192.168 به‌تنهایی کافی نیست.", null, emptyMap())
 
     private fun lab0(): AcademyLab =
-        AcademyLab("lab:f125ea400af3783d", SourceTrace("#t7 .lab[1]", "null", "6b97b2bdc994be4a975579d734bc604893e0b17b9171197e7559b094697faba2"), "t7", 1, LabCategory.HTML_CONTROLS, "آزمایشگاه: آیا دو دستگاه در یک شبکه‌اند؟ IP دوربین، IP NVR و Mask را وارد کن. IP دوربین IP NVR Mask (پیشوند) /16 — 255.255.0.0 /24 — 255.255.255.0 /25 — 255.255", listOf(
-                LabControl(5, "input", "sb-cam", "null", "text", "192.168.1.50", emptyList()),
-                LabControl(8, "input", "sb-nvr", "null", "text", "192.168.1.200", emptyList()),
-                LabControl(11, "select", "sb-mask", "null", "null", "null", listOf(
+        AcademyLab("lab:f125ea400af3783d", SourceTrace("#t7 .lab[1]", null, "6b97b2bdc994be4a975579d734bc604893e0b17b9171197e7559b094697faba2"), "t7", 1, LabCategory.HTML_CONTROLS, "آزمایشگاه: آیا دو دستگاه در یک شبکه‌اند؟ IP دوربین، IP NVR و Mask را وارد کن. IP دوربین IP NVR Mask (پیشوند) /16 — 255.255.0.0 /24 — 255.255.255.0 /25 — 255.255", listOf(
+                LabControl(5, "input", "sb-cam", null, "text", "192.168.1.50", emptyList()),
+                LabControl(8, "input", "sb-nvr", null, "text", "192.168.1.200", emptyList()),
+                LabControl(11, "select", "sb-mask", null, null, null, listOf(
                     LabOption("16", "/16 — 255.255.0.0", false),
                     LabOption("24", "/24 — 255.255.255.0", true),
                     LabOption("25", "/25 — 255.255.255.128", false),
                     LabOption("26", "/26 — 255.255.255.192", false),
                 )),
-                LabControl(16, "button", "sb-btn", "null", "button", "null", emptyList()),
+                LabControl(16, "button", "sb-btn", null, "button", null, emptyList()),
             ), listOf("sb-res"), listOf(
-                LabScriptRef(8, "null", "8a18a317ffe27f39a6999b6739ddb32b0a9f01eeb858760bd310952e530450ad", 323239),
+                LabScriptRef(8, null, "8a18a317ffe27f39a6999b6739ddb32b0a9f01eeb858760bd310952e530450ad", 323239),
             ), safeRawHtml = "")
 }

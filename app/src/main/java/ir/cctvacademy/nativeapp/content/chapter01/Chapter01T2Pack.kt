@@ -9,7 +9,7 @@ object Chapter01T2Pack : NativeContentPack {
             schemaVersion = 1,
             sourceHtmlSha256 = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039",
             chapterGroups = listOf(
-                ChapterGroup("group:nav-01", "فصل ۱ — مبانی شبکه و آدرس‌دهی", 1, GroupKind.CHAPTER, listOf("t2"), SourceTrace("source-index:chapters[1]", "null", null)),
+                ChapterGroup("group:nav-01", "فصل ۱ — مبانی شبکه و آدرس‌دهی", 1, GroupKind.CHAPTER, listOf("t2"), SourceTrace("source-index:chapters[1]", null, null)),
             ),
             topics = listOf(
                 AcademyTopic(
