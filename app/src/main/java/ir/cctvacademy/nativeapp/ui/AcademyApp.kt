@@ -560,8 +560,8 @@ private fun TopicScreen(id: String, nav: androidx.navigation.NavHostController, 
                     contentPadding = PaddingValues(14.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    if (pictures.isNotEmpty()) item(key = "topic-pictures") { TopicPictures(pictures) }
                     keyNote?.let { note -> item(key = "key-note") { KeyNoteCard(note) { jumpTo(note.blockIndex) } } }
+                    if (pictures.isNotEmpty()) item(key = "topic-pictures") { TopicPictures(pictures) }
                     items(
                         fixtureTopic.blocks,
                         key = { it.id }
