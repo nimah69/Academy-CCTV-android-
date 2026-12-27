@@ -2,8 +2,8 @@
 
 - مخزن: `nimah69/Academy-CCTV-android-`
 - شاخه: `audit/native-migration-baseline`
-- تاریخ: ۲۰۲۶-۱۲-۲۸
-- نوع بررسی: خواندن کد و ساختار؛ بدون حذف فایل قدیمی و بدون تغییر main
+- تاریخ به‌روزرسانی: ۲۰۲۶-۱۲-۲۸
+- آخرین commit معماری استقلال: `17450fb2461f084c214f1a488fe2b95025fa7594`
 
 ## اصل غیرقابل‌مذاکره
 
@@ -15,106 +15,66 @@ JSON و HTML قدیمی فقط منابع تاریخی برای تطبیق هس�
 
 ---
 
+## پیشرفت اجرایی این نوبت
+
+| کار | وضعیت |
+|-----|--------|
+| ماتریس وابستگی Runtime/Build | ثبت شد |
+| سخت‌کردن `NativeContentRepository` (مسیر legacy صریح + فلگ `usedLegacyJsonFallback`) | انجام شد |
+| تست قرارداد استقلال `NativeIndependenceContractTest` | اضافه شد |
+| Workflow جدا `native-independence.yml` روی شاخه ممیزی | اضافه شد |
+| مهاجرت درس‌های بیشتر فصل ۱ | هنوز ۲ از ۱۹ |
+| حذف JSON از مسیر Runtime | انجام نشده (تا تکمیل محتوا ممنوع) |
+| حذف build_chapter از android.yml روی main | انجام نشده (مرز شاخه رعایت شد) |
+
+---
+
 ## ۱. وابستگی‌های Runtime (مسیر اجرا)
 
 | مسیر فایل | کلاس / تابع | نوع وابستگی | کاربرد فعلی | اثر حذف | جایگزین بومی | تست لازم |
-|-----------|-------------|-------------|'-------------|---------|--------------|----------|
-| `app/.../content/NativeContentRepository.kt` | `load()` | خواندن Assets JSON | بارگذاری `content-samples-v1.json` و `chapter-*-native.json` | اکثر درس‌ها ناپدید می‌شوند | `NativeContentRegistry` + packs کامل | تست بدون حضور فایل‌های JSON در Assets |
-| `app/.../content/ContentFixtureReader.kt` | `readBundle`, `readTopics`, ... | `JSONObject` / `JSONArray` | تبدیل JSON به مدل Kotlin | از دست رفتن مسیر fallback | حذف پس از مهاجرت کامل فصل‌ها | جست‌وجوی استاتیک برای `org.json` |
-| `app/.../content/PackagedAppendixLoader.kt` | `load`, `loadFirstValid` | خواندن `.json` / `.json.gz` | بارگذاری پیوست‌های A–I | پیوست‌ها خالی می‌شوند | `NativeContentPack` برای هر پیوست | تست بارگذاری بدون asset JSON |
-| `app/.../content/AppendixEContent.kt` | parse مستقیم | JSON | مدل اختصاصی پیوست E | از دست رفتن چالش‌های عملیاتی | Kotlin typed pack | parity با تعداد چالش‌ها |
-| `app/.../content/InterviewQuestions.kt` | parse مستقیم | JSON | پیوست H | از دست رفتن بانک مصاحبه | Kotlin typed pack | parity سوالات |
-| `app/.../content/FormCardPrintHtml.kt` | تولید HTML | HTML تولیدی | چاپ فرم | چاپ از کار می‌افتد | Compose Print / PDF بومی | تست خروجی چاپ بدون WebView |
-| `app/src/main/assets/*.json*` | دارایی‌ها | فایل JSON | منبع فعلی اکثر محتوا | شکست بارگذاری | داده داخل packs Kotlin | APK بدون این فایل‌ها |
+|-----------|-------------|-------------|-------------|---------|--------------|----------|
+| `NativeContentRepository.kt` | `load()` | خواندن Assets JSON | fallback برای محتوای مهاجرت‌نشده | اکثر درس‌ها ناپدید می‌شوند | `NativeContentRegistry` کامل | APK بدون JSON + تست واحد |
+| `ContentFixtureReader.kt` | `readBundle` و … | `JSONObject`/`JSONArray` | تبدیل JSON به مدل | از دست رفتن fallback | حذف پس از مهاجرت کامل | جست‌وجوی استاتیک `org.json` |
+| `PackagedAppendixLoader.kt` | `load` | `.json` / `.json.gz` | پیوست‌های A–I | پیوست‌ها خالی | Native packs پیوست | تست بدون asset |
+| `AppendixEContent.kt` / `InterviewQuestions.kt` | parse | JSON | E و H | از دست رفتن محتوا | Kotlin pack | parity |
+| `FormCardPrintHtml.kt` | HTML تولیدی | چاپ فرم | چاپ از کار می‌افتد | Compose/PDF بومی | تست چاپ |
+| `app/src/main/assets/*.json*` | دارایی | منبع فعلی | شکست بارگذاری | داده داخل packs | APK بدون این فایل‌ها |
 
-### وضعیت فعلی Native Registry
+### فلگ‌های جدید Runtime
 
-- فایل: `NativeContentRegistry.kt`
-- بسته‌های ثبت‌شده: ۲ (`ChapterOneLessonOnePack`, `ChapterOneLessonTwoPack`)
-- درس‌های مهاجرت‌شده: `t1`, `t2`
-- رفتار Repository: Native اولویت دارد؛ شناسه‌های مهاجرت‌نشده از JSON می‌آیند
+- `NativeContentRepository.usedLegacyJsonFallback` — اگر `true` باشد، هنوز JSON خوانده شده است.
+- `NativeContentRepository.nativeTopicIds` — شناسه‌هایی که از Kotlin آمده‌اند.
 
 ---
 
 ## ۲. وابستگی‌های Build و CI
 
-| مسیر | نوع | کاربرد | اثر حذف | جایگزین |
-|------|-----|--------|---------|----------|
-| `source/source-index.json` (~۸٫۵ MB) | ورودی مهاجرت | تولید فصل‌ها و Fixture | اسکریپت‌های build شکست می‌خورند | Exporter یک‌طرفه از Registry |
-| `tools/build_chapter_*.py` | تولید محتوا | ساخت JSON فصل‌ها قبل از Gradle | فصل‌های تولیدشده غایب می‌شوند | حذف از مسیر Build APK |
-| `tools/build_chapters.py` | تولید محتوا | تجمیع فصل‌ها | همان | همان |
-| `tools/validate_*.py` | اعتبارسنجی JSON | چک Schema و پیوست‌ها | Job اعتبارسنجی شکست می‌خورد | تست‌های Kotlin روی Registry |
-| `.github/workflows/android.yml` | CI | اجرای اسکریپت‌های تولید و validate قبل از Gradle | Build فعلی متوقف می‌شود | Job جدا برای ممیزی تاریخی + Build خالص Native |
-| `tools/content-migration/` | ابزار مهاجرت | استخراج از منبع قدیمی | فقط ابزار تاریخی | نگه‌داری اختیاری خارج از مسیر APK |
-
-### شواهد CI (android.yml)
-
-قبل از Gradle این مراحل اجباری‌اند:
-
-1. `python tools/build_chapter_01.py` … `build_chapter_28_afta.py`
-2. `validate_native_fixture.py` روی `content-samples-v1.json`
-3. validate روی تمام appendix-*-native.json.gz
-
-این یعنی حتی اگر Runtime را کامل Native کنیم، بدون اصلاح CI، Build همچنان به JSON وابسته است.
+| مسیر | نوع | وضعیت |
+|------|-----|--------|
+| `source/source-index.json` | ورودی مهاجرت | هنوز در مخزن |
+| `tools/build_chapter_*.py` | تولید JSON فصل | هنوز در `android.yml` |
+| `.github/workflows/android.yml` | CI اصلی (main) | وابسته به JSON |
+| `.github/workflows/native-independence.yml` | CI قرارداد Native | **جدید** — بدون pipeline مهاجرت |
 
 ---
 
-## ۳. وابستگی‌های تست
+## ۳. معیار حذف وابستگی (پذیرش استقلال)
 
-| مسیر | وابستگی | وضعیت |
-|------|----------|--------|
-| `app/src/test/.../NativeContentRegistryTest.kt` | ندارد (Registry) | اضافه‌شده؛ اجرا نشده |
-| `app/src/test/.../NativeLessonParityTest.kt` | مقایسه با Parser JSON | اضافه‌شده؛ اجرا نشده |
-| `app/src/androidTest/...` | Fixture و جریان UI | نیاز به بررسی پس از مهاجرت بیشتر |
-
----
-
-## ۴. آنچه هنوز HTML/JSON نیست اما باید تعیین تکلیف شود
-
-| مورد | وضعیت | تصمیم پیشنهادی |
-|------|--------|----------------|
-| `FormCardPrintHtml.kt` | HTML تولیدی برای چاپ | جایگزینی با Compose Print یا PDF بومی |
-| `safeRawHtml` در مدل‌ها | فیلد باقی‌مانده از دوران HTML | فقط برای ردپای تاریخی؛ Runtime نباید رندر کند |
-| `OmittedBlock` | صریح برای رسانه/شکل حذف‌شده | تا تأمین asset بومی نگه داشته شود |
-| تصاویر در `Pics/` | WebP محلی | مجاز؛ وابستگی شبکه ندارد |
+1. جست‌وجوی استاتیک برای `JSONObject`/`JSONArray` در مسیر محتوای آموزشی صفر (یا فقط کد موقتی علامت‌گذاری‌شده).
+2. APK بدون `content-samples-v1.json` و `chapter-*-native.json` و `appendix-*-native.json.gz` کامل کار کند.
+3. CI ساخت APK بدون `build_chapter_*.py`.
+4. تمام فصل‌ها/پیوست‌ها/آزمون‌ها/تمرین‌ها/آزمایشگاه‌ها در Registry.
+5. تست واحد + Instrumentation + آفلاین موفق.
+6. حفظ داده کاربر پس از ارتقا.
 
 ---
 
-## ۵. معیار حذف وابستگی (پذیرش استقلال)
+## ۴. اولویت اجرای باقی‌مانده
 
-استقلال فقط وقتی تأیید می‌شود که **همه** موارد زیر برقرار باشند:
+1. مهاجرت ۱۷ درس باقی‌مانده فصل ۱ به packs Kotlin.
+2. مهاجرت یک پیوست کامل (ترجیح: I یا F).
+3. اتصال `native-independence.yml` به گزارش پوشش Registry.
+4. پس از پوشش کافی: حذف خواندن JSON از Repository و Loaderها روی همین شاخه ممیزی.
+5. فقط پس از تأیید معیارها و دستور صریح: حذف دارایی‌های قدیمی و اصلاح `android.yml` روی مسیر انتشار.
 
-1. جست‌وجوی استاتیک در `app/src/main` برای `JSONObject`، `JSONArray`، `org.json` در مسیر محتوای آموزشی صفر باشد (به‌جز کد موقتی صریحاً علامت‌گذاری‌شده).
-2. APK بدون فایل‌های `content-samples-v1.json` و `chapter-*-native.json` و `appendix-*-native.json.gz` قابل اجرا باشد.
-3. CI بدون اجرای `build_chapter_*.py` و validateهای JSON قدیمی، APK بسازد.
-4. تمام فصل‌ها، پیوست‌ها، آزمون‌ها، تمرین‌ها، آزمایشگاه‌ها و جداول در Registry باشند.
-5. تست واحد + Instrumentation + آزمون آفلاین موفق باشند.
-6. داده کاربر (Room/DataStore) پس از ارتقا حفظ شود.
-
----
-
-## ۶. وضعیت پیشرفت (۲۰۲۶-۱۲-۲۸)
-
-| حوزه | وضعیت |
-|------|--------|
-| قرارداد Native Pack + Registry | پیاده‌سازی‌شده |
-| ادغام اولویت‌دار Native | پیاده‌سازی‌شده |
-| درس‌های مهاجرت‌شده | ۲ از ~۳۸۳ |
-| پیوست‌های مهاجرت‌شده به Kotlin خالص | ۰ از ۹ (E و H مدل اختصاصی دارند اما هنوز JSON می‌خوانند) |
-| حذف JSON از Runtime | انجام نشده |
-| حذف JSON از CI Build path | انجام نشده |
-| اجرای تست Gradle روی این شاخه | انجام نشده |
-
----
-
-## ۷. گام‌های فوری بعدی (ترتیب پیشنهادی)
-
-1. مهاجرت بقیه ۱۹ درس فصل ۱ به packs Kotlin.
-2. مهاجرت یک پیوست کامل (ترجیحاً I یا F به‌خاطر حجم کمتر) به Native Pack.
-3. افزودن تست «بارگذاری بدون JSON» که با خالی‌کردن اجباری مسیر Assets شکست بخورد مگر Registry کامل باشد.
-4. جدا کردن Job CI مهاجرت تاریخی از Job ساخت APK.
-5. پس از تکمیل فصل‌ها و پیوست‌ها: حذف خواندن JSON از Repository و Loaderها.
-
----
-
-**این سند ادعا نمی‌کند مهاجرت کامل شده است.** فقط نقشه وابستگی‌های قابل مشاهده و معیار حذف آن‌ها را ثبت می‌کند.
+**این سند ادعا نمی‌کند مهاجرت کامل شده است.**
