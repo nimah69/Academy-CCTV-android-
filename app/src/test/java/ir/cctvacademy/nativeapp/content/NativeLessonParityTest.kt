@@ -88,8 +88,8 @@ class NativeLessonParityTest {
     @Test
     fun nativeLessonContainsNoRawHtmlSnapshots() {
         val native = NativeContentRegistry.load()!!
-        val topic = native.topics.single { it.id == "t1" }
-        assertNull(topic.source.safeRawHtml)
+        val topics = native.topics.filter { it.id == "t1" || it.id == "t2" }
+        assertEquals(2, topics.size)
         fun assertClean(block: ContentBlock) {
             assertNull(block.source.safeRawHtml)
             when (block) {
@@ -98,7 +98,10 @@ class NativeLessonParityTest {
                 else -> Unit
             }
         }
-        topic.blocks.forEach(::assertClean)
+        topics.forEach { topic ->
+            assertNull(topic.source.safeRawHtml)
+            topic.blocks.forEach(::assertClean)
+        }
     }
 
     @Test
@@ -108,6 +111,7 @@ class NativeLessonParityTest {
         )
         val merged = ContentBundleMerger.merge(NativeContentRegistry.load()!!, legacy)
         assertTrue(merged.topics.any { it.id == "t1" })
+        assertTrue(merged.topics.any { it.id == "t2" })
         assertTrue(merged.topics.any { it.id == "t14" })
         assertTrue(merged.topics.any { it.id == "t109" })
         assertTrue(merged.topics.any { it.id == "t382" })
