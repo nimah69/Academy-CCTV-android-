@@ -52,7 +52,7 @@ object NativeContentRegistry {
         requireUnique("internal reference", packs.flatMap { it.bundle.internalReferences }.map { it.id })
 
         return packs.drop(1).fold(first) { merged, pack ->
-            ContentFixtureReader.mergeBundles(merged, pack.bundle)
+            ContentBundleMerger.merge(merged, pack.bundle)
         }
     }
 
