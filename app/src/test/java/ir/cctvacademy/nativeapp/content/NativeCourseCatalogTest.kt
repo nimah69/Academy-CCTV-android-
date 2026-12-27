@@ -16,6 +16,7 @@ class NativeCourseCatalogTest {
         assertEquals(383, chapterTopicIds.size)
         assertEquals(383, chapterTopicIds.toSet().size)
         assertEquals(NativeCourseCatalog.topics.map { it.id }.toSet(), chapterTopicIds.toSet())
+        assertEquals(chapterTopicIds, NativeCourseCatalog.topics.map { it.id })
     }
 
     @Test
@@ -33,7 +34,18 @@ class NativeCourseCatalogTest {
     }
 
     @Test
-    fun appendixNavigationIsNotMisrepresentedAsAnEmptyCourseChapter() {
+    fun learningNumbersRemainIndependentAndComplete() {
+        assertEquals(375, NativeCourseCatalog.topics.count { it.learningNumber != null })
+        assertEquals(8, NativeCourseCatalog.topics.count { it.learningNumber == null })
+        assertEquals(
+            NativeCourseCatalog.topics.filter { it.learningNumber != null }.map { it.learningNumber }.distinct().size,
+            NativeCourseCatalog.topics.filter { it.learningNumber != null }.map { it.learningNumber }.size
+        )
+    }
+
+    @Test
+    fun chapterNumbersAreContiguousAndAppendixNavigationIsNotAnEmptyChapter() {
+        assertEquals((1..27).toList(), NativeCourseCatalog.chapters.map { it.number })
         assertEquals("پیوست‌های تکمیلی", NativeCourseCatalog.appendixNavigationTitle)
     }
 }
