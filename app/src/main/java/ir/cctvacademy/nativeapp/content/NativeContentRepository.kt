@@ -22,12 +22,9 @@ object NativeContentRepository {
         return loadMutex.withLock {
             cachedBundle?.let { return@withLock it }
 
-            // Prefer reviewed Kotlin-owned packs. An empty registry deliberately falls
-            // through to the legacy fixture loader until migration coverage is complete.
-            NativeContentRegistry.load()?.let { nativeBundle ->
-                cachedBundle = nativeBundle
-                return@withLock nativeBundle
-            }
+            // Keep unmigrated lessons visible while native packs take precedence for
+            // migrated IDs. ContentBundleMerger keeps records from its first argument.
+            val nativeBundle = NativeContentRegistry.load()
 
             withContext(Dispatchers.IO) {
                 val assets = context.applicationContext.assets
@@ -47,10 +44,13 @@ object NativeContentRepository {
                     }
                 }
                 failedAssets = failures.toList()
-                if (failures.isEmpty()) {
-                    cachedBundle = result
-                    result
-                } else result
+                val combined = when {
+                    nativeBundle != null && result != null -> ContentBundleMerger.merge(nativeBundle, result)
+                    nativeBundle != null -> nativeBundle
+                    else -> result
+                }
+                if (failures.isEmpty()) cachedBundle = combined
+                combined
             }
         }
     }
