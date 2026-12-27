@@ -33,7 +33,8 @@ val sourceLessonOrder: List<String> = """
     t336 t337 t338 t339 t340 t341 t342 t343 t344 t345 t302 t303
     t315 t346 t347 t348 t349 t350 t351 t352 t353 t354 t355 t356
     t357 t358 t359 t360 t361 t362 t363 t372 t373 t374 t375 t376
-    t377 t378 t379 t364 t365 t366 t367 t368 t369 t370 t371 apA
+    t377 t378 t379 t364 t365 t366 t367 t368 t369 t370 t371 t401
+    t402 t403 t404 t405 t406 t407 t408 apA
     apB apC apD apE apF apG apH apI
 """.trim().split(Regex("\\s+"))
 

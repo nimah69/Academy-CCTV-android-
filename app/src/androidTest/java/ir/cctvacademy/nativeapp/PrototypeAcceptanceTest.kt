@@ -305,8 +305,8 @@ class PrototypeAcceptanceTest {
         compose.onNodeWithText("آکادمی CCTV").assertIsDisplayed()
         compose.onNodeWithTag("home-search").assertIsDisplayed()
         compose.onNodeWithTag("nav-topics").performClick()
-        waitUntilExists("topics shown", hasText("فصل‌ها · 27 فصل"))
-        compose.onNodeWithText("فصل‌ها · 27 فصل").assertIsDisplayed()
+        waitUntilExists("topics shown", hasText("فصل‌ها · 28 فصل"))
+        compose.onNodeWithText("فصل‌ها · 28 فصل").assertIsDisplayed()
     }
 
     private companion object {

@@ -5,8 +5,8 @@ import org.junit.Test
 
 class LessonNavigationTest {
     @Test fun sourceOrderHasEveryLessonAndAppendixOnce() {
-        assertEquals(392, sourceLessonOrder.size)
-        assertEquals(392, sourceLessonOrder.toSet().size)
+        assertEquals(400, sourceLessonOrder.size)
+        assertEquals(400, sourceLessonOrder.toSet().size)
         assertEquals("t1", sourceLessonOrder.first())
         assertEquals("apI", sourceLessonOrder.last())
     }

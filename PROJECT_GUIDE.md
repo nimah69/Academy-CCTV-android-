@@ -430,3 +430,8 @@
 | تاریخ (UTC) | مدل/مجری | تغییر یا کار | فایل‌ها/محدوده | آزمون و نتیجه | Commit |
 |---|---|---|---|---|---|
 | 2026-12-22 | ChatGPT | هم‌ترازسازی تست‌های Instrumentation با Fixture و semantics واقعی Compose | `PrototypeAcceptanceTest.kt`, `AcademyApp.kt`, `PROJECT_GUIDE.md` | تطبیق ایستا با Fixture و لاگ Run 289 انجام شد؛ اجرای Emulator بعدی هنوز لازم است | در انتظار commit |
+
+## فصل ۲۸: آمادگی آزمون افتا — 2026-12-27 (Claude)
+
+- محتوای تکمیلی تألیف هوش مصنوعی (خارج از منبع اصلی): ۸ درس `t401` تا `t408` و ۳۰ آزمون. متن در `source/afta/chapter28.py`، سازنده `tools/build_chapter_28_afta.py`.
+- سرفصل آن برآوردی است؛ سرفصل رسمی آزمون پیدا نشده است.

@@ -69,6 +69,7 @@ jobs:
           python tools/build_chapter_03.py
           python tools/build_chapters_04_06.py
           python tools/build_chapters.py
+          python tools/build_chapter_28_afta.py
           python tools/ci/check_chapters_15_18.py
           python tools/ci/check_chapters_19_22.py
 
