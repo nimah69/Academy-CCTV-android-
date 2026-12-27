@@ -1,26 +1,26 @@
 package ir.cctvacademy.nativeapp.content
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
  * Independence contracts for migrated Native packs.
- *
  * These tests must pass without reading Assets, opening JSON, or touching Android Context.
- * They prove that registered packs are self-contained Kotlin data.
  */
 class NativeIndependenceContractTest {
 
     @Test
     fun registryLoadsWithoutAndroidContextOrJson() {
         val bundle = NativeContentRegistry.load()
-        assertNotNull("Registry must expose at least the migrated chapter-1 packs", bundle)
+        assertNotNull("Registry must expose migrated chapter-1 packs", bundle)
         val topics = bundle!!.topics.map { it.id }.toSet()
-        assertTrue("Expected migrated topic t1", "t1" in topics)
-        assertTrue("Expected migrated topic t2", "t2" in topics)
+        assertTrue("t1", "t1" in topics)
+        assertTrue("t2", "t2" in topics)
+        assertTrue("t3", "t3" in topics)
+        assertTrue("t10", "t10" in topics)
+        assertTrue("t5", "t5" in topics)
     }
 
     @Test
@@ -29,18 +29,21 @@ class NativeIndependenceContractTest {
         for (topic in bundle.topics) {
             assertTrue(topic.source.safeRawHtml.isNullOrEmpty())
             for (block in topic.blocks) {
-                assertTrue(
-                    "Block ${block.id} must not embed safeRawHtml",
-                    block.source.safeRawHtml.isNullOrEmpty()
-                )
+                assertTrue(block.source.safeRawHtml.isNullOrEmpty())
             }
         }
     }
 
     @Test
     fun packIdsAreStableAndUnique() {
-        val packs = listOf(ChapterOneLessonOnePack, ChapterOneLessonTwoPack)
-        assertEquals(2, packs.map { it.id }.distinct().size)
+        val packs = listOf(
+            ChapterOneLessonOnePack,
+            ChapterOneLessonTwoPack,
+            ChapterOneLessonThreePack,
+            ChapterOneTopicT10Pack,
+            ChapterOneTopicT5Pack,
+        )
+        assertEquals(5, packs.map { it.id }.distinct().size)
         packs.forEach { pack ->
             assertTrue(pack.id.isNotBlank())
             assertTrue(pack.bundle.topics.isNotEmpty())
@@ -57,7 +60,7 @@ class NativeIndependenceContractTest {
         assertTrue(quizIds.isNotEmpty())
         for (quizId in quizIds) {
             assertTrue(
-                "Quiz $quizId referenced by a block must exist in the bundle",
+                "Quiz $quizId must exist in bundle",
                 bundle.quizzes.any { it.id == quizId }
             )
         }
@@ -65,11 +68,8 @@ class NativeIndependenceContractTest {
 
     @Test
     fun legacyJsonIsNotRequiredForRegisteredTopicIds() {
-        // Contract: once an ID is in the registry, the UI path must be able to
-        // serve it from Kotlin alone. This test documents the requirement;
-        // full offline APK proof still needs the remaining chapters migrated.
         val native = NativeContentRegistry.load()!!
-        assertFalse(native.topics.isEmpty())
-        assertTrue(native.quizzes.size >= 4)
+        assertTrue(native.topics.size >= 5)
+        assertTrue(native.quizzes.size >= 6)
     }
 }
