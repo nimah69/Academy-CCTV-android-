@@ -181,7 +181,7 @@ jobs:
           grep -F "sdkVersion:'26'" "$RUNNER_TEMP/apk-badging.txt"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$APK" | tee "$RUNNER_TEMP/release-certs.txt"
           if [[ -n "${SIGNING_KEYSTORE_PATH:-}" ]]; then
-            grep -F "SHA-256 digest: e748109003844d2e09f4066284407d91d35ff6ad212ac72be63e024b4520cf13" "$RUNNER_TEMP/release-certs.txt"
+            grep -F "SHA-256 digest: 5650c50b7c051325ef22ba3886c404fef521fe70bd3d925235ffb9a54b72541c" "$RUNNER_TEMP/release-certs.txt"
           fi
 
       - name: Enable KVM for Android emulator
