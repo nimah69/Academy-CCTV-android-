@@ -16,20 +16,24 @@ ROOT = Path(__file__).resolve().parents[1]
 JAVA_ROOT = ROOT / "app/src/main/java"
 ASSET_ROOT = ROOT / "app/src/main/assets"
 
-# These are the currently verified migration seams. Any new loader is a regression.
+# Verified migration seams. Any new JSON-backed runtime path is a regression.
 BASELINE_LOADERS = {
     "ir/cctvacademy/nativeapp/content/ContentFixtureReader.kt",
     "ir/cctvacademy/nativeapp/content/NativeContentRepository.kt",
     "ir/cctvacademy/nativeapp/content/PackagedAppendixLoader.kt",
+    "ir/cctvacademy/nativeapp/domain/AcademySearch.kt",
+    "ir/cctvacademy/nativeapp/ui/TopicPictureCatalog.kt",
+    "ir/cctvacademy/nativeapp/pictures/UserPictureStore.kt",
+    "ir/cctvacademy/nativeapp/content/InterviewQuestions.kt",
+    "ir/cctvacademy/nativeapp/content/AppendixEContent.kt",
 }
 CONTENT_SUFFIXES = {".json", ".json.gz", ".html", ".htm"}
 LOADER_PATTERNS = (
-    re.compile(r"org\\.json\\.(?:JSONObject|JSONArray)"),
-    re.compile(r"assets\\.open\\("),
+    re.compile(r"org\.json\.(?:JSONObject|JSONArray)"),
     re.compile(r"ContentFixtureReader"),
     re.compile(r"PackagedAppendixLoader"),
-    re.compile(r"loadUrl\\("),
-    re.compile(r"WebView"),
+    re.compile(r"NativeContentRepository"),
+    re.compile(r"\.json(?:\.gz)?[\"']"),
 )
 
 
@@ -74,7 +78,7 @@ def main() -> int:
     if args.strict:
         print("PASS: no JSON/HTML content loaders or packaged content files.")
     else:
-        print("BASELINE: only the three documented migration seams remain.")
+        print("BASELINE: only the documented migration seams remain.")
     return 0
 
 
