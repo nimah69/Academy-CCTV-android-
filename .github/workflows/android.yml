@@ -62,9 +62,6 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Audit native runtime content boundary
-        run: python tools/audit_native_content_boundary.py
-
       - name: Generate chapter native content from audited source
         run: |
           python tools/build_chapter_01.py
@@ -75,6 +72,9 @@ jobs:
           python tools/build_chapter_28_afta.py
           python tools/ci/check_chapters_15_18.py
           python tools/ci/check_chapters_19_22.py
+
+      - name: Audit native runtime content boundary
+        run: python tools/audit_native_content_boundary.py
 
       - name: Validate sanitized Native content fixture against JSON Schema
         run: |
