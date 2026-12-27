@@ -25,6 +25,7 @@ BASELINE_LOADERS = {
     "ir/cctvacademy/nativeapp/pictures/UserPictureStore.kt",
     "ir/cctvacademy/nativeapp/content/InterviewQuestions.kt",
     "ir/cctvacademy/nativeapp/content/AppendixEContent.kt",
+    "ir/cctvacademy/nativeapp/pictures/GitHubPictureUploader.kt",
 }
 CONTENT_SUFFIXES = (".json", ".json.gz", ".html", ".htm")
 LOADER_PATTERNS = (
