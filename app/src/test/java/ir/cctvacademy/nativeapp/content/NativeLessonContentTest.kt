@@ -14,6 +14,12 @@ class NativeLessonContentTest {
         assertEquals(1, bundle.topics.single().blocks.count { it is OmittedBlock })
         assertEquals(2, bundle.quizzes.size)
         assertEquals(listOf("quiz:65b7b38dfa3ebd61", "quiz:309b1e684160865e"), bundle.quizzes.map { it.id })
+        val callouts = bundle.topics.single().blocks.filterIsInstance<CalloutBlock>()
+        assertEquals(CalloutStyle.SOURCE_TEXT, callouts[0].style)
+        assertEquals(CalloutStyle.GENERIC, callouts[1].style)
+        assertEquals(CalloutStyle.GENERIC, callouts[2].style)
+        assertEquals(CalloutStyle.SECTION, callouts[3].style)
+        assertEquals(CalloutStyle.TRAP, callouts[4].style)
     }
 
     @Test fun migratedLessonPreservesSourceTraceAndQuizAnswers() {
