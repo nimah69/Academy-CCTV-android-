@@ -5,10 +5,7 @@ interface NativeContentPack {
     val bundle: ContentBundle
 }
 
-/**
- * Full native Chapter 1: every topic pack owns complete audited text/blocks/quizzes/practices.
- * No runtime JSON for these IDs. Generated from source-index offline.
- */
+/** Full native Chapter 1 — complete audited text/blocks/quizzes/practices. No runtime JSON for these IDs. */
 object NativeContentRegistry {
     private val packs: List<NativeContentPack> = listOf(
         ChapterOneTopic_t1Pack,
