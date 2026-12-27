@@ -21,6 +21,14 @@ object NativeContentRepository {
         cachedBundle?.let { return it }
         return loadMutex.withLock {
             cachedBundle?.let { return@withLock it }
+
+            // Prefer reviewed Kotlin-owned packs. An empty registry deliberately falls
+            // through to the legacy fixture loader until migration coverage is complete.
+            NativeContentRegistry.load()?.let { nativeBundle ->
+                cachedBundle = nativeBundle
+                return@withLock nativeBundle
+            }
+
             withContext(Dispatchers.IO) {
                 val assets = context.applicationContext.assets
                 val names = assets.list("").orEmpty().toSet()
