@@ -87,28 +87,46 @@
     "contract": "implemented",
     "registry_file": "app/src/main/java/ir/cctvacademy/nativeapp/content/NativeContentRegistry.kt",
     "bundle_merger": "app/src/main/java/ir/cctvacademy/nativeapp/content/ContentBundleMerger.kt",
-    "registered_pack_count": 1,
+    "registered_pack_count": 2,
     "migrated_content": {
       "topics": [
-        "t1"
+        "t1",
+        "t2"
       ],
-      "topic_title": "شبکه چیست + چرا کارشناس CCTV باید شبکه بداند",
-      "content_blocks": 11,
-      "quizzes": 2,
+      "titles": {
+        "t1": "شبکه چیست + چرا کارشناس CCTV باید شبکه بداند",
+        "t2": "LAN و WAN"
+      },
+      "content_blocks": {
+        "t1": 11,
+        "t2": 10,
+        "total": 21
+      },
+      "quizzes": {
+        "t1": 2,
+        "t2": 2,
+        "total": 4
+      },
       "practices": 0,
       "labs": 0,
       "appendices": 0,
-      "source": "app/src/main/java/ir/cctvacademy/nativeapp/content/ChapterOneLessonOnePack.kt",
+      "omitted_visuals": {
+        "t2": 1,
+        "reason": "figure requires native licensed asset and accessibility description"
+      },
+      "source_files": [
+        "app/src/main/java/ir/cctvacademy/nativeapp/content/ChapterOneLessonOnePack.kt",
+        "app/src/main/java/ir/cctvacademy/nativeapp/content/ChapterOneLessonTwoPack.kt"
+      ],
       "raw_html_embedded": false
     },
     "repository_behavior": "merges native bundle before legacy fixture bundle; native records take precedence for matching IDs while unmigrated legacy lessons remain available",
     "tests_added": [
       "app/src/test/java/ir/cctvacademy/nativeapp/content/NativeContentRegistryTest.kt",
-      "app/src/test/java/ir/cctvacademy/nativeapp/content/NativeLessonParityTest.kt",
-      "first-lesson parity and legacy-overlay tests"
+      "app/src/test/java/ir/cctvacademy/nativeapp/content/NativeLessonParityTest.kt"
     ],
     "tests_executed": false,
-    "migrated_topic_count": 1,
+    "migrated_topic_count": 2,
     "legacy_json_runtime_dependency": "still present for all unmigrated content"
   }
 }
