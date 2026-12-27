@@ -5,7 +5,7 @@
   "baseline_commit": "8a72af1729e22cd71866e94ca4805d6f4dc17ccf",
   "audit_date": "2026-12-28",
   "scope": "repository structure and selected Runtime/Build paths; no build or tests executed",
-  "source_of_truth_status": "not_native_yet",
+  "source_of_truth_status": "partially_native_with_legacy_fallback",
   "observed": {
     "source_index": {
       "path": "source/source-index.json",
@@ -18,7 +18,7 @@
     },
     "runtime_loader": {
       "path": "app/src/main/java/ir/cctvacademy/nativeapp/content/NativeContentRepository.kt",
-      "status": "reads JSON assets"
+      "status": "Native Kotlin registry takes precedence for registered IDs; legacy JSON fixtures still load for unmigrated content"
     },
     "json_parser": {
       "path": "app/src/main/java/ir/cctvacademy/nativeapp/content/ContentFixtureReader.kt",
@@ -104,8 +104,11 @@
     "repository_behavior": "merges native bundle before legacy fixture bundle; native records take precedence for matching IDs while unmigrated legacy lessons remain available",
     "tests_added": [
       "app/src/test/java/ir/cctvacademy/nativeapp/content/NativeContentRegistryTest.kt",
-      "app/src/test/java/ir/cctvacademy/nativeapp/content/NativeLessonParityTest.kt"
+      "app/src/test/java/ir/cctvacademy/nativeapp/content/NativeLessonParityTest.kt",
+      "first-lesson parity and legacy-overlay tests"
     ],
-    "tests_executed": false
+    "tests_executed": false,
+    "migrated_topic_count": 1,
+    "legacy_json_runtime_dependency": "still present for all unmigrated content"
   }
 }
