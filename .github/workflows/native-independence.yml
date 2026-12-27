@@ -42,7 +42,15 @@ jobs:
           gradle --no-daemon --build-cache \
             :app:testDebugUnitTest \
             --tests 'ir.cctvacademy.nativeapp.content.NativeIndependenceContractTest' \
-            --tests 'ir.cctvacademy.nativeapp.content.NativeContentRegistryTest' \
+            --tests 'ir.cctvacademy.nativeapp.content.NativeContentRegistryTest'
+
+      # Historical comparison against the legacy fixtures; runs after the independence tests on purpose.
+      - name: Generate the legacy chapter 1 fixture
+        run: python3 tools/build_chapter_01.py
+
+      - name: Compare native chapter 1 with the legacy fixtures
+        run: |
+          gradle --no-daemon --build-cache :app:testDebugUnitTest \
             --tests 'ir.cctvacademy.nativeapp.content.NativeLessonParityTest'
 
       - name: Static scan for accidental network image loaders in main

@@ -37,59 +37,65 @@ class NativeLessonParityTest {
         is UnknownHtmlBlock -> block.copy(source = normalize(block.source))
     }
 
+    // Historical comparison only: the same fixtures, in the order the app loads them.
+    // Needs tools/build_chapter_01.py to have produced chapter-01-native.json.
+    private fun legacy(): ContentBundle = listOf(
+        "content-samples-v1.json", "chapter1-t2-native.json", "chapter-01-native.json",
+    ).map { ContentFixtureReader.readBundle(File("src/main/assets/$it").readText(Charsets.UTF_8)) }
+        .reduce(ContentFixtureReader::mergeBundles)
+
     @Test
-    fun lessonOneMatchesLegacyParserAfterRemovingRawHtmlSnapshots() {
-        val legacyJson = File("src/main/assets/content-samples-v1.json").readText(Charsets.UTF_8)
-        val legacy = ContentFixtureReader.readBundle(legacyJson)
-        val native = NativeContentRegistry.load()
-        assertNotNull(native)
-
-        val nativeTopic = native!!.topics.single { it.id == "t1" }
-        val legacyTopic = legacy.topics.single { it.id == "t1" }
-        assertEquals(
-            legacyTopic.copy(
-                source = normalize(legacyTopic.source),
-                blocks = legacyTopic.blocks.map(::normalize),
-            ),
-            nativeTopic,
-        )
-
-        val legacyQuizzes = legacy.quizzes.filter { it.topicId == "t1" }.map { it.copy(source = normalize(it.source)) }
-        val nativeQuizzes = native.quizzes.filter { it.topicId == "t1" }
-        assertEquals(legacyQuizzes, nativeQuizzes)
-        assertEquals(2, nativeQuizzes.size)
-        assertEquals(listOf(1), nativeQuizzes.first { it.ordinalInTopic == 1 }.correctOptionIndexes)
-        assertEquals(listOf(2), nativeQuizzes.first { it.ordinalInTopic == 2 }.correctOptionIndexes)
+    fun everyChapterOneTopicMatchesLegacyBlockForBlock() {
+        val legacy = legacy()
+        val native = NativeContentRegistry.load()!!
+        val expectedIds = legacy.chapterGroups.single { it.id == "group:nav-01" }.topicIds
+        assertEquals(expectedIds, native.chapterGroups.single { it.id == "group:nav-01" }.topicIds)
+        expectedIds.forEach { id ->
+            val old = legacy.topics.single { it.id == id }
+            val new = native.topics.single { it.id == id }
+            assertEquals("$id block count", old.blocks.size, new.blocks.size)
+            old.blocks.zip(new.blocks).forEach { (a, b) -> assertEquals("$id ${a.id}", normalize(a), b) }
+            assertEquals(id, old.copy(source = normalize(old.source), blocks = emptyList()), new.copy(blocks = emptyList()))
+        }
     }
 
     @Test
-    fun lessonTwoMatchesLegacyParserAndPreservesItsOmittedFigure() {
-        val legacyJson = File("src/main/assets/chapter1-t2-native.json").readText(Charsets.UTF_8)
-        val legacy = ContentFixtureReader.readBundle(legacyJson)
+    fun everyChapterOneQuizPracticeAndLabMatchesLegacy() {
+        val legacy = legacy()
         val native = NativeContentRegistry.load()!!
+        val topicIds = native.topics.map { it.id }.toSet()
 
-        val nativeTopic = native.topics.single { it.id == "t2" }
-        val legacyTopic = legacy.topics.single { it.id == "t2" }
-        assertEquals(
-            legacyTopic.copy(
-                source = normalize(legacyTopic.source),
-                blocks = legacyTopic.blocks.map(::normalize),
-            ),
-            nativeTopic,
-        )
+        val quizzes = legacy.quizzes.filter { it.topicId in topicIds }
+        assertEquals(quizzes.map { it.id }.toSet(), native.quizzes.map { it.id }.toSet())
+        quizzes.forEach { old ->
+            assertEquals(old.id, old.copy(source = normalize(old.source)), native.quizzes.single { it.id == old.id })
+        }
 
-        val legacyQuizzes = legacy.quizzes.filter { it.topicId == "t2" }.map { it.copy(source = normalize(it.source)) }
-        val nativeQuizzes = native.quizzes.filter { it.topicId == "t2" }
-        assertEquals(legacyQuizzes, nativeQuizzes)
-        assertEquals(2, nativeQuizzes.size)
-        assertEquals(1, nativeTopic.blocks.count { it is OmittedBlock })
+        native.practices.forEach { new ->
+            val old = legacy.practices.single { it.id == new.id }
+            assertEquals(new.id, old.copy(source = normalize(old.source)), new)
+        }
+        val learningNumbers = native.topics.mapNotNull { it.learningNumber }.toSet()
+        legacy.practices.filter {
+            it.topicId in topicIds || (it.topicId == null && it.sourceTopicLearningNumber in learningNumbers)
+        }.forEach { old -> assertTrue("missing ${old.id}", native.practices.any { it.id == old.id }) }
+
+        val labs = legacy.labs.filter { it.topicId in topicIds }
+        assertEquals(labs.map { it.id }.toSet(), native.labs.map { it.id }.toSet())
+        labs.forEach { old ->
+            assertEquals(
+                old.id,
+                old.copy(source = normalize(old.source), safeRawHtml = ""),
+                native.labs.single { it.id == old.id },
+            )
+        }
     }
 
     @Test
     fun nativeLessonContainsNoRawHtmlSnapshots() {
         val native = NativeContentRegistry.load()!!
-        val topics = native.topics.filter { it.id == "t1" || it.id == "t2" }
-        assertEquals(2, topics.size)
+        val topics = native.topics
+        assertEquals(19, topics.size)
         fun assertClean(block: ContentBlock) {
             assertNull(block.source.safeRawHtml)
             when (block) {

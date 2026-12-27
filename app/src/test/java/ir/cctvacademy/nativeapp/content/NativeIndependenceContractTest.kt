@@ -34,12 +34,36 @@ class NativeIndependenceContractTest {
 
     @Test
     fun bulkPackIdsAreUnique() {
-        val packs = listOf(
-            ChapterOneNativePackA,
-            ChapterOneNativePackB,
-            ChapterOneNativePackC,
-            ChapterOneNativePackD,
-        )
-        assertEquals(4, packs.map { it.id }.distinct().size)
+        val ids = NativeContentRegistry.packIds
+        assertEquals(19, ids.size)
+        assertEquals(ids.size, ids.distinct().size)
+    }
+
+    @Test
+    fun tablesStayTypedAndEveryBlockReferenceResolves() {
+        val bundle = NativeContentRegistry.load()!!
+        fun flatten(blocks: List<ContentBlock>): List<ContentBlock> = blocks.flatMap { block ->
+            listOf(block) + when (block) {
+                is CalloutBlock -> flatten(block.children)
+                is ContainerBlock -> flatten(block.children)
+                else -> emptyList()
+            }
+        }
+        val blocks = bundle.topics.flatMap { flatten(it.blocks) }
+        assertEquals(5, blocks.filterIsInstance<TableBlock>().count { it.rows.isNotEmpty() })
+        assertEquals(blocks.size, blocks.map { it.id }.distinct().size)
+        val quizIds = bundle.quizzes.map { it.id }.toSet()
+        val labIds = bundle.labs.flatMap { listOf(it.id, it.source.sourceRef) }.toSet()
+        blocks.forEach { block ->
+            when (block) {
+                is QuizBlock -> assertTrue("quiz ${block.quizId}", block.quizId in quizIds)
+                is PracticeBlock -> assertNotNull(
+                    "practice ${block.practiceId}",
+                    resolvePracticeReference(block.practiceId, bundle.practices),
+                )
+                is LabBlock -> assertTrue("lab ${block.labId}", block.labId in labIds)
+                else -> Unit
+            }
+        }
     }
 }

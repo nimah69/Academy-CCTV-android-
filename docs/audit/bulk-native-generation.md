@@ -1,50 +1,13 @@
-# تولید دسته‌ای محتوای Native (نه درس‌به‌درس)
+# تولید دسته‌ای محتوای Native
 
-## اصل
-
-مهاجرت دستی ~۳۸۳ موضوع مقیاس‌پذیر نیست.
-
-```
-source-index.json
-    → tools/content-migration/migrate.py
-    → tools/generate_native_chapter_pack.py
-    → ChapterXXNativePack*.kt
-    → NativeContentRegistry
-```
-
-Runtime برای شناسه‌های ثبت‌شده فقط از Registry می‌خواند.
-
-## وضعیت فصل ۱ (شاخه audit/native-migration-baseline)
-
-| Pack | شناسه‌ها | نقش |
-|------|---------|-----|
-| `ChapterOneNativePackA` | t1,t2,t3,t10,t5 | ثبت‌شده |
-| `ChapterOneNativePackB` | t6,t7,t381,t8,t382 | ثبت‌شده |
-| `ChapterOneNativePackC` | t9,t11,t12,t137,t138 | ثبت‌شده |
-| `ChapterOneNativePackD` | t13,t14,t15,t4 | ثبت‌شده |
-
-**۱۹/۱۹ موضوع فصل ۱** در Registry هستند (بدون وابستگی Runtime به JSON برای این IDها).
-
-متن بدنه فعلاً فشرده است؛ برای بازتولید کامل بلوک‌ها:
+مسیر: `fixtureهای ممیزی‌شده → ContentFixtureReader (همان parser اپ) → tools/native-gen → content/chapterNN/*Pack.kt → NativeContentRegistry`
 
 ```bash
-python tools/generate_native_chapter_pack.py --chapter 1 \
-  --index source/source-index.json \
-  --out app/src/main/java/ir/cctvacademy/nativeapp/content/ChapterOneNativePack.kt \
-  --class-name ChapterOneNativePack \
-  --pack-id chapter-01-all
+python3 tools/build_chapter_01.py
+ORG_JSON_JAR=/path/to/org.json.jar python3 tools/generate_native_chapter_pack.py 1
 ```
 
-سپس Registry را به یک pack واحد (یا A–D بازتولیدشده) وصل کن.
-
-## مقیاس به کل دوره
-
-```bash
-for c in $(seq 1 28); do
-  python tools/generate_native_chapter_pack.py --chapter "$c" \
-    --out "app/src/main/java/ir/cctvacademy/nativeapp/content/Chapter${c}NativePack.kt"
-done
-```
-
-Pass دوم: practices و labs typed.  
-Pass سوم: حذف JSON از `NativeContentRepository` پس از پوشش کامل.
+- ابزار فقط زمان مهاجرت لازم است و جزو Build اپ نیست.
+- فهرست packها در `NativeContentRegistry` دستی ثبت می‌شود.
+- برای نوع بلوک ناشناخته، جدول خالی و آزمایشگاه کارگاهی (که هنوز مدل typed ندارد) متوقف می‌شود.
+- فقط فصل ۱ تولید و آزمایش شده است. برای فصل‌های دیگر، ورودی fixtureها و دستور build باید جداگانه بررسی شوند.

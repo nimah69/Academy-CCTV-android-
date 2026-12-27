@@ -1,28 +1,14 @@
-# وضعیت آپلود متن کامل فصل ۱
+# وضعیت مهاجرت محتوای Native
 
-هدف: انتقال **متن کامل** هر موضوع به Kotlin بدون خلاصه و بدون وابستگی Runtime به JSON برای IDهای مهاجرت‌شده.
+## فصل ۱
 
-## انجام‌شده روی شاخه `audit/native-migration-baseline`
+- ۱۹ موضوع، ۳۰ آزمون، ۱۳ تمرین و ۷ آزمایشگاه (داده و کنترل‌ها) در `content/chapter01/` و ثبت‌شده در Registry.
+- برابری بلوک‌به‌بلوک با fixtureها در `NativeLessonParityTest`؛ `safeRawHtml` عمداً منتقل نمی‌شود.
+- بلوک‌های تصویر و حرکت مثل قبل `OmittedBlock` هستند.
 
-| Pack | موضوع | وضعیت |
-|------|--------|--------|
-| `ChapterOneTopic_t2Pack` | LAN و WAN | **متن کامل آپلود شد** |
-| `ChapterOneTopic_t10Pack` | MAC Address | **متن کامل آپلود شد** |
-| بقیه ۱۷ موضوع فصل ۱ | — | تولید کامل شد؛ در صف آپلود |
+## باقی‌مانده
 
-## فایل محلی آماده
-
-تمام ۱۹ pack کامل (بلوک‌ها + آزمون + تمرین) تولید شده‌اند:
-
-- مسیر تولید: از `source/source-index.json` + `tools/content-migration/migrate.py`
-- آرشیو: در محیط کار `chapter1_full_native_packs.zip`
-
-## Registry
-
-فعلاً فقط packهای آپلودشده ثبت می‌شوند تا Build نشکند.
-با هر آپلود موفق، همان pack به `NativeContentRegistry` اضافه می‌شود.
-
-## وابستگی JSON
-
-برای IDهای داخل Registry → Runtime از Kotlin می‌خواند (اولویت Native).
-برای بقیه → هنوز fallback JSON (موقت تا اتمام آپلود).
+- فصل‌های ۲ تا ۲۸ و پیوست‌ها هنوز از JSON داخل Assets خوانده می‌شوند.
+- `NativeContentRepository` هنوز همهٔ JSONها، از جمله فصل ۱، را بارگذاری می‌کند؛ نسخهٔ Kotlin اولویت دارد.
+- آزمایشگاه‌های کارگاهی هنوز از HTML ساخته می‌شوند (`WorkshopContentParser`).
+- Build اصلی (`android.yml`) هنوز به `source-index.json` وابسته است.
