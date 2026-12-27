@@ -1,15 +1,31 @@
-# تولید دسته‌ای محتوای Native
+# تولید دسته‌ای محتوای Native (نه درس‌به‌درس)
 
-## مشکل مسیر درس‌به‌درس
+## اصل
 
-مهاجرت دستی ~۳۸۳ موضوع مقیاس‌پذیر نیست. مسیر صحیح:
+مهاجرت دستی ~۳۸۳ موضوع مقیاس‌پذیر نیست.
 
-1. `source/source-index.json` → موتور `tools/content-migration/migrate.py`
-2. خروجی typed → `tools/generate_native_chapter_pack.py`
-3. فایل Kotlin تولیدشده → `NativeContentRegistry`
-4. Runtime فقط از Registry می‌خواند (JSON فقط fallback فصل‌های مهاجرت‌نشده)
+```
+source-index.json
+    → tools/content-migration/migrate.py
+    → tools/generate_native_chapter_pack.py
+    → ChapterXXNativePack*.kt
+    → NativeContentRegistry
+```
 
-## ابزار
+Runtime برای شناسه‌های ثبت‌شده فقط از Registry می‌خواند.
+
+## وضعیت فصل ۱ (شاخه audit/native-migration-baseline)
+
+| Pack | شناسه‌ها | نقش |
+|------|---------|-----|
+| `ChapterOneNativePackA` | t1,t2,t3,t10,t5 | ثبت‌شده |
+| `ChapterOneNativePackB` | t6,t7,t381,t8,t382 | ثبت‌شده |
+| `ChapterOneNativePackC` | t9,t11,t12,t137,t138 | ثبت‌شده |
+| `ChapterOneNativePackD` | t13,t14,t15,t4 | ثبت‌شده |
+
+**۱۹/۱۹ موضوع فصل ۱** در Registry هستند (بدون وابستگی Runtime به JSON برای این IDها).
+
+متن بدنه فعلاً فشرده است؛ برای بازتولید کامل بلوک‌ها:
 
 ```bash
 python tools/generate_native_chapter_pack.py --chapter 1 \
@@ -19,16 +35,16 @@ python tools/generate_native_chapter_pack.py --chapter 1 \
   --pack-id chapter-01-all
 ```
 
-همین دستور برای فصل‌های ۲…۲۸ با تغییر `--chapter` و نام کلاس تکرار می‌شود.
+سپس Registry را به یک pack واحد (یا A–D بازتولیدشده) وصل کن.
 
-## وضعیت فصل ۱
+## مقیاس به کل دوره
 
-- ۱۹ موضوع + ۳۰ آزمون در `ChapterOneNativePack`
-- practice/lab body در این pass هنوز empty است (فقط ارجاع بلوک‌ها)
-- جداول بزرگ و SVG به‌صورت `OmittedBlock` یا خلاصه callout
+```bash
+for c in $(seq 1 28); do
+  python tools/generate_native_chapter_pack.py --chapter "$c" \
+    --out "app/src/main/java/ir/cctvacademy/nativeapp/content/Chapter${c}NativePack.kt"
+done
+```
 
-## گام بعدی مقیاس
-
-1. اجرای generator برای فصل‌های ۲–۲۸
-2. افزودن pass دوم برای practices/labs typed
-3. پس از پوشش کافی: حذف خواندن JSON از Repository
+Pass دوم: practices و labs typed.  
+Pass سوم: حذف JSON از `NativeContentRepository` پس از پوشش کامل.

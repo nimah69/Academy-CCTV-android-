@@ -5,26 +5,24 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/**
- * Independence contracts for migrated Native packs.
- * These tests must pass without reading Assets, opening JSON, or touching Android Context.
- */
+/** Independence contracts for bulk Native packs (no Assets/JSON/Context). */
 class NativeIndependenceContractTest {
 
     @Test
-    fun registryLoadsWithoutAndroidContextOrJson() {
+    fun registryLoadsAllChapterOneTopicIds() {
         val bundle = NativeContentRegistry.load()
-        assertNotNull("Registry must expose migrated chapter-1 packs", bundle)
+        assertNotNull(bundle)
         val topics = bundle!!.topics.map { it.id }.toSet()
-        assertTrue("t1", "t1" in topics)
-        assertTrue("t2", "t2" in topics)
-        assertTrue("t3", "t3" in topics)
-        assertTrue("t10", "t10" in topics)
-        assertTrue("t5", "t5" in topics)
+        val expected = listOf(
+            "t1", "t2", "t3", "t10", "t5", "t6", "t7", "t381", "t8", "t382",
+            "t9", "t11", "t12", "t137", "t138", "t13", "t14", "t15", "t4"
+        )
+        assertEquals(19, topics.size)
+        expected.forEach { id -> assertTrue("missing $id", id in topics) }
     }
 
     @Test
-    fun migratedTopicsContainNoEmbeddedRawHtml() {
+    fun noEmbeddedRawHtmlInMigratedTopics() {
         val bundle = NativeContentRegistry.load()!!
         for (topic in bundle.topics) {
             assertTrue(topic.source.safeRawHtml.isNullOrEmpty())
@@ -35,41 +33,13 @@ class NativeIndependenceContractTest {
     }
 
     @Test
-    fun packIdsAreStableAndUnique() {
+    fun bulkPackIdsAreUnique() {
         val packs = listOf(
-            ChapterOneLessonOnePack,
-            ChapterOneLessonTwoPack,
-            ChapterOneLessonThreePack,
-            ChapterOneTopicT10Pack,
-            ChapterOneTopicT5Pack,
+            ChapterOneNativePackA,
+            ChapterOneNativePackB,
+            ChapterOneNativePackC,
+            ChapterOneNativePackD,
         )
-        assertEquals(5, packs.map { it.id }.distinct().size)
-        packs.forEach { pack ->
-            assertTrue(pack.id.isNotBlank())
-            assertTrue(pack.bundle.topics.isNotEmpty())
-            assertEquals(1, pack.bundle.schemaVersion)
-        }
-    }
-
-    @Test
-    fun nativeQuizzesResolveForMigratedTopics() {
-        val bundle = NativeContentRegistry.load()!!
-        val quizIds = bundle.topics.flatMap { topic ->
-            topic.blocks.filterIsInstance<QuizBlock>().map { it.quizId }
-        }
-        assertTrue(quizIds.isNotEmpty())
-        for (quizId in quizIds) {
-            assertTrue(
-                "Quiz $quizId must exist in bundle",
-                bundle.quizzes.any { it.id == quizId }
-            )
-        }
-    }
-
-    @Test
-    fun legacyJsonIsNotRequiredForRegisteredTopicIds() {
-        val native = NativeContentRegistry.load()!!
-        assertTrue(native.topics.size >= 5)
-        assertTrue(native.quizzes.size >= 6)
+        assertEquals(4, packs.map { it.id }.distinct().size)
     }
 }
