@@ -67,7 +67,7 @@
 ## پیشرفت پیاده‌سازی پس از خط مبنا
 
 در ادامه ممیزی، یک مسیر اولیه برای محتوای Native اضافه شده است:
-- `NativeContentPack.kt` در فایل `NativeContentRegistry.kt` تعریف شده است.
+- قرارداد `NativeContentPack` در فایل `NativeContentRegistry.kt` تعریف شده است.
 - `NativeContentRegistry` بسته‌های Kotlin را دریافت و اعتبارسنجی می‌کند.
 - `ContentBundleMerger.kt` ادغام داده تایپ‌شده را از Parser JSON جدا می‌کند.
 - `NativeContentRepository` ابتدا Registry را بررسی می‌کند و فقط در صورت خالی‌بودن آن به Fixtureهای فعلی برمی‌گردد.
