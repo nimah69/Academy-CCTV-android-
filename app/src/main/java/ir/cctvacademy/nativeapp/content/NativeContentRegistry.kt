@@ -23,7 +23,13 @@ object NativeContentRegistry {
      * Add reviewed Kotlin packs here in deterministic order as chapters/appendices migrate.
      * Do not add JSON-backed adapters or generated wrappers around legacy fixtures.
      */
-    private val packs: List<NativeContentPack> = listOf(ChapterOneLessonOnePack, ChapterOneLessonTwoPack)
+    private val packs: List<NativeContentPack> = listOf(
+        ChapterOneLessonOnePack,
+        ChapterOneLessonTwoPack,
+        ChapterOneLessonThreePack,
+        ChapterOneTopicT10Pack,
+        ChapterOneTopicT5Pack,
+    )
 
     fun load(): ContentBundle? = merge(packs)
 
