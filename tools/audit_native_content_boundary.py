@@ -39,7 +39,6 @@ CONTENT_FILE_PATTERNS = (
     re.compile(r"NativeContentRepository"),
     re.compile(r"PackagedAppendixLoader"),
     re.compile(r"\.json(?:\.gz)?[\"']"),
-    re.compile(r"assets\.open\("),
 )
 CONTENT_SUFFIXES = (".json", ".json.gz", ".html", ".htm")
 
