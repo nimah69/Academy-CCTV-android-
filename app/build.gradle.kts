@@ -14,6 +14,9 @@ android {
   versionCode = 2
   versionName = "1.0.0"
   testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+  // Optional default for sending pictures, taken from the PICTURES_TOKEN Actions secret; never written in the repository.
+  val picturesToken = System.getenv("PICTURES_TOKEN").orEmpty().filter { it.isLetterOrDigit() || it == '_' }
+  buildConfigField("String", "PICTURES_TOKEN", "\"$picturesToken\"")
   // A hung UI test must fail with its stack trace instead of stalling the whole CI step.
   testInstrumentationRunnerArguments["timeout_msec"] = "120000"
  }
@@ -40,7 +43,7 @@ android {
  }
  // Topic pictures live in the repository's Pics folder (with images.json) and are packaged as assets.
  sourceSets.getByName("main").assets.srcDir(rootProject.file("Pics"))
- buildFeatures { compose = true }
+ buildFeatures { compose = true; buildConfig = true }
  compileOptions {
   sourceCompatibility = JavaVersion.VERSION_17
   targetCompatibility = JavaVersion.VERSION_17

@@ -163,6 +163,9 @@ jobs:
       # One Gradle invocation, so compilation and KSP are shared instead of repeated.
       - name: Build release APK, run unit tests and lint
         if: steps.changes.outputs.level == 'full'
+        env:
+          # Ends up inside the APK: anyone who gets the APK can read it.
+          PICTURES_TOKEN: ${{ github.event_name != 'pull_request' && secrets.PICTURES_TOKEN || '' }}
         run: gradle --no-daemon --build-cache :app:assembleRelease :app:testDebugUnitTest :app:lintDebug
 
       - name: Verify release APK

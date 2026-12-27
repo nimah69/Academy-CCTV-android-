@@ -1,6 +1,7 @@
 package ir.cctvacademy.nativeapp.pictures
 
 import android.content.Context
+import ir.cctvacademy.nativeapp.BuildConfig
 import java.io.File
 import java.io.IOException
 import kotlinx.coroutines.CoroutineScope
@@ -24,7 +25,7 @@ class PictureRepository private constructor(private val context: Context) {
     val messages = MutableStateFlow<Map<String, String>>(emptyMap())
 
     var token: String
-        get() = prefs.getString("token", "").orEmpty()
+        get() = prefs.getString("token", "").orEmpty().ifEmpty { BuildConfig.PICTURES_TOKEN }
         set(value) = prefs.edit().putString("token", value.trim()).apply()
 
     fun add(topicId: String, title: String, webp: ByteArray) {
