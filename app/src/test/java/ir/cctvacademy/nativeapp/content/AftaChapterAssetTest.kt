@@ -21,6 +21,25 @@ class AftaChapterAssetTest {
     }
 
     @Test
+    fun everyChapter28CrossLinkTargetsAnExistingLesson() {
+        val allTopics = File("src/main/assets")
+            .listFiles { file -> file.name.startsWith("chapter") && file.name.endsWith(".json") }!!
+            .flatMap { ContentFixtureReader.readTopics(it.readText(Charsets.UTF_8)).values }
+        val labels = lessonNumberIndex(allTopics).keys
+        val linked = inlineLessonLabels(bundle.topics.flatMap { it.blocks }, labels)
+        assertEquals(
+            setOf(
+                "موضوع ۱۷", "موضوع ۱۸", "موضوع ۳۱", "موضوع ۳۴", "موضوع ۳۶",
+                "موضوع ۳۷", "موضوع ۳۸", "موضوع ۳۹", "موضوع ۴۰", "موضوع ۴۲",
+                "موضوع ۱۲۴", "موضوع ۱۶۰", "موضوع ۱۹۰", "موضوع ۲۰۴", "موضوع ۲۱۵",
+                "موضوع ۲۴۰", "موضوع ۲۶۱", "موضوع ۲۸۶", "موضوع ۳۰۱", "موضوع ۳۰۴",
+                "موضوع ۳۱۸", "موضوع ۳۲۶", "موضوع ۳۶۸"
+            ),
+            linked
+        )
+    }
+
+    @Test
     fun everyLessonSaysItIsSupplementaryAndUsesNoUnknownBlocks() {
         bundle.topics.forEach { topic ->
             assertTrue(topic.blocks.any { it is CalloutBlock && it.label == "متن تکمیلی" })
