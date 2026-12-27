@@ -6,8 +6,8 @@
 ## خط مبنا (شاخه main در 2026-12-28)
 - نمایه ۲۷ فصل اصلی و یک گروه ناوبری پیوست را ثبت می‌کند؛ محتوای تکمیلی فصل ۲۸ از `source/afta/chapter28.py` ساخته می‌شود.
 - شمارش ممیزی‌شده نمایه: ۳۸۳ موضوع، ۴۷۷ آزمون، ۴۰۰ تمرین (۲۹۹ تک‌گزینه‌ای، ۲۶ چندگزینه‌ای، ۴۹ عددی، ۲۳ ترتیبی و ۳ تشخیص ناحیه)، ۵۴ آزمایشگاه (۳۷ کنترل HTML، ۱۲ آزمایشگاه تولیدشده با JavaScript و ۵ کارگاهی)، ۱۴۱ سناریو، ۹ پیوست و ۷۳۴ ارجاع داخلی.
-- اندازه نمایه ۶٬۳۴۳٬۵۷۶ بایت است؛ SHA-256 فایل: `7bdc0553cd8515de222513b8f3a021073bb34203` (هش blob گیت، نه هش محتوای خام).
-- هشت محل خواندن/تبدیل فایل محتوایی در Kotlin شناسایی شده‌اند: `ContentFixtureReader.kt`، `NativeContentRepository.kt`، `PackagedAppendixLoader.kt`، `AcademySearch.kt`، `TopicPictureCatalog.kt`، `UserPictureStore.kt`، `InterviewQuestions.kt` و `AppendixEContent.kt`. JSON مربوط به پاسخ APIهای شبکه از ممیزی «فایل محتوایی» جداست.
+- اندازه نمایه ۶٬۳۴۳٬۵۷۶ بایت است؛ Git blob SHA نمایه: `7bdc0553cd8515de222513b8f3a021073bb34203`.
+- نه محل خواندن/تبدیل فایل محتوایی در Kotlin شناسایی شده‌اند: `ContentFixtureReader.kt`، `NativeContentRepository.kt`، `PackagedAppendixLoader.kt`، `AcademySearch.kt`، `TopicPictureCatalog.kt`، `UserPictureStore.kt`، `InterviewQuestions.kt` و `AppendixEContent.kt` و `GitHubPictureUploader.kt` (فهرست دوردست تصاویر در `Pics/images.json`). JSON مربوط به پاسخ APIهای شبکه از ممیزی «فایل محتوایی» جداست.
 - `SeedData.kt` فهرست دستی فصل‌ها، بخشی از موضوع‌ها و نمونه تمرین‌ها را نگه می‌دارد؛ باید با مدل نهایی بومی یکپارچه شود، بدون حذف داده معتبر.
 - CI فعلی بسته‌های فصل و پیوست را با ابزارهای Python از `source-index.json` تولید می‌کند؛ این مسیر ساخت نیز باید پس از تثبیت داده بومی جایگزین شود.
 - اجرای موفق CI شماره ۵۸۰ در main بررسی شد؛ APK جدید در این مرحله تولید نشده است.
