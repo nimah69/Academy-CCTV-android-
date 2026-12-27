@@ -14,21 +14,15 @@ interface NativeContentPack {
 /**
  * Single entry point for content migrated into Kotlin.
  *
- * The registry contains reviewed Kotlin-owned packs. The repository merges these
- * ahead of the legacy bundle so unmigrated lessons remain visible while migrated
- * lessons are served from native data.
+ * Prefer bulk chapter packs (generated offline) over hand-maintained single-lesson packs.
+ * Legacy JSON fixtures remain a temporary fallback for unmigrated chapters only.
  */
 object NativeContentRegistry {
     /**
-     * Add reviewed Kotlin packs here in deterministic order as chapters/appendices migrate.
-     * Do not add JSON-backed adapters or generated wrappers around legacy fixtures.
+     * Bulk chapter packs. Chapter 1 is fully registered via [ChapterOneNativePack].
      */
     private val packs: List<NativeContentPack> = listOf(
-        ChapterOneLessonOnePack,
-        ChapterOneLessonTwoPack,
-        ChapterOneLessonThreePack,
-        ChapterOneTopicT10Pack,
-        ChapterOneTopicT5Pack,
+        ChapterOneNativePack,
     )
 
     fun load(): ContentBundle? = merge(packs)
