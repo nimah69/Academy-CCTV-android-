@@ -14,5 +14,8 @@ class SettingsRepository(private val context: Context) {
  /** Home shortcut ids chosen by the user; null until the user edits them. */
  val homeShortcuts: Flow<Set<String>?> = context.academySettings.data.map { it[shortcutsKey] }
  suspend fun setHomeShortcuts(ids: Set<String>) { context.academySettings.edit { it[shortcutsKey] = ids } }
+ private val pictureDeleteKey = booleanPreferencesKey("picture_delete_button")
+ val pictureDeleteButton: Flow<Boolean> = context.academySettings.data.map { it[pictureDeleteKey] ?: true }
+ suspend fun setPictureDeleteButton(shown: Boolean) { context.academySettings.edit { it[pictureDeleteKey] = shown } }
  suspend fun setDarkMode(enabled: Boolean) { context.academySettings.edit { it[darkKey] = enabled } }
 }

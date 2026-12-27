@@ -60,6 +60,37 @@ class GitHubPictureUploaderTest {
     }
 
     @Test
+    fun blobShaMatchesGit() {
+        assertEquals("e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", gitBlobSha(byteArrayOf()))
+    }
+
+    @Test
+    fun removingTheLastLessonDeletesEntryAndFile() {
+        val github = FakeGitHub(files = JSONArray().put(file("001.webp", "a")))
+        GitHubPictureUploader(github).remove(1, "t109", "a")
+        assertEquals(true, github.entry("Pics/001.webp")!!.isNull("sha"))
+        assertEquals(0, JSONArray(github.entry("Pics/images.json")!!.getString("content")).length())
+        assertEquals(1, github.commits)
+    }
+
+    @Test
+    fun removingFromOneOfTwoLessonsKeepsTheFile() {
+        val github = FakeGitHub(files = JSONArray().put(file("001.webp", "a")))
+        github.catalog = """[{"num": 1, "title": "x", "topics": ["t1", "t2"]}]"""
+        GitHubPictureUploader(github).remove(1, "t1", "a")
+        assertEquals(null, github.entry("Pics/001.webp"))
+        val catalog = JSONArray(github.entry("Pics/images.json")!!.getString("content"))
+        assertEquals("[\"t2\"]", catalog.getJSONObject(0).getJSONArray("topics").toString())
+    }
+
+    @Test
+    fun aReusedNumberIsLeftAlone() {
+        val github = FakeGitHub(files = JSONArray().put(file("001.webp", "other")))
+        GitHubPictureUploader(github).remove(1, "t109", "a")
+        assertEquals(0, github.commits)
+    }
+
+    @Test
     fun rejectedTokenIsReported() {
         val error = assertThrows(GitHubException::class.java) {
             GitHubPictureUploader({ _, _, _ -> GitHubResponse(401, "{}") }).upload(byteArrayOf(1), "a", "t1")

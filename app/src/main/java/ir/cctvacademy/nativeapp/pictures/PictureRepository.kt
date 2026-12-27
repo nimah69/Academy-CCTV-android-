@@ -24,19 +24,58 @@ class PictureRepository private constructor(private val context: Context) {
     /** Upload state per picture id: a progress text or the last error. */
     val messages = MutableStateFlow<Map<String, String>>(emptyMap())
 
+    private val removedPrefs = context.getSharedPreferences("removed_pictures", Context.MODE_PRIVATE)
+    /** "topicId|blobSha" of pictures deleted here that the installed APK may still contain. */
+    val removed = MutableStateFlow(removedPrefs.getStringSet("keys", emptySet()).orEmpty().toSet())
+
     var token: String
         get() = prefs.getString("token", "").orEmpty().ifEmpty { BuildConfig.PICTURES_TOKEN }
         set(value) = prefs.edit().putString("token", value.trim()).apply()
 
     fun add(topicId: String, title: String, webp: ByteArray) {
+        setRemoved(removed.value - removedKey(topicId, webp))
         val picture = store.add(topicId, title, webp)
         pictures.value = load()
         upload(picture.id)
     }
 
-    fun delete(id: String) {
-        store.delete(id)
-        pictures.value = load()
+    /**
+     * Deletes a picture from one lesson. One already on GitHub is removed there first, so a failure
+     * leaves it visible; [key] is where progress and errors are reported.
+     */
+    fun delete(key: String, topicId: String, webp: ByteArray, localId: String?, shippedNumber: Int?) {
+        say(key, "در حال حذف…")
+        scope.launch {
+            uploads.withLock {
+                // Read again: an upload that was running may have given the picture its number.
+                val number = shippedNumber ?: load().firstOrNull { it.id == localId }?.number
+                try {
+                    if (number != null) {
+                        val current = token
+                        if (current.isEmpty()) {
+                            say(key, "برای حذف از GitHub، توکن را وارد کنید.")
+                            return@withLock
+                        }
+                        GitHubPictureUploader(HttpsGitHubTransport(current)).remove(number, topicId, gitBlobSha(webp))
+                        setRemoved(removed.value + removedKey(topicId, webp))
+                    }
+                    if (localId != null) store.delete(localId)
+                    pictures.value = load()
+                    messages.update { it - key }
+                } catch (e: IOException) {
+                    say(key, "ارتباط اینترنت برقرار نشد؛ تصویر حذف نشد.")
+                } catch (e: Exception) {
+                    say(key, e.message ?: "حذف ناموفق بود.")
+                }
+            }
+        }
+    }
+
+    fun removedKey(topicId: String, webp: ByteArray) = "$topicId|${gitBlobSha(webp)}"
+
+    private fun setRemoved(keys: Set<String>) {
+        removed.value = keys
+        removedPrefs.edit().putStringSet("keys", keys).apply()
     }
 
     fun upload(id: String) {

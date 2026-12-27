@@ -8,6 +8,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -15,6 +20,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import ir.cctvacademy.nativeapp.data.SeedData
+import ir.cctvacademy.nativeapp.data.SettingsRepository
+import kotlinx.coroutines.launch
 
 @Composable
 internal fun MenuScreen(nav: NavHostController, dark: Boolean, setDark: (Boolean) -> Unit) {
@@ -41,6 +48,19 @@ internal fun MenuScreen(nav: NavHostController, dark: Boolean, setDark: (Boolean
             }
         }
         item { HomeCard(modifier = Modifier.fillMaxWidth()) { TextSizeSetting() } }
+        item { HomeCard(modifier = Modifier.fillMaxWidth()) { PictureDeleteSetting() } }
+    }
+}
+
+@Composable
+private fun PictureDeleteSetting() {
+    val context = LocalContext.current
+    val settings = remember(context) { SettingsRepository(context.applicationContext) }
+    val shown by settings.pictureDeleteButton.collectAsState(initial = true)
+    val scope = rememberCoroutineScope()
+    Row(Modifier.padding(horizontal = 14.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text("دکمه‌ی حذف تصویر در درس‌ها", modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
+        Switch(checked = shown, onCheckedChange = { scope.launch { settings.setPictureDeleteButton(it) } })
     }
 }
 
