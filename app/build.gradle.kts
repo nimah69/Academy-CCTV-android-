@@ -38,6 +38,8 @@ android {
    proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
   }
  }
+ // Topic pictures live in the repository's Pics folder (with images.json) and are packaged as assets.
+ sourceSets.getByName("main").assets.srcDir(rootProject.file("Pics"))
  buildFeatures { compose = true }
  compileOptions {
   sourceCompatibility = JavaVersion.VERSION_17

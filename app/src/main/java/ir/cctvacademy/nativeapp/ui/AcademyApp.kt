@@ -531,7 +531,7 @@ private fun TopicScreen(id: String, nav: androidx.navigation.NavHostController, 
     }
     val sections = remember(fixtureTopic, title) { fixtureTopic?.let { lessonSections(it.blocks, title) }.orEmpty() }
     val keyNote = remember(fixtureTopic) { fixtureTopic?.let { lessonKeyNote(it.blocks) } }
-    val pictures = remember(id) { topicPictures[id].orEmpty() }
+    val pictures = remember(id) { loadTopicPictures(context)[id].orEmpty() }
     val listState = remember(id) { androidx.compose.foundation.lazy.LazyListState() }
     val readerPrefs = remember(context) { uiPrefs(context) }
     LaunchedEffect(id, fixtureTopic) {
@@ -1131,62 +1131,26 @@ private fun buildSearchIndex(
     return topics + appendices
 }
 
-private val topicPictures = mapOf(
-    "t109" to listOf(1, 2, 3, 4),
-    "t110" to listOf(5),
-    "t113" to listOf(6),
-    "t114" to listOf(7, 8),
-    "t328" to listOf(9),
-    "t355" to listOf(10),
-    "t334" to listOf(11),
-    "t346" to listOf(12),
-    "t99" to listOf(13),
-    "t66" to listOf(14, 15),
-    "t79" to listOf(16, 24),
-    "t84" to listOf(17),
-    "t83" to listOf(18),
-    "t81" to listOf(19),
-    "t82" to listOf(20),
-    "t80" to listOf(21),
-    "t108" to listOf(22),
-    "t338" to listOf(23),
-    "t93" to listOf(25),
-    "t91" to listOf(26),
-    "t94" to listOf(27)
-)
-
-private val pictureLabels = listOf(
-    "دوربین دام مداربسته", "دوربین بولت مداربسته", "دوربین تورِت مداربسته",
-    "دوربین باکس و لنز", "دوربین گردان پرسرعت PTZ", "دوربین چشم‌ماهی ۳۶۰ درجه",
-    "دوربین حرارتی امنیتی", "دوربین پلاک‌خوان", "مقایسه دوربین IP و آنالوگ",
-    "محفظه ضدآب دوربین", "پایه دیواری، سقفی و دکل", "دوربین گردان خورشیدی 4G",
-    "بازتاب مادون قرمز روی گنبد کثیف", "حسگر تصویر CMOS", "حسگر تصویر CCD",
-    "لنز مانت C دوربین باکس", "لنز فاصله کانونی ثابت", "لنز وریفوکال",
-    "زاویه دید لنز واید", "زاویه دید لنز تله", "مقایسه لنزهای ۲٫۸ تا ۱۲ میلی‌متر",
-    "زوم اپتیکال و دیجیتال", "فوکوس و عمق میدان", "دیافراگم لنز",
-    "سازوکار فیلتر قطع مادون قرمز", "روشن‌کننده مادون قرمز", "مقایسه تصویر روز و شب"
-)
-
 @Composable
-private fun TopicPictures(numbers: List<Int>) {
+private fun TopicPictures(pictures: List<TopicPicture>) {
     val context = LocalContext.current
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        numbers.forEach { number ->
+        pictures.forEach { picture ->
+            val number = picture.number
             val bitmap = remember(context, number) {
                 runCatching {
-                    val path = "topic-pics/" + number.toString().padStart(3, '0') + ".webp"
-                    context.assets.open(path).use { android.graphics.BitmapFactory.decodeStream(it)?.asImageBitmap() }
+                    context.assets.open(picture.fileName).use { android.graphics.BitmapFactory.decodeStream(it)?.asImageBitmap() }
                 }.getOrNull()
             }
             if (bitmap != null) {
                 Card(modifier = Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         androidx.compose.foundation.Image(
-                            bitmap = bitmap, contentDescription = pictureLabels[number - 1],
+                            bitmap = bitmap, contentDescription = picture.title,
                             modifier = Modifier.fillMaxWidth().heightIn(max = 320.dp),
                             contentScale = androidx.compose.ui.layout.ContentScale.Fit
                         )
-                        Text(pictureLabels[number - 1], style = MaterialTheme.typography.bodyMedium)
+                        Text(picture.title, style = MaterialTheme.typography.bodyMedium)
                     }
                 }
             }
