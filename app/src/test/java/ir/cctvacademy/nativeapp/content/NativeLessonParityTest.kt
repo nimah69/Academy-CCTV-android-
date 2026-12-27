@@ -63,6 +63,29 @@ class NativeLessonParityTest {
     }
 
     @Test
+    fun lessonTwoMatchesLegacyParserAndPreservesItsOmittedFigure() {
+        val legacyJson = File("src/main/assets/chapter1-t2-native.json").readText(Charsets.UTF_8)
+        val legacy = ContentFixtureReader.readBundle(legacyJson)
+        val native = NativeContentRegistry.load()!!
+
+        val nativeTopic = native.topics.single { it.id == "t2" }
+        val legacyTopic = legacy.topics.single { it.id == "t2" }
+        assertEquals(
+            legacyTopic.copy(
+                source = normalize(legacyTopic.source),
+                blocks = legacyTopic.blocks.map(::normalize),
+            ),
+            nativeTopic,
+        )
+
+        val legacyQuizzes = legacy.quizzes.filter { it.topicId == "t2" }.map { it.copy(source = normalize(it.source)) }
+        val nativeQuizzes = native.quizzes.filter { it.topicId == "t2" }
+        assertEquals(legacyQuizzes, nativeQuizzes)
+        assertEquals(2, nativeQuizzes.size)
+        assertEquals(1, nativeTopic.blocks.count { it is OmittedBlock })
+    }
+
+    @Test
     fun nativeLessonContainsNoRawHtmlSnapshots() {
         val native = NativeContentRegistry.load()!!
         val topic = native.topics.single { it.id == "t1" }
