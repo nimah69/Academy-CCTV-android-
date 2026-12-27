@@ -62,6 +62,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Audit native runtime content boundary
+        run: python tools/audit_native_content_boundary.py
+
       - name: Generate chapter native content from audited source
         run: |
           python tools/build_chapter_01.py
