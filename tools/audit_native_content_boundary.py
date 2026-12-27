@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 JAVA_ROOT = ROOT / "app/src/main/java"
-ASSET_ROOT = ROOT / "app/src/main/assets"
+ASSET_ROOTS = (ROOT / "app/src/main/assets", ROOT / "Pics")
 
 # Verified migration seams. Any new JSON-backed runtime path is a regression.
 BASELINE_LOADERS = {
@@ -50,9 +50,11 @@ def main() -> int:
             loaders.add(path.relative_to(JAVA_ROOT).as_posix())
 
     packaged = sorted(
-        p.relative_to(ASSET_ROOT).as_posix()
-        for p in ASSET_ROOT.rglob("*")
-        if p.is_file() and any(p.name.endswith(suffix) for suffix in CONTENT_SUFFIXES)
+        f"{root.name}/{p.relative_to(root).as_posix()}"
+        for root in ASSET_ROOTS
+        for p in root.rglob("*")
+        if root.exists() and p.is_file()
+        and any(p.name.endswith(suffix) for suffix in CONTENT_SUFFIXES)
     )
 
     unexpected = sorted(loaders - BASELINE_LOADERS)
