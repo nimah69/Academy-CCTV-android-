@@ -5,28 +5,15 @@ interface NativeContentPack {
     val bundle: ContentBundle
 }
 
-/** Full native Chapter 1 — complete audited text/blocks/quizzes/practices. No runtime JSON for these IDs. */
+/**
+ * Native packs with FULL audited content (no summaries).
+ * Chapter 1 is being uploaded pack-by-pack; only completed packs are registered.
+ * Unregistered chapter-1 topics still come from legacy JSON fallback until their pack is added here.
+ */
 object NativeContentRegistry {
     private val packs: List<NativeContentPack> = listOf(
-        ChapterOneTopic_t1Pack,
         ChapterOneTopic_t2Pack,
-        ChapterOneTopic_t3Pack,
         ChapterOneTopic_t10Pack,
-        ChapterOneTopic_t5Pack,
-        ChapterOneTopic_t6Pack,
-        ChapterOneTopic_t7Pack,
-        ChapterOneTopic_t381Pack,
-        ChapterOneTopic_t8Pack,
-        ChapterOneTopic_t382Pack,
-        ChapterOneTopic_t9Pack,
-        ChapterOneTopic_t11Pack,
-        ChapterOneTopic_t12Pack,
-        ChapterOneTopic_t137Pack,
-        ChapterOneTopic_t138Pack,
-        ChapterOneTopic_t13Pack,
-        ChapterOneTopic_t14Pack,
-        ChapterOneTopic_t15Pack,
-        ChapterOneTopic_t4Pack,
     )
 
     fun load(): ContentBundle? = merge(packs)
