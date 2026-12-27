@@ -4,6 +4,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
 import ir.cctvacademy.nativeapp.content.GroupKind
 import ir.cctvacademy.nativeapp.content.NativeContentRepository
+import ir.cctvacademy.nativeapp.content.NativeCourseCatalog
 import ir.cctvacademy.nativeapp.data.AcademyRepository
 import ir.cctvacademy.nativeapp.data.SeedData
 
@@ -24,20 +25,30 @@ internal data class ChapterCatalog(
 internal fun rememberChapterCatalog(repo: AcademyRepository): ChapterCatalog {
     val context = LocalContext.current
     var bundle by remember(context) { mutableStateOf(NativeContentRepository.cachedOrNull()) }
+    // Supplementary AFTA chapter 28 is not part of the 383-topic audited core catalog yet.
     LaunchedEffect(context) { bundle = NativeContentRepository.load(context) }
 
     val (chapters, titles) = remember(bundle) {
-        val groups = bundle?.chapterGroups?.filter { it.kind == GroupKind.CHAPTER }.orEmpty()
-        val sourceTopics = bundle?.topics.orEmpty()
-        val sourceIds = sourceTopics.map { it.id }.toSet()
-        val rows = SeedData.chapters.map { chapter ->
-            val group = groups.firstOrNull { it.displayOrder == chapter.number }
-            // A present source group is authoritative, even when its topic list is empty.
-            val ids = group?.topicIds?.filter { it in sourceIds }
-                ?: SeedData.topics.filter { it.chapter == chapter.number }.map { it.id }
-            ChapterRow(chapter.number, group?.title ?: chapter.title, ids)
+        val coreRows = NativeCourseCatalog.chapters.map { chapter ->
+            ChapterRow(chapter.number, chapter.title, chapter.topicIds)
         }
-        rows to (SeedData.topics.associate { it.id to it.title } + sourceTopics.associate { it.id to it.title })
+        val supplementalGroups = bundle?.chapterGroups.orEmpty()
+            .filter { it.kind == GroupKind.CHAPTER && it.displayOrder > NativeCourseCatalog.chapterCount }
+            .sortedBy { it.displayOrder }
+        val extraRows = if (supplementalGroups.isNotEmpty()) {
+            supplementalGroups.map { group ->
+                ChapterRow(group.displayOrder, group.title, group.topicIds)
+            }
+        } else {
+            // Keep the chapter shell visible if its supplementary content failed to load.
+            SeedData.chapters.filter { it.number > NativeCourseCatalog.chapterCount }
+                .map { ChapterRow(it.number, it.title, emptyList()) }
+        }
+        val supplementalTopics = bundle?.topics.orEmpty()
+            .filter { NativeCourseCatalog.topic(it.id) == null }
+        val titleMap = NativeCourseCatalog.topics.associate { it.id to it.title } +
+            supplementalTopics.associate { it.id to it.title }
+        (coreRows + extraRows) to titleMap
     }
     var visitedIds by remember { mutableStateOf<Set<String>>(emptySet()) }
     var recentTopicId by remember { mutableStateOf<String?>(null) }
