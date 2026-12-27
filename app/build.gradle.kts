@@ -43,6 +43,8 @@ android {
  }
  // Topic pictures live in the repository's Pics folder (with images.json) and are packaged as assets.
  sourceSets.getByName("main").assets.srcDir(rootProject.file("Pics"))
+ // t2 has been migrated to NativeLessonContent.kt and is no longer packaged as JSON.
+ sourceSets.getByName("main").assets.exclude("chapter1-t2-native.json")
  buildFeatures { compose = true; buildConfig = true }
  compileOptions {
   sourceCompatibility = JavaVersion.VERSION_17
