@@ -19,7 +19,11 @@ class TopicPictureCatalogTest {
 
     @Test
     fun picturesAreGroupedByTopicInFileOrder() {
-        assertEquals(listOf(1, 2, 3, 4), catalog.getValue("t109").map { it.number })
-        assertEquals(listOf(28), catalog.getValue("t92").map { it.number })
+        val parsed = parseTopicPictures(
+            """[{"num":1,"title":"a","topics":["t1","t2"]},{"num":28,"title":"b","topics":["t1"]}]"""
+        )
+        assertEquals(listOf(1, 28), parsed.getValue("t1").map { it.number })
+        assertEquals(listOf(1), parsed.getValue("t2").map { it.number })
+        assertEquals("028.webp", parsed.getValue("t1")[1].fileName)
     }
 }
