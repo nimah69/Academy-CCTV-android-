@@ -143,7 +143,9 @@ fun main(args: Array<String>) {
 
     topics.forEach { t ->
         val quizzes = bundle.quizzes.filter { it.topicId == t.id }
-        val practices = bundle.practices.filter { owned[it.id] == t.id }
+        // Chapter 27 is a practice-bank index, not the owner of the 400 practice records.
+        // Each record is owned by its source lesson pack; the bank topics keep only references.
+        val practices = if (chapter == 27) emptyList() else bundle.practices.filter { owned[it.id] == t.id }
         val labs = bundle.labs.filter { it.topicId == t.id }
         val functions = StringBuilder()
         fun <T> functions(prefix: String, items: List<T>, type: String, emit: (T) -> String): String {
