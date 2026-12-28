@@ -15,6 +15,7 @@ on:
       - "tools/content-migration/**"
       - "tools/requirements-migration.txt"
       - "tools/generate_native_chapter_pack.py"
+      - "tools/generate_native_registry.py"
       - "tools/native-gen/**"
       - "app/src/main/java/ir/cctvacademy/nativeapp/content/**"
       - ".github/workflows/native-content-packs.yml"
@@ -131,6 +132,9 @@ jobs:
               print(f"chapter {chapter}: {len(generated)} Kotlin packs")
           print(f"TOTAL generated Kotlin packs: {total}")
           PY
+
+      - name: Generate complete NativeContentRegistry for review
+        run: python tools/generate_native_registry.py --output build/native-content-packs/NativeContentRegistry.kt
 
       - name: Run Android unit tests after all fixtures exist
         run: gradle --no-daemon :app:testDebugUnitTest
