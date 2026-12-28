@@ -148,8 +148,8 @@ def validate_generic_appendix(asset: Path, html_id: str) -> dict[str, Any]:
     expected = f"appendix:{html_id}"
     if data.get("native_id") != expected or data.get("source_html_id") != html_id:
         raise ValueError(f"{asset.name}: appendix identity mismatch")
-    if not data.get("source_html_sha256"):
-        raise ValueError(f"{asset.name}: source HTML hash missing")
+    if not (data.get("source_html_sha256") or data.get("source_content_html_sha256")):
+        raise ValueError(f"{asset.name}: source HTML/content hash missing")
     return {"status": "PASS", "native_id": data["native_id"]}
 
 
