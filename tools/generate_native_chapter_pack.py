@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Generate Kotlin content packs for one chapter (migration tool, not part of the app build).
+"""Generate Kotlin-owned packs for one chapter or all chapters 7-28.
 
-Needs a JDK, a Gradle installation (for its bundled Kotlin compiler; GRADLE_HOME) and an
-org.json jar (ORG_JSON_JAR). The chapter JSON must already exist in app/src/main/assets
-(run the matching tools/build_chapter*.py first).
+Compile the Kotlin emitter once per invocation, then reuse it for every selected chapter.
+Requires JDK, Gradle's bundled Kotlin compiler (GRADLE_HOME), and the test org.json jar
+(ORG_JSON_JAR). Chapter fixtures must already exist in app/src/main/assets.
 """
 import json
 import os
@@ -18,7 +18,7 @@ ASSETS = ROOT / "app/src/main/assets"
 
 
 def without_nulls(value):
-    """Android's org.json reads an explicit null as the text "null"; an absent key reads as empty."""
+    """org.json distinguishes absent keys from explicit JSON null."""
     if isinstance(value, dict):
         return {k: without_nulls(v) for k, v in value.items() if v is not None}
     if isinstance(value, list):
@@ -26,40 +26,108 @@ def without_nulls(value):
     return value
 
 
-def main() -> None:
-    chapter = int(sys.argv[1])
-    gradle_lib = Path(os.environ.get("GRADLE_HOME", "/opt/gradle")) / "lib"
-    org_json = os.environ["ORG_JSON_JAR"]
-    jars = [str(p) for pattern in ("kotlin-*.jar", "trove4j-*.jar", "annotations-*.jar", "kotlinx-coroutines-*.jar")
-            for p in gradle_lib.glob(pattern)]
-    stdlib = str(next(gradle_lib.glob("kotlin-stdlib-2*.jar")))
-    # Same order as NativeContentRepository: earlier fixtures win on duplicate IDs.
-    fixtures = [ASSETS / "content-samples-v1.json", ASSETS / "chapter1-t2-native.json",
-                ASSETS / f"chapter-{chapter:02d}-native.json"]
-    fixtures = [str(f) for f in dict.fromkeys(fixtures) if f.exists()]
-    out = CONTENT / f"chapter{chapter:02d}"
+def selected_chapters(argument):
+    if argument == "all":
+        return list(range(7, 29))
+    try:
+        chapter = int(argument)
+    except ValueError as exc:
+        raise SystemExit("Usage: generate_native_chapter_pack.py <7..28|all>") from exc
+    if chapter < 7 or chapter > 28:
+        raise SystemExit("Chapter must be between 7 and 28")
+    return [chapter]
+
+
+def compiler_configuration():
+    gradle_home = Path(os.environ.get("GRADLE_HOME", "/opt/gradle"))
+    gradle_lib = gradle_home / "lib"
+    org_json = Path(os.environ["ORG_JSON_JAR"])
+    if not org_json.is_file():
+        raise FileNotFoundError(f"ORG_JSON_JAR does not exist: {org_json}")
+
+    compiler = sorted(gradle_lib.glob("kotlin-compiler-embeddable-*.jar"))
+    if len(compiler) != 1:
+        raise RuntimeError(f"Expected one Kotlin compiler jar in {gradle_lib}, found {compiler}")
+    stdlib_matches = sorted(gradle_lib.glob("kotlin-stdlib-2*.jar"))
+    if len(stdlib_matches) != 1:
+        raise RuntimeError(f"Expected one Kotlin 2.x stdlib jar in {gradle_lib}, found {stdlib_matches}")
+
+    support = []
+    for pattern in ("kotlin-*.jar", "trove4j-*.jar", "annotations-*.jar", "kotlinx-coroutines-*.jar"):
+        support.extend(gradle_lib.glob(pattern))
+    jars = sorted({str(path) for path in support})
+    return gradle_lib, str(stdlib_matches[0]), str(org_json), jars
+
+
+def compile_emitter(classes, stdlib, org_json, compiler_jars):
+    reader = CONTENT / "ContentFixtureReader.kt"
     with tempfile.TemporaryDirectory() as tmp:
-        classes = os.path.join(tmp, "classes")
+        # org.json's iterator type differs from Android's; compile a temporary compatible reader.
+        patched_reader = Path(tmp) / "ContentFixtureReader.kt"
+        patched_reader.write_text(
+            reader.read_text(encoding="utf-8").replace("keys.next()", "keys.next().toString()"),
+            encoding="utf-8",
+        )
+        sources = [
+            CONTENT / "ContentModel.kt",
+            patched_reader,
+            CONTENT / "ContentBundleMerger.kt",
+            CONTENT / "WorkshopContentParser.kt",
+            ROOT / "tools/native-gen/EmitNativeChapter.kt",
+        ]
+        subprocess.run(
+            ["java", "-cp", os.pathsep.join(compiler_jars), "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler",
+             "-no-stdlib", "-no-reflect", "-classpath", os.pathsep.join([stdlib, org_json]),
+             "-d", str(classes), *map(str, sources)],
+            check=True,
+        )
+
+
+def generate_chapter(chapter, classes, stdlib, org_json):
+    # Same fixture order as NativeContentRepository; earlier sources win on duplicate IDs.
+    fixtures = [
+        ASSETS / "content-samples-v1.json",
+        ASSETS / "chapter1-t2-native.json",
+        ASSETS / f"chapter-{chapter:02d}-native.json",
+    ]
+    fixtures = list(dict.fromkeys(path for path in fixtures if path.exists()))
+    if not any(path.name == f"chapter-{chapter:02d}-native.json" for path in fixtures):
+        raise FileNotFoundError(f"Missing chapter fixture for chapter {chapter}")
+
+    with tempfile.TemporaryDirectory() as tmp:
         clean = []
         for fixture in fixtures:
-            target = Path(tmp) / Path(fixture).name
-            data = json.loads(Path(fixture).read_text(encoding="utf-8"))
-            target.write_text(json.dumps(without_nulls(data), ensure_ascii=False), encoding="utf-8")
+            target = Path(tmp) / fixture.name
+            data = json.loads(fixture.read_text(encoding="utf-8"))
+            target.write_text(
+                json.dumps(without_nulls(data), ensure_ascii=False, separators=(",", ":")),
+                encoding="utf-8",
+            )
             clean.append(str(target))
-        # Some org.json builds expose a raw key iterator; compile a temporary copy that accepts both.
-        reader = Path(tmp) / "ContentFixtureReader.kt"
-        reader.write_text((CONTENT / "ContentFixtureReader.kt").read_text(encoding="utf-8")
-                          .replace("keys.next()", "keys.next().toString()"), encoding="utf-8")
-        sources = [CONTENT / "ContentModel.kt", reader, CONTENT / "ContentBundleMerger.kt",
-                   CONTENT / "WorkshopContentParser.kt"]
-        sources.append(ROOT / "tools/native-gen/EmitNativeChapter.kt")
+
+        output = CONTENT / f"chapter{chapter:02d}"
+        output.mkdir(parents=True, exist_ok=True)
         subprocess.run(
-            ["java", "-cp", os.pathsep.join(jars), "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler",
-             "-no-stdlib", "-no-reflect", "-classpath", os.pathsep.join([stdlib, org_json]),
-             "-d", classes, *map(str, sources)], check=True)
-        subprocess.run(
-            ["java", "-cp", os.pathsep.join([classes, stdlib, org_json]),
-             "ir.cctvacademy.nativeapp.content.EmitNativeChapterKt", str(chapter), str(out), *clean], check=True)
+            ["java", "-cp", os.pathsep.join([str(classes), stdlib, org_json]),
+             "ir.cctvacademy.nativeapp.content.EmitNativeChapterKt",
+             str(chapter), str(output), *clean],
+            check=True,
+        )
+
+
+def main():
+    if len(sys.argv) != 2:
+        raise SystemExit("Usage: generate_native_chapter_pack.py <7..28|all>")
+    chapters = selected_chapters(sys.argv[1])
+    _, stdlib, org_json, compiler_jars = compiler_configuration()
+    with tempfile.TemporaryDirectory() as tmp:
+        classes = Path(tmp) / "classes"
+        classes.mkdir()
+        compile_emitter(classes, stdlib, org_json, compiler_jars)
+        for chapter in chapters:
+            print(f"Generating Kotlin packs for chapter {chapter}", flush=True)
+            generate_chapter(chapter, classes, stdlib, org_json)
+    print(f"PASS generated Kotlin packs for {len(chapters)} chapters: {chapters}")
 
 
 if __name__ == "__main__":
