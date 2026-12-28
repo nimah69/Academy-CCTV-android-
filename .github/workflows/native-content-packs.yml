@@ -1,0 +1,130 @@
+name: Native Kotlin chapter pack generation
+
+on:
+  push:
+    branches: [audit/native-migration-baseline]
+    paths:
+      - "source/**"
+      - "tools/build_chapters.py"
+      - "tools/build_chapter_28_afta.py"
+      - "tools/generate_native_chapter_pack.py"
+      - "tools/native-gen/**"
+      - "app/src/main/java/ir/cctvacademy/nativeapp/content/**"
+      - ".github/workflows/native-content-packs.yml"
+  pull_request:
+    branches: [audit/native-migration-baseline]
+    paths:
+      - "source/**"
+      - "tools/build_chapters.py"
+      - "tools/build_chapter_28_afta.py"
+      - "tools/generate_native_chapter_pack.py"
+      - "tools/native-gen/**"
+      - "app/src/main/java/ir/cctvacademy/nativeapp/content/**"
+      - ".github/workflows/native-content-packs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-content-packs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Install Android SDK platform
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Build chapter fixtures from the audited source index
+        run: |
+          python tools/build_chapters.py
+          python tools/build_chapter_28_afta.py
+
+      - name: Resolve Kotlin compiler and org.json dependencies
+        shell: bash
+        run: |
+          gradle --no-daemon :app:testDebugUnitTest
+          gradle_home="$(dirname "$(dirname "$(readlink -f "$(command -v gradle)")")")"
+          test -f "$gradle_home/lib/kotlin-compiler-embeddable-2.0.21.jar" || {
+            echo "Kotlin compiler not found under $gradle_home/lib"
+            ls "$gradle_home/lib"/kotlin-compiler*.jar || true
+            exit 1
+          }
+          org_json_jar="$(find "$HOME/.gradle/caches/modules-2/files-2.1/org.json/json" -type f -name '*.jar' -print -quit)"
+          test -n "$org_json_jar" || { echo "org.json jar was not resolved"; exit 1; }
+          echo "GRADLE_HOME=$gradle_home" >> "$GITHUB_ENV"
+          echo "ORG_JSON_JAR=$org_json_jar" >> "$GITHUB_ENV"
+
+      - name: Generate Kotlin-owned packs for chapters 7-28
+        shell: bash
+        run: |
+          for chapter in $(seq 7 28); do
+            echo "::group::Generate chapter $chapter"
+            python tools/generate_native_chapter_pack.py "$chapter"
+            echo "::endgroup::"
+          done
+
+      - name: Compile generated Kotlin source and verify pack counts
+        shell: bash
+        run: |
+          gradle --no-daemon --build-cache :app:compileDebugKotlin
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("app/src/main/java/ir/cctvacademy/nativeapp/content")
+          total = 0
+          for chapter in range(7, 29):
+              fixture = Path(f"app/src/main/assets/chapter-{chapter:02d}-native.json")
+              data = json.loads(fixture.read_text(encoding="utf-8"))
+              expected = len(data["topics"])
+              generated = list((root / f"chapter{chapter:02d}").glob("*.kt"))
+              if len(generated) != expected:
+                  raise SystemExit(f"chapter {chapter}: expected {expected} packs, got {len(generated)}")
+              total += len(generated)
+              print(f"chapter {chapter}: {len(generated)} Kotlin packs")
+          print(f"TOTAL generated Kotlin packs: {total}")
+          PY
+
+      - name: Write generation manifest
+        if: always()
+        run: |
+          mkdir -p build/native-content-packs
+          find app/src/main/java/ir/cctvacademy/nativeapp/content/chapter{07..28} -type f -name '*.kt' -print 2>/dev/null | sort > build/native-content-packs/files.txt
+          {
+            echo "branch=$GITHUB_REF_NAME"
+            echo "commit=$GITHUB_SHA"
+            echo "generated_files=$(wc -l < build/native-content-packs/files.txt)"
+          } > build/native-content-packs/manifest.txt
+
+      - name: Upload generated Kotlin packs for review
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-kotlin-chapter-packs
+          path: |
+            app/src/main/java/ir/cctvacademy/nativeapp/content/chapter{07..28}/
+            build/native-content-packs/
+          if-no-files-found: error
+          retention-days: 14
