@@ -65,7 +65,6 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
             if (!loadFinished) CircularProgressIndicator()
             else Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text("بارگذاری محتوای آموزشی ناموفق بود.")
-                Text(ir.cctvacademy.nativeapp.content.NativeContentRepository.failedAssets.joinToString("\n"), style = MaterialTheme.typography.bodySmall)
                 AcademyButton(onClick = { loadFinished = false; loadAttempt++ }) { Text("تلاش مجدد") }
             }
         }
@@ -107,7 +106,6 @@ fun AcademyApp(repo: AcademyRepository, settings: SettingsRepository, dark: Bool
                         }
                     },
                     actions = {
-                        if (ir.cctvacademy.nativeapp.content.NativeContentRepository.failedAssets.isNotEmpty()) { TextButton(onClick = { (context as? android.app.Activity)?.recreate() }) { Text("محتوای ناقص؛ تلاش مجدد") } }
                         if (currentRoute != "home") TextButton(onClick = { nav.navigate("search") { launchSingleTop = true } }) { Text("جست‌وجو") }
                         IconButton(
                             onClick = { scope.launch { settings.setDarkMode(!dark) } },

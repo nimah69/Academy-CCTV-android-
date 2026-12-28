@@ -7,7 +7,13 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[2]
 engine = (root / "app/src/main/java/ir/cctvacademy/nativeapp/domain/GeneratedLabEngines.kt").read_text(encoding="utf-8")
-loader = (root / "app/src/main/java/ir/cctvacademy/nativeapp/content/NativeContentRepository.kt").read_text(encoding="utf-8")
+registry = (root / "app/src/main/java/ir/cctvacademy/nativeapp/content/NativeContentRegistry.kt").read_text(encoding="utf-8")
+registered = re.findall(r"^\s+Chapter(\d{2})(\w+)Pack,$", registry, re.M)
+
+
+def registered_topics(chapter):
+    return [t[0].lower() + t[1:] for c, t in registered if int(c) == chapter]
+
 renderer = (root / "app/src/main/java/ir/cctvacademy/nativeapp/content/ContentBlockRenderer.kt").read_text(encoding="utf-8")
 index = json.loads((root / "source/source-index.json").read_text(encoding="utf-8"))
 
@@ -38,10 +44,10 @@ for topic, container_id, threshold, expected_sha in [
 assert "LabCategory.JAVASCRIPT_GENERATED -> ir.cctvacademy.nativeapp.ui.GeneratedLabBlock(lab)" in renderer
 for n in range(15, 19):
     name = f"chapter-{n:02d}-native.json"
-    assert name in loader, name
     bundle = json.loads((root / "app/src/main/assets" / name).read_text(encoding="utf-8"))
     expected = index["chapters"][n - 1]["topic_ids"]
     assert [t["native_id"] for t in bundle["topics"]] == expected, n
     assert expected, n
+    assert registered_topics(n) == expected, n
 
 print("Checklist text, thresholds, routing and chapter 15–18 topic order verified.")
