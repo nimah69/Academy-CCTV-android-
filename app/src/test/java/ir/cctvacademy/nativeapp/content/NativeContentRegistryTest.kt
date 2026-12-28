@@ -21,7 +21,7 @@ class NativeContentRegistryTest {
         val native = NativeContentRegistry.load()!!
         assertEquals(391, native.topics.size)
         assertEquals(507, native.quizzes.size)
-        assertEquals(800, native.practices.size)
+        assertEquals(400, native.practices.size)
         assertEquals(54, native.labs.size)
         assertEquals("شبکه چیست + چرا کارشناس CCTV باید شبکه بداند", native.topics.single { it.id == "t1" }.title)
         assertEquals("LAN و WAN", native.topics.single { it.id == "t2" }.title)

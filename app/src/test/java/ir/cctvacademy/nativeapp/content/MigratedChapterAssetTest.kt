@@ -49,7 +49,7 @@ class MigratedChapterAssetTest {
     @Test fun chapter26KeepsSourceOrderAndCounts() =
         assertChapter(26, "t376 t377 t378 t379", quizzes = 8, practices = 0, labs = 0)
     @Test fun chapter27KeepsSourceOrderAndCounts() =
-        assertChapter(27, "t364 t365 t366 t367 t368 t369 t370 t371", quizzes = 0, practices = 400, labs = 0)
+        assertChapter(27, "t364 t365 t366 t367 t368 t369 t370 t371", quizzes = 0, practices = 0, labs = 0)
 
     @Test fun chapter1KeepsSourceOrderAndCounts() =
         assertChapter(1, "t1 t2 t3 t10 t5 t6 t7 t381 t8 t382 t9 t11 t12 t137 t138 t13 t14 t15 t4", quizzes = 30, practices = 14, labs = 7)
@@ -83,4 +83,13 @@ class MigratedChapterAssetTest {
 
     @Test fun chapter22KeepsSourceOrderAndCounts() =
         assertChapter(22, "t325 t326 t327 t328 t329 t330 t331 t332 t333 t334 t335 t336 t337 t338 t339 t340 t341 t342 t343 t344 t345", quizzes = 24, practices = 66, labs = 0)
+
+    /** Chapter 27 owns no practice records: its 400 exercises point at the banks of earlier lessons. */
+    @Test fun chapter27ReferencesResolveToAllPractices() {
+        val refs = NativeContentRegistry.chapterBundle(27).topics.flatMap { it.blocks }.filterIsInstance<PracticeBlock>()
+        val all = NativeContentRegistry.load()!!.practices
+        val resolved = refs.map { requireNotNull(resolvePracticeReference(it.practiceId, all)) { it.practiceId }.id }
+        assertEquals(400, refs.size)
+        assertEquals(400, resolved.toSet().size)
+    }
 }
