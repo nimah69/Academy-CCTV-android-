@@ -45,10 +45,14 @@ jobs:
             --tests 'ir.cctvacademy.nativeapp.content.NativeContentRegistryTest'
 
       # Historical comparison against the legacy fixtures; runs after the independence tests on purpose.
-      - name: Generate the legacy chapter 1 fixture
-        run: python3 tools/build_chapter_01.py
+      - name: Generate the legacy chapter 1-6 fixtures
+        run: |
+          python3 tools/build_chapter_01.py
+          python3 tools/build_chapter_02.py
+          python3 tools/build_chapter_03.py
+          python3 tools/build_chapters_04_06.py
 
-      - name: Compare native chapter 1 with the legacy fixtures
+      - name: Compare native chapters 1-6 with the legacy fixtures
         run: |
           gradle --no-daemon --build-cache :app:testDebugUnitTest \
             --tests 'ir.cctvacademy.nativeapp.content.NativeLessonParityTest'

@@ -50,7 +50,8 @@ def main() -> None:
         reader = Path(tmp) / "ContentFixtureReader.kt"
         reader.write_text((CONTENT / "ContentFixtureReader.kt").read_text(encoding="utf-8")
                           .replace("keys.next()", "keys.next().toString()"), encoding="utf-8")
-        sources = [CONTENT / "ContentModel.kt", reader, CONTENT / "ContentBundleMerger.kt"]
+        sources = [CONTENT / "ContentModel.kt", reader, CONTENT / "ContentBundleMerger.kt",
+                   CONTENT / "WorkshopContentParser.kt"]
         sources.append(ROOT / "tools/native-gen/EmitNativeChapter.kt")
         subprocess.run(
             ["java", "-cp", os.pathsep.join(jars), "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler",

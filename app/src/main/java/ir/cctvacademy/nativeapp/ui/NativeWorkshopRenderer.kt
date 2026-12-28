@@ -14,7 +14,7 @@ import ir.cctvacademy.nativeapp.content.WorkshopContentParser
 /** Instruction-only source workshops are presented as ordered steps, without adding simulated controls. */
 @Composable
 fun NativeWorkshopRenderer(lab: AcademyLab) {
-    val workshop = WorkshopContentParser.parse(lab)
+    val workshop = lab.workshop ?: WorkshopContentParser.parse(lab)
     Card(Modifier.fillMaxWidth().padding(vertical = 4.dp).semantics { contentDescription = lab.source.sourceRef }) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(workshop.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)

@@ -17,7 +17,7 @@ class NativeIndependenceContractTest {
             "t1", "t2", "t3", "t10", "t5", "t6", "t7", "t381", "t8", "t382",
             "t9", "t11", "t12", "t137", "t138", "t13", "t14", "t15", "t4"
         )
-        assertEquals(19, topics.size)
+        assertEquals(80, topics.size)
         expected.forEach { id -> assertTrue("missing $id", id in topics) }
     }
 
@@ -35,8 +35,19 @@ class NativeIndependenceContractTest {
     @Test
     fun bulkPackIdsAreUnique() {
         val ids = NativeContentRegistry.packIds
-        assertEquals(19, ids.size)
+        assertEquals(80, ids.size)
         assertEquals(ids.size, ids.distinct().size)
+    }
+
+    @Test
+    fun migratedWorkshopsCarryTypedContentAndNoHtml() {
+        val labs = NativeContentRegistry.load()!!.labs
+        val workshops = labs.filter { it.category == LabCategory.WORKSHOP }
+        assertEquals(5, workshops.size)
+        workshops.forEach { lab ->
+            assertTrue(lab.id, lab.workshop!!.steps.isNotEmpty())
+        }
+        assertTrue(labs.all { it.safeRawHtml.isEmpty() })
     }
 
     @Test
@@ -50,7 +61,7 @@ class NativeIndependenceContractTest {
             }
         }
         val blocks = bundle.topics.flatMap { flatten(it.blocks) }
-        assertEquals(5, blocks.filterIsInstance<TableBlock>().count { it.rows.isNotEmpty() })
+        assertEquals(14, blocks.filterIsInstance<TableBlock>().count { it.rows.isNotEmpty() })
         assertEquals(blocks.size, blocks.map { it.id }.distinct().size)
         val quizIds = bundle.quizzes.map { it.id }.toSet()
         val labIds = bundle.labs.flatMap { listOf(it.id, it.source.sourceRef) }.toSet()

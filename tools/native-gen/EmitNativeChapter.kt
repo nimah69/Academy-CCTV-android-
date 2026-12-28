@@ -85,9 +85,20 @@ private fun practice(x: AcademyPractice): String {
         "${strings(x.options)}, ${answer(x.answer)}, ${q(x.explanation)}, ${q(x.commonError)}, ${qn(x.safetyNote)}, $extra)"
 }
 
+private fun workshop(x: AcademyLab): String {
+    val w = WorkshopContentParser.parse(x)
+    // Every visible character of the source workshop must end up in a typed field.
+    fun squash(s: String) = s.replace(Regex("\\s+"), "")
+    val source = x.safeRawHtml.replace(Regex("<[^>]+>"), "")
+        .replace("&nbsp;", " ").replace("&amp;", "&").replace("&lt;", "<")
+        .replace("&gt;", ">").replace("&quot;", "\"").replace("&#39;", "'")
+    val typed = (listOf(w.title, w.description) + w.steps + w.acceptanceCriteria).joinToString("")
+    require(squash(source) == squash(typed)) { "Workshop ${x.id} has text outside title/desc/steps/criteria" }
+    return "WorkshopContent(${q(w.title)}, ${q(w.description)}, ${strings(w.steps)}, ${strings(w.acceptanceCriteria)})"
+}
+
 private fun lab(x: AcademyLab): String {
-    // Workshop labs are still rendered from HTML; they need a typed model first.
-    require(x.category != LabCategory.WORKSHOP) { "Lab ${x.id} is a workshop lab and has no typed model yet" }
+    val workshop = if (x.category == LabCategory.WORKSHOP) ", workshop = ${workshop(x)}" else ""
     val controls = list(x.controls, "            ") { c ->
         val options = list(c.options, "                ") { "LabOption(${qn(it.value)}, ${q(it.label)}, ${it.selected})" }
         "LabControl(${c.order}, ${q(c.tag)}, ${qn(c.htmlId)}, ${qn(c.label)}, ${qn(c.inputType)}, ${qn(c.defaultValue)}, $options)"
@@ -96,7 +107,7 @@ private fun lab(x: AcademyLab): String {
         "LabScriptRef(${it.scriptOrdinal}, ${qn(it.scriptHtmlId)}, ${q(it.sourceSha256)}, ${it.sourceBytes})"
     }
     return "AcademyLab(${q(x.id)}, ${trace(x.source)}, ${q(x.topicId)}, ${x.ordinalInTopic}, LabCategory.${x.category}, " +
-        "${q(x.title)}, $controls, ${strings(x.dynamicMountIds)}, $scripts, safeRawHtml = \"\")"
+        "${q(x.title)}, $controls, ${strings(x.dynamicMountIds)}, $scripts, safeRawHtml = \"\"$workshop)"
 }
 
 fun packName(chapter: Int, topicId: String) = "Chapter%02d%sPack".format(chapter, topicId.replaceFirstChar(Char::uppercase))

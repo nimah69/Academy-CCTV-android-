@@ -245,6 +245,8 @@ data class AcademyLab(
     val ordinalInTopic: Int, val category: LabCategory, val title: String,
     val controls: List<LabControl>, val dynamicMountIds: List<String> = emptyList(),
     val scriptRefs: List<LabScriptRef> = emptyList(), val safeRawHtml: String,
+    /** Typed instructions of a workshop lab. Native packs set this and leave [safeRawHtml] empty. */
+    val workshop: WorkshopContent? = null,
 )
 
 data class CaseScenario(
