@@ -57,6 +57,17 @@ jobs:
           gradle --no-daemon --build-cache :app:testDebugUnitTest \
             --tests 'ir.cctvacademy.nativeapp.content.NativeLessonParityTest'
 
+      - name: Upload parity test reports for diagnosis
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-independence-test-reports
+          path: |
+            app/build/test-results/testDebugUnitTest/
+            app/build/reports/tests/testDebugUnitTest/
+          if-no-files-found: warn
+          retention-days: 14
+
       - name: Static scan for accidental network image loaders in main
         shell: bash
         run: |
