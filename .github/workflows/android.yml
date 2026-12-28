@@ -223,7 +223,7 @@ jobs:
 
 
       - name: Upload release APK artifact
-        if: success() && steps.changes.outputs.level == 'full' && github.ref == 'refs/heads/main'
+        if: success() && steps.changes.outputs.level == 'full' && (github.ref == 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/audit/native-migration-baseline'))
         uses: actions/upload-artifact@v4
         with:
           name: cctv-academy-release-apk
