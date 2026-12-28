@@ -10,6 +10,11 @@ SPEC = importlib.util.spec_from_file_location("unified_migrate", SCRIPT)
 module = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(module)
 
+BUILD_CHAPTERS_PATH = Path(__file__).with_name("build_chapters.py")
+BUILD_CHAPTERS_SPEC = importlib.util.spec_from_file_location("build_chapters", BUILD_CHAPTERS_PATH)
+build_chapters = importlib.util.module_from_spec(BUILD_CHAPTERS_SPEC)
+BUILD_CHAPTERS_SPEC.loader.exec_module(build_chapters)
+
 
 class ManifestTests(unittest.TestCase):
     def test_inventory_preserves_chapter_and_topic_order(self):
@@ -56,6 +61,18 @@ class ManifestTests(unittest.TestCase):
         self.assertEqual("build_appendix_static.py", plan[1]["builder"])
         self.assertEqual("build_appendix_h.py", plan[7]["builder"])
         self.assertEqual("validate_appendix_h.py", plan[7]["validator"])
+
+    def test_chapter_27_maps_all_eight_banks_without_hardcoded_topic_ids(self):
+        index = {
+            "chapters": [{"topic_ids": []} for _ in range(26)] + [
+                {"topic_ids": [f"t{n}" for n in range(364, 372)]}
+            ],
+            "practice_banks": [{"bank": n, "items": []} for n in range(1, 9)],
+        }
+        mapping = build_chapters.bank_topic_map(index)
+        self.assertEqual(8, len(mapping))
+        self.assertEqual(list(range(1, 9)), list(mapping.values()))
+        self.assertEqual("t371", list(mapping)[-1])
 
     def test_appendix_asset_names_are_stable(self):
         self.assertEqual("appendix-a-native.json.gz", module.appendix_asset_name("apA"))
