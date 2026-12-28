@@ -587,16 +587,7 @@
       "id": "group:nav-28",
       "number": 28,
       "title": "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)",
-      "topic_ids": [
-        "t401",
-        "t402",
-        "t403",
-        "t404",
-        "t405",
-        "t406",
-        "t407",
-        "t408"
-      ]
+      "topic_ids": []
     }
   ],
   "topics": [
@@ -2514,46 +2505,6 @@
       "pack": "Chapter27T371Pack",
       "chapter": 27,
       "id": "t371"
-    },
-    {
-      "pack": "Chapter28T401Pack",
-      "chapter": 28,
-      "id": "t401"
-    },
-    {
-      "pack": "Chapter28T402Pack",
-      "chapter": 28,
-      "id": "t402"
-    },
-    {
-      "pack": "Chapter28T403Pack",
-      "chapter": 28,
-      "id": "t403"
-    },
-    {
-      "pack": "Chapter28T404Pack",
-      "chapter": 28,
-      "id": "t404"
-    },
-    {
-      "pack": "Chapter28T405Pack",
-      "chapter": 28,
-      "id": "t405"
-    },
-    {
-      "pack": "Chapter28T406Pack",
-      "chapter": 28,
-      "id": "t406"
-    },
-    {
-      "pack": "Chapter28T407Pack",
-      "chapter": 28,
-      "id": "t407"
-    },
-    {
-      "pack": "Chapter28T408Pack",
-      "chapter": 28,
-      "id": "t408"
     }
   ],
   "appendices": [
