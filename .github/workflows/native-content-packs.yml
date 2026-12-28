@@ -166,7 +166,7 @@ jobs:
         with:
           name: native-kotlin-chapter-packs
           path: |
-            app/src/main/java/ir/cctvacademy/nativeapp/content/chapter{01..28}/
+            app/src/main/java/ir/cctvacademy/nativeapp/content/chapter*/**
             build/native-content-packs/
           if-no-files-found: error
           retention-days: 14
