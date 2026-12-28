@@ -487,6 +487,20 @@ private fun TopicScreen(id: String, nav: androidx.navigation.NavHostController, 
     val fixtureLabs = remember(contentBundle) { contentBundle?.labs?.associateBy { it.source.sourceRef }.orEmpty() }
     val fixtureQuizzes = remember(contentBundle) { contentBundle?.quizzes?.associateBy { it.id }.orEmpty() }
     val fixtureTopic = fixtureTopics[id]
+    val topicPractices = remember(fixtureTopic, contentBundle) {
+        fixtureTopic?.blocks.orEmpty()
+            .filterIsInstance<ir.cctvacademy.nativeapp.content.PracticeBlock>()
+            .mapNotNull { ref -> ir.cctvacademy.nativeapp.content.resolvePracticeReference(ref.practiceId, contentBundle?.practices.orEmpty()) }
+            .distinctBy { it.id }
+    }
+    var practiceProgressById by remember(id) { mutableStateOf<Map<String, PracticeProgress>>(emptyMap()) }
+    var practiceProgressLoaded by remember(id) { mutableStateOf(false) }
+    LaunchedEffect(id, topicPractices) {
+        practiceProgressLoaded = false
+        practiceProgressById = if (topicPractices.isEmpty()) emptyMap()
+            else repo.practiceProgresses(topicPractices.map { it.id })
+        practiceProgressLoaded = true
+    }
     val lessonNumbers = remember(contentBundle) { ir.cctvacademy.nativeapp.content.lessonNumberIndex(contentBundle?.topics.orEmpty()) }
     val lessonLinks = remember(lessonNumbers, id) {
         lessonNumbers.filterValues { it != id }.mapValues { (_, target) -> { nav.navigate("topic/$target") } }
@@ -557,7 +571,35 @@ private fun TopicScreen(id: String, nav: androidx.navigation.NavHostController, 
                             ir.cctvacademy.nativeapp.content.LocalPracticeNavigator provides { practiceId ->
                                 nav.navigate("practice/${android.net.Uri.encode(practiceId)}")
                             },
-                            ir.cctvacademy.nativeapp.content.LocalRelatedLessons provides lessonLinks
+                            ir.cctvacademy.nativeapp.content.LocalRelatedLessons provides lessonLinks,
+                            ir.cctvacademy.nativeapp.content.LocalPracticeRenderer provides { practiceId ->
+                                val practice = ir.cctvacademy.nativeapp.content.resolvePracticeReference(
+                                    practiceId, contentBundle?.practices.orEmpty()
+                                )
+                                if (practice == null) {
+                                    Text("محتوای این تمرین در بستهٔ آفلاین پیدا نشد.")
+                                } else {
+                                    val practiceItem = practice.toPracticeItem()
+                                    val destination = fixtureTopics.values.firstOrNull {
+                                        it.sourceHtmlId == practice.topicId && it.blocks.isNotEmpty()
+                                    }?.id
+                                    PracticeCard(
+                                        item = practiceItem,
+                                        repo = repo,
+                                        initialProgress = practiceProgressById[practiceItem.id],
+                                        progressLoaded = practiceProgressLoaded,
+                                        destination = destination,
+                                        onOpenTopic = { target -> nav.navigate("topic/${android.net.Uri.encode(target)}") },
+                                        onAnswered = { progress ->
+                                            practiceProgressById = practiceProgressById + (practiceItem.id to progress)
+                                        },
+                                        onReset = {
+                                            practiceProgressById = practiceProgressById - practiceItem.id
+                                        },
+                                        showRelatedLesson = false
+                                    )
+                                }
+                            }
                         ) {
                             ir.cctvacademy.nativeapp.content.NativeContentBlock(
                                 block,
@@ -972,7 +1014,7 @@ fun PracticeScreen(repo: AcademyRepository, selectedPracticeId: String? = null, 
 }
 
 @Composable
-private fun PracticeCard(
+internal fun PracticeCard(
     item: PracticeItem,
     repo: AcademyRepository,
     initialProgress: PracticeProgress?,
@@ -980,7 +1022,8 @@ private fun PracticeCard(
     destination: String?,
     onOpenTopic: (String) -> Unit,
     onAnswered: (PracticeProgress) -> Unit,
-    onReset: () -> Unit
+    onReset: () -> Unit,
+    showRelatedLesson: Boolean = true
 ) {
     val scope = rememberCoroutineScope()
     var confirmReset by remember { mutableStateOf(false) }
@@ -997,10 +1040,12 @@ private fun PracticeCard(
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(item.title + " · " + when (item.type) { "single" -> "تک‌گزینه‌ای"; "multi" -> "چندگزینه‌ای"; "numeric" -> "عددی"; "order" -> "ترتیبی"; "spot" -> "تصویری"; else -> "نوع نامشخص" }, modifier = Modifier.testTag("practice-card-${item.id}"), color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
             Text(item.question, fontWeight = FontWeight.Bold)
-            if (destination != null) {
-                TextButton(onClick = { onOpenTopic(destination) }) { Text("مشاهده درس مرتبط") }
-            } else {
-                Text("درس مرتبط در بسته فعلی در دسترس نیست.", style = MaterialTheme.typography.bodySmall)
+            if (showRelatedLesson) {
+                if (destination != null) {
+                    TextButton(onClick = { onOpenTopic(destination) }) { Text("مشاهده درس مرتبط") }
+                } else {
+                    Text("درس مرتبط در بسته فعلی در دسترس نیست.", style = MaterialTheme.typography.bodySmall)
+                }
             }
             when(item.type) {
                 "single" -> shuffled.forEach { index ->
