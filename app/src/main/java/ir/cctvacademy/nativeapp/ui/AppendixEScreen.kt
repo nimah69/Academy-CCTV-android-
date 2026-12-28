@@ -26,11 +26,8 @@ fun AppendixEScreen(nav: NavHostController) {
     var loadedContent by remember(context) { mutableStateOf<AppendixEContent?>(null) }
     var contentLoaded by remember(context) { mutableStateOf(false) }
     LaunchedEffect(context) {
-        loadedContent = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            PackagedAppendixLoader.loadFirstValid(
-                "appendix-e-native",
-                context.assets::open
-            ) { json -> AppendixEReader.read(json) }
+        loadedContent = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+            NativeAppendixRegistry.appendixE
         }
         contentLoaded = true
     }

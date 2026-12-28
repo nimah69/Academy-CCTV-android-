@@ -287,16 +287,6 @@ private fun ChapterScreen(number: Int, nav: androidx.navigation.NavHostControlle
 }
 
 /** Appendices packaged as independent assets (`<base>.json.gz` in the repository), keyed by source HTML id. */
-private val packagedAppendixAssets = mapOf(
-    "apA" to "appendix-a-native",
-    "apB" to "appendix-b-native",
-    "apC" to "appendix-c-native",
-    "apD" to "appendix-d-native",
-    "apF" to "appendix-f-native",
-    "apG" to "appendix-g-native",
-    "apI" to "appendix-i-native",
-)
-
 internal fun appendixDisplayLabel(id: String): String {
     val labels = mapOf("apA" to "پیوست الف", "apB" to "پیوست ب", "apC" to "پیوست ج", "apD" to "پیوست د", "apE" to "پیوست ه", "apF" to "پیوست و", "apG" to "پیوست ز", "apH" to "پیوست ح", "apI" to "پیوست ط")
     return labels[id] ?: "پیوست"
@@ -330,13 +320,10 @@ private fun AppendixScreen(id: String, nav: androidx.navigation.NavHostControlle
     LaunchedEffect(context) { bundle = ir.cctvacademy.nativeapp.content.NativeContentRepository.load(context) }
     val currentBundle = bundle
     var appendix by remember(currentBundle, id) { mutableStateOf<ir.cctvacademy.nativeapp.content.AcademyAppendix?>(null) }
-    LaunchedEffect(currentBundle, id, context) {
-        appendix = currentBundle?.appendices?.firstOrNull { it.sourceHtmlId == id }
-            ?: if (currentBundle == null) null else kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                packagedAppendixAssets[id]?.let { base ->
-                    ir.cctvacademy.nativeapp.content.PackagedAppendixLoader.load(base) { name -> context.assets.open(name) }
-                }
-            }
+    LaunchedEffect(currentBundle, id) {
+        appendix = if (currentBundle == null) null else kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+            ir.cctvacademy.nativeapp.content.NativeAppendixRegistry.appendix(id)
+        }
     }
     val currentAppendix = appendix
     var query by rememberSaveable(id) { mutableStateOf("") }
@@ -1095,7 +1082,7 @@ private fun AcademySearchScreen(nav: androidx.navigation.NavHostController, init
     LaunchedEffect(context, attempt) {
         finished = false
         val bundle = ir.cctvacademy.nativeapp.content.NativeContentRepository.load(context)
-        entries = bundle?.let { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { buildSearchIndex(it, context.assets::open) } }
+        entries = bundle?.let { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { buildSearchIndex(it) } }
         finished = true
     }
     val results = remember(entries, query) { searchEntries(entries.orEmpty(), query) }
@@ -1113,10 +1100,9 @@ private fun AcademySearchScreen(nav: androidx.navigation.NavHostController, init
     }
 }
 
-/** Lessons (with their quizzes) from the bundle, appendices from their packaged assets. */
+/** Lessons (with their quizzes) from the bundle, appendices from the compiled registry. */
 private fun buildSearchIndex(
     bundle: ir.cctvacademy.nativeapp.content.ContentBundle,
-    open: (String) -> java.io.InputStream,
 ): List<SearchEntry> {
     val quizzes = bundle.quizzes.groupBy { it.topicId }
     val topics = bundle.topics.map { topic ->
@@ -1127,8 +1113,7 @@ private fun buildSearchIndex(
         )
     }
     val appendices = SeedData.appendices.map { ref ->
-        val asset = packagedAppendixAssets[ref.id] ?: if (ref.id == "apE") "appendix-e-native" else "appendix-h-interview-native"
-        val body = ir.cctvacademy.nativeapp.content.PackagedAppendixLoader.loadFirstValid(asset, open, ::jsonSearchText).orEmpty()
+        val body = ir.cctvacademy.nativeapp.content.NativeAppendixRegistry.searchText(ref.id)
         SearchEntry("appendix/" + ref.id, appendixDisplayLabel(ref.id) + " · " + ref.title, "", body)
     }
     return topics + appendices

@@ -42,6 +42,10 @@ android {
   }
  }
  // Topic pictures live in the repository's Pics folder (with images.json) and are packaged as assets.
+ // Lesson and appendix data is compiled into the app; the JSON files are only inputs for generation and tests.
+ androidResources {
+  ignoreAssetsPattern = "!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~:appendix*:chapter*:content-samples*"
+ }
  sourceSets.getByName("main").assets.srcDir(rootProject.file("Pics"))
  buildFeatures { compose = true; buildConfig = true }
  compileOptions {

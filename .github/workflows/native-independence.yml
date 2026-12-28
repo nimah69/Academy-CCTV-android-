@@ -94,7 +94,8 @@ jobs:
           gradle --no-daemon --build-cache \
             :app:testDebugUnitTest \
             --tests 'ir.cctvacademy.nativeapp.content.NativeIndependenceContractTest' \
-            --tests 'ir.cctvacademy.nativeapp.content.NativeContentRegistryTest'
+            --tests 'ir.cctvacademy.nativeapp.content.NativeContentRegistryTest' \
+            --tests 'ir.cctvacademy.nativeapp.content.NativeAppendixParityTest'
 
       - name: Compare all 28 native chapters with the legacy fixtures
         run: |

@@ -11,7 +11,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import ir.cctvacademy.nativeapp.content.PackagedInterviewQuestions
 import ir.cctvacademy.nativeapp.content.filterInterviewQuestions
 import ir.cctvacademy.nativeapp.data.SeedData
 
@@ -23,8 +22,8 @@ fun InterviewQuestionsScreen(nav: NavHostController) {
     var questionsLoaded by remember(context) { mutableStateOf(false) }
     LaunchedEffect(context) {
         val fixture = ir.cctvacademy.nativeapp.content.NativeContentRepository.load(context)
-        questions = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            PackagedInterviewQuestions.load { name -> context.assets.open(name) }
+        questions = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+            ir.cctvacademy.nativeapp.content.NativeAppendixRegistry.interviewQuestions
         }
         topicIds = fixture?.topics.orEmpty().map { it.id }.toSet() + SeedData.topics.map { it.id }
         questionsLoaded = true

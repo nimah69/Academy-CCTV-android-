@@ -121,6 +121,41 @@ def generate_chapter(chapter, classes, stdlib, org_json):
         )
 
 
+def generate_appendices(stdlib, org_json, compiler_jars):
+    """Turn the packaged appendix assets into compiled Kotlin objects."""
+    reflect = [jar for jar in compiler_jars if Path(jar).name.startswith("kotlin-reflect-")]
+    with tempfile.TemporaryDirectory() as tmp:
+        classes = Path(tmp) / "classes"
+        classes.mkdir()
+        patched_reader = Path(tmp) / "ContentFixtureReader.kt"
+        patched_reader.write_text(
+            (CONTENT / "ContentFixtureReader.kt").read_text(encoding="utf-8").replace("keys.next()", "keys.next().toString()"),
+            encoding="utf-8",
+        )
+        sources = [
+            CONTENT / "ContentModel.kt",
+            patched_reader,
+            CONTENT / "ContentBundleMerger.kt",
+            CONTENT / "WorkshopContentParser.kt",
+            CONTENT / "PackagedAppendixLoader.kt",
+            CONTENT / "AppendixEContent.kt",
+            CONTENT / "InterviewQuestions.kt",
+            CONTENT.parent / "domain/AcademySearch.kt",
+            ROOT / "tools/native-gen/EmitAppendices.kt",
+        ]
+        classpath = os.pathsep.join([stdlib, org_json, *reflect])
+        subprocess.run(
+            ["java", "-cp", os.pathsep.join(compiler_jars), "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler",
+             "-no-stdlib", "-no-reflect", "-classpath", classpath, "-d", str(classes), *map(str, sources)],
+            check=True,
+        )
+        subprocess.run(
+            ["java", "-cp", os.pathsep.join([str(classes), classpath]),
+             "ir.cctvacademy.nativeapp.content.EmitAppendicesKt", str(ASSETS), str(CONTENT / "appendices")],
+            check=True,
+        )
+
+
 def main():
     if len(sys.argv) != 2:
         raise SystemExit("Usage: generate_native_chapter_pack.py <1..28|all>")
@@ -133,6 +168,8 @@ def main():
         for chapter in chapters:
             print(f"Generating Kotlin packs for chapter {chapter}", flush=True)
             generate_chapter(chapter, classes, stdlib, org_json)
+    if sys.argv[1] == "all":
+        generate_appendices(stdlib, org_json, compiler_jars)
     print(f"PASS generated Kotlin packs for {len(chapters)} chapters: {chapters}")
 
 

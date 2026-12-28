@@ -2,19 +2,14 @@ package ir.cctvacademy.nativeapp
 
 import androidx.test.core.app.ApplicationProvider
 import android.content.Context
-import ir.cctvacademy.nativeapp.content.AppendixEReader
-import ir.cctvacademy.nativeapp.content.PackagedAppendixLoader
-import ir.cctvacademy.nativeapp.content.PackagedInterviewQuestions
+import ir.cctvacademy.nativeapp.content.NativeAppendixRegistry
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Test
 import org.junit.Rule
 import org.junit.rules.Timeout
 
-/**
- * Exercises the packaged APK assets through Android AssetManager, rather than
- * reading the source files from the JVM test working directory.
- */
+/** Runs against the installed APK: appendices are compiled in and their source data is not shipped. */
 class PackagedAppendixAssetTest {
     @get:Rule
     val testTimeout: Timeout = Timeout.seconds(120)
@@ -23,34 +18,19 @@ class PackagedAppendixAssetTest {
         get() = ApplicationProvider.getApplicationContext()
 
     @Test
-    fun allNineAppendixAssetsOpenFromThePackagedApk() {
-        val standardAppendices = listOf(
-            "appendix-a-native",
-            "appendix-b-native",
-            "appendix-c-native",
-            "appendix-d-native",
-            "appendix-f-native",
-            "appendix-g-native",
-            "appendix-i-native",
-        )
-
-        standardAppendices.forEach { baseName ->
-            val appendix = PackagedAppendixLoader.load(baseName) { assetName ->
-                context.assets.open(assetName)
-            }
-            assertNotNull("Could not open packaged asset $baseName", appendix)
+    fun allNineAppendicesAreCompiledIn() {
+        listOf("apA", "apB", "apC", "apD", "apF", "apG", "apI").forEach { id ->
+            assertNotNull("Missing compiled appendix $id", NativeAppendixRegistry.appendix(id))
         }
+        assertEquals(141, NativeAppendixRegistry.appendixE.challenges.size)
+        assertEquals(408, NativeAppendixRegistry.interviewQuestions.size)
+    }
 
-        val appendixE = PackagedAppendixLoader.loadFirstValid(
-            "appendix-e-native",
-            context.assets::open,
-            AppendixEReader::read,
-        )
-        assertNotNull("Could not open packaged Appendix E", appendixE)
-        assertEquals(141, appendixE!!.challenges.size)
-
-        val appendixH = PackagedInterviewQuestions.load(context.assets::open)
-        assertNotNull("Could not open packaged Appendix H", appendixH)
-        assertEquals(408, appendixH!!.size)
+    @Test
+    fun contentSourceFilesAreNotPackaged() {
+        val shipped = context.assets.list("").orEmpty().filter {
+            it.startsWith("appendix") || it.startsWith("chapter") || it.startsWith("content-samples")
+        }
+        assertEquals(emptyList<String>(), shipped)
     }
 }
