@@ -1,4 +1,4 @@
-name: Verify Kotlin-owned content generation
+name: Verify Kotlin-owned content registry and parity
 
 on:
   push:
@@ -9,7 +9,7 @@ on:
       - "app/src/main/java/ir/cctvacademy/nativeapp/content/**"
       - "app/src/main/java/ir/cctvacademy/nativeapp/domain/AcademySearch.kt"
       - "app/src/test/java/ir/cctvacademy/nativeapp/content/**"
-      - "tools/generate_native_chapter_pack.py"
+      - "tools/generate_native_registry.py"
       - "tools/generate_native_source_index.py"
       - "tools/native-gen/**"
       - ".github/workflows/native-content-packs.yml"
@@ -21,7 +21,7 @@ on:
       - "app/src/main/java/ir/cctvacademy/nativeapp/content/**"
       - "app/src/main/java/ir/cctvacademy/nativeapp/domain/AcademySearch.kt"
       - "app/src/test/java/ir/cctvacademy/nativeapp/content/**"
-      - "tools/generate_native_chapter_pack.py"
+      - "tools/generate_native_registry.py"
       - "tools/generate_native_source_index.py"
       - "tools/native-gen/**"
       - ".github/workflows/native-content-packs.yml"
@@ -31,11 +31,11 @@ permissions:
   contents: read
 
 concurrency:
-  group: native-content-packs-${{ github.ref }}
+  group: native-content-packs-\${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  generate:
+  verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -61,61 +61,39 @@ jobs:
       - name: Install Android SDK platform
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Resolve Kotlin compiler and org.json dependencies
-        shell: bash
+      - name: Verify Kotlin registry is derived from all 28 chapter pack directories
         run: |
-          gradle --no-daemon :app:compileDebugUnitTestKotlin
-          gradle_home="$(dirname "$(dirname "$(readlink -f "$(command -v gradle)")")")"
-          test -f "$gradle_home/lib/kotlin-compiler-embeddable-2.0.21.jar" || {
-            echo "Kotlin compiler not found under $gradle_home/lib"
-            ls "$gradle_home/lib"/kotlin-compiler*.jar || true
-            exit 1
-          }
-          org_json_jar="$(find "$HOME/.gradle/caches/modules-2/files-2.1/org.json/json" -type f -name '*.jar' -print -quit)"
-          test -n "$org_json_jar" || { echo "org.json jar was not resolved"; exit 1; }
-          echo "GRADLE_HOME=$gradle_home" >> "$GITHUB_ENV"
-          echo "ORG_JSON_JAR=$org_json_jar" >> "$GITHUB_ENV"
-
-      - name: Regenerate all 28 chapter packs and nine appendix packs from committed native fixtures
-        run: python tools/generate_native_chapter_pack.py all
-
-      - name: Verify generated pack counts
-        shell: bash
-        run: |
+          python tools/generate_native_registry.py --check
+          python tools/generate_native_source_index.py --check
           python - <<'PY'
-          import json
           from pathlib import Path
           root = Path("app/src/main/java/ir/cctvacademy/nativeapp/content")
           total = 0
           for chapter in range(1, 29):
-              fixture = Path(f"app/src/main/assets/chapter-{chapter:02d}-native.json")
-              data = json.loads(fixture.read_text(encoding="utf-8"))
-              expected = len(data["topics"])
-              generated = list((root / f"chapter{chapter:02d}").glob("*.kt"))
-              if len(generated) != expected:
-                  raise SystemExit(f"chapter {chapter}: expected {expected} packs, got {len(generated)}")
-              total += len(generated)
-              print(f"chapter {chapter}: {len(generated)} Kotlin packs")
+              packs = list((root / f"chapter{chapter:02d}").glob(f"Chapter{chapter:02d}T*Pack.kt"))
+              if not packs:
+                  raise SystemExit(f"chapter {chapter}: no Kotlin lesson packs")
+              total += len(packs)
+              print(f"chapter {chapter}: {len(packs)} Kotlin packs")
           appendix_dir = root / "appendices"
-          expected_appendices = {f"Appendix{letter}Data.kt" for letter in "ABCDEFGHI"}
-          actual_appendices = {p.name for p in appendix_dir.glob("Appendix?Data.kt")}
-          if actual_appendices != expected_appendices:
-              raise SystemExit(f"appendix Kotlin inventory mismatch: {sorted(actual_appendices)}")
-          print(f"TOTAL generated Kotlin chapter packs: {total}; appendix packs: {len(actual_appendices)}")
+          expected = {f"Appendix{letter}Data.kt" for letter in "ABCDEFGHI"}
+          actual = {p.name for p in appendix_dir.glob("Appendix?Data.kt")}
+          if actual != expected:
+              raise SystemExit(f"appendix Kotlin inventory mismatch: {sorted(actual)}")
+          print(f"PASS: {total} chapter packs across 28 chapters; {len(actual)} appendix packs")
           PY
 
       - name: Verify generated Kotlin sources are committed and current
         shell: bash
         run: |
-          python tools/generate_native_source_index.py --check
           drift="$(git status --porcelain --untracked-files=all -- app/src/main/java/ir/cctvacademy/nativeapp/content)"
           if [ -n "$drift" ]; then
-            echo "Generated Kotlin content differs from committed fixtures:"
+            echo "Native Kotlin content or registries are not current:"
             echo "$drift"
             exit 1
           fi
 
-      - name: Compile regenerated Native content
+      - name: Compile Native content
         run: gradle --no-daemon --build-cache :app:compileDebugKotlin
 
       - name: Run chapter and appendix parity tests
