@@ -48,7 +48,7 @@ class MigrationTests(unittest.TestCase):
         self.assertEqual(["A","B"],result[0]["options"])
         self.assertEqual(migrate.sha("<div>Q</div>"),result[0]["source_content_html_sha256"])
 
-    def test_practice_adapter_preserves_all_answer_kinds_and_spot_svg(self):
+    def test_practice_adapter_preserves_all_answer_kinds_and_omits_visual_payload(self):
         idx={"practice_banks":[{"bank":1,"items":[
             {"id":"p1","t":1,"l":1,"y":"single","h":"S","q":"Q","o":["a"],"a":0,"w":"W","x":"X","s":"","e":0},
             {"id":"p2","t":2,"l":1,"y":"multi","h":"M","q":"Q","o":["a","b"],"a":[0,1],"w":"W","x":"X","s":"","e":0},
@@ -61,7 +61,9 @@ class MigrationTests(unittest.TestCase):
         self.assertEqual(["single","multi","numeric","order","spot"],[x["type"] for x in result])
         self.assertEqual([0,1],[x["answer"] for x in result[1:2]][0])
         self.assertEqual([1,"m"],result[2]["numeric_rule"])
-        self.assertEqual("<svg/>",result[4]["uninterpreted_source_fields"]["g"])
+        self.assertNotIn("g", result[4]["uninterpreted_source_fields"])
+        self.assertEqual("Q", result[4]["prompt"])
+        self.assertEqual("W", result[4]["explanation"])
 
     def test_visual_practice_keeps_text_but_not_svg_payload_in_full_bundle(self):
         source_hash = "a" * 64
