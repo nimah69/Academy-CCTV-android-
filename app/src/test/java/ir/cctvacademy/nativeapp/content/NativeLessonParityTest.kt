@@ -37,11 +37,10 @@ class NativeLessonParityTest {
         is UnknownHtmlBlock -> block.copy(source = normalize(block.source))
     }
 
-    // Historical comparison only: the same fixtures, in the order the app loads them.
-    // Needs the tools/build_chapter*.py scripts for chapters 1-6 to have run.
+    // Full source comparison. CI builds all 28 fixtures before running this test.
     private fun legacy(): ContentBundle = (
         listOf("content-samples-v1.json", "chapter1-t2-native.json") +
-            (1..6).map { "chapter-0$it-native.json" }
+            (1..28).map { "chapter-${it.toString().padStart(2, '0')}-native.json" }
         ).map { ContentFixtureReader.readBundle(File("src/main/assets/$it").readText(Charsets.UTF_8)) }
         .reduce(ContentFixtureReader::mergeBundles)
 
@@ -49,17 +48,23 @@ class NativeLessonParityTest {
     fun everyMigratedTopicMatchesLegacyBlockForBlock() {
         val legacy = legacy()
         val native = NativeContentRegistry.load()!!
-        (1..6).forEach { chapter ->
-            val groupId = "group:nav-0$chapter"
-            val expectedIds = legacy.chapterGroups.single { it.id == groupId }.topicIds
-            assertEquals(groupId, expectedIds, native.chapterGroups.single { it.id == groupId }.topicIds)
-            expectedIds.forEach { id ->
-                val old = legacy.topics.single { it.id == id }
-                val new = native.topics.single { it.id == id }
-                assertEquals("$id block count", old.blocks.size, new.blocks.size)
-                old.blocks.zip(new.blocks).forEach { (a, b) -> assertEquals("$id ${a.id}", normalize(a), b) }
-                assertEquals(id, old.copy(source = normalize(old.source), blocks = emptyList()), new.copy(blocks = emptyList()))
+        assertEquals(legacy.topics.map { it.id }.toSet(), native.topics.map { it.id }.toSet())
+
+        legacy.chapterGroups.filter { it.kind == GroupKind.CHAPTER }.forEach { group ->
+            val actual = native.chapterGroups.single { it.id == group.id }
+            assertEquals("${group.id} topic order", group.topicIds, actual.topicIds)
+        }
+        legacy.topics.forEach { old ->
+            val new = native.topics.single { it.id == old.id }
+            assertEquals("${old.id} block count", old.blocks.size, new.blocks.size)
+            old.blocks.zip(new.blocks).forEach { (a, b) ->
+                assertEquals("${old.id} ${a.id}", normalize(a), b)
             }
+            assertEquals(
+                old.id,
+                old.copy(source = normalize(old.source), blocks = emptyList()),
+                new.copy(blocks = emptyList()),
+            )
         }
     }
 
@@ -103,7 +108,7 @@ class NativeLessonParityTest {
     fun nativeLessonContainsNoRawHtmlSnapshots() {
         val native = NativeContentRegistry.load()!!
         val topics = native.topics
-        assertEquals(80, topics.size)
+        assertEquals(legacy().topics.size, topics.size)
         fun assertClean(block: ContentBlock) {
             assertNull(block.source.safeRawHtml)
             when (block) {

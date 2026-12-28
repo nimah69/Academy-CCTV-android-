@@ -73,6 +73,13 @@ jobs:
       - name: Generate Kotlin-owned packs for chapters 1-28
         run: python tools/generate_native_chapter_pack.py all
 
+      - name: Activate generated registry and compile all native packs
+        run: |
+          python tools/generate_native_registry.py --output build/native-content-packs/NativeContentRegistry.kt
+          cp build/native-content-packs/NativeContentRegistry.kt \
+            app/src/main/java/ir/cctvacademy/nativeapp/content/NativeContentRegistry.kt
+          gradle --no-daemon --build-cache :app:compileDebugKotlin
+
       - name: Run independence-focused unit tests
         run: |
           gradle --no-daemon --build-cache \
@@ -80,7 +87,7 @@ jobs:
             --tests 'ir.cctvacademy.nativeapp.content.NativeIndependenceContractTest' \
             --tests 'ir.cctvacademy.nativeapp.content.NativeContentRegistryTest'
 
-      - name: Compare native chapters 1-6 with the legacy fixtures
+      - name: Compare all 28 native chapters with the legacy fixtures
         run: |
           gradle --no-daemon --build-cache :app:testDebugUnitTest \
             --tests 'ir.cctvacademy.nativeapp.content.NativeLessonParityTest'

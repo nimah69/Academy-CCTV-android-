@@ -135,7 +135,13 @@ jobs:
       - name: Generate complete NativeContentRegistry for review
         run: python tools/generate_native_registry.py --output build/native-content-packs/NativeContentRegistry.kt
 
-      - name: Run Android unit tests after all fixtures exist
+      - name: Activate generated registry for full 28-chapter validation
+        run: |
+          cp build/native-content-packs/NativeContentRegistry.kt \
+            app/src/main/java/ir/cctvacademy/nativeapp/content/NativeContentRegistry.kt
+          gradle --no-daemon --build-cache :app:compileDebugKotlin
+
+      - name: Run Android unit tests against all generated native packs
         run: gradle --no-daemon :app:testDebugUnitTest
 
       - name: Upload unit test reports for diagnosis

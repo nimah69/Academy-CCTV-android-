@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Kotlin-owned packs for one chapter or all chapters 7-28.
+"""Generate Kotlin-owned packs for one chapter or all chapters 1-28.
 
 Compile the Kotlin emitter once per invocation, then reuse it for every selected chapter.
 Requires JDK, Gradle's bundled Kotlin compiler (GRADLE_HOME), and the test org.json jar
@@ -123,7 +123,7 @@ def generate_chapter(chapter, classes, stdlib, org_json):
 
 def main():
     if len(sys.argv) != 2:
-        raise SystemExit("Usage: generate_native_chapter_pack.py <7..28|all>")
+        raise SystemExit("Usage: generate_native_chapter_pack.py <1..28|all>")
     chapters = selected_chapters(sys.argv[1])
     _, stdlib, org_json, compiler_jars = compiler_configuration()
     with tempfile.TemporaryDirectory() as tmp:
