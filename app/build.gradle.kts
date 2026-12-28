@@ -80,7 +80,7 @@ dependencies {
 // Unit tests read the packaged and generated data files directly. Declaring them as inputs
 // stops the build cache from reusing an old green result when those files change or vanish.
 tasks.withType<Test>().configureEach {
- inputs.files(fileTree("src/main/assets"), fileTree("../Pics"), file("../source/source-index.json"))
+ inputs.files(fileTree("src/main/assets"), fileTree("../Pics"))
   .withPropertyName("academyTestData")
   .withPathSensitivity(PathSensitivity.RELATIVE)
 }

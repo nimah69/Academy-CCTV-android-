@@ -62,16 +62,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate chapter native content from audited source
+      - name: Verify Kotlin content matches its recorded fingerprint and registry
         run: |
-          python tools/build_chapter_01.py
-          python tools/build_chapter_02.py
-          python tools/build_chapter_03.py
-          python tools/build_chapters_04_06.py
-          python tools/build_chapters.py
-          python tools/build_chapter_28_afta.py
-          python tools/ci/check_chapters_15_18.py
-          python tools/ci/check_chapters_19_22.py
+          python tools/content_fingerprint.py --check
+          python tools/generate_native_registry.py --check
 
       - name: Validate Kotlin-owned native course index
         run: python tools/generate_native_source_index.py --check

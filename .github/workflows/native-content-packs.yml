@@ -1,39 +1,8 @@
-name: Generated Kotlin content is up to date
+name: Compare Kotlin content with the old source (manual)
 
+# Manual only: compares the Kotlin packs with a fresh conversion of source/source-index.json.
+# Kotlin owns the content now, so differences are expected after any lesson edit.
 on:
-  push:
-    branches: [main]
-    paths:
-      - "source/**"
-      - "tools/build_*.py"
-      - "tools/source_inputs.py"
-      - "tools/migrate.py"
-      - "tools/content-migration/**"
-      - "tools/requirements-migration.txt"
-      - "tools/generate_native_chapter_pack.py"
-      - "tools/generate_native_registry.py"
-      - "tools/generate_native_source_index.py"
-      - "tools/native-gen/**"
-      - "app/src/main/assets/**"
-      - "app/src/main/java/ir/cctvacademy/nativeapp/content/**"
-      - "app/src/main/java/ir/cctvacademy/nativeapp/domain/AcademySearch.kt"
-      - ".github/workflows/native-content-packs.yml"
-  pull_request:
-    branches: [main]
-    paths:
-      - "source/**"
-      - "tools/build_*.py"
-      - "tools/source_inputs.py"
-      - "tools/migrate.py"
-      - "tools/content-migration/**"
-      - "tools/requirements-migration.txt"
-      - "tools/generate_native_chapter_pack.py"
-      - "tools/generate_native_registry.py"
-      - "tools/native-gen/**"
-      - "app/src/main/assets/**"
-      - "app/src/main/java/ir/cctvacademy/nativeapp/content/**"
-      - "app/src/main/java/ir/cctvacademy/nativeapp/domain/AcademySearch.kt"
-      - ".github/workflows/native-content-packs.yml"
   workflow_dispatch:
 
 permissions:

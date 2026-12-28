@@ -435,3 +435,9 @@
 
 - محتوای تکمیلی تألیف هوش مصنوعی (خارج از منبع اصلی): ۸ درس `t401` تا `t408` و ۳۰ آزمون. متن در `source/afta/chapter28.py`، سازنده `tools/build_chapter_28_afta.py`.
 - سرفصل آن برآوردی است؛ سرفصل رسمی آزمون پیدا نشده است.
+
+## ویرایش محتوای درس‌ها
+
+مرجع محتوا، فایل‌های Kotlin در `app/src/main/java/ir/cctvacademy/nativeapp/content` است.
+بعد از هر ویرایش عمدی، `python tools/content_fingerprint.py --write` را اجرا و فایل `tools/content-fingerprint.json` را هم کامیت کنید.
+اگر تعداد آزمون، تمرین یا آزمایشگاه تغییر کرده، عددهای تست‌ها هم باید به‌روز شوند.

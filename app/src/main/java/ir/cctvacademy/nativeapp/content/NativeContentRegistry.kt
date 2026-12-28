@@ -408,6 +408,12 @@ object NativeContentRegistry {
 
     fun load(): ContentBundle? = merge(packs)
 
+    /** The merged packs of one chapter; unit tests check each chapter's order and counts. */
+    internal fun chapterBundle(chapter: Int): ContentBundle {
+        val prefix = "chapter-" + chapter.toString().padStart(2, '0') + "-"
+        return requireNotNull(merge(packs.filter { it.id.startsWith(prefix) })) { "No packs for chapter $chapter" }
+    }
+
     internal fun merge(packs: List<NativeContentPack>): ContentBundle? {
         if (packs.isEmpty()) return null
         require(packs.all { it.id.isNotBlank() }) { "Native content pack IDs must not be blank" }

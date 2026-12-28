@@ -12,12 +12,11 @@ class RelatedLessonsTest {
         assertEquals(1, relatedLessonLinks("درس‌های مرتبط: موضوع ۳۶۲ · موضوع ۳۶", labels).size)
     }
 
-    /** Every topic link recorded in source-index.json must resolve to the same native lesson. */
+    /** Every topic link recorded in the course (topic-links.json) must resolve to the same native lesson. */
     @Test fun everyIndexedLessonLinkResolves() {
-        val topics = File("src/main/assets").listFiles { file -> file.name.startsWith("chapter") && file.name.endsWith(".json") }!!
-            .flatMap { ContentFixtureReader.readTopics(it.readText()).values }
+        val topics = NativeContentRegistry.load()!!.topics
         val lessonIndex = lessonNumberIndex(topics)
-        val links = JSONObject(File("../source/source-index.json").readText())
+        val links = JSONObject(File("src/test/resources/topic-links.json").readText())
             .getJSONArray("internal_links")
         val topicLinks = (0 until links.length()).mapNotNull { i ->
             val link = links.getJSONObject(i)

@@ -1,14 +1,11 @@
 package ir.cctvacademy.nativeapp.content
 
-import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class AftaChapterAssetTest {
-    private val bundle = ContentFixtureReader.readBundle(
-        File("src/main/assets/chapter-28-native.json").readText(Charsets.UTF_8)
-    )
+    private val bundle = NativeContentRegistry.chapterBundle(28)
 
     @Test
     fun hasEightLessonsAndResolvableQuizzes() {
@@ -22,9 +19,7 @@ class AftaChapterAssetTest {
 
     @Test
     fun everyChapter28CrossLinkTargetsAnExistingLesson() {
-        val allTopics = File("src/main/assets")
-            .listFiles { file -> file.name.startsWith("chapter") && file.name.endsWith(".json") }!!
-            .flatMap { ContentFixtureReader.readTopics(it.readText(Charsets.UTF_8)).values }
+        val allTopics = NativeContentRegistry.load()!!.topics
         val labels = lessonNumberIndex(allTopics).keys
         val linked = inlineLessonLabels(bundle.topics.flatMap { it.blocks }, labels)
         assertEquals(
