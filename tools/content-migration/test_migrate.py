@@ -63,6 +63,29 @@ class MigrationTests(unittest.TestCase):
         self.assertEqual([1,"m"],result[2]["numeric_rule"])
         self.assertEqual("<svg/>",result[4]["uninterpreted_source_fields"]["g"])
 
+    def test_visual_practice_keeps_text_but_not_svg_payload_in_full_bundle(self):
+        source_hash = "a" * 64
+        index = {
+            "source": {"sha256": source_hash, "bytes": 0, "filename": "source-index.json"},
+            "counts": {"html_sha256": source_hash},
+            "chapters": [{"title": "C1", "topic_ids": ["t1"]}],
+            "topics": [{"html_id": "t1", "learning_number": 1, "content_html": ""}],
+            "practice_banks": [{"bank": 8, "items": [
+                {"id": "p1", "t": 1, "l": 1, "y": "spot", "h": "تشخیص",
+                 "q": "کدام بخش شکل؟", "o": [], "a": "zone-a", "w": "دلیل پاسخ",
+                 "x": "خطای رایج", "s": "", "e": 0, "g": "<svg><circle/></svg>"}
+            ]}],
+            "quizzes": [], "labs": [], "appendices": [],
+            "case_scenarios": [], "internal_links": [],
+        }
+        bundle = migrate.convert(index, None, None, None)
+        self.assertEqual(1, len(bundle["practices"]))
+        practice = bundle["practices"][0]
+        self.assertEqual("کدام بخش شکل؟", practice["prompt"])
+        self.assertEqual("دلیل پاسخ", practice["explanation"])
+        self.assertEqual("zone-a", practice["answer"])
+        self.assertNotIn("g", practice["uninterpreted_source_fields"])
+
     def test_lab_adapter_extracts_controls_and_does_not_copy_script(self):
         lab={"source_ref":"#t1 .lab[1]","topic_html_id":"t1","ordinal_in_topic":1,"category":"html_controls",
              "title":"Lab","content_html":'<label for="ip">IP</label><input id="ip" value="10.0.0.1"><button id="go">Run</button><script>evil()</script>'}
