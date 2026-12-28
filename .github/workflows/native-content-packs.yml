@@ -153,7 +153,7 @@ jobs:
         if: always()
         run: |
           mkdir -p build/native-content-packs
-          find app/src/main/java/ir/cctvacademy/nativeapp/content/chapter{07..28} -type f -name '*.kt' -print 2>/dev/null | sort > build/native-content-packs/files.txt
+          find app/src/main/java/ir/cctvacademy/nativeapp/content/chapter{01..28} -type f -name '*.kt' -print 2>/dev/null | sort > build/native-content-packs/files.txt
           {
             echo "branch=$GITHUB_REF_NAME"
             echo "commit=$GITHUB_SHA"
@@ -161,12 +161,12 @@ jobs:
           } > build/native-content-packs/manifest.txt
 
       - name: Upload generated Kotlin packs for review
-        if: success()
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: native-kotlin-chapter-packs
           path: |
-            app/src/main/java/ir/cctvacademy/nativeapp/content/chapter{07..28}/
+            app/src/main/java/ir/cctvacademy/nativeapp/content/chapter{01..28}/
             build/native-content-packs/
           if-no-files-found: error
           retention-days: 14
