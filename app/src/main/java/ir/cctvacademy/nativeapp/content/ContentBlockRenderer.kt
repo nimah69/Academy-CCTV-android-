@@ -51,6 +51,9 @@ val LocalFormCardPrinter = compositionLocalOf<((ContainerBlock, Map<String, Int>
 /** Lesson-scoped navigation callback for opening the exact referenced practice. */
 val LocalPracticeNavigator = compositionLocalOf<((String) -> Unit)?> { null }
 
+/** Renders referenced practice items inline when a lesson provides a native card renderer. */
+val LocalPracticeRenderer = compositionLocalOf<(@Composable (String) -> Unit)?> { null }
+
 /** Lesson label -> open action, used to link "related lessons" paragraphs where the source has them. */
 val LocalRelatedLessons = compositionLocalOf<Map<String, () -> Unit>> { emptyMap() }
 
@@ -171,16 +174,21 @@ fun NativeContentBlock(block: ContentBlock, labs: Map<String, AcademyLab> = empt
         is QuizBlock -> quizzes[block.quizId]?.let { ir.cctvacademy.nativeapp.ui.NativeQuizBlock(it, quizResults[it.id], quizResultsLoaded, onQuizAnswered) }
             ?: ReferencePending(block.id, block.source.sourceRef, "آزمون مرجع", "داده این آزمون در Fixture موجود نیست.")
         is PracticeBlock -> {
-            val openPractice = LocalPracticeNavigator.current
-            Card(modifier = sourceModifier, shape = RoundedCornerShape(14.dp)) {
-                Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("تمرین مرتبط", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                    if (openPractice != null) {
-                        AcademyButton(onClick = { openPractice(block.practiceId) }, modifier = Modifier.testTag("open-practice-${block.id}")) {
-                            Text("رفتن به تمرین")
+            val renderPractice = LocalPracticeRenderer.current
+            if (renderPractice != null) {
+                renderPractice(block.practiceId)
+            } else {
+                val openPractice = LocalPracticeNavigator.current
+                Card(modifier = sourceModifier, shape = RoundedCornerShape(14.dp)) {
+                    Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text("تمرین مرتبط", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                        if (openPractice != null) {
+                            AcademyButton(onClick = { openPractice(block.practiceId) }, modifier = Modifier.testTag("open-practice-${block.id}")) {
+                                Text("رفتن به تمرین")
+                            }
+                        } else {
+                            Text("برای بازکردن این تمرین، صفحهٔ درس باید ناوبری تمرین را فراهم کند.", style = MaterialTheme.typography.bodySmall)
                         }
-                    } else {
-                        Text("برای بازکردن این تمرین، صفحهٔ درس باید ناوبری تمرین را فراهم کند.", style = MaterialTheme.typography.bodySmall)
                     }
                 }
             }
