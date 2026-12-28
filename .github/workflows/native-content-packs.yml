@@ -96,7 +96,7 @@ jobs:
       - name: Resolve Kotlin compiler and org.json dependencies
         shell: bash
         run: |
-          gradle --no-daemon :app:dependencies --configuration testDebugRuntimeClasspath
+          gradle --no-daemon :app:dependencies --configuration testDebugUnitTestRuntimeClasspath
           gradle_home="$(dirname "$(dirname "$(readlink -f "$(command -v gradle)")")")"
           test -f "$gradle_home/lib/kotlin-compiler-embeddable-2.0.21.jar" || {
             echo "Kotlin compiler not found under $gradle_home/lib"
