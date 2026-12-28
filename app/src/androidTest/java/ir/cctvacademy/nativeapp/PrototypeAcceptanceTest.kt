@@ -48,16 +48,20 @@ class PrototypeAcceptanceTest {
     // Content and progress load on background dispatchers, which Compose's idle
     // synchronization does not track, so wait for the UI that depends on them.
     // Include the current user-visible stage in failures to make CI timeouts actionable.
-    private fun awaitStage(stage: String, condition: () -> Boolean) {
+    private fun awaitStage(stage: String, timeoutMillis: Long = LOAD_TIMEOUT_MS, condition: () -> Boolean) {
         try {
-            compose.waitUntil(LOAD_TIMEOUT_MS, condition)
+            compose.waitUntil(timeoutMillis, condition)
         } catch (failure: Exception) {
             throw AssertionError("Acceptance test timed out during [$stage] after ${LOAD_TIMEOUT_MS}ms", failure)
         }
     }
 
-    private fun waitUntilExists(stage: String, matcher: SemanticsMatcher) {
-        awaitStage(stage) { compose.onAllNodes(matcher).fetchSemanticsNodes().isNotEmpty() }
+    private fun waitUntilExists(
+        stage: String,
+        matcher: SemanticsMatcher,
+        timeoutMillis: Long = LOAD_TIMEOUT_MS,
+    ) {
+        awaitStage(stage, timeoutMillis) { compose.onAllNodes(matcher).fetchSemanticsNodes().isNotEmpty() }
     }
 
     // Lazy list items are not composed until scrolled to, so retry the scroll itself.
@@ -77,7 +81,9 @@ class PrototypeAcceptanceTest {
     fun quickSearchChipAndShortcutOpenTheirScreens() {
         compose.onNodeWithTag("chip-Ping").performClick()
         waitUntilExists("search opened with the chip query", hasSetTextAction() and hasText("Ping"))
-        waitUntilExists("search results shown", hasTestTag("search-result"))
+        // The first search builds a normalized index from all compiled lesson packs.
+        // On a cold emulator this CPU-heavy work can exceed the generic 10-second UI wait.
+        waitUntilExists("search results shown", hasTestTag("search-result"), timeoutMillis = 30_000)
 
         compose.onNodeWithTag("nav-home").performClick()
         waitUntilExists("home shown again", hasTestTag("home-list"))
