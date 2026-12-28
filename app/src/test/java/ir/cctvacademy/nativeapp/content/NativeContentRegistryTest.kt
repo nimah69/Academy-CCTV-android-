@@ -22,7 +22,7 @@ class NativeContentRegistryTest {
         assertTrue(native != null)
         assertEquals(80, native!!.topics.size)
         assertEquals(109, native.quizzes.size)
-        assertEquals(57, native.practices.size)
+        assertEquals(59, native.practices.size)
         assertEquals(25, native.labs.size)
         assertEquals("شبکه چیست + چرا کارشناس CCTV باید شبکه بداند", native.topics.single { it.id == "t1" }.title)
         assertEquals("LAN و WAN", native.topics.single { it.id == "t2" }.title)
