@@ -237,6 +237,35 @@ def build_manifest(index: dict[str, Any], bundle: dict[str, Any] | None = None,
     }
 
 
+def collection_coverage_errors(index: dict[str, Any], bundle: dict[str, Any]) -> list[str]:
+    """Fail on missing top-level educational records, even when individual parsers are permissive."""
+    expected = {
+        "topics": len(index.get("topics", [])),
+        "quizzes": len(index.get("quizzes", [])),
+        "practices": sum(len(bank.get("items", [])) for bank in index.get("practice_banks", [])),
+        "labs": len(index.get("labs", [])),
+        "appendices": len(index.get("appendices", [])),
+        "scenarios": len(index.get("case_scenarios", [])),
+    }
+    errors = []
+    for key, count in expected.items():
+        actual = len(bundle.get(key, []))
+        if actual != count:
+            errors.append(f"{key} coverage mismatch: expected {count}, got {actual}")
+
+    expected_practice_ids = {
+        str(item.get("id", ""))
+        for bank in index.get("practice_banks", [])
+        for item in bank.get("items", [])
+    }
+    actual_practice_ids = {str(item.get("source_practice_id", "")) for item in bundle.get("practices", [])}
+    if expected_practice_ids != actual_practice_ids:
+        missing = sorted(expected_practice_ids - actual_practice_ids)
+        extra = sorted(actual_practice_ids - expected_practice_ids)
+        errors.append(f"practice ID coverage mismatch: missing={missing[:10]}, extra={extra[:10]}")
+    return errors
+
+
 def command_plan(args: argparse.Namespace) -> int:
     index = read_json(args.source_index)
     print(json.dumps(inventory(index), ensure_ascii=False, indent=2))
@@ -253,6 +282,9 @@ def command_migrate(args: argparse.Namespace) -> int:
     actual_ids = [str(x.get("native_id")) for x in bundle.get("topics", [])]
     if actual_ids != expected_ids:
         raise ValueError("Topic order/coverage mismatch against source-index chapter order")
+    coverage_errors = collection_coverage_errors(index, bundle)
+    if coverage_errors:
+        raise ValueError("Educational record coverage failed: " + "; ".join(coverage_errors))
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     bundle_path = args.output_dir / "course.json"
@@ -285,6 +317,7 @@ def command_validate(args: argparse.Namespace) -> int:
     manifest = read_json(manifest_path)
     validation = ENGINE.validate(index, bundle)
     errors = list(validation["errors"])
+    errors.extend(collection_coverage_errors(index, bundle))
     if manifest.get("migration", {}).get("bundle_sha256") != digest(bundle_path):
         errors.append("Bundle hash does not match manifest")
     if manifest.get("source", {}).get("index_sha256") != digest(args.source_index):
