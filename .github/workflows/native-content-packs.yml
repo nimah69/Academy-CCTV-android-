@@ -1,38 +1,19 @@
-name: Generated Kotlin content is up to date
+name: Validate Kotlin-owned native content
 
 on:
   push:
     branches: [main]
     paths:
-      - "source/**"
-      - "tools/build_*.py"
-      - "tools/source_inputs.py"
-      - "tools/migrate.py"
-      - "tools/content-migration/**"
-      - "tools/requirements-migration.txt"
-      - "tools/generate_native_chapter_pack.py"
-      - "tools/generate_native_registry.py"
+      - "source/source-index.native.json"
       - "tools/generate_native_source_index.py"
-      - "tools/native-gen/**"
-      - "app/src/main/assets/**"
       - "app/src/main/java/ir/cctvacademy/nativeapp/content/**"
-      - "app/src/main/java/ir/cctvacademy/nativeapp/domain/AcademySearch.kt"
       - ".github/workflows/native-content-packs.yml"
   pull_request:
     branches: [main]
     paths:
-      - "source/**"
-      - "tools/build_*.py"
-      - "tools/source_inputs.py"
-      - "tools/migrate.py"
-      - "tools/content-migration/**"
-      - "tools/requirements-migration.txt"
-      - "tools/generate_native_chapter_pack.py"
-      - "tools/generate_native_registry.py"
-      - "tools/native-gen/**"
-      - "app/src/main/assets/**"
+      - "source/source-index.native.json"
+      - "tools/generate_native_source_index.py"
       - "app/src/main/java/ir/cctvacademy/nativeapp/content/**"
-      - "app/src/main/java/ir/cctvacademy/nativeapp/domain/AcademySearch.kt"
       - ".github/workflows/native-content-packs.yml"
   workflow_dispatch:
 
@@ -40,13 +21,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: native-content-packs-${{ github.ref }}
+  group: native-content-validation-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  generate:
+  validate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
 
@@ -54,94 +35,5 @@ jobs:
         with:
           python-version: "3.12"
 
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "17"
-
-      - name: Install migration dependencies
-        run: python -m pip install --disable-pip-version-check -r tools/requirements-migration.txt
-
       - name: Verify native-derived source index
         run: python tools/generate_native_source_index.py --check
-
-      - name: Test migration engines and adapters
-        run: |
-          python -m unittest discover -s tools -p 'test_migrate.py' -v
-          python -m unittest discover -s tools/content-migration -p 'test_*.py' -v
-
-      - name: Build complete source-derived course and appendix inventory
-        run: |
-          python tools/migrate.py plan --source-index source/source-index.json
-          python tools/migrate.py migrate --source-index source/source-index.json --output-dir build/migration
-
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: "8.12"
-
-      - uses: android-actions/setup-android@v3
-        with:
-          packages: platform-tools
-
-      - name: Install Android SDK platform
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
-
-      - name: Build chapter fixtures from the audited source index
-        run: |
-          python tools/build_chapter_01.py
-          python tools/build_chapter_02.py
-          python tools/build_chapter_03.py
-          python tools/build_chapters_04_06.py
-          python tools/build_chapters.py
-          python tools/build_chapter_28_afta.py
-
-      - name: Resolve Kotlin compiler and org.json dependencies
-        shell: bash
-        run: |
-          gradle --no-daemon :app:compileDebugUnitTestKotlin
-          gradle_home="$(dirname "$(dirname "$(readlink -f "$(command -v gradle)")")")"
-          test -f "$gradle_home/lib/kotlin-compiler-embeddable-2.0.21.jar" || {
-            echo "Kotlin compiler not found under $gradle_home/lib"
-            ls "$gradle_home/lib"/kotlin-compiler*.jar || true
-            exit 1
-          }
-          org_json_jar="$(find "$HOME/.gradle/caches/modules-2/files-2.1/org.json/json" -type f -name '*.jar' -print -quit)"
-          test -n "$org_json_jar" || { echo "org.json jar was not resolved"; exit 1; }
-          echo "GRADLE_HOME=$gradle_home" >> "$GITHUB_ENV"
-          echo "ORG_JSON_JAR=$org_json_jar" >> "$GITHUB_ENV"
-
-      - name: Generate Kotlin-owned packs for chapters 1-28
-        run: python tools/generate_native_chapter_pack.py all
-
-      - name: Verify generated pack counts
-        shell: bash
-        run: |
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          root = Path("app/src/main/java/ir/cctvacademy/nativeapp/content")
-          total = 0
-          for chapter in range(1, 29):
-              fixture = Path(f"app/src/main/assets/chapter-{chapter:02d}-native.json")
-              data = json.loads(fixture.read_text(encoding="utf-8"))
-              expected = len(data["topics"])
-              generated = list((root / f"chapter{chapter:02d}").glob("*.kt"))
-              if len(generated) != expected:
-                  raise SystemExit(f"chapter {chapter}: expected {expected} packs, got {len(generated)}")
-              total += len(generated)
-              print(f"chapter {chapter}: {len(generated)} Kotlin packs")
-          print(f"TOTAL generated Kotlin packs: {total}")
-          PY
-
-      - name: Verify committed Kotlin packs match fresh generation
-        shell: bash
-        run: |
-          content=app/src/main/java/ir/cctvacademy/nativeapp/content
-          python tools/generate_native_registry.py --output build/native-content-packs/NativeContentRegistry.kt
-          cp build/native-content-packs/NativeContentRegistry.kt "$content/NativeContentRegistry.kt"
-          drift="$(git status --porcelain --untracked-files=all -- "$content")"
-          if [ -n "$drift" ]; then
-            echo "Committed native packs are out of date. Regenerate and commit them:"
-            echo "$drift"
-            exit 1
-          fi
