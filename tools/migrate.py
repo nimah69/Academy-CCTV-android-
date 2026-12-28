@@ -142,15 +142,25 @@ def run_checked(command: list[str], label: str) -> str:
     return result.stdout.strip()
 
 
-def validate_generic_appendix(asset: Path, html_id: str) -> dict[str, Any]:
+def validate_generic_appendix(asset: Path, html_id: str,
+                              index: dict[str, Any] | None = None) -> dict[str, Any]:
     with gzip.open(asset, "rt", encoding="utf-8") as stream:
         data = json.load(stream)
     expected = f"appendix:{html_id}"
     if data.get("native_id") != expected or data.get("source_html_id") != html_id:
         raise ValueError(f"{asset.name}: appendix identity mismatch")
-    if not (data.get("source_html_sha256") or data.get("source_content_html_sha256")):
+    actual_hash = data.get("source_content_html_sha256") or data.get("source_html_sha256")
+    if not actual_hash:
         raise ValueError(f"{asset.name}: source HTML/content hash missing")
-    return {"status": "PASS", "native_id": data["native_id"]}
+    if index is not None:
+        source_item = next((item for item in index.get("appendices", [])
+                            if item.get("html_id") == html_id), None)
+        if source_item is None:
+            raise ValueError(f"{asset.name}: appendix missing from source-index")
+        expected_content_hash = ENGINE.sha(str(source_item.get("content_html", "")))
+        if data.get("source_content_html_sha256") and data["source_content_html_sha256"] != expected_content_hash:
+            raise ValueError(f"{asset.name}: source content hash mismatch")
+    return {"status": "PASS", "native_id": data["native_id"], "source_hash": actual_hash}
 
 
 def build_appendices(index: dict[str, Any], source_index: Path,
@@ -182,7 +192,7 @@ def build_appendices(index: dict[str, Any], source_index: Path,
             validation_output = run_checked(validator, f"validate {html_id}")
             validation = {"status": "PASS", "output": validation_output[-1200:]}
         else:
-            validation = validate_generic_appendix(asset, html_id)
+            validation = validate_generic_appendix(asset, html_id, index)
         results.append({
             "html_id": html_id, "title": str(item.get("title", "")),
             "asset": str(asset.relative_to(output_dir)), "sha256": digest(asset),
@@ -338,7 +348,7 @@ def command_validate(args: argparse.Namespace) -> int:
             if validator:
                 run_checked(validator, f"validate {html_id}")
             else:
-                validate_generic_appendix(asset, html_id)
+                validate_generic_appendix(asset, html_id, index)
             appendix_results.append({"html_id": html_id, "status": "PASS", "sha256": digest(asset)})
         except Exception as exc:
             errors.append(str(exc))
