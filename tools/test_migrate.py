@@ -73,7 +73,8 @@ class ManifestTests(unittest.TestCase):
         plan = module.inventory(index)["appendices"]
         self.assertEqual(9, len(plan))
         self.assertEqual("build_appendix_a.py", plan[0]["builder"])
-        self.assertEqual("build_appendix_static.py", plan[1]["builder"])
+        self.assertEqual("existing-packaged-asset", plan[1]["builder"])
+        self.assertEqual("build_appendix_static.py", plan[5]["builder"])
         self.assertEqual("build_appendix_h.py", plan[7]["builder"])
         self.assertEqual("validate_appendix_h.py", plan[7]["validator"])
 
@@ -99,7 +100,7 @@ class ManifestTests(unittest.TestCase):
         self.assertIn("build_appendix_e.py", module.appendix_builder_command("apE", index, output)[1])
         self.assertEqual(["--output", "out.json.gz"],
                          module.appendix_builder_command("apH", index, output)[2:])
-        self.assertIn("--appendix", module.appendix_builder_command("apC", index, output))
+        self.assertIn("--appendix", module.appendix_builder_command("apF", index, output))
 
     def test_generic_appendix_validation_checks_identity(self):
         with tempfile.TemporaryDirectory() as tmp:
