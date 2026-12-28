@@ -20,6 +20,7 @@ on:
       - "app/src/main/assets/appendix-*-native.json.gz"
       - "app/src/main/java/ir/cctvacademy/nativeapp/content/**"
       - "app/src/main/java/ir/cctvacademy/nativeapp/domain/AcademySearch.kt"
+      - "app/src/test/java/ir/cctvacademy/nativeapp/content/**"
       - "tools/generate_native_chapter_pack.py"
       - "tools/generate_native_source_index.py"
       - "tools/native-gen/**"
