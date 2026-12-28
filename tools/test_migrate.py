@@ -15,6 +15,11 @@ BUILD_CHAPTERS_SPEC = importlib.util.spec_from_file_location("build_chapters", B
 build_chapters = importlib.util.module_from_spec(BUILD_CHAPTERS_SPEC)
 BUILD_CHAPTERS_SPEC.loader.exec_module(build_chapters)
 
+REGISTRY_GENERATOR_PATH = Path(__file__).with_name("generate_native_registry.py")
+REGISTRY_GENERATOR_SPEC = importlib.util.spec_from_file_location("generate_native_registry", REGISTRY_GENERATOR_PATH)
+registry_generator = importlib.util.module_from_spec(REGISTRY_GENERATOR_SPEC)
+REGISTRY_GENERATOR_SPEC.loader.exec_module(registry_generator)
+
 
 class ManifestTests(unittest.TestCase):
     def test_inventory_preserves_chapter_and_topic_order(self):
@@ -77,6 +82,10 @@ class ManifestTests(unittest.TestCase):
         self.assertEqual("build_appendix_static.py", plan[5]["builder"])
         self.assertEqual("build_appendix_h.py", plan[7]["builder"])
         self.assertEqual("validate_appendix_h.py", plan[7]["validator"])
+
+    def test_registry_generator_uses_same_kotlin_pack_name_contract(self):
+        self.assertEqual("Chapter01T1Pack", registry_generator.pack_name(1, "t1"))
+        self.assertEqual("Chapter28T401Pack", registry_generator.pack_name(28, "t401"))
 
     def test_chapter_27_maps_all_eight_banks_without_hardcoded_topic_ids(self):
         index = {
