@@ -9,6 +9,7 @@ import importlib.util
 import json
 import subprocess
 import sys
+import shutil
 from pathlib import Path
 from typing import Any
 
@@ -26,9 +27,13 @@ SPEC.loader.exec_module(ENGINE)
 # Every other appendix uses the common static-content adapter.
 SPECIAL_APPENDIX_BUILDERS = {
     "apA": ("build_appendix_a.py", "glossary"),
+    "apB": ("existing-packaged-asset", "packaged"),
+    "apC": ("existing-packaged-asset", "packaged"),
     "apD": ("build_appendix_d.py", "static"),
     "apE": ("build_appendix_e.py", "positional"),
+    "apG": ("existing-packaged-asset", "packaged"),
     "apH": ("build_appendix_h.py", "interview"),
+    "apI": ("existing-packaged-asset", "packaged"),
 }
 APPENDIX_VALIDATORS = {
     "apA": ("validate_appendix_a.py", "asset"),
@@ -158,8 +163,20 @@ def build_appendices(index: dict[str, Any], source_index: Path,
         if not html_id:
             raise ValueError("Appendix without stable html_id in source-index")
         asset = appendix_dir / appendix_asset_name(html_id)
-        command = appendix_builder_command(html_id, source_index, asset)
-        builder_output = run_checked(command, f"build {html_id}")
+        script, mode = SPECIAL_APPENDIX_BUILDERS.get(
+            html_id, ("build_appendix_static.py", "static")
+        )
+        if mode == "packaged":
+            packaged = ROOT / "app/src/main/assets" / appendix_asset_name(html_id)
+            if not packaged.is_file():
+                raise FileNotFoundError(f"Missing existing validated appendix asset: {packaged}")
+            shutil.copyfile(packaged, asset)
+            builder_output = f"Reused existing packaged asset: {packaged.relative_to(ROOT)}"
+            builder_name = "existing-packaged-asset"
+        else:
+            command = appendix_builder_command(html_id, source_index, asset)
+            builder_output = run_checked(command, f"build {html_id}")
+            builder_name = Path(command[1]).name
         validator = appendix_validator_command(html_id, asset)
         if validator:
             validation_output = run_checked(validator, f"validate {html_id}")
@@ -169,7 +186,7 @@ def build_appendices(index: dict[str, Any], source_index: Path,
         results.append({
             "html_id": html_id, "title": str(item.get("title", "")),
             "asset": str(asset.relative_to(output_dir)), "sha256": digest(asset),
-            "bytes": asset.stat().st_size, "builder": Path(command[1]).name,
+            "bytes": asset.stat().st_size, "builder": builder_name,
             "validator": Path(validator[1]).name if validator else "generic-gzip-json",
             "status": "PASS", "build_output": builder_output[-600:], "validation": validation,
         })
