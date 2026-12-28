@@ -359,7 +359,8 @@ def convert_lab(item:dict[str,Any], scripts:list[dict[str,Any]]) -> dict[str,Any
                          "options":options})
     refs=[]
     # Script inventory is metadata only; executable source is never included.
-    content_ids={node.attrs.get("id") for node,_ in walk(root) if node.attrs.get("id")}
+    # A dict keeps document order; a set would reorder dynamic_mount_ids on every run.
+    content_ids=dict.fromkeys(node.attrs.get("id") for node,_ in walk(root) if node.attrs.get("id"))
     for script in scripts:
         src=str(script.get("source",""))
         if any(f"getElementById('{cid}')" in src or f'getElementById("{cid}")' in src for cid in content_ids):
