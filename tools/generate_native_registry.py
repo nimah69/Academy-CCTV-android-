@@ -72,7 +72,7 @@ def discover_packs() -> list[tuple[int, int, str]]:
                     raise ValueError("Chapter28T0Pack must not contain a lesson")
                 if chapter_group is None:
                     chapter_group, chapter_title = group_id, title
-                elif (group_id, title) != (chapter_group, title):
+                elif (group_id, title) != (chapter_group, chapter_title):
                     raise ValueError(f"Inconsistent chapter group metadata in chapter {chapter}")
                 entries.append((chapter, 0, object_name))
                 continue
