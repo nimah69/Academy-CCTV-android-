@@ -12,6 +12,7 @@ on:
       - "tools/requirements-migration.txt"
       - "tools/generate_native_chapter_pack.py"
       - "tools/generate_native_registry.py"
+      - "tools/generate_native_source_index.py"
       - "tools/native-gen/**"
       - "app/src/main/assets/**"
       - "app/src/main/java/ir/cctvacademy/nativeapp/content/**"
@@ -60,6 +61,9 @@ jobs:
 
       - name: Install migration dependencies
         run: python -m pip install --disable-pip-version-check -r tools/requirements-migration.txt
+
+      - name: Verify native-derived source index
+        run: python tools/generate_native_source_index.py --check
 
       - name: Test migration engines and adapters
         run: |
