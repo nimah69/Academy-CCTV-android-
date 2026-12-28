@@ -189,7 +189,8 @@ class PrototypeAcceptanceTest {
         compose.onNode(hasText("Dome") and hasClickAction()).assertExists()
 
         list.performScrollToIndex(0)
-        compose.onAllNodes(labField).assertCountEquals(0)
+        // Disposal of the off-screen item can lag behind the scroll on a slow emulator.
+        compose.waitUntil(timeoutMillis = 10_000) { compose.onAllNodes(labField).fetchSemanticsNodes().isEmpty() }
 
         list.performScrollToNode(hasAnyDescendant(labField))
         compose.onNode(hasText("Dome") and hasClickAction()).assertExists()

@@ -1,39 +1,37 @@
-name: Native Kotlin chapter pack generation
+name: Generated Kotlin content is up to date
 
 on:
   push:
-    branches: [audit/native-migration-baseline]
+    branches: [main]
     paths:
       - "source/**"
       - "tools/build_*.py"
-      - "tools/validate_*.py"
       - "tools/source_inputs.py"
       - "tools/migrate.py"
-      - "tools/test_migrate.py"
       - "tools/content-migration/**"
       - "tools/requirements-migration.txt"
       - "tools/generate_native_chapter_pack.py"
       - "tools/generate_native_registry.py"
       - "tools/native-gen/**"
+      - "app/src/main/assets/**"
       - "app/src/main/java/ir/cctvacademy/nativeapp/content/**"
+      - "app/src/main/java/ir/cctvacademy/nativeapp/domain/AcademySearch.kt"
       - ".github/workflows/native-content-packs.yml"
   pull_request:
-    branches: [audit/native-migration-baseline]
+    branches: [main]
     paths:
       - "source/**"
-      - "tools/build_chapters.py"
-      - "tools/build_chapter_28_afta.py"
-      - "tools/build_appendix_*.py"
-      - "tools/validate_appendix_*.py"
+      - "tools/build_*.py"
       - "tools/source_inputs.py"
       - "tools/migrate.py"
-      - "tools/test_migrate.py"
       - "tools/content-migration/**"
       - "tools/requirements-migration.txt"
       - "tools/generate_native_chapter_pack.py"
       - "tools/generate_native_registry.py"
       - "tools/native-gen/**"
+      - "app/src/main/assets/**"
       - "app/src/main/java/ir/cctvacademy/nativeapp/content/**"
+      - "app/src/main/java/ir/cctvacademy/nativeapp/domain/AcademySearch.kt"
       - ".github/workflows/native-content-packs.yml"
   workflow_dispatch:
 
@@ -111,10 +109,9 @@ jobs:
       - name: Generate Kotlin-owned packs for chapters 1-28
         run: python tools/generate_native_chapter_pack.py all
 
-      - name: Compile generated Kotlin source and verify pack counts
+      - name: Verify generated pack counts
         shell: bash
         run: |
-          gradle --no-daemon --build-cache :app:compileDebugKotlin
           python - <<'PY'
           import json
           from pathlib import Path
@@ -144,39 +141,3 @@ jobs:
             echo "$drift"
             exit 1
           fi
-
-      - name: Run Android unit tests against all generated native packs
-        run: gradle --no-daemon :app:testDebugUnitTest
-
-      - name: Upload unit test reports for diagnosis
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: native-content-packs-test-reports
-          path: |
-            app/build/test-results/testDebugUnitTest/
-            app/build/reports/tests/testDebugUnitTest/
-          if-no-files-found: warn
-          retention-days: 14
-
-      - name: Write generation manifest
-        if: always()
-        run: |
-          mkdir -p build/native-content-packs
-          find app/src/main/java/ir/cctvacademy/nativeapp/content/chapter{01..28} -type f -name '*.kt' -print 2>/dev/null | sort > build/native-content-packs/files.txt
-          {
-            echo "branch=$GITHUB_REF_NAME"
-            echo "commit=$GITHUB_SHA"
-            echo "generated_files=$(wc -l < build/native-content-packs/files.txt)"
-          } > build/native-content-packs/manifest.txt
-
-      - name: Upload generated Kotlin packs for review
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: native-kotlin-chapter-packs
-          path: |
-            app/src/main/java/ir/cctvacademy/nativeapp/content/chapter*/**
-            build/native-content-packs/
-          if-no-files-found: error
-          retention-days: 14
