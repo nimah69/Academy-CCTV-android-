@@ -52,6 +52,21 @@ class ManifestTests(unittest.TestCase):
         self.assertEqual("PARTIAL", manifest["inventory"]["chapters"][0]["migration"]["status"])
         self.assertEqual(1, manifest["inventory"]["chapters"][0]["migration"]["converted_topics"])
 
+    def test_complete_record_coverage_detects_missing_visual_practices(self):
+        index = {
+            "topics": [{"html_id": "t1"}],
+            "quizzes": [],
+            "practice_banks": [{"items": [{"id": "p1"}]}],
+            "labs": [],
+            "appendices": [],
+            "case_scenarios": [],
+        }
+        bundle = {"topics": [{"native_id": "t1"}], "quizzes": [], "practices": [],
+                  "labs": [], "appendices": [], "scenarios": []}
+        errors = module.collection_coverage_errors(index, bundle)
+        self.assertTrue(any("practices coverage mismatch" in item for item in errors))
+        self.assertTrue(any("practice ID coverage mismatch" in item for item in errors))
+
     def test_appendix_registry_covers_special_and_generic_modes(self):
         index = {"appendices": [{"html_id": x, "title": x} for x in
                                 ("apA", "apB", "apC", "apD", "apE", "apF", "apG", "apH", "apI")]}
