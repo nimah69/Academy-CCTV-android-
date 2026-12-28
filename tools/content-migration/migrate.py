@@ -310,7 +310,8 @@ def convert_practices(index:dict[str,Any], topic_records:list[dict[str,Any]]) ->
             if kind=="single" and not isinstance(answer,int): continue
             if kind=="numeric" and not isinstance(answer,(int,float)): continue
             if kind=="spot" and not isinstance(answer,str): continue
-            extra={k:v for k,v in p.items() if k not in {"id","t","l","y","h","q","o","a","w","x","s","e"}}
+            # SVG/diagram payloads are omitted; retain the complete textual exercise and answer.
+            extra={k:v for k,v in p.items() if k not in {"id","t","l","y","h","q","o","a","w","x","s","e","g"}}
             out.append({
                 "native_id":f"practice:{p.get('id','')}",
                 "source_html_id":None,
@@ -472,7 +473,8 @@ def convert(index:dict[str,Any], html_path:Path|None, chapter:str|None, topic_fi
     topic_ids=selected_topic_ids(selected)
     quizzes=convert_quizzes(index,topic_ids)
     # Picture-based (SVG) exercises are excluded from the app together with all visual content.
-    practices=[p for p in convert_practices(index,selected) if not p["uninterpreted_source_fields"].get("g")]
+    # Keep textual data for image-based exercises; convert_practices omits only the SVG payload.
+    practices=convert_practices(index,selected)
     labs=convert_labs(index,topic_ids)
     references=convert_internal_references(index,topic_ids)
     contents={str(x["topic"].get("html_id") or x["topic"].get("id")):str(x["topic"].get("content_html","")) for x in selected if "topic" in x}
