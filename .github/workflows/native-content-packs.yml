@@ -108,7 +108,7 @@ jobs:
           echo "GRADLE_HOME=$gradle_home" >> "$GITHUB_ENV"
           echo "ORG_JSON_JAR=$org_json_jar" >> "$GITHUB_ENV"
 
-      - name: Generate Kotlin-owned packs for chapters 7-28
+      - name: Generate Kotlin-owned packs for chapters 1-28
         run: python tools/generate_native_chapter_pack.py all
 
       - name: Compile generated Kotlin source and verify pack counts
@@ -120,7 +120,7 @@ jobs:
           from pathlib import Path
           root = Path("app/src/main/java/ir/cctvacademy/nativeapp/content")
           total = 0
-          for chapter in range(7, 29):
+          for chapter in range(1, 29):
               fixture = Path(f"app/src/main/assets/chapter-{chapter:02d}-native.json")
               data = json.loads(fixture.read_text(encoding="utf-8"))
               expected = len(data["topics"])
