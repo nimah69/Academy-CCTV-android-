@@ -1,19 +1,27 @@
-name: Validate Kotlin-owned native content
+name: Verify Kotlin-owned content generation
 
 on:
   push:
     branches: [main]
     paths:
-      - "source/source-index.native.json"
-      - "tools/generate_native_source_index.py"
+      - "app/src/main/assets/chapter-*-native.json"
+      - "app/src/main/assets/appendix-*-native.json.gz"
       - "app/src/main/java/ir/cctvacademy/nativeapp/content/**"
+      - "app/src/main/java/ir/cctvacademy/nativeapp/domain/AcademySearch.kt"
+      - "tools/generate_native_chapter_pack.py"
+      - "tools/generate_native_source_index.py"
+      - "tools/native-gen/**"
       - ".github/workflows/native-content-packs.yml"
   pull_request:
     branches: [main]
     paths:
-      - "source/source-index.native.json"
-      - "tools/generate_native_source_index.py"
+      - "app/src/main/assets/chapter-*-native.json"
+      - "app/src/main/assets/appendix-*-native.json.gz"
       - "app/src/main/java/ir/cctvacademy/nativeapp/content/**"
+      - "app/src/main/java/ir/cctvacademy/nativeapp/domain/AcademySearch.kt"
+      - "tools/generate_native_chapter_pack.py"
+      - "tools/generate_native_source_index.py"
+      - "tools/native-gen/**"
       - ".github/workflows/native-content-packs.yml"
   workflow_dispatch:
 
@@ -21,13 +29,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: native-content-validation-${{ github.ref }}
+  group: native-content-packs-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  validate:
+  generate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
 
@@ -35,5 +43,50 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Verify native-derived source index
-        run: python tools/generate_native_source_index.py --check
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Install Android SDK platform
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Resolve Kotlin compiler and org.json dependencies
+        shell: bash
+        run: |
+          gradle --no-daemon :app:compileDebugUnitTestKotlin
+          gradle_home="$(dirname "$(dirname "$(readlink -f "$(command -v gradle)")")")"
+          test -f "$gradle_home/lib/kotlin-compiler-embeddable-2.0.21.jar" || {
+            echo "Kotlin compiler not found under $gradle_home/lib"
+            ls "$gradle_home/lib"/kotlin-compiler*.jar || true
+            exit 1
+          }
+          org_json_jar="$(find "$HOME/.gradle/caches/modules-2/files-2.1/org.json/json" -type f -name '*.jar' -print -quit)"
+          test -n "$org_json_jar" || { echo "org.json jar was not resolved"; exit 1; }
+          echo "GRADLE_HOME=$gradle_home" >> "$GITHUB_ENV"
+          echo "ORG_JSON_JAR=$org_json_jar" >> "$GITHUB_ENV"
+
+      - name: Regenerate all 28 chapter packs and nine appendix packs from committed native fixtures
+        run: python tools/generate_native_chapter_pack.py all
+
+      - name: Verify generated Kotlin sources are committed and current
+        shell: bash
+        run: |
+          python tools/generate_native_source_index.py --check
+          drift="$(git status --porcelain --untracked-files=all -- app/src/main/java/ir/cctvacademy/nativeapp/content)"
+          if [ -n "$drift" ]; then
+            echo "Generated Kotlin content differs from committed fixtures:"
+            echo "$drift"
+            exit 1
+          fi
+
+      - name: Compile regenerated Native content
+        run: gradle --no-daemon --build-cache :app:compileDebugKotlin
