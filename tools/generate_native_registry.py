@@ -14,6 +14,11 @@ CONTENT = ROOT / "app/src/main/java/ir/cctvacademy/nativeapp/content"
 REGISTRY = CONTENT / "NativeContentRegistry.kt"
 
 
+def pack_name(chapter: int, topic_id: str) -> str:
+    """Kotlin object name of a topic's pack, e.g. (1, "t1") -> Chapter01T1Pack."""
+    return f"Chapter{chapter:02d}T{topic_id[1:]}Pack"
+
+
 def kotlin_string(value: str) -> str:
     return json.loads('"' + value + '"')
 
@@ -64,7 +69,7 @@ def discover_packs() -> list[tuple[int, int, str]]:
                 raise ValueError(f"Unexpected chapter group metadata in {path.name}")
             if not re.fullmatch(r"t\d+", topic_id):
                 raise ValueError(f"Invalid native topic id {topic_id!r} in {path.name}")
-            if object_name != f"Chapter{chapter:02d}T{topic_id[1:]}Pack":
+            if object_name != pack_name(chapter, topic_id):
                 raise ValueError(f"Pack name/topic id mismatch in {path.name}")
             if topic_id in seen_ids:
                 raise ValueError(f"Duplicate native topic id: {topic_id}")

@@ -76,3 +76,11 @@ dependencies {
  debugImplementation("androidx.compose.ui:ui-test-manifest")
  debugImplementation("androidx.compose.ui:ui-tooling")
 }
+
+// Unit tests read the packaged and generated data files directly. Declaring them as inputs
+// stops the build cache from reusing an old green result when those files change or vanish.
+tasks.withType<Test>().configureEach {
+ inputs.files(fileTree("src/main/assets"), fileTree("../Pics"), file("../source/source-index.json"))
+  .withPropertyName("academyTestData")
+  .withPathSensitivity(PathSensitivity.RELATIVE)
+}
