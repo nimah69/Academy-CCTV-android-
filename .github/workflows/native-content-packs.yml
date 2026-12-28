@@ -46,6 +46,19 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - name: Install migration dependencies
+        run: python -m pip install --disable-pip-version-check -r tools/requirements-migration.txt
+
+      - name: Test migration engines and adapters
+        run: |
+          python -m unittest discover -s tools -p 'test_migrate.py' -v
+          python -m unittest discover -s tools/content-migration -p 'test_*.py' -v
+
+      - name: Build complete source-derived course and appendix inventory
+        run: |
+          python tools/migrate.py plan --source-index source/source-index.json
+          python tools/migrate.py migrate --source-index source/source-index.json --output-dir build/migration
+
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.12"
@@ -59,13 +72,17 @@ jobs:
 
       - name: Build chapter fixtures from the audited source index
         run: |
+          python tools/build_chapter_01.py
+          python tools/build_chapter_02.py
+          python tools/build_chapter_03.py
+          python tools/build_chapters_04_06.py
           python tools/build_chapters.py
           python tools/build_chapter_28_afta.py
 
       - name: Resolve Kotlin compiler and org.json dependencies
         shell: bash
         run: |
-          gradle --no-daemon :app:testDebugUnitTest
+          gradle --no-daemon :app:dependencies --configuration testDebugRuntimeClasspath
           gradle_home="$(dirname "$(dirname "$(readlink -f "$(command -v gradle)")")")"
           test -f "$gradle_home/lib/kotlin-compiler-embeddable-2.0.21.jar" || {
             echo "Kotlin compiler not found under $gradle_home/lib"
@@ -78,13 +95,7 @@ jobs:
           echo "ORG_JSON_JAR=$org_json_jar" >> "$GITHUB_ENV"
 
       - name: Generate Kotlin-owned packs for chapters 7-28
-        shell: bash
-        run: |
-          for chapter in $(seq 7 28); do
-            echo "::group::Generate chapter $chapter"
-            python tools/generate_native_chapter_pack.py "$chapter"
-            echo "::endgroup::"
-          done
+        run: python tools/generate_native_chapter_pack.py all
 
       - name: Compile generated Kotlin source and verify pack counts
         shell: bash
@@ -106,6 +117,9 @@ jobs:
               print(f"chapter {chapter}: {len(generated)} Kotlin packs")
           print(f"TOTAL generated Kotlin packs: {total}")
           PY
+
+      - name: Run Android unit tests after all fixtures exist
+        run: gradle --no-daemon :app:testDebugUnitTest
 
       - name: Write generation manifest
         if: always()
