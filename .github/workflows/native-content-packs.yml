@@ -5,10 +5,8 @@ on:
     branches: [audit/native-migration-baseline]
     paths:
       - "source/**"
-      - "tools/build_chapters.py"
-      - "tools/build_chapter_28_afta.py"
-      - "tools/build_appendix_*.py"
-      - "tools/validate_appendix_*.py"
+      - "tools/build_*.py"
+      - "tools/validate_*.py"
       - "tools/source_inputs.py"
       - "tools/migrate.py"
       - "tools/test_migrate.py"
@@ -33,6 +31,7 @@ on:
       - "tools/content-migration/**"
       - "tools/requirements-migration.txt"
       - "tools/generate_native_chapter_pack.py"
+      - "tools/generate_native_registry.py"
       - "tools/native-gen/**"
       - "app/src/main/java/ir/cctvacademy/nativeapp/content/**"
       - ".github/workflows/native-content-packs.yml"
