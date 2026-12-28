@@ -132,14 +132,18 @@ jobs:
           print(f"TOTAL generated Kotlin packs: {total}")
           PY
 
-      - name: Generate complete NativeContentRegistry for review
-        run: python tools/generate_native_registry.py --output build/native-content-packs/NativeContentRegistry.kt
-
-      - name: Activate generated registry for full 28-chapter validation
+      - name: Verify committed Kotlin packs match fresh generation
+        shell: bash
         run: |
-          cp build/native-content-packs/NativeContentRegistry.kt \
-            app/src/main/java/ir/cctvacademy/nativeapp/content/NativeContentRegistry.kt
-          gradle --no-daemon --build-cache :app:compileDebugKotlin
+          content=app/src/main/java/ir/cctvacademy/nativeapp/content
+          python tools/generate_native_registry.py --output build/native-content-packs/NativeContentRegistry.kt
+          cp build/native-content-packs/NativeContentRegistry.kt "$content/NativeContentRegistry.kt"
+          drift="$(git status --porcelain --untracked-files=all -- "$content")"
+          if [ -n "$drift" ]; then
+            echo "Committed native packs are out of date. Regenerate and commit them:"
+            echo "$drift"
+            exit 1
+          fi
 
       - name: Run Android unit tests against all generated native packs
         run: gradle --no-daemon :app:testDebugUnitTest

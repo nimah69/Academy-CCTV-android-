@@ -21,12 +21,12 @@ object Chapter02T63Pack : NativeContentPack {
                     learningNumber = 28,
                     title = "تفاوت NVR و VMS",
                     displayOrder = 9,
-                    blocks = listOf(block0(), block1(), block2(), block3(), block4(), block5(), block6(), block7(), block8(), block9(), block10(), block11(), block12(), block13(), block14()),
+                    blocks = listOf(block0(), block1(), block2(), block3(), block4(), block5(), block6(), block7(), block8(), block9(), block10(), block11(), block12(), block13(), block14(), block15()),
                 ),
             ),
             appendices = emptyList(),
             quizzes = listOf(quiz0()),
-            practices = listOf(practice0(), practice1(), practice2(), practice3(), practice4()),
+            practices = listOf(practice0(), practice1(), practice2(), practice3(), practice4(), practice5()),
             labs = emptyList(),
             scenarios = emptyList(),
             internalReferences = emptyList(),
@@ -125,6 +125,9 @@ object Chapter02T63Pack : NativeContentPack {
     private fun block14(): ContentBlock =
         PracticeBlock("block:t63:b6360511d8228eec", 29, "generated.practice_ref.29", SourceTrace("practice-bank:7/items/p28-623", null, "e0c4c8f25d7f41d66d8e63ae3aa0841daf92a9a210c6b89bd50a2e4850e0083d"), "practice:p28-623")
 
+    private fun block15(): ContentBlock =
+        PracticeBlock("block:t63:23f6252c1e25e3dd", 30, "generated.practice_ref.30", SourceTrace("practice-bank:8/items/p28-705", null, "5be03384f086dd2274be1abd56220f5547e4fca55f99bb137a8c828915f6f876"), "practice:p28-705")
+
     private fun quiz0(): AcademyQuiz =
         AcademyQuiz("quiz:2ff09640032a9087", SourceTrace("#t63 .exercise[1]", null, "27574e1550381caaa2c845cd07bb8424beb824afe05f18a2115683f703cc4d55"), "t63", 1, "برای پروژه ۵۰۰ دوربین چندسایتی با کاربران هم‌زمان زیاد، کدام گزینه معمولاً مناسب‌تر است؟", listOf("XVR", "NVR", "VMS", "DVR"), listOf(2), "در مقیاس ۵۰۰ دوربین، VMS می‌تواند مدیریت متمرکز و توزیع‌شده را تسهیل کند؛ انتخاب نهایی به ظرفیت سرور، پهنای باند، ذخیره‌سازی، مجوز و افزونگی وابسته است.")
 
@@ -142,4 +145,7 @@ object Chapter02T63Pack : NativeContentPack {
 
     private fun practice4(): AcademyPractice =
         AcademyPractice("practice:p28-623", SourceTrace("practice-bank:7/items/p28-623", null, null), "p28-623", 28, "t63", 7, 2, PracticeType.MULTI, "عوامل بالابردن مصرف", "کدام عوامل می‌توانند مصرف PoE دوربین را بالا ببرند؟ (چند پاسخ)", listOf("IR شب", "گرم‌کنندهٔ داخلی در سرما", "حرکت موتور PTZ", "رنگ بدنهٔ دوربین", "نام کاربری دوربین"), PracticeAnswer.Multiple(listOf(0, 1, 2)), "مصرف واقعی با IR، هیتر و حرکت از مصرف عادی بالاتر می‌رود.", "محاسبه بر اساس مصرف نمونه بدون بدترین حالت.", null, emptyMap())
+
+    private fun practice5(): AcademyPractice =
+        AcademyPractice("practice:p28-705", SourceTrace("practice-bank:8/items/p28-705", null, null), "p28-705", 28, "t63", 8, 2, PracticeType.NUMERIC, "PoE Budget با دو PTZ", "شش دوربین ۱۲W و دو دوربین PTZ ۲۵W روی سوئیچ با بودجهٔ PoE ۱۲۰W هستند (مصرف سمت PSE). چند وات کمبود وجود دارد؟", emptyList(), PracticeAnswer.Numeric(2.0, 0.001, "وات"), "۶×۱۲ = ۷۲W و ۲×۲۵ = ۵۰W؛ جمع ۱۲۲W از ۱۲۰W بیشتر است، پس ۲W کمبود دارد (بدون حاشیهٔ طراحی).", "شمردن همه به‌صورت ۱۲W (۹۶W) و نتیجه‌گیری کافی بودن. PTZ و گرمکن و IR را باید جداگانه حساب کنی.", null, mapOf("ga" to ""))
 }

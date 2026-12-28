@@ -21,12 +21,12 @@ object Chapter01T7Pack : NativeContentPack {
                     learningNumber = 7,
                     title = "Subnet Mask",
                     displayOrder = 7,
-                    blocks = listOf(block0(), block1(), block2(), block3(), block4(), block5(), block6(), block7(), block8(), block9(), block10(), block11(), block12()),
+                    blocks = listOf(block0(), block1(), block2(), block3(), block4(), block5(), block6(), block7(), block8(), block9(), block10(), block11(), block12(), block13()),
                 ),
             ),
             appendices = emptyList(),
             quizzes = listOf(quiz0(), quiz1()),
-            practices = listOf(practice0(), practice1()),
+            practices = listOf(practice0(), practice1(), practice2()),
             labs = listOf(lab0()),
             scenarios = emptyList(),
             internalReferences = emptyList(),
@@ -108,6 +108,9 @@ object Chapter01T7Pack : NativeContentPack {
     private fun block12(): ContentBlock =
         PracticeBlock("block:t7:7e1c8b8ebf7598bd", 23, "generated.practice_ref.23", SourceTrace("practice-bank:1/items/p7-4", null, "8406f90db241934d7d0c7a193587f6a04b59916c13d9973742a14370079bbec9"), "practice:p7-4")
 
+    private fun block13(): ContentBlock =
+        PracticeBlock("block:t7:7f4ca38eb906a5cc", 24, "generated.practice_ref.24", SourceTrace("practice-bank:8/items/p7-707", null, "bc8bcc433b01df6940e7526f855e36583f2efccdd4939abbfc583cbcc7be0443"), "practice:p7-707")
+
     private fun quiz0(): AcademyQuiz =
         AcademyQuiz("quiz:257a7607334d92a5", SourceTrace("#t7 .exercise[1]", null, "99bf90fcd7f3dfae1b93c9820558198a225f308f444d8454a6c3f4c9a2159282"), "t7", 1, "۱. دوربین 192.168.1.50/24 و NVR 192.168.1.200/24. در یک شبکه‌اند؟", listOf("فقط با اتصال مستقیم با کابل", "بله، هر دو 192.168.1.X با Mask /24", "بستگی به برند دوربین دارد", "خیر، چون عدد آخر IP متفاوت است"), listOf(1), "در /24، سه اکتت اول شناسه شبکه‌اند؛ هر دو آدرس به 192.168.1.0/24 تعلق دارند. کابل مستقیم یا برند سازنده، نتیجه محاسبه Subnet را عوض نمی‌کند.")
 
@@ -119,6 +122,9 @@ object Chapter01T7Pack : NativeContentPack {
 
     private fun practice1(): AcademyPractice =
         AcademyPractice("practice:p7-4", SourceTrace("practice-bank:1/items/p7-4", null, null), "p7-4", 7, "t7", 1, 2, PracticeType.SINGLE, "هم‌شبکه بودن", "لپ‌تاپ 192.168.1.10/24 و دوربین 192.168.2.20/24 است. بدون روتر وضعیت چیست؟", listOf("هم‌شبکه نیستند؛ برای ارتباط به روتر یا تغییر IP نیاز است", "هم‌شبکه‌اند چون هر دو با 192.168 شروع می‌شوند و ماسک یکسان است", "هم‌شبکه‌اند چون ماسک هر دو یکسان است", "فقط پورت RTSP برای ارتباط مشکل دارد"), PracticeAnswer.Single(0), "با /24 سه بخش اول باید یکی باشد؛ 1 و 2 زیرشبکه‌های متفاوت‌اند.", "یکسان‌بودن ماسک یا پیشوند 192.168 به‌تنهایی کافی نیست.", null, emptyMap())
+
+    private fun practice2(): AcademyPractice =
+        AcademyPractice("practice:p7-707", SourceTrace("practice-bank:8/items/p7-707", null, null), "p7-707", 7, "t7", 8, 1, PracticeType.SINGLE, "دو Subnet متفاوت", "NVR روی 192.168.1.10/24 و دوربین روی 192.168.2.64/24 است و بین آنها Router نیست. چرا NVR دوربین را مستقیم نمی‌بیند؟", listOf("دو دستگاه در دو Subnet متفاوت‌اند؛ IP دوربین را به 192.168.1.x تغییر می‌دهم", "کابل Cat6 لازم است", "باید پورت 554 را ببندم", "NVR باید ریست شود"), PracticeAnswer.Single(0), "با ماسک ۲۴ سه اکتت اول باید یکی باشد. 192.168.1.x با 192.168.2.x هم‌شبکه نیست و بدون Router مستقیم ارتباط نمی‌گیرند.", "تصور اینکه Ping یا کابل مشکل دارد. اول IP/Subnet را بررسی کن.", null, mapOf("ga" to ""))
 
     private fun lab0(): AcademyLab =
         AcademyLab("lab:f125ea400af3783d", SourceTrace("#t7 .lab[1]", null, "6b97b2bdc994be4a975579d734bc604893e0b17b9171197e7559b094697faba2"), "t7", 1, LabCategory.HTML_CONTROLS, "آزمایشگاه: آیا دو دستگاه در یک شبکه‌اند؟ IP دوربین، IP NVR و Mask را وارد کن. IP دوربین IP NVR Mask (پیشوند) /16 — 255.255.0.0 /24 — 255.255.255.0 /25 — 255.255", listOf(

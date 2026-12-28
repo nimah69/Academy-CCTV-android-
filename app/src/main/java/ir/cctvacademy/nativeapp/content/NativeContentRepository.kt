@@ -40,10 +40,11 @@ object NativeContentRepository {
 
             // Keep unmigrated lessons visible while native packs take precedence for
             // migrated IDs. ContentBundleMerger keeps records from its first argument.
-            val nativeBundle = NativeContentRegistry.load()
-            nativeTopicIds = nativeBundle?.topics?.map { it.id }?.toSet().orEmpty()
-
             withContext(Dispatchers.IO) {
+                // Merging all packs is too heavy for the main thread.
+                val nativeBundle = NativeContentRegistry.load()
+                nativeTopicIds = nativeBundle?.topics?.map { it.id }?.toSet().orEmpty()
+
                 val assets = context.applicationContext.assets
                 val names = assets.list("").orEmpty().toSet()
                 val files = listOf("content-samples-v1.json") + listOf(
