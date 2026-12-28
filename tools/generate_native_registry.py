@@ -56,17 +56,31 @@ def discover_packs() -> list[tuple[int, int, str]]:
                 r'AcademyTopic\(\s*id = "([^"]+)"[\s\S]*?displayOrder = (\d+)',
                 source,
             )
-            if not object_match or not group_match or not topic_match:
+            if not object_match or not group_match:
                 raise ValueError(f"Cannot read pack metadata from {path.relative_to(ROOT)}")
 
             object_name = object_match.group(1)
             group_id, escaped_title, group_order, group_kind = group_match.groups()
-            topic_id, display_order_text = topic_match.groups()
-            display_order = int(display_order_text)
             title = kotlin_string(escaped_title)
 
             if group_kind != "CHAPTER" or int(group_order) != chapter:
                 raise ValueError(f"Unexpected chapter group metadata in {path.name}")
+
+            # Chapter 28 intentionally keeps its navigation group while being rebuilt.
+            if chapter == 28 and object_name == "Chapter28T0Pack":
+                if topic_match:
+                    raise ValueError("Chapter28T0Pack must not contain a lesson")
+                if chapter_group is None:
+                    chapter_group, chapter_title = group_id, title
+                elif (group_id, title) != (chapter_group, title):
+                    raise ValueError(f"Inconsistent chapter group metadata in chapter {chapter}")
+                entries.append((chapter, 0, object_name))
+                continue
+
+            if not topic_match:
+                raise ValueError(f"Missing topic metadata in {path.name}")
+            topic_id, display_order_text = topic_match.groups()
+            display_order = int(display_order_text)
             if not re.fullmatch(r"t\d+", topic_id):
                 raise ValueError(f"Invalid native topic id {topic_id!r} in {path.name}")
             if object_name != pack_name(chapter, topic_id):
