@@ -11,7 +11,6 @@ interface NativeContentPack {
  */
 object NativeContentRegistry {
     private val packs: List<NativeContentPack> = listOf(
-        Chapter28T0Pack,
         Chapter01T1Pack,
         Chapter01T2Pack,
         Chapter01T3Pack,
@@ -395,6 +394,7 @@ object NativeContentRegistry {
         Chapter27T369Pack,
         Chapter27T370Pack,
         Chapter27T371Pack,
+        Chapter28T0Pack,
     )
 
     internal val packIds: List<String> get() = packs.map { it.id }
