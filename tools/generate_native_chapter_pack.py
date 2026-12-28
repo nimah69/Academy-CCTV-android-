@@ -28,13 +28,13 @@ def without_nulls(value):
 
 def selected_chapters(argument):
     if argument == "all":
-        return list(range(7, 29))
+        return list(range(1, 29))
     try:
         chapter = int(argument)
     except ValueError as exc:
-        raise SystemExit("Usage: generate_native_chapter_pack.py <7..28|all>") from exc
-    if chapter < 7 or chapter > 28:
-        raise SystemExit("Chapter must be between 7 and 28")
+        raise SystemExit("Usage: generate_native_chapter_pack.py <1..28|all>") from exc
+    if chapter < 1 or chapter > 28:
+        raise SystemExit("Chapter must be between 1 and 28")
     return [chapter]
 
 
@@ -88,9 +88,15 @@ def generate_chapter(chapter, classes, stdlib, org_json):
     fixtures = [
         ASSETS / "content-samples-v1.json",
         ASSETS / "chapter1-t2-native.json",
+        # The chapter-27 fixture is the canonical owner of all eight practice banks.
+        # Include it while generating lesson packs so bank records are emitted beside
+        # their actual lesson topics (including records not present in the lesson slice).
+        *([ASSETS / "chapter-27-native.json"] if chapter != 27 else []),
         ASSETS / f"chapter-{chapter:02d}-native.json",
     ]
     fixtures = list(dict.fromkeys(path for path in fixtures if path.exists()))
+    if chapter != 27 and not (ASSETS / "chapter-27-native.json").is_file():
+        raise FileNotFoundError("Missing canonical chapter-27 practice-bank fixture")
     if not any(path.name == f"chapter-{chapter:02d}-native.json" for path in fixtures):
         raise FileNotFoundError(f"Missing chapter fixture for chapter {chapter}")
 
