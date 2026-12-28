@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Generate a review-only NativeContentRegistry.kt from source order and emitted pack files."""
+"""Generate NativeContentRegistry.kt using only the committed Kotlin lesson packs.
+
+The Kotlin pack files are the source of truth. No HTML, source-index.json, or
+legacy chapter fixture is read by this tool.
+"""
 import argparse
 import json
 import re
@@ -10,72 +14,105 @@ CONTENT = ROOT / "app/src/main/java/ir/cctvacademy/nativeapp/content"
 REGISTRY = CONTENT / "NativeContentRegistry.kt"
 
 
-def pack_name(chapter: int, topic_id: str) -> str:
-    return f"Chapter{chapter:02d}{topic_id[:1].upper() + topic_id[1:]}Pack"
+def kotlin_string(value: str) -> str:
+    return json.loads('"' + value + '"')
 
 
-def expected_packs(source_index: Path, chapter28_fixture: Path) -> list[tuple[int, str]]:
-    index = json.loads(source_index.read_text(encoding="utf-8"))
-    packs = []
-    for chapter_number, chapter in enumerate(index.get("chapters", []), 1):
-        if chapter_number == 28:
-            continue  # Source-index chapter 28 is appendix navigation; AFTA is separate.
-        for topic_id in chapter.get("topic_ids", []):
-            packs.append((chapter_number, str(topic_id)))
+def discover_packs() -> list[tuple[int, int, str]]:
+    """Return (chapter number, in-chapter display order, Kotlin object name)."""
+    entries = []
+    seen_ids = set()
+    for chapter in range(1, 29):
+        directory = CONTENT / f"chapter{chapter:02d}"
+        if not directory.is_dir():
+            raise FileNotFoundError(f"Missing native chapter directory: {directory}")
 
-    afta = json.loads(chapter28_fixture.read_text(encoding="utf-8"))
-    for topic in afta.get("topics", []):
-        packs.append((28, str(topic["native_id"])))
-    return packs
+        files = sorted(directory.glob(f"Chapter{chapter:02d}T*Pack.kt"))
+        if not files:
+            raise FileNotFoundError(f"No Kotlin lesson packs found for chapter {chapter}")
+
+        chapter_group = None
+        chapter_title = None
+        display_orders = set()
+        for path in files:
+            source = path.read_text(encoding="utf-8")
+            object_match = re.search(
+                r"^object (Chapter\\d{2}T\\d+Pack) : NativeContentPack",
+                source,
+                re.M,
+            )
+            group_match = re.search(
+                r'ChapterGroup\\(\\s*"([^"]+)"\\s*,\\s*"((?:\\\\.|[^"\\\\])*)"'
+                r"\\s*,\\s*(\\d+)\\s*,\\s*GroupKind\\.([A-Z_]+)",
+                source,
+                re.S,
+            )
+            topic_match = re.search(
+                r'AcademyTopic\\(\\s*id = "([^"]+)"[\\s\\S]*?displayOrder = (\\d+)',
+                source,
+            )
+            if not object_match or not group_match or not topic_match:
+                raise ValueError(f"Cannot read pack metadata from {path.relative_to(ROOT)}")
+
+            object_name = object_match.group(1)
+            group_id, escaped_title, group_order, group_kind = group_match.groups()
+            topic_id, display_order_text = topic_match.groups()
+            display_order = int(display_order_text)
+            title = kotlin_string(escaped_title)
+
+            if group_kind != "CHAPTER" or int(group_order) != chapter:
+                raise ValueError(f"Unexpected chapter group metadata in {path.name}")
+            if not re.fullmatch(r"t\\d+", topic_id):
+                raise ValueError(f"Invalid native topic id {topic_id!r} in {path.name}")
+            if object_name != f"Chapter{chapter:02d}T{topic_id[1:]}Pack":
+                raise ValueError(f"Pack name/topic id mismatch in {path.name}")
+            if topic_id in seen_ids:
+                raise ValueError(f"Duplicate native topic id: {topic_id}")
+            if display_order < 1 or display_order in display_orders:
+                raise ValueError(f"Invalid or duplicate displayOrder in chapter {chapter}: {display_order}")
+            if chapter_group is None:
+                chapter_group, chapter_title = group_id, title
+            elif (group_id, title) != (chapter_group, chapter_title):
+                raise ValueError(f"Inconsistent chapter group metadata in chapter {chapter}")
+
+            seen_ids.add(topic_id)
+            display_orders.add(display_order)
+            entries.append((chapter, display_order, object_name))
+
+    return sorted(entries, key=lambda item: (item[0], item[1], item[2]))
 
 
-def generate(output: Path, source_index: Path, chapter28_fixture: Path) -> dict:
-    entries = expected_packs(source_index, chapter28_fixture)
-    names = [pack_name(chapter, topic_id) for chapter, topic_id in entries]
-    if len(names) != len(set(names)):
-        raise ValueError("Duplicate Kotlin pack object names in source inventory")
-
-    missing = [
-        f"chapter{chapter:02d}/{name}.kt"
-        for (chapter, _), name in zip(entries, names)
-        if not (CONTENT / f"chapter{chapter:02d}" / f"{name}.kt").is_file()
-    ]
-    if missing:
-        raise FileNotFoundError("Missing generated Native packs: " + ", ".join(missing[:20]))
-
-    template = REGISTRY.read_text(encoding="utf-8")
+def render_registry(template: str) -> tuple[str, int]:
+    entries = discover_packs()
     pattern = re.compile(
-        r"(private val packs: List<NativeContentPack> = listOf\()([\s\S]*?)(\n    \))"
+        r"(private val packs: List<NativeContentPack> = listOf\\()([\\s\\S]*?)(\\n    \\))"
     )
     match = pattern.search(template)
     if not match:
         raise ValueError("Cannot locate NativeContentRegistry.packs declaration")
-    body = "\n" + "".join(f"        {name},\n" for name in names).rstrip("\n")
+    body = "\\n" + "".join(f"        {name},\\n" for _, _, name in entries).rstrip("\\n")
     rendered = template[:match.start(2)] + body + template[match.end(2):]
-    rendered = rendered.replace(
-        " * Chapters 1-6 are complete; other chapters still come from the legacy JSON fallback.",
-        " * Generated from source-index topic order; each lesson has one explicit Kotlin pack owner.",
-    )
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(rendered, encoding="utf-8")
-    return {
-        "status": "PASS",
-        "pack_count": len(names),
-        "source_topics": sum(1 for chapter, _ in entries if chapter != 28),
-        "afta_topics": sum(1 for chapter, _ in entries if chapter == 28),
-        "registry_output": str(output),
-    }
+    return rendered, len(entries)
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source-index", type=Path, default=ROOT / "source/source-index.json")
-    parser.add_argument("--chapter28-fixture", type=Path,
-                        default=ROOT / "app/src/main/assets/chapter-28-native.json")
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(generate(args.output, args.source_index, args.chapter28_fixture),
-                     ensure_ascii=False, indent=2))
+
+    template = REGISTRY.read_text(encoding="utf-8")
+    rendered, count = render_registry(template)
+    if args.check:
+        if rendered != template:
+            raise SystemExit("NativeContentRegistry.kt is stale; regenerate it from Kotlin packs.")
+        print(f"PASS: NativeContentRegistry matches {count} Kotlin lesson packs")
+        return
+    if args.output is None:
+        parser.error("--output is required unless --check is used")
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(rendered, encoding="utf-8")
+    print(f"Generated {args.output} from {count} Kotlin lesson packs")
 
 
 if __name__ == "__main__":
