@@ -37,18 +37,18 @@ def discover_packs() -> list[tuple[int, int, str]]:
         for path in files:
             source = path.read_text(encoding="utf-8")
             object_match = re.search(
-                r"^object (Chapter\\d{2}T\\d+Pack) : NativeContentPack",
+                r"^object (Chapter\d{2}T\d+Pack) : NativeContentPack",
                 source,
                 re.M,
             )
             group_match = re.search(
-                r'ChapterGroup\\(\\s*"([^"]+)"\\s*,\\s*"((?:\\\\.|[^"\\\\])*)"'
-                r"\\s*,\\s*(\\d+)\\s*,\\s*GroupKind\\.([A-Z_]+)",
+                r'ChapterGroup\(\s*"([^"]+)"\s*,\s*"((?:\\.|[^"\\])*)"'
+                r"\s*,\s*(\d+)\s*,\s*GroupKind\.([A-Z_]+)",
                 source,
                 re.S,
             )
             topic_match = re.search(
-                r'AcademyTopic\\(\\s*id = "([^"]+)"[\\s\\S]*?displayOrder = (\\d+)',
+                r'AcademyTopic\(\s*id = "([^"]+)"[\s\S]*?displayOrder = (\d+)',
                 source,
             )
             if not object_match or not group_match or not topic_match:
@@ -62,7 +62,7 @@ def discover_packs() -> list[tuple[int, int, str]]:
 
             if group_kind != "CHAPTER" or int(group_order) != chapter:
                 raise ValueError(f"Unexpected chapter group metadata in {path.name}")
-            if not re.fullmatch(r"t\\d+", topic_id):
+            if not re.fullmatch(r"t\d+", topic_id):
                 raise ValueError(f"Invalid native topic id {topic_id!r} in {path.name}")
             if object_name != f"Chapter{chapter:02d}T{topic_id[1:]}Pack":
                 raise ValueError(f"Pack name/topic id mismatch in {path.name}")
@@ -85,12 +85,12 @@ def discover_packs() -> list[tuple[int, int, str]]:
 def render_registry(template: str) -> tuple[str, int]:
     entries = discover_packs()
     pattern = re.compile(
-        r"(private val packs: List<NativeContentPack> = listOf\\()([\\s\\S]*?)(\\n    \\))"
+        r"(private val packs: List<NativeContentPack> = listOf\()([\s\S]*?)(\n    \))"
     )
     match = pattern.search(template)
     if not match:
         raise ValueError("Cannot locate NativeContentRegistry.packs declaration")
-    body = "\\n" + "".join(f"        {name},\\n" for _, _, name in entries).rstrip("\\n")
+    body = "\n" + "".join(f"        {name},\n" for _, _, name in entries).rstrip("\n")
     rendered = template[:match.start(2)] + body + template[match.end(2):]
     return rendered, len(entries)
 
