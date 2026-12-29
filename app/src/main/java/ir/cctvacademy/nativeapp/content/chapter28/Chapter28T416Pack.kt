@@ -3,25 +3,15 @@ package ir.cctvacademy.nativeapp.content
 
 object Chapter28T416Pack : NativeContentPack {
     override val id: String = "chapter-28-t416"
-
     override val bundle: ContentBundle by lazy {
         ContentBundle(
             schemaVersion = 1,
             sourceHtmlSha256 = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039",
-            chapterGroups = listOf(
-                ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t416"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null)),
-            ),
-            topics = listOf(
-                AcademyTopic(
-                    id = "t416",
-                    sourceHtmlId = "lesson-33",
-                    source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-33", "lesson-33", null),
-                    chapterGroupId = "group:nav-28",
-                    displayLabel = "فصل ۲۸ · موضوع 33",
-                    learningNumber = 33,
-                    title = "فشرده‌سازی، پهنای باند، پروتکل‌ها و درگاه‌ها",
-                    displayOrder = 33,
-                    blocks = listOf(
+            chapterGroups = listOf(ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t416"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null))),
+            topics = listOf(AcademyTopic(
+                id = "t416", sourceHtmlId = "lesson-33", source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-33", "lesson-33", null),
+                chapterGroupId = "group:nav-28", displayLabel = "فصل ۲۸ · موضوع 33", learningNumber = 33, title = "فشرده‌سازی، پهنای باند، پروتکل‌ها و درگاه‌ها", displayOrder = 33,
+                blocks = listOf(
                 ParagraphBlock("block:t416:1", 1, "1", SourceTrace("#lesson-33/body/1", null, null), "طراحی IP بدون شناخت جریان داده ناقص است. کدک (Codec) مانند H.264 و H.265، نرخ بیت ثابت یا متغیر (CBR/VBR)، نرخ فریم و فاصله‌ی فریم کلیدی (GOP) بر پهنای باند، ذخیره‌سازی و کیفیت اثر دارند. ارزیاب باید بداند هر درگاه باز چه کارکردی دارد؛ شماره‌ی درگاه قابل تغییر است و به‌تنهایی هویت سرویس را ثابت نمی‌کند."),
                 HeadingBlock("block:t416:2", 2, "2", SourceTrace("#lesson-33/body/2", null, null), 3, "محورهای یادگیری و کنترل", "section_heading"),
                 ParagraphBlock("block:t416:3", 3, "3", SourceTrace("#lesson-33/body/3", null, null), "جریان اصلی (Main Stream) برای ضبط و جریان فرعی (Sub Stream) برای نمایش چندتصویری"),
@@ -101,20 +91,14 @@ object Chapter28T416Pack : NativeContentPack {
                 ParagraphBlock("block:t416:77", 77, "77", SourceTrace("#lesson-33/body/77", null, null), "پاسخ نمونه"),
                 ParagraphBlock("block:t416:78", 78, "78", SourceTrace("#lesson-33/body/78", null, null), "تغییر شماره‌ی درگاه سرویس را پنهان نمی‌کند و احراز هویت یا رمزنگاری نمی‌افزاید. کنترل اصلی محدودکردن دسترسی، احراز هویت قوی، رمزنگاری، وصله و ثبت رویداد است."),
                 HeadingBlock("block:t416:79", 79, "79", SourceTrace("#lesson-33/body/79", null, null), 3, "چک‌لیست میدانی", "section_heading"),
-                ChecklistBlock("block:t416:80", 80, "80", SourceTrace("#lesson-33/body/80", null, null), "☐ جدول جریان با مالک و هدف موجود است"),
-                ChecklistBlock("block:t416:81", 81, "81", SourceTrace("#lesson-33/body/81", null, null), "☐ سرویس‌های رمزنشده مشخص و تعیین تکلیف شده‌اند"),
-                ChecklistBlock("block:t416:82", 82, "82", SourceTrace("#lesson-33/body/82", null, null), "☐ ظرفیت لینک تجمیعی کافی است"),
-                ChecklistBlock("block:t416:83", 83, "83", SourceTrace("#lesson-33/body/83", null, null), "☐ اختلاف زمان دستگاه‌ها پایش می‌شود"),
+                ChecklistBlock("block:t416:80", 80, "80", SourceTrace("#lesson-33/body/80", null, null), "جدول جریان با مالک و هدف موجود است"),
+                ChecklistBlock("block:t416:81", 81, "81", SourceTrace("#lesson-33/body/81", null, null), "سرویس‌های رمزنشده مشخص و تعیین تکلیف شده‌اند"),
+                ChecklistBlock("block:t416:82", 82, "82", SourceTrace("#lesson-33/body/82", null, null), "ظرفیت لینک تجمیعی کافی است"),
+                ChecklistBlock("block:t416:83", 83, "83", SourceTrace("#lesson-33/body/83", null, null), "اختلاف زمان دستگاه‌ها پایش می‌شود"),
                 ParagraphBlock("block:t416:84", 84, "84", SourceTrace("#lesson-33/body/84", null, null), "مراجع مرتبط (شماره‌ی بند ذکر نشده است): اسناد رسمی ONVIF؛ IEC 62676-2 (پروتکل‌های انتقال ویدئو)؛ فهرست درگاه‌های IANA.")
-                    ),
                 ),
-            ),
-            appendices = emptyList(),
-            quizzes = emptyList(),
-            practices = emptyList(),
-            labs = emptyList(),
-            scenarios = emptyList(),
-            internalReferences = emptyList(),
+            )),
+            appendices = emptyList(), quizzes = emptyList(), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
         )
     }
 }

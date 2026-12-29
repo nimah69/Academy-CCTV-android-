@@ -3,25 +3,15 @@ package ir.cctvacademy.nativeapp.content
 
 object Chapter28T387Pack : NativeContentPack {
     override val id: String = "chapter-28-t387"
-
     override val bundle: ContentBundle by lazy {
         ContentBundle(
             schemaVersion = 1,
             sourceHtmlSha256 = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039",
-            chapterGroups = listOf(
-                ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t387"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null)),
-            ),
-            topics = listOf(
-                AcademyTopic(
-                    id = "t387",
-                    sourceHtmlId = "lesson-4",
-                    source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-4", "lesson-4", null),
-                    chapterGroupId = "group:nav-28",
-                    displayLabel = "فصل ۲۸ · موضوع 4",
-                    learningNumber = 4,
-                    title = "شناخت سامانه‌های HD آنالوگ",
-                    displayOrder = 4,
-                    blocks = listOf(
+            chapterGroups = listOf(ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t387"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null))),
+            topics = listOf(AcademyTopic(
+                id = "t387", sourceHtmlId = "lesson-4", source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-4", "lesson-4", null),
+                chapterGroupId = "group:nav-28", displayLabel = "فصل ۲۸ · موضوع 4", learningNumber = 4, title = "شناخت سامانه‌های HD آنالوگ", displayOrder = 4,
+                blocks = listOf(
                 ParagraphBlock("block:t387:1", 1, "1", SourceTrace("#lesson-4/body/1", null, null), "سامانه‌های AHD، HD-TVI و HD-CVI در گروه فناوری‌های HD آنالوگ قرار می‌گیرند. در ارزیابی، نباید ویژگی‌های شبکه IP بدون دلیل به این معماری تعمیم داده شود. مسیر انتقال، سازگاری دوربین و ضبط‌کننده، کیفیت تصویر، شرایط کابل‌کشی، تغذیه و قابلیت‌های واقعی تجهیز باید از روی مستندات و آزمون پذیرش بررسی شوند."),
                 HeadingBlock("block:t387:2", 2, "2", SourceTrace("#lesson-4/body/2", null, null), 3, "محورهای یادگیری و کنترل", "section_heading"),
                 ParagraphBlock("block:t387:3", 3, "3", SourceTrace("#lesson-4/body/3", null, null), "ثبت فناوری و حالت‌های پشتیبانی‌شده در سامانه موجود"),
@@ -56,18 +46,12 @@ object Chapter28T387Pack : NativeContentPack {
                 ParagraphBlock("block:t387:32", 32, "32", SourceTrace("#lesson-4/body/32", null, null), "پاسخ نمونه"),
                 ParagraphBlock("block:t387:33", 33, "33", SourceTrace("#lesson-4/body/33", null, null), "فناوری، حالت، وضوح، نرخ فریم، ورودی ضبط‌کننده، کابل، تغذیه و نتیجه تصویر زنده، ضبط و بازپخش."),
                 HeadingBlock("block:t387:34", 34, "34", SourceTrace("#lesson-4/body/34", null, null), 3, "چک‌لیست میدانی", "section_heading"),
-                ChecklistBlock("block:t387:35", 35, "35", SourceTrace("#lesson-4/body/35", null, null), "☐ نوع سیگنال هر کانال ثبت است"),
-                ChecklistBlock("block:t387:36", 36, "36", SourceTrace("#lesson-4/body/36", null, null), "☐ حالت ورودی ضبط‌کننده تطبیق دارد"),
-                ChecklistBlock("block:t387:37", 37, "37", SourceTrace("#lesson-4/body/37", null, null), "☐ آزمون شب و حرکت انجام شده")
-                    ),
+                ChecklistBlock("block:t387:35", 35, "35", SourceTrace("#lesson-4/body/35", null, null), "نوع سیگنال هر کانال ثبت است"),
+                ChecklistBlock("block:t387:36", 36, "36", SourceTrace("#lesson-4/body/36", null, null), "حالت ورودی ضبط‌کننده تطبیق دارد"),
+                ChecklistBlock("block:t387:37", 37, "37", SourceTrace("#lesson-4/body/37", null, null), "آزمون شب و حرکت انجام شده")
                 ),
-            ),
-            appendices = emptyList(),
-            quizzes = emptyList(),
-            practices = emptyList(),
-            labs = emptyList(),
-            scenarios = emptyList(),
-            internalReferences = emptyList(),
+            )),
+            appendices = emptyList(), quizzes = emptyList(), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
         )
     }
 }

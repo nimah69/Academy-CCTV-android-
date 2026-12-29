@@ -3,25 +3,15 @@ package ir.cctvacademy.nativeapp.content
 
 object Chapter28T417Pack : NativeContentPack {
     override val id: String = "chapter-28-t417"
-
     override val bundle: ContentBundle by lazy {
         ContentBundle(
             schemaVersion = 1,
             sourceHtmlSha256 = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039",
-            chapterGroups = listOf(
-                ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t417"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null)),
-            ),
-            topics = listOf(
-                AcademyTopic(
-                    id = "t417",
-                    sourceHtmlId = "lesson-34",
-                    source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-34", "lesson-34", null),
-                    chapterGroupId = "group:nav-28",
-                    displayLabel = "فصل ۲۸ · موضوع 34",
-                    learningNumber = 34,
-                    title = "سخت‌سازی و امنیت سایبری دوربین، ضبط‌کننده و VMS",
-                    displayOrder = 34,
-                    blocks = listOf(
+            chapterGroups = listOf(ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t417"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null))),
+            topics = listOf(AcademyTopic(
+                id = "t417", sourceHtmlId = "lesson-34", source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-34", "lesson-34", null),
+                chapterGroupId = "group:nav-28", displayLabel = "فصل ۲۸ · موضوع 34", learningNumber = 34, title = "سخت‌سازی و امنیت سایبری دوربین، ضبط‌کننده و VMS", displayOrder = 34,
+                blocks = listOf(
                 ParagraphBlock("block:t417:1", 1, "1", SourceTrace("#lesson-34/body/1", null, null), "دوربین و ضبط‌کننده‌ی IP رایانه‌هایی متصل به شبکه‌اند. سخت‌سازی (Hardening) یعنی کاهش سطح حمله و اثبات آن با شواهد. این درس ارزیابی دفاعی و مجاز را آموزش می‌دهد و دستور نفوذ یا بهره‌برداری ندارد."),
                 HeadingBlock("block:t417:2", 2, "2", SourceTrace("#lesson-34/body/2", null, null), 3, "محورهای یادگیری و کنترل", "section_heading"),
                 ParagraphBlock("block:t417:3", 3, "3", SourceTrace("#lesson-34/body/3", null, null), "تهدیدهای شناخته‌شده در سطح مفهوم: بدافزارهای رباتی IoT (مانند Mirai) با سوءاستفاده از اعتبارنامه‌ی پیش‌فرض، جعل ARP و شنود، منع خدمت (DoS)"),
@@ -84,20 +74,14 @@ object Chapter28T417Pack : NativeContentPack {
                 ParagraphBlock("block:t417:60", 60, "60", SourceTrace("#lesson-34/body/60", null, null), "پاسخ نمونه"),
                 ParagraphBlock("block:t417:61", 61, "61", SourceTrace("#lesson-34/body/61", null, null), "خط مبنای مصوب و فهرست دارایی می‌گیرم، روش نمونه‌گیری بر اساس مدل و ناحیه را اعلام می‌کنم، تنظیمات را با مجوز مشاهده می‌کنم، نتیجه را به نمونه محدود می‌کنم و انحراف هر گروه را با مسئول و موعد ثبت می‌کنم."),
                 HeadingBlock("block:t417:62", 62, "62", SourceTrace("#lesson-34/body/62", null, null), 3, "چک‌لیست میدانی", "section_heading"),
-                ChecklistBlock("block:t417:63", 63, "63", SourceTrace("#lesson-34/body/63", null, null), "☐ حساب پیش‌فرض و مشترک تعیین تکلیف شده"),
-                ChecklistBlock("block:t417:64", 64, "64", SourceTrace("#lesson-34/body/64", null, null), "☐ دسترسی راه دور مستقیم وجود ندارد"),
-                ChecklistBlock("block:t417:65", 65, "65", SourceTrace("#lesson-34/body/65", null, null), "☐ دستگاه‌های خارج از پشتیبانی فهرست شده‌اند"),
-                ChecklistBlock("block:t417:66", 66, "66", SourceTrace("#lesson-34/body/66", null, null), "☐ رویداد ورود ناموفق ثبت و بازبینی می‌شود"),
+                ChecklistBlock("block:t417:63", 63, "63", SourceTrace("#lesson-34/body/63", null, null), "حساب پیش‌فرض و مشترک تعیین تکلیف شده"),
+                ChecklistBlock("block:t417:64", 64, "64", SourceTrace("#lesson-34/body/64", null, null), "دسترسی راه دور مستقیم وجود ندارد"),
+                ChecklistBlock("block:t417:65", 65, "65", SourceTrace("#lesson-34/body/65", null, null), "دستگاه‌های خارج از پشتیبانی فهرست شده‌اند"),
+                ChecklistBlock("block:t417:66", 66, "66", SourceTrace("#lesson-34/body/66", null, null), "رویداد ورود ناموفق ثبت و بازبینی می‌شود"),
                 ParagraphBlock("block:t417:67", 67, "67", SourceTrace("#lesson-34/body/67", null, null), "مراجع مرتبط (شماره‌ی بند ذکر نشده است): IEC 62443 (محیط‌های صنعتی، در محدوده‌ی کاربرد)؛ ISO/IEC 27001 و 27002؛ NIST SP 800-82 Rev.3.")
-                    ),
                 ),
-            ),
-            appendices = emptyList(),
-            quizzes = emptyList(),
-            practices = emptyList(),
-            labs = emptyList(),
-            scenarios = emptyList(),
-            internalReferences = emptyList(),
+            )),
+            appendices = emptyList(), quizzes = emptyList(), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
         )
     }
 }

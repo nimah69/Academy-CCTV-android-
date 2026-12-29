@@ -3,25 +3,15 @@ package ir.cctvacademy.nativeapp.content
 
 object Chapter28T414Pack : NativeContentPack {
     override val id: String = "chapter-28-t414"
-
     override val bundle: ContentBundle by lazy {
         ContentBundle(
             schemaVersion = 1,
             sourceHtmlSha256 = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039",
-            chapterGroups = listOf(
-                ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t414"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null)),
-            ),
-            topics = listOf(
-                AcademyTopic(
-                    id = "t414",
-                    sourceHtmlId = "lesson-31",
-                    source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-31", "lesson-31", null),
-                    chapterGroupId = "group:nav-28",
-                    displayLabel = "فصل ۲۸ · موضوع 31",
-                    learningNumber = 31,
-                    title = "برنامه ارتقا، اولویت‌بندی و پیگیری اصلاحات",
-                    displayOrder = 31,
-                    blocks = listOf(
+            chapterGroups = listOf(ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t414"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null))),
+            topics = listOf(AcademyTopic(
+                id = "t414", sourceHtmlId = "lesson-31", source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-31", "lesson-31", null),
+                chapterGroupId = "group:nav-28", displayLabel = "فصل ۲۸ · موضوع 31", learningNumber = 31, title = "برنامه ارتقا، اولویت‌بندی و پیگیری اصلاحات", displayOrder = 31,
+                blocks = listOf(
                 ParagraphBlock("block:t414:1", 1, "1", SourceTrace("#lesson-31/body/1", null, null), "ممیزی زمانی ارزشمند است که یافته‌ها به برنامه اجرایی قابل پیگیری تبدیل شوند. برنامه ارتقا باید نقص‌ها را با توجه به ریسک، اهمیت مأموریت، وابستگی‌ها، هزینه، امکان اجرا و اثر بر خدمت اولویت‌بندی کند و برای هر اقدام مالک و معیار خاتمه داشته باشد."),
                 HeadingBlock("block:t414:2", 2, "2", SourceTrace("#lesson-31/body/2", null, null), 3, "محورهای یادگیری و کنترل", "section_heading"),
                 ParagraphBlock("block:t414:3", 3, "3", SourceTrace("#lesson-31/body/3", null, null), "برای هر موضوع یکی از وضعیت‌های کامل، نیازمند تکمیل، کم‌عمق، دارای اشکال، تکراری، خارج از هدف یا فاقد پوشش را ثبت کن."),
@@ -58,18 +48,12 @@ object Chapter28T414Pack : NativeContentPack {
                 ParagraphBlock("block:t414:34", 34, "34", SourceTrace("#lesson-31/body/34", null, null), "پاسخ نمونه"),
                 ParagraphBlock("block:t414:35", 35, "35", SourceTrace("#lesson-31/body/35", null, null), "ریسک هر دو، هزینه، کنترل موقت ممکن برای دیگری و وابستگی‌ها را کنار هم می‌گذارم و توصیه می‌دهم؛ پذیرش ریسک باقیمانده را مالک مجاز امضا می‌کند."),
                 HeadingBlock("block:t414:36", 36, "36", SourceTrace("#lesson-31/body/36", null, null), 3, "چک‌لیست میدانی", "section_heading"),
-                ChecklistBlock("block:t414:37", 37, "37", SourceTrace("#lesson-31/body/37", null, null), "☐ هر اقدام معیار خاتمه دارد"),
-                ChecklistBlock("block:t414:38", 38, "38", SourceTrace("#lesson-31/body/38", null, null), "☐ وابستگی‌ها لحاظ شده"),
-                ChecklistBlock("block:t414:39", 39, "39", SourceTrace("#lesson-31/body/39", null, null), "☐ خاتمه را بازبین مجاز تأیید کرده")
-                    ),
+                ChecklistBlock("block:t414:37", 37, "37", SourceTrace("#lesson-31/body/37", null, null), "هر اقدام معیار خاتمه دارد"),
+                ChecklistBlock("block:t414:38", 38, "38", SourceTrace("#lesson-31/body/38", null, null), "وابستگی‌ها لحاظ شده"),
+                ChecklistBlock("block:t414:39", 39, "39", SourceTrace("#lesson-31/body/39", null, null), "خاتمه را بازبین مجاز تأیید کرده")
                 ),
-            ),
-            appendices = emptyList(),
-            quizzes = emptyList(),
-            practices = emptyList(),
-            labs = emptyList(),
-            scenarios = emptyList(),
-            internalReferences = emptyList(),
+            )),
+            appendices = emptyList(), quizzes = emptyList(), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
         )
     }
 }

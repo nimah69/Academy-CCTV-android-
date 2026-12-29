@@ -3,25 +3,15 @@ package ir.cctvacademy.nativeapp.content
 
 object Chapter28T415Pack : NativeContentPack {
     override val id: String = "chapter-28-t415"
-
     override val bundle: ContentBundle by lazy {
         ContentBundle(
             schemaVersion = 1,
             sourceHtmlSha256 = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039",
-            chapterGroups = listOf(
-                ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t415"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null)),
-            ),
-            topics = listOf(
-                AcademyTopic(
-                    id = "t415",
-                    sourceHtmlId = "lesson-32",
-                    source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-32", "lesson-32", null),
-                    chapterGroupId = "group:nav-28",
-                    displayLabel = "فصل ۲۸ · موضوع 32",
-                    learningNumber = 32,
-                    title = "اپتیک، حسگر، نور و معیارهای تصویر (DORI و OODPCVS)",
-                    displayOrder = 32,
-                    blocks = listOf(
+            chapterGroups = listOf(ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t415"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null))),
+            topics = listOf(AcademyTopic(
+                id = "t415", sourceHtmlId = "lesson-32", source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-32", "lesson-32", null),
+                chapterGroupId = "group:nav-28", displayLabel = "فصل ۲۸ · موضوع 32", learningNumber = 32, title = "اپتیک، حسگر، نور و معیارهای تصویر (DORI و OODPCVS)", displayOrder = 32,
+                blocks = listOf(
                 ParagraphBlock("block:t415:1", 1, "1", SourceTrace("#lesson-32/body/1", null, null), "کیفیت قابل‌استفاده‌ی تصویر حاصل زنجیره‌ی صحنه، نور، لنز، حسگر، پردازش، فشرده‌سازی و نمایش است. «تعداد مگاپیکسل» فقط یکی از حلقه‌هاست. تراکم پیکسلی (Pixel Density، پیکسل بر متر در صفحه‌ی هدف) ابزار تبدیل نیاز عملیاتی به مشخصه‌ی قابل آزمون است، اما جای آزمون میدانی را نمی‌گیرد."),
                 HeadingBlock("block:t415:2", 2, "2", SourceTrace("#lesson-32/body/2", null, null), 3, "محورهای یادگیری و کنترل", "section_heading"),
                 ParagraphBlock("block:t415:3", 3, "3", SourceTrace("#lesson-32/body/3", null, null), "فاصله‌ی کانونی (Focal Length)، اندازه‌ی حسگر و میدان دید (FOV)"),
@@ -95,20 +85,14 @@ object Chapter28T415Pack : NativeContentPack {
                 ParagraphBlock("block:t415:71", 71, "71", SourceTrace("#lesson-32/body/71", null, null), "پاسخ نمونه"),
                 ParagraphBlock("block:t415:72", 72, "72", SourceTrace("#lesson-32/body/72", null, null), "مگاپیکسل به‌تنهایی کافی نیست. عرض صحنه در صفحه‌ی هدف و تراکم حاصل را محاسبه می‌کنم، سپس در شرایط نور و حرکت مصوب از تصویر ضبط‌شده آزمون می‌گیرم و نتیجه را به همان شرایط محدود می‌کنم."),
                 HeadingBlock("block:t415:73", 73, "73", SourceTrace("#lesson-32/body/73", null, null), 3, "چک‌لیست میدانی", "section_heading"),
-                ChecklistBlock("block:t415:74", 74, "74", SourceTrace("#lesson-32/body/74", null, null), "☐ سطح هدف و صفحه‌ی هدف مشخص است"),
-                ChecklistBlock("block:t415:75", 75, "75", SourceTrace("#lesson-32/body/75", null, null), "☐ نمونه‌ی ضبط روز و شب پیوست است"),
-                ChecklistBlock("block:t415:76", 76, "76", SourceTrace("#lesson-32/body/76", null, null), "☐ شاتر و نرخ فریم با سرعت سوژه متناسب است"),
-                ChecklistBlock("block:t415:77", 77, "77", SourceTrace("#lesson-32/body/77", null, null), "☐ محل تابش IR و منابع نور مزاحم بررسی شده"),
+                ChecklistBlock("block:t415:74", 74, "74", SourceTrace("#lesson-32/body/74", null, null), "سطح هدف و صفحه‌ی هدف مشخص است"),
+                ChecklistBlock("block:t415:75", 75, "75", SourceTrace("#lesson-32/body/75", null, null), "نمونه‌ی ضبط روز و شب پیوست است"),
+                ChecklistBlock("block:t415:76", 76, "76", SourceTrace("#lesson-32/body/76", null, null), "شاتر و نرخ فریم با سرعت سوژه متناسب است"),
+                ChecklistBlock("block:t415:77", 77, "77", SourceTrace("#lesson-32/body/77", null, null), "محل تابش IR و منابع نور مزاحم بررسی شده"),
                 ParagraphBlock("block:t415:78", 78, "78", SourceTrace("#lesson-32/body/78", null, null), "مراجع مرتبط (شماره‌ی بند ذکر نشده است): IEC 62676-4:2025؛ IEC 62676-5 (کیفیت تصویر دوربین).")
-                    ),
                 ),
-            ),
-            appendices = emptyList(),
-            quizzes = emptyList(),
-            practices = emptyList(),
-            labs = emptyList(),
-            scenarios = emptyList(),
-            internalReferences = emptyList(),
+            )),
+            appendices = emptyList(), quizzes = emptyList(), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
         )
     }
 }

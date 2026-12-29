@@ -3,25 +3,15 @@ package ir.cctvacademy.nativeapp.content
 
 object Chapter28T397Pack : NativeContentPack {
     override val id: String = "chapter-28-t397"
-
     override val bundle: ContentBundle by lazy {
         ContentBundle(
             schemaVersion = 1,
             sourceHtmlSha256 = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039",
-            chapterGroups = listOf(
-                ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t397"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null)),
-            ),
-            topics = listOf(
-                AcademyTopic(
-                    id = "t397",
-                    sourceHtmlId = "lesson-14",
-                    source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-14", "lesson-14", null),
-                    chapterGroupId = "group:nav-28",
-                    displayLabel = "فصل ۲۸ · موضوع 14",
-                    learningNumber = 14,
-                    title = "حفاظت از تصاویر و چرخه عمر اطلاعات",
-                    displayOrder = 14,
-                    blocks = listOf(
+            chapterGroups = listOf(ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t397"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null))),
+            topics = listOf(AcademyTopic(
+                id = "t397", sourceHtmlId = "lesson-14", source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-14", "lesson-14", null),
+                chapterGroupId = "group:nav-28", displayLabel = "فصل ۲۸ · موضوع 14", learningNumber = 14, title = "حفاظت از تصاویر و چرخه عمر اطلاعات", displayOrder = 14,
+                blocks = listOf(
                 ParagraphBlock("block:t397:1", 1, "1", SourceTrace("#lesson-14/body/1", null, null), "تصاویر ممکن است اطلاعات حساس افراد، فعالیت‌ها یا فرایندهای سازمانی را آشکار کنند. چرخه عمر اطلاعات از تولید و انتقال تا مشاهده، ذخیره، استخراج، اشتراک، نگهداری و حذف را در بر می‌گیرد. در هر مرحله باید مالک، مجوز، هدف، مدت نگهداری و روش حفاظت مشخص باشد."),
                 HeadingBlock("block:t397:2", 2, "2", SourceTrace("#lesson-14/body/2", null, null), 3, "محورهای یادگیری و کنترل", "section_heading"),
                 ParagraphBlock("block:t397:3", 3, "3", SourceTrace("#lesson-14/body/3", null, null), "طبقه‌بندی تصاویر و تعیین مالک اطلاعات"),
@@ -56,18 +46,12 @@ object Chapter28T397Pack : NativeContentPack {
                 ParagraphBlock("block:t397:32", 32, "32", SourceTrace("#lesson-14/body/32", null, null), "پاسخ نمونه"),
                 ParagraphBlock("block:t397:33", 33, "33", SourceTrace("#lesson-14/body/33", null, null), "پس از خروج از سامانه ممکن است کنترل دسترسی و حذف از دست برود؛ مالک، مجوز، مقصد، رسانه و مدت باید ثبت شوند."),
                 HeadingBlock("block:t397:34", 34, "34", SourceTrace("#lesson-14/body/34", null, null), 3, "چک‌لیست میدانی", "section_heading"),
-                ChecklistBlock("block:t397:35", 35, "35", SourceTrace("#lesson-14/body/35", null, null), "☐ مسیرهای خروج تصویر شناخته است"),
-                ChecklistBlock("block:t397:36", 36, "36", SourceTrace("#lesson-14/body/36", null, null), "☐ حذف طبق سیاست اثبات می‌شود"),
-                ChecklistBlock("block:t397:37", 37, "37", SourceTrace("#lesson-14/body/37", null, null), "☐ رسانه‌ی قابل حمل کنترل می‌شود")
-                    ),
+                ChecklistBlock("block:t397:35", 35, "35", SourceTrace("#lesson-14/body/35", null, null), "مسیرهای خروج تصویر شناخته است"),
+                ChecklistBlock("block:t397:36", 36, "36", SourceTrace("#lesson-14/body/36", null, null), "حذف طبق سیاست اثبات می‌شود"),
+                ChecklistBlock("block:t397:37", 37, "37", SourceTrace("#lesson-14/body/37", null, null), "رسانه‌ی قابل حمل کنترل می‌شود")
                 ),
-            ),
-            appendices = emptyList(),
-            quizzes = emptyList(),
-            practices = emptyList(),
-            labs = emptyList(),
-            scenarios = emptyList(),
-            internalReferences = emptyList(),
+            )),
+            appendices = emptyList(), quizzes = emptyList(), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
         )
     }
 }

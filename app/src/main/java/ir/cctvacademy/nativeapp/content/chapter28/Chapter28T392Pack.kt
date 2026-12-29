@@ -3,25 +3,15 @@ package ir.cctvacademy.nativeapp.content
 
 object Chapter28T392Pack : NativeContentPack {
     override val id: String = "chapter-28-t392"
-
     override val bundle: ContentBundle by lazy {
         ContentBundle(
             schemaVersion = 1,
             sourceHtmlSha256 = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039",
-            chapterGroups = listOf(
-                ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t392"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null)),
-            ),
-            topics = listOf(
-                AcademyTopic(
-                    id = "t392",
-                    sourceHtmlId = "lesson-9",
-                    source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-9", "lesson-9", null),
-                    chapterGroupId = "group:nav-28",
-                    displayLabel = "فصل ۲۸ · موضوع 9",
-                    learningNumber = 9,
-                    title = "طراحی پوشش تصویری و ارزیابی کیفیت تصویر",
-                    displayOrder = 9,
-                    blocks = listOf(
+            chapterGroups = listOf(ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t392"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null))),
+            topics = listOf(AcademyTopic(
+                id = "t392", sourceHtmlId = "lesson-9", source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-9", "lesson-9", null),
+                chapterGroupId = "group:nav-28", displayLabel = "فصل ۲۸ · موضوع 9", learningNumber = 9, title = "طراحی پوشش تصویری و ارزیابی کیفیت تصویر", displayOrder = 9,
+                blocks = listOf(
                 ParagraphBlock("block:t392:1", 1, "1", SourceTrace("#lesson-9/body/1", null, null), "پوشش تصویری باید از هدف عملیاتی هر نقطه استخراج شود. میدان دید، زاویه نصب، فاصله سوژه، وضوح مؤثر، نور روز و شب، نور پس‌زمینه، بازتاب، حرکت و موانع بر نتیجه اثر دارند. تعداد دوربین به‌تنهایی نشان‌دهنده کفایت پوشش نیست. کارشناس باید امکان استفاده از تصویر را در سناریوی واقعی بررسی کند."),
                 HeadingBlock("block:t392:2", 2, "2", SourceTrace("#lesson-9/body/2", null, null), 3, "محورهای یادگیری و کنترل", "section_heading"),
                 ParagraphBlock("block:t392:3", 3, "3", SourceTrace("#lesson-9/body/3", null, null), "تعریف هدف تصویربرداری برای هر ناحیه"),
@@ -59,18 +49,12 @@ object Chapter28T392Pack : NativeContentPack {
                 ParagraphBlock("block:t392:35", 35, "35", SourceTrace("#lesson-9/body/35", null, null), "پاسخ نمونه"),
                 ParagraphBlock("block:t392:36", 36, "36", SourceTrace("#lesson-9/body/36", null, null), "توزیع پیکسل در عمق، زاویه سوژه، نور، حرکت، فوکوس و فشرده‌سازی بر جزئیات مؤثرند."),
                 HeadingBlock("block:t392:37", 37, "37", SourceTrace("#lesson-9/body/37", null, null), 3, "چک‌لیست میدانی", "section_heading"),
-                ChecklistBlock("block:t392:38", 38, "38", SourceTrace("#lesson-9/body/38", null, null), "☐ هدف هر دوربین نوشته شده"),
-                ChecklistBlock("block:t392:39", 39, "39", SourceTrace("#lesson-9/body/39", null, null), "☐ نقاط کور روی نقشه است"),
-                ChecklistBlock("block:t392:40", 40, "40", SourceTrace("#lesson-9/body/40", null, null), "☐ نمونه‌ی ضبط روز و شب موجود است")
-                    ),
+                ChecklistBlock("block:t392:38", 38, "38", SourceTrace("#lesson-9/body/38", null, null), "هدف هر دوربین نوشته شده"),
+                ChecklistBlock("block:t392:39", 39, "39", SourceTrace("#lesson-9/body/39", null, null), "نقاط کور روی نقشه است"),
+                ChecklistBlock("block:t392:40", 40, "40", SourceTrace("#lesson-9/body/40", null, null), "نمونه‌ی ضبط روز و شب موجود است")
                 ),
-            ),
-            appendices = emptyList(),
-            quizzes = emptyList(),
-            practices = emptyList(),
-            labs = emptyList(),
-            scenarios = emptyList(),
-            internalReferences = emptyList(),
+            )),
+            appendices = emptyList(), quizzes = emptyList(), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
         )
     }
 }

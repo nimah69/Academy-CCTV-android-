@@ -3,25 +3,15 @@ package ir.cctvacademy.nativeapp.content
 
 object Chapter28T412Pack : NativeContentPack {
     override val id: String = "chapter-28-t412"
-
     override val bundle: ContentBundle by lazy {
         ContentBundle(
             schemaVersion = 1,
             sourceHtmlSha256 = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039",
-            chapterGroups = listOf(
-                ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t412"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null)),
-            ),
-            topics = listOf(
-                AcademyTopic(
-                    id = "t412",
-                    sourceHtmlId = "lesson-29",
-                    source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-29", "lesson-29", null),
-                    chapterGroupId = "group:nav-28",
-                    displayLabel = "فصل ۲۸ · موضوع 29",
-                    learningNumber = 29,
-                    title = "نظارت بر پیمانکار، کنترل کیفیت و پذیرش",
-                    displayOrder = 29,
-                    blocks = listOf(
+            chapterGroups = listOf(ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t412"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null))),
+            topics = listOf(AcademyTopic(
+                id = "t412", sourceHtmlId = "lesson-29", source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-29", "lesson-29", null),
+                chapterGroupId = "group:nav-28", displayLabel = "فصل ۲۸ · موضوع 29", learningNumber = 29, title = "نظارت بر پیمانکار، کنترل کیفیت و پذیرش", displayOrder = 29,
+                blocks = listOf(
                 ParagraphBlock("block:t412:1", 1, "1", SourceTrace("#lesson-29/body/1", null, null), "نظارت فنی به معنی کنترل انطباق اجرا با نیازمندی، طراحی مصوب و معیارهای پذیرش است؛ نه جایگزین مدیریت قرارداد یا مسئولیت پیمانکار. کارشناس باید مدارک، آزمون‌ها، تغییرات، مغایرت‌ها و شواهد تحویل را مستقل ارزیابی کند."),
                 HeadingBlock("block:t412:2", 2, "2", SourceTrace("#lesson-29/body/2", null, null), 3, "محورهای یادگیری و کنترل", "section_heading"),
                 ParagraphBlock("block:t412:3", 3, "3", SourceTrace("#lesson-29/body/3", null, null), "ماتریس تطبیق نیازمندی، طراحی، اجرا و مدرک اثبات را تهیه کن."),
@@ -58,18 +48,12 @@ object Chapter28T412Pack : NativeContentPack {
                 ParagraphBlock("block:t412:34", 34, "34", SourceTrace("#lesson-29/body/34", null, null), "پاسخ نمونه"),
                 ParagraphBlock("block:t412:35", 35, "35", SourceTrace("#lesson-29/body/35", null, null), "نقص‌ها را بر اساس اثر دسته‌بندی می‌کنم. تصمیم قراردادی با مرجع مجاز است؛ توصیه‌ی فنی من این است که نقص حیاتی مانع پذیرش باشد و موارد جزئی با فهرست، مهلت و تضمین قراردادی پیگیری شوند."),
                 HeadingBlock("block:t412:36", 36, "36", SourceTrace("#lesson-29/body/36", null, null), 3, "چک‌لیست میدانی", "section_heading"),
-                ChecklistBlock("block:t412:37", 37, "37", SourceTrace("#lesson-29/body/37", null, null), "☐ ماتریس انطباق کامل است"),
-                ChecklistBlock("block:t412:38", 38, "38", SourceTrace("#lesson-29/body/38", null, null), "☐ نقص‌ها مهلت دارند"),
-                ChecklistBlock("block:t412:39", 39, "39", SourceTrace("#lesson-29/body/39", null, null), "☐ تحویل موقت و نهایی جداست")
-                    ),
+                ChecklistBlock("block:t412:37", 37, "37", SourceTrace("#lesson-29/body/37", null, null), "ماتریس انطباق کامل است"),
+                ChecklistBlock("block:t412:38", 38, "38", SourceTrace("#lesson-29/body/38", null, null), "نقص‌ها مهلت دارند"),
+                ChecklistBlock("block:t412:39", 39, "39", SourceTrace("#lesson-29/body/39", null, null), "تحویل موقت و نهایی جداست")
                 ),
-            ),
-            appendices = emptyList(),
-            quizzes = emptyList(),
-            practices = emptyList(),
-            labs = emptyList(),
-            scenarios = emptyList(),
-            internalReferences = emptyList(),
+            )),
+            appendices = emptyList(), quizzes = emptyList(), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
         )
     }
 }

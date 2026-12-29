@@ -3,25 +3,15 @@ package ir.cctvacademy.nativeapp.content
 
 object Chapter28T418Pack : NativeContentPack {
     override val id: String = "chapter-28-t418"
-
     override val bundle: ContentBundle by lazy {
         ContentBundle(
             schemaVersion = 1,
             sourceHtmlSha256 = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039",
-            chapterGroups = listOf(
-                ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t418"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null)),
-            ),
-            topics = listOf(
-                AcademyTopic(
-                    id = "t418",
-                    sourceHtmlId = "lesson-35",
-                    source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-35", "lesson-35", null),
-                    chapterGroupId = "group:nav-28",
-                    displayLabel = "فصل ۲۸ · موضوع 35",
-                    learningNumber = 35,
-                    title = "تغذیه، PoE، UPS، حفاظت صاعقه و درجه‌های IP/IK",
-                    displayOrder = 35,
-                    blocks = listOf(
+            chapterGroups = listOf(ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t418"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null))),
+            topics = listOf(AcademyTopic(
+                id = "t418", sourceHtmlId = "lesson-35", source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-35", "lesson-35", null),
+                chapterGroupId = "group:nav-28", displayLabel = "فصل ۲۸ · موضوع 35", learningNumber = 35, title = "تغذیه، PoE، UPS، حفاظت صاعقه و درجه‌های IP/IK", displayOrder = 35,
+                blocks = listOf(
                 ParagraphBlock("block:t418:1", 1, "1", SourceTrace("#lesson-35/body/1", null, null), "بخش بزرگی از قطعی‌ها و خرابی‌ها ریشه‌ی الکتریکی یا محیطی دارد. ارزیاب باید بودجه‌ی توان، افت ولتاژ، زمان پشتیبانی، ارت و حفاظت ضربه (SPD) و تناسب محفظه با محیط را بررسی کند. طراحی و اندازه‌گیری برق باید به‌دست فرد دارای صلاحیت برق انجام شود."),
                 HeadingBlock("block:t418:2", 2, "2", SourceTrace("#lesson-35/body/2", null, null), 3, "محورهای یادگیری و کنترل", "section_heading"),
                 ParagraphBlock("block:t418:3", 3, "3", SourceTrace("#lesson-35/body/3", null, null), "تغذیه از کابل شبکه (PoE): کلاس توان دستگاه و بودجه‌ی کل سوئیچ"),
@@ -86,20 +76,14 @@ object Chapter28T418Pack : NativeContentPack {
                 ParagraphBlock("block:t418:62", 62, "62", SourceTrace("#lesson-35/body/62", null, null), "پاسخ نمونه"),
                 ParagraphBlock("block:t418:63", 63, "63", SourceTrace("#lesson-35/body/63", null, null), "ابتدا ایمنی و حفظ شواهد؛ سپس هم‌بندی و ارت، وجود و وضعیت SPD در برق و داده، مسیر کابل بیرونی و امکان استفاده از فیبر بین ساختمان‌ها. اندازه‌گیری را به متخصص برق می‌سپارم."),
                 HeadingBlock("block:t418:64", 64, "64", SourceTrace("#lesson-35/body/64", null, null), 3, "چک‌لیست میدانی", "section_heading"),
-                ChecklistBlock("block:t418:65", 65, "65", SourceTrace("#lesson-35/body/65", null, null), "☐ بودجه‌ی توان مستند است"),
-                ChecklistBlock("block:t418:66", 66, "66", SourceTrace("#lesson-35/body/66", null, null), "☐ زمان پشتیبانی با آزمون تأیید شده"),
-                ChecklistBlock("block:t418:67", 67, "67", SourceTrace("#lesson-35/body/67", null, null), "☐ تاریخ باتری ثبت است"),
-                ChecklistBlock("block:t418:68", 68, "68", SourceTrace("#lesson-35/body/68", null, null), "☐ ورودی کابل محفظه‌ها آب‌بندی است"),
+                ChecklistBlock("block:t418:65", 65, "65", SourceTrace("#lesson-35/body/65", null, null), "بودجه‌ی توان مستند است"),
+                ChecklistBlock("block:t418:66", 66, "66", SourceTrace("#lesson-35/body/66", null, null), "زمان پشتیبانی با آزمون تأیید شده"),
+                ChecklistBlock("block:t418:67", 67, "67", SourceTrace("#lesson-35/body/67", null, null), "تاریخ باتری ثبت است"),
+                ChecklistBlock("block:t418:68", 68, "68", SourceTrace("#lesson-35/body/68", null, null), "ورودی کابل محفظه‌ها آب‌بندی است"),
                 ParagraphBlock("block:t418:69", 69, "69", SourceTrace("#lesson-35/body/69", null, null), "مراجع مرتبط (شماره‌ی بند ذکر نشده است): IEEE 802.3؛ IEC 60529؛ IEC 62262؛ IEC 62305 (حفاظت در برابر صاعقه).")
-                    ),
                 ),
-            ),
-            appendices = emptyList(),
-            quizzes = emptyList(),
-            practices = emptyList(),
-            labs = emptyList(),
-            scenarios = emptyList(),
-            internalReferences = emptyList(),
+            )),
+            appendices = emptyList(), quizzes = emptyList(), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
         )
     }
 }

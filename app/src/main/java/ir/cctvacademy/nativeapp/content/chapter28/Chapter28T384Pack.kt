@@ -3,25 +3,15 @@ package ir.cctvacademy.nativeapp.content
 
 object Chapter28T384Pack : NativeContentPack {
     override val id: String = "chapter-28-t384"
-
     override val bundle: ContentBundle by lazy {
         ContentBundle(
             schemaVersion = 1,
             sourceHtmlSha256 = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039",
-            chapterGroups = listOf(
-                ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t384"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null)),
-            ),
-            topics = listOf(
-                AcademyTopic(
-                    id = "t384",
-                    sourceHtmlId = "lesson-1",
-                    source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-1", "lesson-1", null),
-                    chapterGroupId = "group:nav-28",
-                    displayLabel = "فصل ۲۸ · موضوع 1",
-                    learningNumber = 1,
-                    title = "جایگاه حرفه‌ای کارشناس CCTV و حدود مأموریت",
-                    displayOrder = 1,
-                    blocks = listOf(
+            chapterGroups = listOf(ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t384"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null))),
+            topics = listOf(AcademyTopic(
+                id = "t384", sourceHtmlId = "lesson-1", source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-1", "lesson-1", null),
+                chapterGroupId = "group:nav-28", displayLabel = "فصل ۲۸ · موضوع 1", learningNumber = 1, title = "جایگاه حرفه‌ای کارشناس CCTV و حدود مأموریت", displayOrder = 1,
+                blocks = listOf(
                 ParagraphBlock("block:t384:1", 1, "1", SourceTrace("#lesson-1/body/1", null, null), "کارشناس CCTV مسئول تبدیل نیاز سازمان به الزامات قابل ارزیابی، شناخت وضعیت واقعی سامانه، تشخیص نواقص و ارائه تصمیم مستدل است. این نقش با نصاب، اپراتور، فروشنده یا مسئول خرید یکسان نیست. کارشناس ممکن است در طراحی، ارزیابی وضع موجود، عیب‌یابی، نظارت بر پیمانکار، تحویل یا ممیزی فعالیت کند؛ اما باید حدود اختیار، تخصص و مسئولیت خود را روشن نگه دارد."),
                 HeadingBlock("block:t384:2", 2, "2", SourceTrace("#lesson-1/body/2", null, null), 3, "محورهای یادگیری و کنترل", "section_heading"),
                 ParagraphBlock("block:t384:3", 3, "3", SourceTrace("#lesson-1/body/3", null, null), "تعریف هدف و محدوده مأموریت پیش از شروع کار"),
@@ -55,18 +45,12 @@ object Chapter28T384Pack : NativeContentPack {
                 ParagraphBlock("block:t384:31", 31, "31", SourceTrace("#lesson-1/body/31", null, null), "پاسخ نمونه"),
                 ParagraphBlock("block:t384:32", 32, "32", SourceTrace("#lesson-1/body/32", null, null), "با افشای تعارض منافع، ارجاع یافته به معیار و شاهد، تفکیک مشاهده از تحلیل و محدودکردن نتیجه به دامنه ارزیابی."),
                 HeadingBlock("block:t384:33", 33, "33", SourceTrace("#lesson-1/body/33", null, null), 3, "چک‌لیست میدانی", "section_heading"),
-                ChecklistBlock("block:t384:34", 34, "34", SourceTrace("#lesson-1/body/34", null, null), "☐ مأموریت و دامنه مکتوب است"),
-                ChecklistBlock("block:t384:35", 35, "35", SourceTrace("#lesson-1/body/35", null, null), "☐ مجوز مشاهده، آزمون و تغییر جداست"),
-                ChecklistBlock("block:t384:36", 36, "36", SourceTrace("#lesson-1/body/36", null, null), "☐ تعارض منافع ثبت شده")
-                    ),
+                ChecklistBlock("block:t384:34", 34, "34", SourceTrace("#lesson-1/body/34", null, null), "مأموریت و دامنه مکتوب است"),
+                ChecklistBlock("block:t384:35", 35, "35", SourceTrace("#lesson-1/body/35", null, null), "مجوز مشاهده، آزمون و تغییر جداست"),
+                ChecklistBlock("block:t384:36", 36, "36", SourceTrace("#lesson-1/body/36", null, null), "تعارض منافع ثبت شده")
                 ),
-            ),
-            appendices = emptyList(),
-            quizzes = emptyList(),
-            practices = emptyList(),
-            labs = emptyList(),
-            scenarios = emptyList(),
-            internalReferences = emptyList(),
+            )),
+            appendices = emptyList(), quizzes = emptyList(), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
         )
     }
 }

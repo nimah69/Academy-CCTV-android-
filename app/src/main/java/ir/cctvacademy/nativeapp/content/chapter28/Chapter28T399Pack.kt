@@ -3,25 +3,15 @@ package ir.cctvacademy.nativeapp.content
 
 object Chapter28T399Pack : NativeContentPack {
     override val id: String = "chapter-28-t399"
-
     override val bundle: ContentBundle by lazy {
         ContentBundle(
             schemaVersion = 1,
             sourceHtmlSha256 = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039",
-            chapterGroups = listOf(
-                ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t399"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null)),
-            ),
-            topics = listOf(
-                AcademyTopic(
-                    id = "t399",
-                    sourceHtmlId = "lesson-16",
-                    source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-16", "lesson-16", null),
-                    chapterGroupId = "group:nav-28",
-                    displayLabel = "فصل ۲۸ · موضوع 16",
-                    learningNumber = 16,
-                    title = "ارزیابی نرم‌افزار، پیکربندی و به‌روزرسانی",
-                    displayOrder = 16,
-                    blocks = listOf(
+            chapterGroups = listOf(ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t399"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null))),
+            topics = listOf(AcademyTopic(
+                id = "t399", sourceHtmlId = "lesson-16", source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-16", "lesson-16", null),
+                chapterGroupId = "group:nav-28", displayLabel = "فصل ۲۸ · موضوع 16", learningNumber = 16, title = "ارزیابی نرم‌افزار، پیکربندی و به‌روزرسانی", displayOrder = 16,
+                blocks = listOf(
                 ParagraphBlock("block:t399:1", 1, "1", SourceTrace("#lesson-16/body/1", null, null), "کارشناس در چارچوب مجاز، وضعیت پیکربندی و کنترل‌های نرم‌افزاری را بررسی می‌کند: حساب‌های پیش‌فرض، تنظیمات غیرضروری، نسخه‌های پشتیبانی‌شده، مدیریت به‌روزرسانی، ثبت تغییرات و پشتیبان تنظیمات. هر اقدام باید با مجوز، برنامه تغییر و امکان بازگشت انجام شود. این درس دستورالعمل نفوذ یا بهره‌برداری از آسیب‌پذیری ارائه نمی‌کند."),
                 HeadingBlock("block:t399:2", 2, "2", SourceTrace("#lesson-16/body/2", null, null), 3, "محورهای یادگیری و کنترل", "section_heading"),
                 ParagraphBlock("block:t399:3", 3, "3", SourceTrace("#lesson-16/body/3", null, null), "تهیه فهرست نسخه‌ها و وضعیت پشتیبانی از منابع معتبر"),
@@ -56,18 +46,12 @@ object Chapter28T399Pack : NativeContentPack {
                 ParagraphBlock("block:t399:32", 32, "32", SourceTrace("#lesson-16/body/32", null, null), "پاسخ نمونه"),
                 ParagraphBlock("block:t399:33", 33, "33", SourceTrace("#lesson-16/body/33", null, null), "نسخه، منبع رسمی، وضعیت پشتیبانی، شرایط اثرپذیری، شواهد و محدودیت بررسی را می‌نویسم؛ قدیمی بودن را خودکار آسیب‌پذیری قطعی نمی‌دانم."),
                 HeadingBlock("block:t399:34", 34, "34", SourceTrace("#lesson-16/body/34", null, null), 3, "چک‌لیست میدانی", "section_heading"),
-                ChecklistBlock("block:t399:35", 35, "35", SourceTrace("#lesson-16/body/35", null, null), "☐ نسخه و وضعیت پشتیبانی ثبت است"),
-                ChecklistBlock("block:t399:36", 36, "36", SourceTrace("#lesson-16/body/36", null, null), "☐ پشتیبان پیش از تغییر گرفته شده"),
-                ChecklistBlock("block:t399:37", 37, "37", SourceTrace("#lesson-16/body/37", null, null), "☐ بازآزمایی پس از تغییر انجام شده")
-                    ),
+                ChecklistBlock("block:t399:35", 35, "35", SourceTrace("#lesson-16/body/35", null, null), "نسخه و وضعیت پشتیبانی ثبت است"),
+                ChecklistBlock("block:t399:36", 36, "36", SourceTrace("#lesson-16/body/36", null, null), "پشتیبان پیش از تغییر گرفته شده"),
+                ChecklistBlock("block:t399:37", 37, "37", SourceTrace("#lesson-16/body/37", null, null), "بازآزمایی پس از تغییر انجام شده")
                 ),
-            ),
-            appendices = emptyList(),
-            quizzes = emptyList(),
-            practices = emptyList(),
-            labs = emptyList(),
-            scenarios = emptyList(),
-            internalReferences = emptyList(),
+            )),
+            appendices = emptyList(), quizzes = emptyList(), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
         )
     }
 }

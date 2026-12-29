@@ -3,25 +3,15 @@ package ir.cctvacademy.nativeapp.content
 
 object Chapter28T403Pack : NativeContentPack {
     override val id: String = "chapter-28-t403"
-
     override val bundle: ContentBundle by lazy {
         ContentBundle(
             schemaVersion = 1,
             sourceHtmlSha256 = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039",
-            chapterGroups = listOf(
-                ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t403"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null)),
-            ),
-            topics = listOf(
-                AcademyTopic(
-                    id = "t403",
-                    sourceHtmlId = "lesson-20",
-                    source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-20", "lesson-20", null),
-                    chapterGroupId = "group:nav-28",
-                    displayLabel = "فصل ۲۸ · موضوع 20",
-                    learningNumber = 20,
-                    title = "حریم خصوصی و حکمرانی استفاده از تصاویر",
-                    displayOrder = 20,
-                    blocks = listOf(
+            chapterGroups = listOf(ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t403"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null))),
+            topics = listOf(AcademyTopic(
+                id = "t403", sourceHtmlId = "lesson-20", source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-20", "lesson-20", null),
+                chapterGroupId = "group:nav-28", displayLabel = "فصل ۲۸ · موضوع 20", learningNumber = 20, title = "حریم خصوصی و حکمرانی استفاده از تصاویر", displayOrder = 20,
+                blocks = listOf(
                 ParagraphBlock("block:t403:1", 1, "1", SourceTrace("#lesson-20/body/1", null, null), "نظارت تصویری باید هدف مشخص و محدوده متناسب داشته باشد. محل دوربین، زاویه دید، اشخاص مجاز، دسترسی به تصاویر، ارائه به اشخاص دیگر و مدت نگهداری باید با قوانین و مقررات قابل اعمال و سیاست‌های سازمان تطبیق داده شود. کارشناس نباید حکم حقوقی بدون منبع صادر کند؛ موارد نیازمند تفسیر حقوقی باید به مرجع صلاحیت‌دار ارجاع شوند."),
                 HeadingBlock("block:t403:2", 2, "2", SourceTrace("#lesson-20/body/2", null, null), 3, "محورهای یادگیری و کنترل", "section_heading"),
                 ParagraphBlock("block:t403:3", 3, "3", SourceTrace("#lesson-20/body/3", null, null), "ثبت هدف و ضرورت تصویربرداری هر ناحیه"),
@@ -56,18 +46,12 @@ object Chapter28T403Pack : NativeContentPack {
                 ParagraphBlock("block:t403:32", 32, "32", SourceTrace("#lesson-20/body/32", null, null), "پاسخ نمونه"),
                 ParagraphBlock("block:t403:33", 33, "33", SourceTrace("#lesson-20/body/33", null, null), "هدف هر ناحیه، میدان دید ضروری، دسترسی و مدت نگهداری را متناسب و مستند تعیین می‌کنم."),
                 HeadingBlock("block:t403:34", 34, "34", SourceTrace("#lesson-20/body/34", null, null), 3, "چک‌لیست میدانی", "section_heading"),
-                ChecklistBlock("block:t403:35", 35, "35", SourceTrace("#lesson-20/body/35", null, null), "☐ هدف هر ناحیه ثبت است"),
-                ChecklistBlock("block:t403:36", 36, "36", SourceTrace("#lesson-20/body/36", null, null), "☐ دید نامتناسب محدود شده"),
-                ChecklistBlock("block:t403:37", 37, "37", SourceTrace("#lesson-20/body/37", null, null), "☐ مبنای ارائه‌ی تصویر مشخص است")
-                    ),
+                ChecklistBlock("block:t403:35", 35, "35", SourceTrace("#lesson-20/body/35", null, null), "هدف هر ناحیه ثبت است"),
+                ChecklistBlock("block:t403:36", 36, "36", SourceTrace("#lesson-20/body/36", null, null), "دید نامتناسب محدود شده"),
+                ChecklistBlock("block:t403:37", 37, "37", SourceTrace("#lesson-20/body/37", null, null), "مبنای ارائه‌ی تصویر مشخص است")
                 ),
-            ),
-            appendices = emptyList(),
-            quizzes = emptyList(),
-            practices = emptyList(),
-            labs = emptyList(),
-            scenarios = emptyList(),
-            internalReferences = emptyList(),
+            )),
+            appendices = emptyList(), quizzes = emptyList(), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
         )
     }
 }

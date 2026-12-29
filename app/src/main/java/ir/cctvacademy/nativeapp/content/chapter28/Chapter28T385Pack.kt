@@ -3,25 +3,15 @@ package ir.cctvacademy.nativeapp.content
 
 object Chapter28T385Pack : NativeContentPack {
     override val id: String = "chapter-28-t385"
-
     override val bundle: ContentBundle by lazy {
         ContentBundle(
             schemaVersion = 1,
             sourceHtmlSha256 = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039",
-            chapterGroups = listOf(
-                ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t385"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null)),
-            ),
-            topics = listOf(
-                AcademyTopic(
-                    id = "t385",
-                    sourceHtmlId = "lesson-2",
-                    source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-2", "lesson-2", null),
-                    chapterGroupId = "group:nav-28",
-                    displayLabel = "فصل ۲۸ · موضوع 2",
-                    learningNumber = 2,
-                    title = "مبانی امنیت، دارایی و مدیریت ریسک",
-                    displayOrder = 2,
-                    blocks = listOf(
+            chapterGroups = listOf(ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t385"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null))),
+            topics = listOf(AcademyTopic(
+                id = "t385", sourceHtmlId = "lesson-2", source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-2", "lesson-2", null),
+                chapterGroupId = "group:nav-28", displayLabel = "فصل ۲۸ · موضوع 2", learningNumber = 2, title = "مبانی امنیت، دارایی و مدیریت ریسک", displayOrder = 2,
+                blocks = listOf(
                 ParagraphBlock("block:t385:1", 1, "1", SourceTrace("#lesson-2/body/1", null, null), "امنیت سامانه نظارت تصویری فقط جلوگیری از دسترسی غیرمجاز نیست. محرمانگی (Confidentiality)، تمامیت (Integrity) و دسترس‌پذیری (Availability) تصاویر، تنظیمات و خدمات باید متناسب با هدف سازمان بررسی شوند. ریسک از ارتباط دارایی، تهدید، ضعف، احتمال و پیامد شکل می‌گیرد؛ بنابراین تعداد دوربین یا کاربران به‌تنهایی معیار تعیین ریسک نیست."),
                 HeadingBlock("block:t385:2", 2, "2", SourceTrace("#lesson-2/body/2", null, null), 3, "محورهای یادگیری و کنترل", "section_heading"),
                 ParagraphBlock("block:t385:3", 3, "3", SourceTrace("#lesson-2/body/3", null, null), "شناسایی دارایی‌ها: تصویر زنده، آرشیو، تنظیمات، حساب‌ها، تجهیزات و مسیرهای ارتباطی"),
@@ -56,18 +46,12 @@ object Chapter28T385Pack : NativeContentPack {
                 ParagraphBlock("block:t385:32", 32, "32", SourceTrace("#lesson-2/body/32", null, null), "پاسخ نمونه"),
                 ParagraphBlock("block:t385:33", 33, "33", SourceTrace("#lesson-2/body/33", null, null), "طبق ماتریس مصوب، پیامد را جداگانه تحلیل و کنترل‌های کاهنده و مالک پذیرش ریسک را ثبت می‌کنم."),
                 HeadingBlock("block:t385:34", 34, "34", SourceTrace("#lesson-2/body/34", null, null), 3, "چک‌لیست میدانی", "section_heading"),
-                ChecklistBlock("block:t385:35", 35, "35", SourceTrace("#lesson-2/body/35", null, null), "☐ دارایی و مالک مشخص است"),
-                ChecklistBlock("block:t385:36", 36, "36", SourceTrace("#lesson-2/body/36", null, null), "☐ مقیاس احتمال و اثر تعریف شده"),
-                ChecklistBlock("block:t385:37", 37, "37", SourceTrace("#lesson-2/body/37", null, null), "☐ پذیرنده‌ی ریسک باقیمانده معلوم است")
-                    ),
+                ChecklistBlock("block:t385:35", 35, "35", SourceTrace("#lesson-2/body/35", null, null), "دارایی و مالک مشخص است"),
+                ChecklistBlock("block:t385:36", 36, "36", SourceTrace("#lesson-2/body/36", null, null), "مقیاس احتمال و اثر تعریف شده"),
+                ChecklistBlock("block:t385:37", 37, "37", SourceTrace("#lesson-2/body/37", null, null), "پذیرنده‌ی ریسک باقیمانده معلوم است")
                 ),
-            ),
-            appendices = emptyList(),
-            quizzes = emptyList(),
-            practices = emptyList(),
-            labs = emptyList(),
-            scenarios = emptyList(),
-            internalReferences = emptyList(),
+            )),
+            appendices = emptyList(), quizzes = emptyList(), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
         )
     }
 }

@@ -3,25 +3,15 @@ package ir.cctvacademy.nativeapp.content
 
 object Chapter28T407Pack : NativeContentPack {
     override val id: String = "chapter-28-t407"
-
     override val bundle: ContentBundle by lazy {
         ContentBundle(
             schemaVersion = 1,
             sourceHtmlSha256 = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039",
-            chapterGroups = listOf(
-                ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t407"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null)),
-            ),
-            topics = listOf(
-                AcademyTopic(
-                    id = "t407",
-                    sourceHtmlId = "lesson-24",
-                    source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-24", "lesson-24", null),
-                    chapterGroupId = "group:nav-28",
-                    displayLabel = "فصل ۲۸ · موضوع 24",
-                    learningNumber = 24,
-                    title = "سناریوهای یکپارچه و کارگاه ارزیابی",
-                    displayOrder = 24,
-                    blocks = listOf(
+            chapterGroups = listOf(ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t407"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null))),
+            topics = listOf(AcademyTopic(
+                id = "t407", sourceHtmlId = "lesson-24", source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-24", "lesson-24", null),
+                chapterGroupId = "group:nav-28", displayLabel = "فصل ۲۸ · موضوع 24", learningNumber = 24, title = "سناریوهای یکپارچه و کارگاه ارزیابی", displayOrder = 24,
+                blocks = listOf(
                 ParagraphBlock("block:t407:1", 1, "1", SourceTrace("#lesson-24/body/1", null, null), "یادگیری زمانی تثبیت می‌شود که داوطلب چند حوزه را هم‌زمان به کار گیرد. سناریو باید معماری، نقش‌ها، شواهد اولیه، محدودیت دسترسی و مسئله‌ای واقعی داشته باشد. پاسخ مطلوب صرفاً نام‌بردن از نقص نیست؛ باید روش بررسی، ریسک، مسئولیت، اقدام و معیار تأیید را پوشش دهد."),
                 HeadingBlock("block:t407:2", 2, "2", SourceTrace("#lesson-24/body/2", null, null), 3, "محورهای یادگیری و کنترل", "section_heading"),
                 ParagraphBlock("block:t407:3", 3, "3", SourceTrace("#lesson-24/body/3", null, null), "سناریوی سامانه آنالوگ قدیمی با نقشه ناقص"),
@@ -56,18 +46,12 @@ object Chapter28T407Pack : NativeContentPack {
                 ParagraphBlock("block:t407:32", 32, "32", SourceTrace("#lesson-24/body/32", null, null), "پاسخ نمونه"),
                 ParagraphBlock("block:t407:33", 33, "33", SourceTrace("#lesson-24/body/33", null, null), "تعریف دامنه، درخواست شواهد، تحلیل، اولویت‌بندی، معیار پذیرش و دفاع از محدودیت‌ها."),
                 HeadingBlock("block:t407:34", 34, "34", SourceTrace("#lesson-24/body/34", null, null), 3, "چک‌لیست میدانی", "section_heading"),
-                ChecklistBlock("block:t407:35", 35, "35", SourceTrace("#lesson-24/body/35", null, null), "☐ داده‌ی ناقص مدیریت شده"),
-                ChecklistBlock("block:t407:36", 36, "36", SourceTrace("#lesson-24/body/36", null, null), "☐ فرضیه با داده‌ی تازه بازنگری شده"),
-                ChecklistBlock("block:t407:37", 37, "37", SourceTrace("#lesson-24/body/37", null, null), "☐ روبریک از پیش معلوم است")
-                    ),
+                ChecklistBlock("block:t407:35", 35, "35", SourceTrace("#lesson-24/body/35", null, null), "داده‌ی ناقص مدیریت شده"),
+                ChecklistBlock("block:t407:36", 36, "36", SourceTrace("#lesson-24/body/36", null, null), "فرضیه با داده‌ی تازه بازنگری شده"),
+                ChecklistBlock("block:t407:37", 37, "37", SourceTrace("#lesson-24/body/37", null, null), "روبریک از پیش معلوم است")
                 ),
-            ),
-            appendices = emptyList(),
-            quizzes = emptyList(),
-            practices = emptyList(),
-            labs = emptyList(),
-            scenarios = emptyList(),
-            internalReferences = emptyList(),
+            )),
+            appendices = emptyList(), quizzes = emptyList(), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
         )
     }
 }

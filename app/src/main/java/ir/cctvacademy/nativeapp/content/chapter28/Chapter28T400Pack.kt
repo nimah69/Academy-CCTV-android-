@@ -3,25 +3,15 @@ package ir.cctvacademy.nativeapp.content
 
 object Chapter28T400Pack : NativeContentPack {
     override val id: String = "chapter-28-t400"
-
     override val bundle: ContentBundle by lazy {
         ContentBundle(
             schemaVersion = 1,
             sourceHtmlSha256 = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039",
-            chapterGroups = listOf(
-                ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t400"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null)),
-            ),
-            topics = listOf(
-                AcademyTopic(
-                    id = "t400",
-                    sourceHtmlId = "lesson-17",
-                    source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-17", "lesson-17", null),
-                    chapterGroupId = "group:nav-28",
-                    displayLabel = "فصل ۲۸ · موضوع 17",
-                    learningNumber = 17,
-                    title = "پایش، ثبت رویداد و شناسایی مغایرت",
-                    displayOrder = 17,
-                    blocks = listOf(
+            chapterGroups = listOf(ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t400"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null))),
+            topics = listOf(AcademyTopic(
+                id = "t400", sourceHtmlId = "lesson-17", source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-17", "lesson-17", null),
+                chapterGroupId = "group:nav-28", displayLabel = "فصل ۲۸ · موضوع 17", learningNumber = 17, title = "پایش، ثبت رویداد و شناسایی مغایرت", displayOrder = 17,
+                blocks = listOf(
                 ParagraphBlock("block:t400:1", 1, "1", SourceTrace("#lesson-17/body/1", null, null), "پایش مؤثر فقط مشاهده تصویر زنده نیست. وضعیت ضبط، قطع ارتباط، ظرفیت ذخیره‌سازی، تغییر تنظیمات، ورود کاربران و رخدادهای مهم باید تا حد قابلیت سامانه ثبت و بازبینی شوند. کارشناس باید پوشش ثبت رویداد، دسترسی به سوابق، مدت نگهداری و مسئول رسیدگی را ارزیابی کند."),
                 HeadingBlock("block:t400:2", 2, "2", SourceTrace("#lesson-17/body/2", null, null), 3, "محورهای یادگیری و کنترل", "section_heading"),
                 ParagraphBlock("block:t400:3", 3, "3", SourceTrace("#lesson-17/body/3", null, null), "تعریف رخدادهای مهم و مالک رسیدگی"),
@@ -56,18 +46,12 @@ object Chapter28T400Pack : NativeContentPack {
                 ParagraphBlock("block:t400:32", 32, "32", SourceTrace("#lesson-17/body/32", null, null), "پاسخ نمونه"),
                 ParagraphBlock("block:t400:33", 33, "33", SourceTrace("#lesson-17/body/33", null, null), "توقف ضبط یا قطع دوربین حیاتی را از ثبت تا اعلان، ارجاع، اقدام و بسته‌شدن ردیابی می‌کنم."),
                 HeadingBlock("block:t400:34", 34, "34", SourceTrace("#lesson-17/body/34", null, null), 3, "چک‌لیست میدانی", "section_heading"),
-                ChecklistBlock("block:t400:35", 35, "35", SourceTrace("#lesson-17/body/35", null, null), "☐ قطع و توقف ضبط هشدار دارد"),
-                ChecklistBlock("block:t400:36", 36, "36", SourceTrace("#lesson-17/body/36", null, null), "☐ هر هشدار مالک دارد"),
-                ChecklistBlock("block:t400:37", 37, "37", SourceTrace("#lesson-17/body/37", null, null), "☐ نمونه رخداد تا بسته‌شدن پیگیری شده")
-                    ),
+                ChecklistBlock("block:t400:35", 35, "35", SourceTrace("#lesson-17/body/35", null, null), "قطع و توقف ضبط هشدار دارد"),
+                ChecklistBlock("block:t400:36", 36, "36", SourceTrace("#lesson-17/body/36", null, null), "هر هشدار مالک دارد"),
+                ChecklistBlock("block:t400:37", 37, "37", SourceTrace("#lesson-17/body/37", null, null), "نمونه رخداد تا بسته‌شدن پیگیری شده")
                 ),
-            ),
-            appendices = emptyList(),
-            quizzes = emptyList(),
-            practices = emptyList(),
-            labs = emptyList(),
-            scenarios = emptyList(),
-            internalReferences = emptyList(),
+            )),
+            appendices = emptyList(), quizzes = emptyList(), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
         )
     }
 }

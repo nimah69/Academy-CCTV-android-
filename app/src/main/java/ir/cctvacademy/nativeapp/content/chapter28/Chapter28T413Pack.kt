@@ -3,25 +3,15 @@ package ir.cctvacademy.nativeapp.content
 
 object Chapter28T413Pack : NativeContentPack {
     override val id: String = "chapter-28-t413"
-
     override val bundle: ContentBundle by lazy {
         ContentBundle(
             schemaVersion = 1,
             sourceHtmlSha256 = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039",
-            chapterGroups = listOf(
-                ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t413"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null)),
-            ),
-            topics = listOf(
-                AcademyTopic(
-                    id = "t413",
-                    sourceHtmlId = "lesson-30",
-                    source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-30", "lesson-30", null),
-                    chapterGroupId = "group:nav-28",
-                    displayLabel = "فصل ۲۸ · موضوع 30",
-                    learningNumber = 30,
-                    title = "استانداردها، الزامات و تعیین قابلیت کاربرد",
-                    displayOrder = 30,
-                    blocks = listOf(
+            chapterGroups = listOf(ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t413"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null))),
+            topics = listOf(AcademyTopic(
+                id = "t413", sourceHtmlId = "lesson-30", source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-30", "lesson-30", null),
+                chapterGroupId = "group:nav-28", displayLabel = "فصل ۲۸ · موضوع 30", learningNumber = 30, title = "استانداردها، الزامات و تعیین قابلیت کاربرد", displayOrder = 30,
+                blocks = listOf(
                 ParagraphBlock("block:t413:1", 1, "1", SourceTrace("#lesson-30/body/1", null, null), "هر مرجع الزام‌آور نیست و هر توصیه‌ای نیز الزام قانونی محسوب نمی‌شود. کارشناس باید نوع مرجع، نسخه معتبر، حوزه کاربرد، قرارداد یا سیاست پذیرنده و بند دقیق را بررسی کند. یک استاندارد مدیریت امنیت، راهنمای ارزیابی ریسک و استاندارد کاربرد CCTV نقش یکسانی ندارند."),
                 HeadingBlock("block:t413:2", 2, "2", SourceTrace("#lesson-30/body/2", null, null), 3, "محورهای یادگیری و کنترل", "section_heading"),
                 ParagraphBlock("block:t413:3", 3, "3", SourceTrace("#lesson-30/body/3", null, null), "منابع را به قانون و مقرره، الزام قراردادی، استاندارد پذیرفته‌شده، سیاست سازمانی و توصیه حرفه‌ای دسته‌بندی کن."),
@@ -58,18 +48,12 @@ object Chapter28T413Pack : NativeContentPack {
                 ParagraphBlock("block:t413:34", 34, "34", SourceTrace("#lesson-30/body/34", null, null), "پاسخ نمونه"),
                 ParagraphBlock("block:t413:35", 35, "35", SourceTrace("#lesson-30/body/35", null, null), "ملاک قراردادی همان متن پذیرفته‌شده است مگر قرارداد «آخرین ویرایش» را گفته باشد. تفاوت‌ها و ریسک را گزارش می‌کنم و تغییر مبنا را به تصمیم طرفین می‌سپارم."),
                 HeadingBlock("block:t413:36", 36, "36", SourceTrace("#lesson-30/body/36", null, null), 3, "چک‌لیست میدانی", "section_heading"),
-                ChecklistBlock("block:t413:37", 37, "37", SourceTrace("#lesson-30/body/37", null, null), "☐ ناشر و ویرایش ثبت است"),
-                ChecklistBlock("block:t413:38", 38, "38", SourceTrace("#lesson-30/body/38", null, null), "☐ دامنه‌ی کاربرد توضیح داده شده"),
-                ChecklistBlock("block:t413:39", 39, "39", SourceTrace("#lesson-30/body/39", null, null), "☐ تاریخ دسترسی ثبت است")
-                    ),
+                ChecklistBlock("block:t413:37", 37, "37", SourceTrace("#lesson-30/body/37", null, null), "ناشر و ویرایش ثبت است"),
+                ChecklistBlock("block:t413:38", 38, "38", SourceTrace("#lesson-30/body/38", null, null), "دامنه‌ی کاربرد توضیح داده شده"),
+                ChecklistBlock("block:t413:39", 39, "39", SourceTrace("#lesson-30/body/39", null, null), "تاریخ دسترسی ثبت است")
                 ),
-            ),
-            appendices = emptyList(),
-            quizzes = emptyList(),
-            practices = emptyList(),
-            labs = emptyList(),
-            scenarios = emptyList(),
-            internalReferences = emptyList(),
+            )),
+            appendices = emptyList(), quizzes = emptyList(), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
         )
     }
 }

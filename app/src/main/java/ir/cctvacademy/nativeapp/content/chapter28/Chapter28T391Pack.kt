@@ -3,25 +3,15 @@ package ir.cctvacademy.nativeapp.content
 
 object Chapter28T391Pack : NativeContentPack {
     override val id: String = "chapter-28-t391"
-
     override val bundle: ContentBundle by lazy {
         ContentBundle(
             schemaVersion = 1,
             sourceHtmlSha256 = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039",
-            chapterGroups = listOf(
-                ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t391"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null)),
-            ),
-            topics = listOf(
-                AcademyTopic(
-                    id = "t391",
-                    sourceHtmlId = "lesson-8",
-                    source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-8", "lesson-8", null),
-                    chapterGroupId = "group:nav-28",
-                    displayLabel = "فصل ۲۸ · موضوع 8",
-                    learningNumber = 8,
-                    title = "نیازسنجی و تدوین الزامات مستقل از برند",
-                    displayOrder = 8,
-                    blocks = listOf(
+            chapterGroups = listOf(ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t391"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null))),
+            topics = listOf(AcademyTopic(
+                id = "t391", sourceHtmlId = "lesson-8", source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-8", "lesson-8", null),
+                chapterGroupId = "group:nav-28", displayLabel = "فصل ۲۸ · موضوع 8", learningNumber = 8, title = "نیازسنجی و تدوین الزامات مستقل از برند", displayOrder = 8,
+                blocks = listOf(
                 ParagraphBlock("block:t391:1", 1, "1", SourceTrace("#lesson-8/body/1", null, null), "طراحی با پرسش درباره نیاز واقعی آغاز می‌شود: چه چیزی باید دیده شود، در چه شرایطی، توسط چه نقشی، با چه مدت نگهداری و با چه سطحی از دسترس‌پذیری؟ الزام خوب باید روشن، قابل آزمون، قابل ردیابی و مستقل از برند باشد. نیازمندی عملکردی، امنیتی، عملیاتی و قراردادی باید از هم قابل تشخیص باشند."),
                 HeadingBlock("block:t391:2", 2, "2", SourceTrace("#lesson-8/body/2", null, null), 3, "محورهای یادگیری و کنترل", "section_heading"),
                 ParagraphBlock("block:t391:3", 3, "3", SourceTrace("#lesson-8/body/3", null, null), "تعیین هدف هر ناحیه و سناریوی مورد انتظار"),
@@ -56,18 +46,12 @@ object Chapter28T391Pack : NativeContentPack {
                 ParagraphBlock("block:t391:32", 32, "32", SourceTrace("#lesson-8/body/32", null, null), "پاسخ نمونه"),
                 ParagraphBlock("block:t391:33", 33, "33", SourceTrace("#lesson-8/body/33", null, null), "قابلیت، عملکرد، روش اثبات و معیار پذیرش را تعریف و پیشنهادها را با معیار یکسان می‌سنجم."),
                 HeadingBlock("block:t391:34", 34, "34", SourceTrace("#lesson-8/body/34", null, null), 3, "چک‌لیست میدانی", "section_heading"),
-                ChecklistBlock("block:t391:35", 35, "35", SourceTrace("#lesson-8/body/35", null, null), "☐ هر الزام روش آزمون دارد"),
-                ChecklistBlock("block:t391:36", 36, "36", SourceTrace("#lesson-8/body/36", null, null), "☐ نام برند در الزام نیست"),
-                ChecklistBlock("block:t391:37", 37, "37", SourceTrace("#lesson-8/body/37", null, null), "☐ اولویت و منبع نیاز ثبت است")
-                    ),
+                ChecklistBlock("block:t391:35", 35, "35", SourceTrace("#lesson-8/body/35", null, null), "هر الزام روش آزمون دارد"),
+                ChecklistBlock("block:t391:36", 36, "36", SourceTrace("#lesson-8/body/36", null, null), "نام برند در الزام نیست"),
+                ChecklistBlock("block:t391:37", 37, "37", SourceTrace("#lesson-8/body/37", null, null), "اولویت و منبع نیاز ثبت است")
                 ),
-            ),
-            appendices = emptyList(),
-            quizzes = emptyList(),
-            practices = emptyList(),
-            labs = emptyList(),
-            scenarios = emptyList(),
-            internalReferences = emptyList(),
+            )),
+            appendices = emptyList(), quizzes = emptyList(), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
         )
     }
 }

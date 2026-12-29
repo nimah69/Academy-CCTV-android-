@@ -3,25 +3,15 @@ package ir.cctvacademy.nativeapp.content
 
 object Chapter28T396Pack : NativeContentPack {
     override val id: String = "chapter-28-t396"
-
     override val bundle: ContentBundle by lazy {
         ContentBundle(
             schemaVersion = 1,
             sourceHtmlSha256 = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039",
-            chapterGroups = listOf(
-                ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t396"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null)),
-            ),
-            topics = listOf(
-                AcademyTopic(
-                    id = "t396",
-                    sourceHtmlId = "lesson-13",
-                    source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-13", "lesson-13", null),
-                    chapterGroupId = "group:nav-28",
-                    displayLabel = "فصل ۲۸ · موضوع 13",
-                    learningNumber = 13,
-                    title = "مدیریت هویت، کاربران و تفکیک وظایف",
-                    displayOrder = 13,
-                    blocks = listOf(
+            chapterGroups = listOf(ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t396"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null))),
+            topics = listOf(AcademyTopic(
+                id = "t396", sourceHtmlId = "lesson-13", source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-13", "lesson-13", null),
+                chapterGroupId = "group:nav-28", displayLabel = "فصل ۲۸ · موضوع 13", learningNumber = 13, title = "مدیریت هویت، کاربران و تفکیک وظایف", displayOrder = 13,
+                blocks = listOf(
                 ParagraphBlock("block:t396:1", 1, "1", SourceTrace("#lesson-13/body/1", null, null), "حساب کاربری باید به فرد یا نقش مشخص و مسئولیت قابل پاسخ‌گویی متصل باشد. ساختار دسترسی متناسب با سازمان می‌تواند ساده یا چندسطحی باشد؛ وجود همه نقش‌ها در همه سازمان‌ها لازم نیست. اصل حداقل دسترسی، تفکیک وظایف، بازبینی دوره‌ای و لغو دسترسی هنگام تغییر مسئولیت یا پایان همکاری باید در سیاست سازمان تعریف شود."),
                 HeadingBlock("block:t396:2", 2, "2", SourceTrace("#lesson-13/body/2", null, null), 3, "محورهای یادگیری و کنترل", "section_heading"),
                 ParagraphBlock("block:t396:3", 3, "3", SourceTrace("#lesson-13/body/3", null, null), "شناسایی مدیر، اپراتور، ناظر، تکنسین و پیمانکار در صورت وجود"),
@@ -56,18 +46,12 @@ object Chapter28T396Pack : NativeContentPack {
                 ParagraphBlock("block:t396:32", 32, "32", SourceTrace("#lesson-13/body/32", null, null), "پاسخ نمونه"),
                 ParagraphBlock("block:t396:33", 33, "33", SourceTrace("#lesson-13/body/33", null, null), "حساب‌ها و مسیرهای دسترسی را شناسایی، مجوز را لغو، اعتبارنامه‌ها را بازبینی و مدرک عدم دسترسی را ثبت می‌کنم."),
                 HeadingBlock("block:t396:34", 34, "34", SourceTrace("#lesson-13/body/34", null, null), 3, "چک‌لیست میدانی", "section_heading"),
-                ChecklistBlock("block:t396:35", 35, "35", SourceTrace("#lesson-13/body/35", null, null), "☐ هر حساب مالک دارد"),
-                ChecklistBlock("block:t396:36", 36, "36", SourceTrace("#lesson-13/body/36", null, null), "☐ حساب بلااستفاده نیست"),
-                ChecklistBlock("block:t396:37", 37, "37", SourceTrace("#lesson-13/body/37", null, null), "☐ لغو دسترسی مدرک دارد")
-                    ),
+                ChecklistBlock("block:t396:35", 35, "35", SourceTrace("#lesson-13/body/35", null, null), "هر حساب مالک دارد"),
+                ChecklistBlock("block:t396:36", 36, "36", SourceTrace("#lesson-13/body/36", null, null), "حساب بلااستفاده نیست"),
+                ChecklistBlock("block:t396:37", 37, "37", SourceTrace("#lesson-13/body/37", null, null), "لغو دسترسی مدرک دارد")
                 ),
-            ),
-            appendices = emptyList(),
-            quizzes = emptyList(),
-            practices = emptyList(),
-            labs = emptyList(),
-            scenarios = emptyList(),
-            internalReferences = emptyList(),
+            )),
+            appendices = emptyList(), quizzes = emptyList(), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
         )
     }
 }

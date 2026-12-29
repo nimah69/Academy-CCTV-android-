@@ -3,25 +3,15 @@ package ir.cctvacademy.nativeapp.content
 
 object Chapter28T419Pack : NativeContentPack {
     override val id: String = "chapter-28-t419"
-
     override val bundle: ContentBundle by lazy {
         ContentBundle(
             schemaVersion = 1,
             sourceHtmlSha256 = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039",
-            chapterGroups = listOf(
-                ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t419"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null)),
-            ),
-            topics = listOf(
-                AcademyTopic(
-                    id = "t419",
-                    sourceHtmlId = "lesson-36",
-                    source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-36", "lesson-36", null),
-                    chapterGroupId = "group:nav-28",
-                    displayLabel = "فصل ۲۸ · موضوع 36",
-                    learningNumber = 36,
-                    title = "رسانه و مسیرهای انتقال: کواکس، زوج‌تابیده، فیبر و بی‌سیم",
-                    displayOrder = 36,
-                    blocks = listOf(
+            chapterGroups = listOf(ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t419"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null))),
+            topics = listOf(AcademyTopic(
+                id = "t419", sourceHtmlId = "lesson-36", source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-36", "lesson-36", null),
+                chapterGroupId = "group:nav-28", displayLabel = "فصل ۲۸ · موضوع 36", learningNumber = 36, title = "رسانه و مسیرهای انتقال: کواکس، زوج‌تابیده، فیبر و بی‌سیم", displayOrder = 36,
+                blocks = listOf(
                 ParagraphBlock("block:t419:1", 1, "1", SourceTrace("#lesson-36/body/1", null, null), "انتخاب و ارزیابی مسیر انتقال به فاصله، محیط الکترومغناطیسی، اختلاف پتانسیل زمین، پهنای باند و امکان دسترسی فیزیکی وابسته است. حد فاصله‌ی سامانه‌های HD آنالوگ به نوع سیگنال، وضوح، کابل و تجهیز بستگی دارد و باید از مشخصات همان ترکیب و آزمون استخراج شود."),
                 HeadingBlock("block:t419:2", 2, "2", SourceTrace("#lesson-36/body/2", null, null), 3, "محورهای یادگیری و کنترل", "section_heading"),
                 ParagraphBlock("block:t419:3", 3, "3", SourceTrace("#lesson-36/body/3", null, null), "کواکس: امپدانس ۷۵ اهم، کیفیت مغزی و شیلد (مس در برابر آلومینیوم مس‌اندود)، کانکتور BNC"),
@@ -84,20 +74,14 @@ object Chapter28T419Pack : NativeContentPack {
                 ParagraphBlock("block:t419:60", 60, "60", SourceTrace("#lesson-36/body/60", null, null), "پاسخ نمونه"),
                 ParagraphBlock("block:t419:61", 61, "61", SourceTrace("#lesson-36/body/61", null, null), "وقتی نیاز و دلیل، خط دید و بودجه‌ی لینک، ظرفیت، رمزنگاری، پایداری در شرایط محیطی، رفتار هنگام قطع و معیار پذیرش مستند و آزموده شده باشد."),
                 HeadingBlock("block:t419:62", 62, "62", SourceTrace("#lesson-36/body/62", null, null), 3, "چک‌لیست میدانی", "section_heading"),
-                ChecklistBlock("block:t419:63", 63, "63", SourceTrace("#lesson-36/body/63", null, null), "☐ دو سر هر کابل برچسب دارد"),
-                ChecklistBlock("block:t419:64", 64, "64", SourceTrace("#lesson-36/body/64", null, null), "☐ گزارش آزمون پیوند موجود است"),
-                ChecklistBlock("block:t419:65", 65, "65", SourceTrace("#lesson-36/body/65", null, null), "☐ محل اتصال‌ها در نقشه است"),
-                ChecklistBlock("block:t419:66", 66, "66", SourceTrace("#lesson-36/body/66", null, null), "☐ محفظه‌های میانی قفل و مستند هستند"),
+                ChecklistBlock("block:t419:63", 63, "63", SourceTrace("#lesson-36/body/63", null, null), "دو سر هر کابل برچسب دارد"),
+                ChecklistBlock("block:t419:64", 64, "64", SourceTrace("#lesson-36/body/64", null, null), "گزارش آزمون پیوند موجود است"),
+                ChecklistBlock("block:t419:65", 65, "65", SourceTrace("#lesson-36/body/65", null, null), "محل اتصال‌ها در نقشه است"),
+                ChecklistBlock("block:t419:66", 66, "66", SourceTrace("#lesson-36/body/66", null, null), "محفظه‌های میانی قفل و مستند هستند"),
                 ParagraphBlock("block:t419:67", 67, "67", SourceTrace("#lesson-36/body/67", null, null), "مراجع مرتبط (شماره‌ی بند ذکر نشده است): IEC 62676-3 (رابط‌های ویدئو)؛ IEEE 802.3؛ استانداردهای کابل‌کشی ساختمان مورد پذیرش قرارداد.")
-                    ),
                 ),
-            ),
-            appendices = emptyList(),
-            quizzes = emptyList(),
-            practices = emptyList(),
-            labs = emptyList(),
-            scenarios = emptyList(),
-            internalReferences = emptyList(),
+            )),
+            appendices = emptyList(), quizzes = emptyList(), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
         )
     }
 }

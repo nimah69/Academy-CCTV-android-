@@ -3,25 +3,15 @@ package ir.cctvacademy.nativeapp.content
 
 object Chapter28T393Pack : NativeContentPack {
     override val id: String = "chapter-28-t393"
-
     override val bundle: ContentBundle by lazy {
         ContentBundle(
             schemaVersion = 1,
             sourceHtmlSha256 = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039",
-            chapterGroups = listOf(
-                ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t393"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null)),
-            ),
-            topics = listOf(
-                AcademyTopic(
-                    id = "t393",
-                    sourceHtmlId = "lesson-10",
-                    source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-10", "lesson-10", null),
-                    chapterGroupId = "group:nav-28",
-                    displayLabel = "فصل ۲۸ · موضوع 10",
-                    learningNumber = 10,
-                    title = "طراحی ذخیره‌سازی، نگهداری و ظرفیت",
-                    displayOrder = 10,
-                    blocks = listOf(
+            chapterGroups = listOf(ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t393"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null))),
+            topics = listOf(AcademyTopic(
+                id = "t393", sourceHtmlId = "lesson-10", source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-10", "lesson-10", null),
+                chapterGroupId = "group:nav-28", displayLabel = "فصل ۲۸ · موضوع 10", learningNumber = 10, title = "طراحی ذخیره‌سازی، نگهداری و ظرفیت", displayOrder = 10,
+                blocks = listOf(
                 ParagraphBlock("block:t393:1", 1, "1", SourceTrace("#lesson-10/body/1", null, null), "ظرفیت ذخیره‌سازی تابع تعداد جریان‌ها، نرخ داده، شیوه ضبط، مدت نگهداری، ساعات فعالیت، تغییرات صحنه و سربار سامانه است. مدت نگهداری باید از نیاز عملیاتی، قرارداد و الزامات معتبر سازمانی استخراج شود؛ نباید عددی ثابت و بدون مبنا تجویز شود. طراحی باید ظرفیت واقعی، رشد آتی و رفتار هنگام کمبود فضا را بررسی کند."),
                 HeadingBlock("block:t393:2", 2, "2", SourceTrace("#lesson-10/body/2", null, null), 3, "محورهای یادگیری و کنترل", "section_heading"),
                 ParagraphBlock("block:t393:3", 3, "3", SourceTrace("#lesson-10/body/3", null, null), "ثبت تعداد جریان‌ها و الگوی ضبط موردنیاز"),
@@ -59,18 +49,12 @@ object Chapter28T393Pack : NativeContentPack {
                 ParagraphBlock("block:t393:35", 35, "35", SourceTrace("#lesson-10/body/35", null, null), "پاسخ نمونه"),
                 ParagraphBlock("block:t393:36", 36, "36", SourceTrace("#lesson-10/body/36", null, null), "نرخ بیت متغیر، سربار، الگوی ضبط و ظرفیت قابل استفاده باعث اختلاف محاسبه نظری و عملکرد واقعی می‌شوند."),
                 HeadingBlock("block:t393:37", 37, "37", SourceTrace("#lesson-10/body/37", null, null), 3, "چک‌لیست میدانی", "section_heading"),
-                ChecklistBlock("block:t393:38", 38, "38", SourceTrace("#lesson-10/body/38", null, null), "☐ نرخ بیت واقعی اندازه‌گیری شده"),
-                ChecklistBlock("block:t393:39", 39, "39", SourceTrace("#lesson-10/body/39", null, null), "☐ افزونگی و رشد جدا حساب شده"),
-                ChecklistBlock("block:t393:40", 40, "40", SourceTrace("#lesson-10/body/40", null, null), "☐ مدت واقعی نگهداری کنترل شده")
-                    ),
+                ChecklistBlock("block:t393:38", 38, "38", SourceTrace("#lesson-10/body/38", null, null), "نرخ بیت واقعی اندازه‌گیری شده"),
+                ChecklistBlock("block:t393:39", 39, "39", SourceTrace("#lesson-10/body/39", null, null), "افزونگی و رشد جدا حساب شده"),
+                ChecklistBlock("block:t393:40", 40, "40", SourceTrace("#lesson-10/body/40", null, null), "مدت واقعی نگهداری کنترل شده")
                 ),
-            ),
-            appendices = emptyList(),
-            quizzes = emptyList(),
-            practices = emptyList(),
-            labs = emptyList(),
-            scenarios = emptyList(),
-            internalReferences = emptyList(),
+            )),
+            appendices = emptyList(), quizzes = emptyList(), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
         )
     }
 }

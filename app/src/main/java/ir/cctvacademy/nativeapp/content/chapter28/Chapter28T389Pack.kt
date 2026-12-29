@@ -3,25 +3,15 @@ package ir.cctvacademy.nativeapp.content
 
 object Chapter28T389Pack : NativeContentPack {
     override val id: String = "chapter-28-t389"
-
     override val bundle: ContentBundle by lazy {
         ContentBundle(
             schemaVersion = 1,
             sourceHtmlSha256 = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039",
-            chapterGroups = listOf(
-                ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t389"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null)),
-            ),
-            topics = listOf(
-                AcademyTopic(
-                    id = "t389",
-                    sourceHtmlId = "lesson-6",
-                    source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-6", "lesson-6", null),
-                    chapterGroupId = "group:nav-28",
-                    displayLabel = "فصل ۲۸ · موضوع 6",
-                    learningNumber = 6,
-                    title = "سامانه‌های ترکیبی، چندنسلی و مهاجرت",
-                    displayOrder = 6,
-                    blocks = listOf(
+            chapterGroups = listOf(ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t389"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null))),
+            topics = listOf(AcademyTopic(
+                id = "t389", sourceHtmlId = "lesson-6", source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-6", "lesson-6", null),
+                chapterGroupId = "group:nav-28", displayLabel = "فصل ۲۸ · موضوع 6", learningNumber = 6, title = "سامانه‌های ترکیبی، چندنسلی و مهاجرت", displayOrder = 6,
+                blocks = listOf(
                 ParagraphBlock("block:t389:1", 1, "1", SourceTrace("#lesson-6/body/1", null, null), "سامانه ترکیبی ممکن است دوربین‌های آنالوگ، HD آنالوگ و IP را همراه با DVR، XVR، NVR یا VMS در بر بگیرد. پیچیدگی اصلی، تفاوت قابلیت‌ها، چندگانگی مسیرها، نقاط تمرکز و وابستگی‌های قدیمی است. مهاجرت باید مرحله‌ای، مستند و همراه با ارزیابی اثر بر ضبط، دسترسی، نگهداری و تداوم خدمت انجام شود."),
                 HeadingBlock("block:t389:2", 2, "2", SourceTrace("#lesson-6/body/2", null, null), 3, "محورهای یادگیری و کنترل", "section_heading"),
                 ParagraphBlock("block:t389:3", 3, "3", SourceTrace("#lesson-6/body/3", null, null), "شناسایی نسل و نقش هر جزء"),
@@ -56,18 +46,12 @@ object Chapter28T389Pack : NativeContentPack {
                 ParagraphBlock("block:t389:32", 32, "32", SourceTrace("#lesson-6/body/32", null, null), "پاسخ نمونه"),
                 ParagraphBlock("block:t389:33", 33, "33", SourceTrace("#lesson-6/body/33", null, null), "با نقض معیار حیاتی، اثر خارج از دامنه، از دست‌رفتن امکان بازیابی یا نبود شواهد کافی."),
                 HeadingBlock("block:t389:34", 34, "34", SourceTrace("#lesson-6/body/34", null, null), 3, "چک‌لیست میدانی", "section_heading"),
-                ChecklistBlock("block:t389:35", 35, "35", SourceTrace("#lesson-6/body/35", null, null), "☐ نسل و نقش هر جزء معلوم است"),
-                ChecklistBlock("block:t389:36", 36, "36", SourceTrace("#lesson-6/body/36", null, null), "☐ طرح بازگشت آزموده است"),
-                ChecklistBlock("block:t389:37", 37, "37", SourceTrace("#lesson-6/body/37", null, null), "☐ آرشیو قدیمی قابل بازیابی است")
-                    ),
+                ChecklistBlock("block:t389:35", 35, "35", SourceTrace("#lesson-6/body/35", null, null), "نسل و نقش هر جزء معلوم است"),
+                ChecklistBlock("block:t389:36", 36, "36", SourceTrace("#lesson-6/body/36", null, null), "طرح بازگشت آزموده است"),
+                ChecklistBlock("block:t389:37", 37, "37", SourceTrace("#lesson-6/body/37", null, null), "آرشیو قدیمی قابل بازیابی است")
                 ),
-            ),
-            appendices = emptyList(),
-            quizzes = emptyList(),
-            practices = emptyList(),
-            labs = emptyList(),
-            scenarios = emptyList(),
-            internalReferences = emptyList(),
+            )),
+            appendices = emptyList(), quizzes = emptyList(), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
         )
     }
 }

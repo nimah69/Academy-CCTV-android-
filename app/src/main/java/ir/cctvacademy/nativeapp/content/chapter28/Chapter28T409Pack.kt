@@ -3,25 +3,15 @@ package ir.cctvacademy.nativeapp.content
 
 object Chapter28T409Pack : NativeContentPack {
     override val id: String = "chapter-28-t409"
-
     override val bundle: ContentBundle by lazy {
         ContentBundle(
             schemaVersion = 1,
             sourceHtmlSha256 = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039",
-            chapterGroups = listOf(
-                ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t409"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null)),
-            ),
-            topics = listOf(
-                AcademyTopic(
-                    id = "t409",
-                    sourceHtmlId = "lesson-26",
-                    source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-26", "lesson-26", null),
-                    chapterGroupId = "group:nav-28",
-                    displayLabel = "فصل ۲۸ · موضوع 26",
-                    learningNumber = 26,
-                    title = "مدل سازمانی، نقش‌ها و حکمرانی دسترسی",
-                    displayOrder = 26,
-                    blocks = listOf(
+            chapterGroups = listOf(ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t409"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null))),
+            topics = listOf(AcademyTopic(
+                id = "t409", sourceHtmlId = "lesson-26", source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-26", "lesson-26", null),
+                chapterGroupId = "group:nav-28", displayLabel = "فصل ۲۸ · موضوع 26", learningNumber = 26, title = "مدل سازمانی، نقش‌ها و حکمرانی دسترسی", displayOrder = 26,
+                blocks = listOf(
                 ParagraphBlock("block:t409:1", 1, "1", SourceTrace("#lesson-26/body/1", null, null), "ساختار کاربران باید از مأموریت واقعی سازمان استخراج شود؛ نه اینکه برای همه سازمان‌ها یک الگوی ثابت تحمیل شود. در محیط کوچک ممکن است یک نفر چند مسئولیت داشته باشد، اما مسئولیت‌های متعارض، دسترسی به تصاویر و تأیید تغییرات باید آشکار و کنترل شوند. در سازمان‌های بزرگ‌تر می‌توان مدیر سامانه، مدیر فنی، اپراتور، ناظر، تکنسین، مسئول نگهداری، حفاظت فیزیکی، پیمانکار و نماینده کارفرما را جدا کرد."),
                 HeadingBlock("block:t409:2", 2, "2", SourceTrace("#lesson-26/body/2", null, null), 3, "محورهای یادگیری و کنترل", "section_heading"),
                 ParagraphBlock("block:t409:3", 3, "3", SourceTrace("#lesson-26/body/3", null, null), "الگوی یک مسئول چندوظیفه‌ای، مدیر و اپراتور، مدیر/اپراتور/ناظر و چند اپراتور با حدود اختیار متفاوت را تحلیل کن."),
@@ -58,18 +48,12 @@ object Chapter28T409Pack : NativeContentPack {
                 ParagraphBlock("block:t409:34", 34, "34", SourceTrace("#lesson-26/body/34", null, null), "پاسخ نمونه"),
                 ParagraphBlock("block:t409:35", 35, "35", SourceTrace("#lesson-26/body/35", null, null), "فعالیت‌های حساس (خروج تصویر، تغییر مدت نگهداری، حذف حساب) را با درخواست مکتوب، تأیید نماینده‌ی کارفرما و بازبینی دوره‌ای لاگ توسط فردی غیر از مجری کنترل می‌کنم و ریسک باقیمانده را ثبت می‌کنم."),
                 HeadingBlock("block:t409:36", 36, "36", SourceTrace("#lesson-26/body/36", null, null), 3, "چک‌لیست میدانی", "section_heading"),
-                ChecklistBlock("block:t409:37", 37, "37", SourceTrace("#lesson-26/body/37", null, null), "☐ ماتریس نقش تأیید شده"),
-                ChecklistBlock("block:t409:38", 38, "38", SourceTrace("#lesson-26/body/38", null, null), "☐ کنترل جبرانی تعریف شده"),
-                ChecklistBlock("block:t409:39", 39, "39", SourceTrace("#lesson-26/body/39", null, null), "☐ دسترسی پیمانکار تاریخ انقضا دارد")
-                    ),
+                ChecklistBlock("block:t409:37", 37, "37", SourceTrace("#lesson-26/body/37", null, null), "ماتریس نقش تأیید شده"),
+                ChecklistBlock("block:t409:38", 38, "38", SourceTrace("#lesson-26/body/38", null, null), "کنترل جبرانی تعریف شده"),
+                ChecklistBlock("block:t409:39", 39, "39", SourceTrace("#lesson-26/body/39", null, null), "دسترسی پیمانکار تاریخ انقضا دارد")
                 ),
-            ),
-            appendices = emptyList(),
-            quizzes = emptyList(),
-            practices = emptyList(),
-            labs = emptyList(),
-            scenarios = emptyList(),
-            internalReferences = emptyList(),
+            )),
+            appendices = emptyList(), quizzes = emptyList(), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
         )
     }
 }

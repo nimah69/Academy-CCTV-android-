@@ -3,25 +3,15 @@ package ir.cctvacademy.nativeapp.content
 
 object Chapter28T411Pack : NativeContentPack {
     override val id: String = "chapter-28-t411"
-
     override val bundle: ContentBundle by lazy {
         ContentBundle(
             schemaVersion = 1,
             sourceHtmlSha256 = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039",
-            chapterGroups = listOf(
-                ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t411"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null)),
-            ),
-            topics = listOf(
-                AcademyTopic(
-                    id = "t411",
-                    sourceHtmlId = "lesson-28",
-                    source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-28", "lesson-28", null),
-                    chapterGroupId = "group:nav-28",
-                    displayLabel = "فصل ۲۸ · موضوع 28",
-                    learningNumber = 28,
-                    title = "بهره‌برداری، نگهداری و مدیریت تغییر",
-                    displayOrder = 28,
-                    blocks = listOf(
+            chapterGroups = listOf(ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t411"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null))),
+            topics = listOf(AcademyTopic(
+                id = "t411", sourceHtmlId = "lesson-28", source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-28", "lesson-28", null),
+                chapterGroupId = "group:nav-28", displayLabel = "فصل ۲۸ · موضوع 28", learningNumber = 28, title = "بهره‌برداری، نگهداری و مدیریت تغییر", displayOrder = 28,
+                blocks = listOf(
                 ParagraphBlock("block:t411:1", 1, "1", SourceTrace("#lesson-28/body/1", null, null), "سلامت سامانه فقط در زمان تحویل سنجیده نمی‌شود. تغییرات محیط، کاربران، شبکه، ذخیره‌سازی، نرم‌افزار، پیمانکار و هدف نظارت می‌توانند ریسک را عوض کنند. ارزیابی بهره‌برداری باید نشان دهد سامانه در طول زمان مطابق نیاز و معیارهای مصوب باقی مانده است."),
                 HeadingBlock("block:t411:2", 2, "2", SourceTrace("#lesson-28/body/2", null, null), 3, "محورهای یادگیری و کنترل", "section_heading"),
                 ParagraphBlock("block:t411:3", 3, "3", SourceTrace("#lesson-28/body/3", null, null), "برنامه نگهداری پیشگیرانه و اصلاحی، مسئول اجرا و سوابق انجام کار را بررسی کن."),
@@ -58,18 +48,12 @@ object Chapter28T411Pack : NativeContentPack {
                 ParagraphBlock("block:t411:34", 34, "34", SourceTrace("#lesson-28/body/34", null, null), "پاسخ نمونه"),
                 ParagraphBlock("block:t411:35", 35, "35", SourceTrace("#lesson-28/body/35", null, null), "اضطرار و مجری را ثبت می‌کنم، آزمون پس از تغییر و ارزیابی اثر پسینی می‌خواهم، تأیید مرجع مجاز و به‌روزرسانی مستندات را پیگیری می‌کنم و تکرار تغییرات اضطراری را روندی بررسی می‌کنم."),
                 HeadingBlock("block:t411:36", 36, "36", SourceTrace("#lesson-28/body/36", null, null), 3, "چک‌لیست میدانی", "section_heading"),
-                ChecklistBlock("block:t411:37", 37, "37", SourceTrace("#lesson-28/body/37", null, null), "☐ دفتر تغییر به‌روز است"),
-                ChecklistBlock("block:t411:38", 38, "38", SourceTrace("#lesson-28/body/38", null, null), "☐ نگهداری دوره‌ای سابقه دارد"),
-                ChecklistBlock("block:t411:39", 39, "39", SourceTrace("#lesson-28/body/39", null, null), "☐ آزمون بازیابی تاریخ دارد")
-                    ),
+                ChecklistBlock("block:t411:37", 37, "37", SourceTrace("#lesson-28/body/37", null, null), "دفتر تغییر به‌روز است"),
+                ChecklistBlock("block:t411:38", 38, "38", SourceTrace("#lesson-28/body/38", null, null), "نگهداری دوره‌ای سابقه دارد"),
+                ChecklistBlock("block:t411:39", 39, "39", SourceTrace("#lesson-28/body/39", null, null), "آزمون بازیابی تاریخ دارد")
                 ),
-            ),
-            appendices = emptyList(),
-            quizzes = emptyList(),
-            practices = emptyList(),
-            labs = emptyList(),
-            scenarios = emptyList(),
-            internalReferences = emptyList(),
+            )),
+            appendices = emptyList(), quizzes = emptyList(), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
         )
     }
 }

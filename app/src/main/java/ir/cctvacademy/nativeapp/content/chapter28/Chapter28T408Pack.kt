@@ -3,25 +3,15 @@ package ir.cctvacademy.nativeapp.content
 
 object Chapter28T408Pack : NativeContentPack {
     override val id: String = "chapter-28-t408"
-
     override val bundle: ContentBundle by lazy {
         ContentBundle(
             schemaVersion = 1,
             sourceHtmlSha256 = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039",
-            chapterGroups = listOf(
-                ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t408"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null)),
-            ),
-            topics = listOf(
-                AcademyTopic(
-                    id = "t408",
-                    sourceHtmlId = "lesson-25",
-                    source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-25", "lesson-25", null),
-                    chapterGroupId = "group:nav-28",
-                    displayLabel = "فصل ۲۸ · موضوع 25",
-                    learningNumber = 25,
-                    title = "آمادگی آزمون و مصاحبه تخصصی افتا",
-                    displayOrder = 25,
-                    blocks = listOf(
+            chapterGroups = listOf(ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t408"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null))),
+            topics = listOf(AcademyTopic(
+                id = "t408", sourceHtmlId = "lesson-25", source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-25", "lesson-25", null),
+                chapterGroupId = "group:nav-28", displayLabel = "فصل ۲۸ · موضوع 25", learningNumber = 25, title = "آمادگی آزمون و مصاحبه تخصصی افتا", displayOrder = 25,
+                blocks = listOf(
                 ParagraphBlock("block:t408:1", 1, "1", SourceTrace("#lesson-25/body/1", null, null), "آمادگی حرفه‌ای باید بر فهم مفاهیم، تحلیل سناریو، شناخت معماری و استدلال کارشناسی استوار باشد. این فصل سرفصل رسمی آزمون افتا را ادعا نمی‌کند؛ هر انتساب به آزمون، منبع و نسخه رسمی قابل راستی‌آزمایی می‌خواهد. داوطلب باید بتواند پاسخ خود را با معیار، شواهد و محدودیت‌ها توضیح دهد."),
                 HeadingBlock("block:t408:2", 2, "2", SourceTrace("#lesson-25/body/2", null, null), 3, "محورهای یادگیری و کنترل", "section_heading"),
                 ParagraphBlock("block:t408:3", 3, "3", SourceTrace("#lesson-25/body/3", null, null), "تمرین پرسش مفهومی برای مفاهیم پایه و معماری"),
@@ -57,18 +47,12 @@ object Chapter28T408Pack : NativeContentPack {
                 ParagraphBlock("block:t408:33", 33, "33", SourceTrace("#lesson-25/body/33", null, null), "پاسخ نمونه"),
                 ParagraphBlock("block:t408:34", 34, "34", SourceTrace("#lesson-25/body/34", null, null), "دوره را توسعه شایستگی حرفه‌ای و آمادگی عمومی معرفی می‌کنم و انطباق رسمی را تا مشاهده سند تأیید نمی‌کنم."),
                 HeadingBlock("block:t408:35", 35, "35", SourceTrace("#lesson-25/body/35", null, null), 3, "چک‌لیست میدانی", "section_heading"),
-                ChecklistBlock("block:t408:36", 36, "36", SourceTrace("#lesson-25/body/36", null, null), "☐ پاسخ معیار و شاهد دارد"),
-                ChecklistBlock("block:t408:37", 37, "37", SourceTrace("#lesson-25/body/37", null, null), "☐ مرجع رسمی و غیررسمی جداست"),
-                ChecklistBlock("block:t408:38", 38, "38", SourceTrace("#lesson-25/body/38", null, null), "☐ نقاط ضعف برنامه‌ی مطالعه دارند")
-                    ),
+                ChecklistBlock("block:t408:36", 36, "36", SourceTrace("#lesson-25/body/36", null, null), "پاسخ معیار و شاهد دارد"),
+                ChecklistBlock("block:t408:37", 37, "37", SourceTrace("#lesson-25/body/37", null, null), "مرجع رسمی و غیررسمی جداست"),
+                ChecklistBlock("block:t408:38", 38, "38", SourceTrace("#lesson-25/body/38", null, null), "نقاط ضعف برنامه‌ی مطالعه دارند")
                 ),
-            ),
-            appendices = emptyList(),
-            quizzes = emptyList(),
-            practices = emptyList(),
-            labs = emptyList(),
-            scenarios = emptyList(),
-            internalReferences = emptyList(),
+            )),
+            appendices = emptyList(), quizzes = emptyList(), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
         )
     }
 }

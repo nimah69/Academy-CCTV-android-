@@ -3,25 +3,15 @@ package ir.cctvacademy.nativeapp.content
 
 object Chapter28T405Pack : NativeContentPack {
     override val id: String = "chapter-28-t405"
-
     override val bundle: ContentBundle by lazy {
         ContentBundle(
             schemaVersion = 1,
             sourceHtmlSha256 = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039",
-            chapterGroups = listOf(
-                ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t405"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null)),
-            ),
-            topics = listOf(
-                AcademyTopic(
-                    id = "t405",
-                    sourceHtmlId = "lesson-22",
-                    source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-22", "lesson-22", null),
-                    chapterGroupId = "group:nav-28",
-                    displayLabel = "فصل ۲۸ · موضوع 22",
-                    learningNumber = 22,
-                    title = "روش ممیزی، ارزیابی انطباق و مدیریت عدم انطباق",
-                    displayOrder = 22,
-                    blocks = listOf(
+            chapterGroups = listOf(ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t405"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null))),
+            topics = listOf(AcademyTopic(
+                id = "t405", sourceHtmlId = "lesson-22", source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-22", "lesson-22", null),
+                chapterGroupId = "group:nav-28", displayLabel = "فصل ۲۸ · موضوع 22", learningNumber = 22, title = "روش ممیزی، ارزیابی انطباق و مدیریت عدم انطباق", displayOrder = 22,
+                blocks = listOf(
                 ParagraphBlock("block:t405:1", 1, "1", SourceTrace("#lesson-22/body/1", null, null), "ممیزی باید معیار، دامنه، روش نمونه‌گیری و شواهد مشخص داشته باشد. یافته ممیزی زمانی قابل دفاع است که معیار مورد انتظار، وضعیت مشاهده‌شده و مدرک اختلاف روشن باشند. شدت یافته باید با اثر و ریسک متناسب باشد. اقدام اصلاحی باید علت را هدف بگیرد و اثربخشی آن دوباره ارزیابی شود."),
                 HeadingBlock("block:t405:2", 2, "2", SourceTrace("#lesson-22/body/2", null, null), 3, "محورهای یادگیری و کنترل", "section_heading"),
                 ParagraphBlock("block:t405:3", 3, "3", SourceTrace("#lesson-22/body/3", null, null), "تعیین معیار ممیزی و مرجع آن"),
@@ -57,18 +47,12 @@ object Chapter28T405Pack : NativeContentPack {
                 ParagraphBlock("block:t405:33", 33, "33", SourceTrace("#lesson-22/body/33", null, null), "پاسخ نمونه"),
                 ParagraphBlock("block:t405:34", 34, "34", SourceTrace("#lesson-22/body/34", null, null), "عدم انطباق نقض معیار الزام‌آور یا مصوب است؛ فرصت بهبود پیشنهاد ارتقاست و نباید بدون مبنا الزام معرفی شود."),
                 HeadingBlock("block:t405:35", 35, "35", SourceTrace("#lesson-22/body/35", null, null), 3, "چک‌لیست میدانی", "section_heading"),
-                ChecklistBlock("block:t405:36", 36, "36", SourceTrace("#lesson-22/body/36", null, null), "☐ معیار و دامنه ثبت است"),
-                ChecklistBlock("block:t405:37", 37, "37", SourceTrace("#lesson-22/body/37", null, null), "☐ هر یافته شاهد دارد"),
-                ChecklistBlock("block:t405:38", 38, "38", SourceTrace("#lesson-22/body/38", null, null), "☐ روش نمونه‌گیری بیان شده")
-                    ),
+                ChecklistBlock("block:t405:36", 36, "36", SourceTrace("#lesson-22/body/36", null, null), "معیار و دامنه ثبت است"),
+                ChecklistBlock("block:t405:37", 37, "37", SourceTrace("#lesson-22/body/37", null, null), "هر یافته شاهد دارد"),
+                ChecklistBlock("block:t405:38", 38, "38", SourceTrace("#lesson-22/body/38", null, null), "روش نمونه‌گیری بیان شده")
                 ),
-            ),
-            appendices = emptyList(),
-            quizzes = emptyList(),
-            practices = emptyList(),
-            labs = emptyList(),
-            scenarios = emptyList(),
-            internalReferences = emptyList(),
+            )),
+            appendices = emptyList(), quizzes = emptyList(), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
         )
     }
 }

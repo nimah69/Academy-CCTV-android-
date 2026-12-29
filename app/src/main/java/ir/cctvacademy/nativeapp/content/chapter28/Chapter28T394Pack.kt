@@ -3,25 +3,15 @@ package ir.cctvacademy.nativeapp.content
 
 object Chapter28T394Pack : NativeContentPack {
     override val id: String = "chapter-28-t394"
-
     override val bundle: ContentBundle by lazy {
         ContentBundle(
             schemaVersion = 1,
             sourceHtmlSha256 = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039",
-            chapterGroups = listOf(
-                ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t394"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null)),
-            ),
-            topics = listOf(
-                AcademyTopic(
-                    id = "t394",
-                    sourceHtmlId = "lesson-11",
-                    source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-11", "lesson-11", null),
-                    chapterGroupId = "group:nav-28",
-                    displayLabel = "فصل ۲۸ · موضوع 11",
-                    learningNumber = 11,
-                    title = "امنیت فیزیکی دوربین‌ها و زیرساخت",
-                    displayOrder = 11,
-                    blocks = listOf(
+            chapterGroups = listOf(ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t394"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null))),
+            topics = listOf(AcademyTopic(
+                id = "t394", sourceHtmlId = "lesson-11", source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-11", "lesson-11", null),
+                chapterGroupId = "group:nav-28", displayLabel = "فصل ۲۸ · موضوع 11", learningNumber = 11, title = "امنیت فیزیکی دوربین‌ها و زیرساخت", displayOrder = 11,
+                blocks = listOf(
                 ParagraphBlock("block:t394:1", 1, "1", SourceTrace("#lesson-11/body/1", null, null), "امنیت فیزیکی شامل حفاظت دوربین، پایه، کابل، منبع تغذیه، رک، اتاق تجهیزات، ایستگاه کنترل و مسیرهای دسترسی است. سطح حفاظت باید با حساسیت محل و پیامد دستکاری متناسب باشد. کنترل ورود، ثبت حضور پیمانکار، مدیریت کلیدها و تشخیص آثار دستکاری از اجزای مهم ارزیابی هستند."),
                 HeadingBlock("block:t394:2", 2, "2", SourceTrace("#lesson-11/body/2", null, null), 3, "محورهای یادگیری و کنترل", "section_heading"),
                 ParagraphBlock("block:t394:3", 3, "3", SourceTrace("#lesson-11/body/3", null, null), "شناسایی دسترسی‌های عمومی و محدود به تجهیزات"),
@@ -56,18 +46,12 @@ object Chapter28T394Pack : NativeContentPack {
                 ParagraphBlock("block:t394:32", 32, "32", SourceTrace("#lesson-11/body/32", null, null), "پاسخ نمونه"),
                 ParagraphBlock("block:t394:33", 33, "33", SourceTrace("#lesson-11/body/33", null, null), "فهرست مجازان، سوابق ورود، کنترل کلید، همراهی پیمانکار، ثبت رخداد و شواهد نمونه را تطبیق می‌دهم."),
                 HeadingBlock("block:t394:34", 34, "34", SourceTrace("#lesson-11/body/34", null, null), 3, "چک‌لیست میدانی", "section_heading"),
-                ChecklistBlock("block:t394:35", 35, "35", SourceTrace("#lesson-11/body/35", null, null), "☐ رک و اتاق قفل و ثبت ورود دارد"),
-                ChecklistBlock("block:t394:36", 36, "36", SourceTrace("#lesson-11/body/36", null, null), "☐ مسیر کابل محافظت شده"),
-                ChecklistBlock("block:t394:37", 37, "37", SourceTrace("#lesson-11/body/37", null, null), "☐ تغییر زاویه و پوشاندن لنز کشف می‌شود")
-                    ),
+                ChecklistBlock("block:t394:35", 35, "35", SourceTrace("#lesson-11/body/35", null, null), "رک و اتاق قفل و ثبت ورود دارد"),
+                ChecklistBlock("block:t394:36", 36, "36", SourceTrace("#lesson-11/body/36", null, null), "مسیر کابل محافظت شده"),
+                ChecklistBlock("block:t394:37", 37, "37", SourceTrace("#lesson-11/body/37", null, null), "تغییر زاویه و پوشاندن لنز کشف می‌شود")
                 ),
-            ),
-            appendices = emptyList(),
-            quizzes = emptyList(),
-            practices = emptyList(),
-            labs = emptyList(),
-            scenarios = emptyList(),
-            internalReferences = emptyList(),
+            )),
+            appendices = emptyList(), quizzes = emptyList(), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
         )
     }
 }

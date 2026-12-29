@@ -3,25 +3,15 @@ package ir.cctvacademy.nativeapp.content
 
 object Chapter28T401Pack : NativeContentPack {
     override val id: String = "chapter-28-t401"
-
     override val bundle: ContentBundle by lazy {
         ContentBundle(
             schemaVersion = 1,
             sourceHtmlSha256 = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039",
-            chapterGroups = listOf(
-                ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t401"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null)),
-            ),
-            topics = listOf(
-                AcademyTopic(
-                    id = "t401",
-                    sourceHtmlId = "lesson-18",
-                    source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-18", "lesson-18", null),
-                    chapterGroupId = "group:nav-28",
-                    displayLabel = "فصل ۲۸ · موضوع 18",
-                    learningNumber = 18,
-                    title = "روش نظام‌مند عیب‌یابی و تحلیل علت ریشه‌ای",
-                    displayOrder = 18,
-                    blocks = listOf(
+            chapterGroups = listOf(ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t401"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null))),
+            topics = listOf(AcademyTopic(
+                id = "t401", sourceHtmlId = "lesson-18", source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-18", "lesson-18", null),
+                chapterGroupId = "group:nav-28", displayLabel = "فصل ۲۸ · موضوع 18", learningNumber = 18, title = "روش نظام‌مند عیب‌یابی و تحلیل علت ریشه‌ای", displayOrder = 18,
+                blocks = listOf(
                 ParagraphBlock("block:t401:1", 1, "1", SourceTrace("#lesson-18/body/1", null, null), "عیب‌یابی باید از تعریف دقیق نشانه آغاز شود، نه تعویض حدسی قطعات. کارشناس مسئله را بازتولید یا مستند می‌کند، دامنه اثر را می‌سنجد، فرضیه‌ها را اولویت‌بندی می‌کند، آزمون کم‌خطر انجام می‌دهد و علت ریشه‌ای را از نشانه جدا می‌سازد. نتیجه هر آزمون باید قابل تکرار و ثبت باشد."),
                 HeadingBlock("block:t401:2", 2, "2", SourceTrace("#lesson-18/body/2", null, null), 3, "محورهای یادگیری و کنترل", "section_heading"),
                 ParagraphBlock("block:t401:3", 3, "3", SourceTrace("#lesson-18/body/3", null, null), "ثبت زمان، محل، دامنه و شرایط بروز اختلال"),
@@ -56,18 +46,12 @@ object Chapter28T401Pack : NativeContentPack {
                 ParagraphBlock("block:t401:32", 32, "32", SourceTrace("#lesson-18/body/32", null, null), "پاسخ نمونه"),
                 ParagraphBlock("block:t401:33", 33, "33", SourceTrace("#lesson-18/body/33", null, null), "معیار قبولی را تعیین، شرایط مشابه را آزمون و تصویر، ضبط، بازپخش و رخدادها را در دوره پایش کنترل می‌کنم."),
                 HeadingBlock("block:t401:34", 34, "34", SourceTrace("#lesson-18/body/34", null, null), 3, "چک‌لیست میدانی", "section_heading"),
-                ChecklistBlock("block:t401:35", 35, "35", SourceTrace("#lesson-18/body/35", null, null), "☐ نشانه و زمان دقیق ثبت است"),
-                ChecklistBlock("block:t401:36", 36, "36", SourceTrace("#lesson-18/body/36", null, null), "☐ هر بار یک متغیر تغییر کرده"),
-                ChecklistBlock("block:t401:37", 37, "37", SourceTrace("#lesson-18/body/37", null, null), "☐ پایش پس از رفع انجام شده")
-                    ),
+                ChecklistBlock("block:t401:35", 35, "35", SourceTrace("#lesson-18/body/35", null, null), "نشانه و زمان دقیق ثبت است"),
+                ChecklistBlock("block:t401:36", 36, "36", SourceTrace("#lesson-18/body/36", null, null), "هر بار یک متغیر تغییر کرده"),
+                ChecklistBlock("block:t401:37", 37, "37", SourceTrace("#lesson-18/body/37", null, null), "پایش پس از رفع انجام شده")
                 ),
-            ),
-            appendices = emptyList(),
-            quizzes = emptyList(),
-            practices = emptyList(),
-            labs = emptyList(),
-            scenarios = emptyList(),
-            internalReferences = emptyList(),
+            )),
+            appendices = emptyList(), quizzes = emptyList(), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
         )
     }
 }

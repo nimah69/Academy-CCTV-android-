@@ -3,25 +3,15 @@ package ir.cctvacademy.nativeapp.content
 
 object Chapter28T410Pack : NativeContentPack {
     override val id: String = "chapter-28-t410"
-
     override val bundle: ContentBundle by lazy {
         ContentBundle(
             schemaVersion = 1,
             sourceHtmlSha256 = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039",
-            chapterGroups = listOf(
-                ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t410"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null)),
-            ),
-            topics = listOf(
-                AcademyTopic(
-                    id = "t410",
-                    sourceHtmlId = "lesson-27",
-                    source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-27", "lesson-27", null),
-                    chapterGroupId = "group:nav-28",
-                    displayLabel = "فصل ۲۸ · موضوع 27",
-                    learningNumber = 27,
-                    title = "روش اجرایی ارزیابی امنیتی و کنترل شواهد",
-                    displayOrder = 27,
-                    blocks = listOf(
+            chapterGroups = listOf(ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t410"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null))),
+            topics = listOf(AcademyTopic(
+                id = "t410", sourceHtmlId = "lesson-27", source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-27", "lesson-27", null),
+                chapterGroupId = "group:nav-28", displayLabel = "فصل ۲۸ · موضوع 27", learningNumber = 27, title = "روش اجرایی ارزیابی امنیتی و کنترل شواهد", displayOrder = 27,
+                blocks = listOf(
                 ParagraphBlock("block:t410:1", 1, "1", SourceTrace("#lesson-27/body/1", null, null), "ارزیابی امنیتی یک فرایند مجاز، محدود و مبتنی بر شواهد است. صرف مشاهده یک ضعف یا دریافت یک اظهار شفاهی برای اعلام عدم انطباق کافی نیست. کارشناس باید معیار ارزیابی، محدوده، مجوز، روش گردآوری شواهد، محدودیت آزمون و روش بازآزمایی را پیش از اجرا مشخص کند."),
                 HeadingBlock("block:t410:2", 2, "2", SourceTrace("#lesson-27/body/2", null, null), 3, "محورهای یادگیری و کنترل", "section_heading"),
                 ParagraphBlock("block:t410:3", 3, "3", SourceTrace("#lesson-27/body/3", null, null), "محدوده، هدف، دارایی‌ها، زمان، افراد مجاز و فعالیت‌های ممنوع را در طرح ارزیابی ثبت کن."),
@@ -59,18 +49,12 @@ object Chapter28T410Pack : NativeContentPack {
                 ParagraphBlock("block:t410:35", 35, "35", SourceTrace("#lesson-27/body/35", null, null), "پاسخ نمونه"),
                 ParagraphBlock("block:t410:36", 36, "36", SourceTrace("#lesson-27/body/36", null, null), "سرنخ است، نه شاهد کافی. منبع، دستگاه و زمان را احراز می‌کنم یا با مجوز مشاهده‌ی مستقیم و خروجی تازه می‌گیرم و تا آن زمان انطباق را تأیید نمی‌کنم."),
                 HeadingBlock("block:t410:37", 37, "37", SourceTrace("#lesson-27/body/37", null, null), 3, "چک‌لیست میدانی", "section_heading"),
-                ChecklistBlock("block:t410:38", 38, "38", SourceTrace("#lesson-27/body/38", null, null), "☐ مجوز مکتوب است"),
-                ChecklistBlock("block:t410:39", 39, "39", SourceTrace("#lesson-27/body/39", null, null), "☐ شواهد شناسه دارند"),
-                ChecklistBlock("block:t410:40", 40, "40", SourceTrace("#lesson-27/body/40", null, null), "☐ بازآزمایی برنامه دارد")
-                    ),
+                ChecklistBlock("block:t410:38", 38, "38", SourceTrace("#lesson-27/body/38", null, null), "مجوز مکتوب است"),
+                ChecklistBlock("block:t410:39", 39, "39", SourceTrace("#lesson-27/body/39", null, null), "شواهد شناسه دارند"),
+                ChecklistBlock("block:t410:40", 40, "40", SourceTrace("#lesson-27/body/40", null, null), "بازآزمایی برنامه دارد")
                 ),
-            ),
-            appendices = emptyList(),
-            quizzes = emptyList(),
-            practices = emptyList(),
-            labs = emptyList(),
-            scenarios = emptyList(),
-            internalReferences = emptyList(),
+            )),
+            appendices = emptyList(), quizzes = emptyList(), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
         )
     }
 }

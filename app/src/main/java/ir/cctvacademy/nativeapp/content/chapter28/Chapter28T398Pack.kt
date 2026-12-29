@@ -3,25 +3,15 @@ package ir.cctvacademy.nativeapp.content
 
 object Chapter28T398Pack : NativeContentPack {
     override val id: String = "chapter-28-t398"
-
     override val bundle: ContentBundle by lazy {
         ContentBundle(
             schemaVersion = 1,
             sourceHtmlSha256 = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039",
-            chapterGroups = listOf(
-                ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t398"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null)),
-            ),
-            topics = listOf(
-                AcademyTopic(
-                    id = "t398",
-                    sourceHtmlId = "lesson-15",
-                    source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-15", "lesson-15", null),
-                    chapterGroupId = "group:nav-28",
-                    displayLabel = "فصل ۲۸ · موضوع 15",
-                    learningNumber = 15,
-                    title = "اصالت، تمامیت و زنجیره نگهداری شواهد تصویری",
-                    displayOrder = 15,
-                    blocks = listOf(
+            chapterGroups = listOf(ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t398"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null))),
+            topics = listOf(AcademyTopic(
+                id = "t398", sourceHtmlId = "lesson-15", source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-15", "lesson-15", null),
+                chapterGroupId = "group:nav-28", displayLabel = "فصل ۲۸ · موضوع 15", learningNumber = 15, title = "اصالت، تمامیت و زنجیره نگهداری شواهد تصویری", displayOrder = 15,
+                blocks = listOf(
                 ParagraphBlock("block:t398:1", 1, "1", SourceTrace("#lesson-15/body/1", null, null), "وقتی تصویر برای رسیدگی به رخداد یا تصمیم رسمی استفاده می‌شود، صرف وجود فایل کافی نیست. باید منشأ، زمان استخراج، شخص استخراج‌کننده، روش انتقال، نسخه‌های ایجادشده و هرگونه تغییر ثبت شود. زنجیره نگهداری (Chain of Custody) برای پاسخ به این پرسش است که شواهد از زمان دریافت تا ارائه چگونه کنترل شده‌اند."),
                 HeadingBlock("block:t398:2", 2, "2", SourceTrace("#lesson-15/body/2", null, null), 3, "محورهای یادگیری و کنترل", "section_heading"),
                 ParagraphBlock("block:t398:3", 3, "3", SourceTrace("#lesson-15/body/3", null, null), "ثبت درخواست و مجوز استخراج"),
@@ -57,18 +47,12 @@ object Chapter28T398Pack : NativeContentPack {
                 ParagraphBlock("block:t398:33", 33, "33", SourceTrace("#lesson-15/body/33", null, null), "پاسخ نمونه"),
                 ParagraphBlock("block:t398:34", 34, "34", SourceTrace("#lesson-15/body/34", null, null), "اختلاف و منبع اندازه‌گیری را ثبت، منطقه زمانی و سوابق همگام‌سازی را بررسی و محدودیت زمانی شواهد را اعلام می‌کنم."),
                 HeadingBlock("block:t398:35", 35, "35", SourceTrace("#lesson-15/body/35", null, null), 3, "چک‌لیست میدانی", "section_heading"),
-                ChecklistBlock("block:t398:36", 36, "36", SourceTrace("#lesson-15/body/36", null, null), "☐ مجوز استخراج ثبت است"),
-                ChecklistBlock("block:t398:37", 37, "37", SourceTrace("#lesson-15/body/37", null, null), "☐ اصل دست‌نخورده و هش ثبت است"),
-                ChecklistBlock("block:t398:38", 38, "38", SourceTrace("#lesson-15/body/38", null, null), "☐ اختلاف ساعت مستند است")
-                    ),
+                ChecklistBlock("block:t398:36", 36, "36", SourceTrace("#lesson-15/body/36", null, null), "مجوز استخراج ثبت است"),
+                ChecklistBlock("block:t398:37", 37, "37", SourceTrace("#lesson-15/body/37", null, null), "اصل دست‌نخورده و هش ثبت است"),
+                ChecklistBlock("block:t398:38", 38, "38", SourceTrace("#lesson-15/body/38", null, null), "اختلاف ساعت مستند است")
                 ),
-            ),
-            appendices = emptyList(),
-            quizzes = emptyList(),
-            practices = emptyList(),
-            labs = emptyList(),
-            scenarios = emptyList(),
-            internalReferences = emptyList(),
+            )),
+            appendices = emptyList(), quizzes = emptyList(), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
         )
     }
 }
