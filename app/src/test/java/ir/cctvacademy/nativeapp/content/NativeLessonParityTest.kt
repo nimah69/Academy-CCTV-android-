@@ -11,7 +11,7 @@ class NativeLessonParityTest {
     fun nativeLessonContainsNoRawHtmlSnapshots() {
         val native = NativeContentRegistry.load()!!
         val topics = native.topics
-        assertEquals(391, topics.size)
+        assertEquals(420, topics.size)
         fun assertClean(block: ContentBlock) {
             assertNull(block.source.safeRawHtml)
             when (block) {
