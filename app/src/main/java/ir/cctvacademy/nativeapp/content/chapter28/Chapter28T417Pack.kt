@@ -22,21 +22,9 @@ object Chapter28T417Pack : NativeContentPack {
                 HeadingBlock("block:t417:34", 34, "34", SourceTrace("#lesson-34/body/34", null, null), 3, "آزمون چهارگزینه‌ای", "section_heading"),
                 QuizBlock("block:t417:35", 35, "35", SourceTrace("#lesson-34/body/35", null, null), "quiz:t417:1"),
                 HeadingBlock("block:t417:42", 42, "42", SourceTrace("#lesson-34/body/42", null, null), 3, "آزمون چهارگزینه‌ای", "section_heading"),
-                ParagraphBlock("block:t417:43", 43, "43", SourceTrace("#lesson-34/body/43", null, null), "دوربین‌ها دیگر وصله دریافت نمی‌کنند و تعویض فوری ممکن نیست. اقدام مناسب؟"),
-                ParagraphBlock("block:t417:44", 44, "44", SourceTrace("#lesson-34/body/44", null, null), "تفکیک و محدودکردن ارتباطات، ثبت ریسک با مالک و برنامه‌ی جایگزینی"),
-                ParagraphBlock("block:t417:45", 45, "45", SourceTrace("#lesson-34/body/45", null, null), "ادامه‌ی کار بدون تغییر، چون هنوز تصویر سالم دارند"),
-                ParagraphBlock("block:t417:46", 46, "46", SourceTrace("#lesson-34/body/46", null, null), "نصب ثابت‌افزار اصلاح‌شده‌ی منتشرشده در منبع نامعتبر و بازبینی دوباره‌ی ریسک"),
-                ParagraphBlock("block:t417:47", 47, "47", SourceTrace("#lesson-34/body/47", null, null), "خاموش‌کردن ثبت رویداد تا بار دستگاه قدیمی کم شود"),
-                HeadingBlock("block:t417:48", 48, "48", SourceTrace("#lesson-34/body/48", null, null), 3, "نمایش پاسخ و تحلیل", "section_heading"),
-                ParagraphBlock("block:t417:49", 49, "49", SourceTrace("#lesson-34/body/49", null, null), "پاسخ صحیح: گزینه الف. کنترل جبرانی همراه پذیرش مستند ریسک و تاریخ جایگزینی لازم است."),
+                QuizBlock("block:t417:43", 43, "43", SourceTrace("#lesson-34/body/43", null, null), "quiz:t417:2"),
                 HeadingBlock("block:t417:50", 50, "50", SourceTrace("#lesson-34/body/50", null, null), 3, "آزمون چهارگزینه‌ای", "section_heading"),
-                ParagraphBlock("block:t417:51", 51, "51", SourceTrace("#lesson-34/body/51", null, null), "امتیاز CVSS بالای یک آسیب‌پذیری به‌تنهایی چه چیزی را تعیین نمی‌کند؟"),
-                ParagraphBlock("block:t417:52", 52, "52", SourceTrace("#lesson-34/body/52", null, null), "شدت فنی اعلام‌شده برای همان آسیب‌پذیری"),
-                ParagraphBlock("block:t417:53", 53, "53", SourceTrace("#lesson-34/body/53", null, null), "ریسک واقعی آن برای این سازمان"),
-                ParagraphBlock("block:t417:54", 54, "54", SourceTrace("#lesson-34/body/54", null, null), "لزوم بررسی نسخه‌ی دستگاه‌های سازمان"),
-                ParagraphBlock("block:t417:55", 55, "55", SourceTrace("#lesson-34/body/55", null, null), "وجود یک شناسه‌ی ثبت‌شده برای آسیب‌پذیری"),
-                HeadingBlock("block:t417:56", 56, "56", SourceTrace("#lesson-34/body/56", null, null), 3, "نمایش پاسخ و تحلیل", "section_heading"),
-                ParagraphBlock("block:t417:57", 57, "57", SourceTrace("#lesson-34/body/57", null, null), "پاسخ صحیح: گزینه ب. ریسک به مواجهه، کنترل‌ها و اهمیت دارایی نیز وابسته است."),
+                QuizBlock("block:t417:51", 51, "51", SourceTrace("#lesson-34/body/51", null, null), "quiz:t417:3"),
                 HeadingBlock("block:t417:58", 58, "58", SourceTrace("#lesson-34/body/58", null, null), 3, "پرسش مصاحبه تخصصی", "section_heading"),
                 ParagraphBlock("block:t417:59", 59, "59", SourceTrace("#lesson-34/body/59", null, null), "سخت‌سازی ۶۰ دوربین را چگونه ممیزی می‌کنید؟"),
                 ParagraphBlock("block:t417:60", 60, "60", SourceTrace("#lesson-34/body/60", null, null), "پاسخ نمونه"),
@@ -49,7 +37,7 @@ object Chapter28T417Pack : NativeContentPack {
                 ParagraphBlock("block:t417:67", 67, "67", SourceTrace("#lesson-34/body/67", null, null), "مراجع مرتبط (شماره‌ی بند ذکر نشده است): IEC 62443 (محیط‌های صنعتی، در محدوده‌ی کاربرد)؛ ISO/IEC 27001 و 27002؛ NIST SP 800-82 Rev.3.")
                 ),
             )),
-            appendices = emptyList(), quizzes = listOf(AcademyQuiz(id = "quiz:t417:1", source = SourceTrace("#lesson-34/body/35", null, null), topicId = "t417", ordinalInTopic = 1, question = "پشتیبانی از راه دور لازم است. کدام طرح دفاع‌پذیرتر است؟", options = listOf("بازکردن درگاه NVR روی اینترنت با رمز بسیار طولانی", "تغییر درگاه پیش‌فرض و انتشار آن فقط برای پیمانکار", "حساب مشترک دائمی پیمانکار با دسترسی کامل مدیریتی", "VPN با حساب فردی، احراز چندعاملی، دسترسی زمان‌دار و ثبت"), correctOptionIndexes = listOf(3), explanation = "پاسخ صحیح: گزینه د. دسترسی محدود، قابل انتساب و زمان‌دار سطح مواجهه را کم می‌کند.")), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
+            appendices = emptyList(), quizzes = listOf(AcademyQuiz(id = "quiz:t417:1", source = SourceTrace("#lesson-34/body/35", null, null), topicId = "t417", ordinalInTopic = 1, question = "پشتیبانی از راه دور لازم است. کدام طرح دفاع‌پذیرتر است؟", options = listOf("بازکردن درگاه NVR روی اینترنت با رمز بسیار طولانی", "تغییر درگاه پیش‌فرض و انتشار آن فقط برای پیمانکار", "حساب مشترک دائمی پیمانکار با دسترسی کامل مدیریتی", "VPN با حساب فردی، احراز چندعاملی، دسترسی زمان‌دار و ثبت"), correctOptionIndexes = listOf(3), explanation = "پاسخ صحیح: گزینه د. دسترسی محدود، قابل انتساب و زمان‌دار سطح مواجهه را کم می‌کند."), AcademyQuiz(id = "quiz:t417:2", source = SourceTrace("#lesson-34/body/43", null, null), topicId = "t417", ordinalInTopic = 2, question = "دوربین‌ها دیگر وصله دریافت نمی‌کنند و تعویض فوری ممکن نیست. اقدام مناسب؟", options = listOf("تفکیک و محدودکردن ارتباطات، ثبت ریسک با مالک و برنامه‌ی جایگزینی", "ادامه‌ی کار بدون تغییر، چون هنوز تصویر سالم دارند", "نصب ثابت‌افزار اصلاح‌شده‌ی منتشرشده در منبع نامعتبر و بازبینی دوباره‌ی ریسک", "خاموش‌کردن ثبت رویداد تا بار دستگاه قدیمی کم شود"), correctOptionIndexes = listOf(0), explanation = "پاسخ صحیح: گزینه الف. کنترل جبرانی همراه پذیرش مستند ریسک و تاریخ جایگزینی لازم است."), AcademyQuiz(id = "quiz:t417:3", source = SourceTrace("#lesson-34/body/51", null, null), topicId = "t417", ordinalInTopic = 3, question = "امتیاز CVSS بالای یک آسیب‌پذیری به‌تنهایی چه چیزی را تعیین نمی‌کند؟", options = listOf("شدت فنی اعلام‌شده برای همان آسیب‌پذیری", "ریسک واقعی آن برای این سازمان", "لزوم بررسی نسخه‌ی دستگاه‌های سازمان", "وجود یک شناسه‌ی ثبت‌شده برای آسیب‌پذیری"), correctOptionIndexes = listOf(1), explanation = "پاسخ صحیح: گزینه ب. ریسک به مواجهه، کنترل‌ها و اهمیت دارایی نیز وابسته است.")), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
         )
     }
 }
