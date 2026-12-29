@@ -17,13 +17,18 @@ class AftaChapterAssetTest {
         assertTrue(bundle.topics.all { it.blocks.isNotEmpty() })
         assertEquals("جایگاه حرفه‌ای کارشناس CCTV و حدود مأموریت", bundle.topics.first().title)
         assertEquals("VMS، افزونگی ذخیره‌سازی، اتاق پایش و تحلیل ویدئویی", bundle.topics.last().title)
-        assertEquals(37, bundle.quizzes.size)
-        assertEquals((384..420).map { "quiz:t$it:1" }, bundle.quizzes.map { it.id })
+        val expectedQuizIds = (384..414).map { "quiz:t$it:1" } +
+            (415..420).flatMap { topicId -> (1..3).map { ordinal -> "quiz:t$topicId:$ordinal" } }
+        assertEquals(49, bundle.quizzes.size)
+        assertEquals(expectedQuizIds, bundle.quizzes.map { it.id })
         assertTrue(bundle.quizzes.all {
             it.options.size == 4 && it.correctOptionIndexes.size == 1 &&
                 it.correctOptionIndexes.single() in 0..3 && it.explanation.startsWith("پاسخ صحیح: گزینه")
         })
-        assertTrue(bundle.topics.all { topic -> topic.blocks.count { it is QuizBlock } == 1 })
+        assertTrue(bundle.topics.all { topic ->
+            val expected = if (topic.id.removePrefix("t").toInt() >= 415) 3 else 1
+            topic.blocks.count { it is QuizBlock } == expected
+        })
         assertTrue(bundle.topics.all { topic ->
             topic.blocks.count { it is ListBlock } >= 2 &&
                 topic.blocks.count { it is ListBlock && it.ordered } == 1
