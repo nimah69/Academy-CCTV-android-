@@ -33,7 +33,7 @@ object Chapter28T385Pack : NativeContentPack {
                 HeadingBlock("block:t385:34", 34, "34", SourceTrace("#lesson-2/body/34", null, null), 3, "چک‌لیست میدانی", "section_heading"),
                 ChecklistBlock("block:t385:35", 35, "35", SourceTrace("#lesson-2/body/35", null, null), "دارایی و مالک مشخص است"),
                 ChecklistBlock("block:t385:36", 36, "36", SourceTrace("#lesson-2/body/36", null, null), "مقیاس احتمال و اثر تعریف شده"),
-                ChecklistBlock("block:t385:37", 37, "37", SourceTrace("#lesson-2/body/37", null, null), "پذیرنده‌ی ریسک باقیمانده معلوم است")
+                ChecklistBlock("block:t385:37", 37, "37", SourceTrace("#lesson-2/body/37", null, null), "پذیرنده‌ی ریسک باقیمانده معلوم است"),
 
                 HeadingBlock("block:t385:100", 100, "100", SourceTrace("#lesson-2/native-practice"), 3, "تمرین مهارتی", "section_heading"),
                 PracticeBlock("block:t385:101", 101, "101", SourceTrace("#lesson-2/native-practice"), Chapter28PracticalTraining.practiceId("t385")),
