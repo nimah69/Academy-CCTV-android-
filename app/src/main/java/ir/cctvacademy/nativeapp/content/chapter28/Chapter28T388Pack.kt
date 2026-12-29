@@ -33,7 +33,7 @@ object Chapter28T388Pack : NativeContentPack {
                 HeadingBlock("block:t388:34", 34, "34", SourceTrace("#lesson-5/body/34", null, null), 3, "چک‌لیست میدانی", "section_heading"),
                 ChecklistBlock("block:t388:35", 35, "35", SourceTrace("#lesson-5/body/35", null, null), "توپولوژی به‌روز است"),
                 ChecklistBlock("block:t388:36", 36, "36", SourceTrace("#lesson-5/body/36", null, null), "مسیر مدیریت مشخص است"),
-                ChecklistBlock("block:t388:37", 37, "37", SourceTrace("#lesson-5/body/37", null, null), "وابستگی زمان و ذخیره‌سازی ثبت شده")
+                ChecklistBlock("block:t388:37", 37, "37", SourceTrace("#lesson-5/body/37", null, null), "وابستگی زمان و ذخیره‌سازی ثبت شده"),
 
                 HeadingBlock("block:t388:100", 100, "100", SourceTrace("#lesson-5/native-practice"), 3, "تمرین مهارتی", "section_heading"),
                 PracticeBlock("block:t388:101", 101, "101", SourceTrace("#lesson-5/native-practice"), Chapter28PracticalTraining.practiceId("t388")),
