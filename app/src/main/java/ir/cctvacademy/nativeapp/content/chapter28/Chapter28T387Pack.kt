@@ -1,42 +1,36 @@
-// Generated from the approved 37-lesson CCTV curriculum project.
 package ir.cctvacademy.nativeapp.content
 
 object Chapter28T387Pack : NativeContentPack {
     override val id: String = "chapter-28-t387"
     override val bundle: ContentBundle by lazy {
-        ContentBundle(
-            schemaVersion = 1,
-            sourceHtmlSha256 = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039",
-            chapterGroups = listOf(ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t387"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null))),
-            topics = listOf(AcademyTopic(
-                id = "t387", sourceHtmlId = "lesson-4", source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-4", "lesson-4", null),
-                chapterGroupId = "group:nav-28", displayLabel = "فصل ۲۸ · موضوع 4", learningNumber = 4, title = "شناخت سامانه‌های HD آنالوگ", displayOrder = 4,
-                blocks = listOf(
-                ParagraphBlock("block:t387:1", 1, "1", SourceTrace("#lesson-4/body/1", null, null), "سامانه‌های AHD، HD-TVI و HD-CVI در گروه فناوری‌های HD آنالوگ قرار می‌گیرند. در ارزیابی، نباید ویژگی‌های شبکه IP بدون دلیل به این معماری تعمیم داده شود. مسیر انتقال، سازگاری دوربین و ضبط‌کننده، کیفیت تصویر، شرایط کابل‌کشی، تغذیه و قابلیت‌های واقعی تجهیز باید از روی مستندات و آزمون پذیرش بررسی شوند."),
-                HeadingBlock("block:t387:2", 2, "2", SourceTrace("#lesson-4/body/2", null, null), 3, "محورهای یادگیری و کنترل", "section_heading"),
-                ListBlock("block:t387:3", 3, "3", SourceTrace("#lesson-4/body/3", null, null), ordered = false, items = listOf("ثبت فناوری و حالت‌های پشتیبانی‌شده در سامانه موجود", "بررسی سازگاری دوربین، ضبط‌کننده و مسیر انتقال", "بررسی کیفیت تصویر در شرایط روز و شب", "ثبت محدودیت‌های توسعه و اتصال به سامانه‌های دیگر", "تفکیک قابلیت اثبات‌شده از ادعای فروشنده")),
-                HeadingBlock("block:t387:8", 8, "8", SourceTrace("#lesson-4/body/8", null, null), 3, "تمرین کارشناسی", "section_heading"),
-                ParagraphBlock("block:t387:9", 9, "9", SourceTrace("#lesson-4/body/9", null, null), "پس از جایگزینی یک دوربین، تصویر ناپایدار می‌شود. کارشناس باید سازگاری فناوری، تنظیمات، مسیر انتقال و تغذیه را مرحله‌به‌مرحله بررسی و شواهد هر فرضیه را ثبت کند."),
-                ParagraphBlock("block:t387:10", 10, "10", SourceTrace("#lesson-4/body/10", null, null), "خروجی مورد انتظار: جدول سازگاری اجزا، محدودیت‌ها و نتایج آزمون."),
-                HeadingBlock("block:t387:11", 11, "11", SourceTrace("#lesson-4/body/11", null, null), 3, "توسعه تخصصی درس و روش کارشناسی", "section_heading"),
-                ParagraphBlock("block:t387:12", 12, "12", SourceTrace("#lesson-4/body/12", null, null), "نام AHD، HD-TVI یا HD-CVI به‌تنهایی سازگاری همه حالت‌های وضوح، نرخ فریم و نسخه‌ها را تضمین نمی‌کند. باید ترکیب واقعی دوربین، ضبط‌کننده، کابل و تغذیه آزموده شود. پذیرش تصویر زنده کافی نیست؛ ضبط و بازپخش نیز باید کنترل شوند."),
-                HeadingBlock("block:t387:13", 13, "13", SourceTrace("#lesson-4/body/13", null, null), 3, "رویه پیشنهادی اجرای بررسی", "section_heading"),
-                ListBlock("block:t387:14", 14, "14", SourceTrace("#lesson-4/body/14", null, null), ordered = true, items = listOf("فناوری و حالت واقعی را ثبت کن", "پشتیبانی ورودی ضبط‌کننده را تطبیق بده", "کابل و تغذیه را بسنج", "روز، شب و حرکت را آزمون کن", "پیش از تعویض گسترده، ترکیب را در دامنه کم‌ریسک اعتبارسنجی کن.")),
-                HeadingBlock("block:t387:19", 19, "19", SourceTrace("#lesson-4/body/19", null, null), 3, "خطاهای رایج در قضاوت کارشناسی", "section_heading"),
-                ListBlock("block:t387:20", 20, "20", SourceTrace("#lesson-4/body/20", null, null), ordered = false, items = listOf("استنتاج سازگاری از نام فناوری", "پذیرش تصویر زنده به‌عنوان اثبات ضبط سالم.")),
-                HeadingBlock("block:t387:22", 22, "22", SourceTrace("#lesson-4/body/22", null, null), 3, "آزمون چهارگزینه‌ای", "section_heading"),
-                QuizBlock("block:t387:23", 23, "23", SourceTrace("#lesson-4/body/23", null, null), "quiz:t387:1"),
-                HeadingBlock("block:t387:30", 30, "30", SourceTrace("#lesson-4/body/30", null, null), 3, "پرسش مصاحبه تخصصی", "section_heading"),
-                ParagraphBlock("block:t387:31", 31, "31", SourceTrace("#lesson-4/body/31", null, null), "چه مواردی در جدول سازگاری ثبت می‌شود؟"),
-                ParagraphBlock("block:t387:32", 32, "32", SourceTrace("#lesson-4/body/32", null, null), "پاسخ نمونه"),
-                ParagraphBlock("block:t387:33", 33, "33", SourceTrace("#lesson-4/body/33", null, null), "فناوری، حالت، وضوح، نرخ فریم، ورودی ضبط‌کننده، کابل، تغذیه و نتیجه تصویر زنده، ضبط و بازپخش."),
-                HeadingBlock("block:t387:34", 34, "34", SourceTrace("#lesson-4/body/34", null, null), 3, "چک‌لیست میدانی", "section_heading"),
-                ChecklistBlock("block:t387:35", 35, "35", SourceTrace("#lesson-4/body/35", null, null), "نوع سیگنال هر کانال ثبت است"),
-                ChecklistBlock("block:t387:36", 36, "36", SourceTrace("#lesson-4/body/36", null, null), "حالت ورودی ضبط‌کننده تطبیق دارد"),
-                ChecklistBlock("block:t387:37", 37, "37", SourceTrace("#lesson-4/body/37", null, null), "آزمون شب و حرکت انجام شده")
-                ),
-            )),
-            appendices = emptyList(), quizzes = listOf(AcademyQuiz(id = "quiz:t387:1", source = SourceTrace("#lesson-4/body/23", null, null), topicId = "t387", ordinalInTopic = 1, question = "تصویر زنده برقرار است اما بازپخش افت کیفیت دارد. چه می‌کنید؟", options = listOf("چون تصویر زنده سالم است، سازگاری کامل را تأیید می‌کنم.", "تنظیمات VLAN و ACL مسیر دوربین را تغییر می‌دهم.", "تنظیمات ضبط، حالت کانال، مسیر و آزمون بازپخش را بررسی می‌کنم.", "آزمون را فقط در روز تکرار و مورد شب را حذف می‌کنم."), correctOptionIndexes = listOf(2), explanation = "پاسخ صحیح: گزینه ج. زنجیره دریافت، ضبط و بازپخش باید جداگانه آزموده شود.")), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
+        chapter28Lesson(
+            n = 4, title = "شناخت سامانه‌های HD آنالوگ",
+            beginner = "AHD، HD-TVI و HD-CVI سه روش ارسال تصویر با وضوح بالا روی کابل آنالوگ‌اند. این‌ها شبکه‌ی IP نیستند. دوربین و DVR باید یک فرمت، وضوح و نرخ فریم مشترک را پشتیبانی کنند. بعضی DVRها و دوربین‌ها چندفرمتی‌اند.",
+            why = "تعویض دوربین بدون بررسی سازگاری ممکن است No Video یا تصویر ناقص بدهد، حتی اگر کانکتور کاملاً جا بخورد.",
+            tools = listOf("برگه‌ی مشخصات دوربین و DVR", "مانیتور تست با پشتیبانی همان فرمت", "مولتی‌متر"),
+            steps = listOf(
+                "مدل، فرمت، وضوح و نرخ فریم دوربین را ثبت کنید.",
+                "پشتیبانی همان ترکیب را برای ورودی DVR در مشخصات بررسی کنید.",
+                "حالت کانال (Auto یا فرمت مشخص) را در منوی DVR ببینید و مقدار فعلی را پیش از تغییر ثبت کنید.",
+                "اگر دوربین چندفرمتی است، روش تغییر خروجی آن را طبق راهنمای سازنده انجام دهید.",
+                "تصویر زنده، ضبط و بازپخش را در روز، شب و با حرکت آزمایش کنید.",
+                "نتیجه را در جدول سازگاری ثبت کنید و سپس تعویض گسترده را انجام دهید.",
+            ),
+            pass = "وضوح و نرخ فریم ضبط‌شده با نیاز مصوب یکی است و بازپخش روز و شب قابل قبول است.",
+            scenario = "دوربین ۵ مگاپیکسل جای دوربین قدیمی نصب شده، ولی DVR تا ۲ مگاپیکسل پشتیبانی می‌کند. تعویض کابل مشکل را حل نمی‌کند؛ باید حالت خروجی سازگار انتخاب شود یا DVR متناسب تأمین شود.",
+            trouble = listOf(
+                "No Video پس از تعویض ← ناسازگاری فرمت یا وضوح ← مشخصات و حالت کانال را تطبیق دهید.",
+                "تصویر سیاه‌وسفید یا ناپایدار ← افت سیگنال یا تنظیم ناسازگار ← با کابل کوتاه سالم آزمایش کنید.",
+                "زنده خوب ولی بازپخش ضعیف ← تنظیم ضبط پایین‌تر است ← وضوح، نرخ فریم و Bitrate ضبط را بررسی کنید.",
+            ),
+            trap = "«کانکتورها یکی است پس سازگارند.» یکسان بودن BNC هیچ تضمینی برای سازگاری فرمت و وضوح نیست.",
+            exam = "تصویر زنده، ضبط و بازپخش سه مرحله‌ی جدا هستند؛ سالم بودن یکی اثبات دو مورد دیگر نیست.",
+            quizzes = listOf(
+                Q28("پس از نصب دوربین HD-TVI تازه، No Video دارید و برق درست است. قدم بعدی؟", listOf("تنظیم IP دوربین", "تطبیق فرمت و وضوح با ورودی DVR", "تغییر VLAN", "فرمت دیسک"), 1, "دوربین HD آنالوگ IP ندارد و دیسک در نمایش سیگنال ورودی نقشی ندارد."),
+                Q28("تصویر زنده واضح و بازپخش تار است. کجا را بررسی می‌کنید؟", listOf("تنظیمات ضبط کانال", "لنز مانیتور", "رنگ کابل برق", "نام دوربین"), 0, "اختلاف زنده و آرشیو معمولاً به تنظیم ضبط مربوط است."),
+                Q28("پیش از تعویض همه‌ی دوربین‌ها چه می‌کنید؟", listOf("همه را یک‌جا عوض می‌کنم.", "فقط ظاهر کانکتور را مقایسه می‌کنم.", "به نام فناوری اکتفا می‌کنم.", "ترکیب را روی یک کانال کم‌ریسک آزمایش می‌کنم."), 3, "آزمون محدود، ناسازگاری را پیش از هزینه و قطعی گسترده نشان می‌دهد."),
+            ),
+            checks = listOf("فرمت و وضوح هر کانال ثبت است", "حالت ورودی DVR تطبیق دارد", "زنده، ضبط و بازپخش آزموده شد", "آزمون شب و حرکت انجام شده"),
         )
     }
 }

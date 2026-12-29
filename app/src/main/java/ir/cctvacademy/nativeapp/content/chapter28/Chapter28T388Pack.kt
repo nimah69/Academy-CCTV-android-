@@ -1,42 +1,38 @@
-// Generated from the approved 37-lesson CCTV curriculum project.
 package ir.cctvacademy.nativeapp.content
 
 object Chapter28T388Pack : NativeContentPack {
     override val id: String = "chapter-28-t388"
     override val bundle: ContentBundle by lazy {
-        ContentBundle(
-            schemaVersion = 1,
-            sourceHtmlSha256 = "bf923c89e49b0edad8412596aa71b9e56a638b5238559c19d32abf2ab7fb2039",
-            chapterGroups = listOf(ChapterGroup("group:nav-28", "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)", 28, GroupKind.CHAPTER, listOf("t388"), SourceTrace("project:CCTV_Chapter_37_Lessons.html", null, null))),
-            topics = listOf(AcademyTopic(
-                id = "t388", sourceHtmlId = "lesson-5", source = SourceTrace("project:CCTV_Chapter_37_Lessons.html#lesson-5", "lesson-5", null),
-                chapterGroupId = "group:nav-28", displayLabel = "فصل ۲۸ · موضوع 5", learningNumber = 5, title = "شناخت معماری IP و اجزای شبکه مرتبط", displayOrder = 5,
-                blocks = listOf(
-                ParagraphBlock("block:t388:1", 1, "1", SourceTrace("#lesson-5/body/1", null, null), "در سامانه IP، دوربین‌ها و تجهیزات ضبط از طریق شبکه ارتباط برقرار می‌کنند و ممکن است به سرویس‌ها، زیرساخت ذخیره‌سازی، مدیریت هویت و شبکه سازمان وابسته باشند. کارشناس باید توپولوژی، مرزهای ارتباطی، نقاط تمرکز، مسیرهای دسترسی مدیریتی و وابستگی‌های خدماتی را بشناسد. هدف، ارزیابی کنترل‌ها و طراحی امن است؛ نه اجرای فعالیت تهاجمی یا آزمون بدون مجوز."),
-                HeadingBlock("block:t388:2", 2, "2", SourceTrace("#lesson-5/body/2", null, null), 3, "محورهای یادگیری و کنترل", "section_heading"),
-                ListBlock("block:t388:3", 3, "3", SourceTrace("#lesson-5/body/3", null, null), ordered = false, items = listOf("ترسیم توپولوژی و محدوده شبکه مرتبط با CCTV", "شناسایی مسیرهای مدیریتی و مسیرهای انتقال تصویر", "بررسی تفکیک منطقی شبکه متناسب با معماری سازمان", "ثبت وابستگی به سرویس‌های زیرساختی و نقاط شکست", "بررسی مستندات پیکربندی و تغییرات مجاز")),
-                HeadingBlock("block:t388:8", 8, "8", SourceTrace("#lesson-5/body/8", null, null), 3, "تمرین کارشناسی", "section_heading"),
-                ParagraphBlock("block:t388:9", 9, "9", SourceTrace("#lesson-5/body/9", null, null), "دوربین‌ها، ایستگاه‌های اپراتوری و سامانه ضبط در یک شبکه مشترک قرار دارند. کارشناس باید پیامد این هم‌جواری را تحلیل و گزینه‌های تفکیک و کنترل دسترسی را با توجه به معماری سازمان پیشنهاد کند."),
-                ParagraphBlock("block:t388:10", 10, "10", SourceTrace("#lesson-5/body/10", null, null), "خروجی مورد انتظار: دیاگرام شبکه، فهرست جریان‌های ارتباطی و نقاط کنترل."),
-                HeadingBlock("block:t388:11", 11, "11", SourceTrace("#lesson-5/body/11", null, null), 3, "توسعه تخصصی درس و روش کارشناسی", "section_heading"),
-                ParagraphBlock("block:t388:12", 12, "12", SourceTrace("#lesson-5/body/12", null, null), "نقشه شبکه باید دوربین، سوئیچ، ضبط‌کننده، VMS، کلاینت، سرویس زمان، هویت، ذخیره‌سازی و پشتیبانی را نشان دهد. هر جریان باید مبدأ، مقصد، هدف، مالک و نیاز امنیتی داشته باشد. تفکیک شبکه باید با نیاز دسترس‌پذیری و تأخیر متوازن شود."),
-                HeadingBlock("block:t388:13", 13, "13", SourceTrace("#lesson-5/body/13", null, null), 3, "رویه پیشنهادی اجرای بررسی", "section_heading"),
-                ListBlock("block:t388:14", 14, "14", SourceTrace("#lesson-5/body/14", null, null), ordered = true, items = listOf("دارایی‌های IP را فهرست کن", "جریان مشاهده، ضبط، مدیریت، زمان و پشتیبانی را مستند کن", "مرز اعتماد را مشخص کن", "دسترسی مدیریتی را جدا کن", "تغییرات را با مالک شبکه و برنامه بازگشت هماهنگ کن.")),
-                HeadingBlock("block:t388:19", 19, "19", SourceTrace("#lesson-5/body/19", null, null), 3, "خطاهای رایج در قضاوت کارشناسی", "section_heading"),
-                ListBlock("block:t388:20", 20, "20", SourceTrace("#lesson-5/body/20", null, null), ordered = false, items = listOf("شبکه تخت بدون تحلیل", "فیلتر ارتباطی بدون شناخت وابستگی ضبط و زمان.")),
-                HeadingBlock("block:t388:22", 22, "22", SourceTrace("#lesson-5/body/22", null, null), 3, "آزمون چهارگزینه‌ای", "section_heading"),
-                QuizBlock("block:t388:23", 23, "23", SourceTrace("#lesson-5/body/23", null, null), "quiz:t388:1"),
-                HeadingBlock("block:t388:30", 30, "30", SourceTrace("#lesson-5/body/30", null, null), 3, "پرسش مصاحبه تخصصی", "section_heading"),
-                ParagraphBlock("block:t388:31", 31, "31", SourceTrace("#lesson-5/body/31", null, null), "چرا تفکیک شبکه را بدون آزمون وابستگی اجرا نمی‌کنید؟"),
-                ParagraphBlock("block:t388:32", 32, "32", SourceTrace("#lesson-5/body/32", null, null), "پاسخ نمونه"),
-                ParagraphBlock("block:t388:33", 33, "33", SourceTrace("#lesson-5/body/33", null, null), "ممکن است جریان ضبط، مدیریت یا زمان قطع شود؛ ابتدا جریان‌ها را مستند و سپس تغییر را مرحله‌ای و قابل بازگشت اجرا می‌کنم."),
-                HeadingBlock("block:t388:34", 34, "34", SourceTrace("#lesson-5/body/34", null, null), 3, "چک‌لیست میدانی", "section_heading"),
-                ChecklistBlock("block:t388:35", 35, "35", SourceTrace("#lesson-5/body/35", null, null), "توپولوژی به‌روز است"),
-                ChecklistBlock("block:t388:36", 36, "36", SourceTrace("#lesson-5/body/36", null, null), "مسیر مدیریت مشخص است"),
-                ChecklistBlock("block:t388:37", 37, "37", SourceTrace("#lesson-5/body/37", null, null), "وابستگی زمان و ذخیره‌سازی ثبت شده")
-                ),
-            )),
-            appendices = emptyList(), quizzes = listOf(AcademyQuiz(id = "quiz:t388:1", source = SourceTrace("#lesson-5/body/23", null, null), topicId = "t388", ordinalInTopic = 1, question = "برای تدوین قواعد ارتباطی چه داده‌ای ضروری است؟", options = listOf("نشانی IP و MAC همه‌ی دوربین‌ها و ضبط‌کننده‌ها.", "نام واحد خرید و مشخصات قرارداد هر تجهیز.", "مبدأ، مقصد، سرویس، هدف و مالک هر جریان.", "تعداد ایستگاه‌ها و مانیتورهای نمایش هر جریان."), correctOptionIndexes = listOf(2), explanation = "پاسخ صحیح: گزینه ج. آدرس بدون شناخت سرویس و هدف، سیاست ارتباطی کامل نمی‌سازد.")), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
+        chapter28Lesson(
+            n = 5, title = "شناخت معماری IP و اجزای شبکه مرتبط",
+            beginner = "دوربین IP مثل یک رایانه‌ی کوچک است و آدرس IP دارد. مسیر معمول: دوربین ← کابل شبکه ← سوئیچ (گاهی PoE برق هم می‌دهد) ← NVR یا VMS ← اپراتور. سرویس NTP ساعت تجهیزات را یکی نگه می‌دارد و VLAN ترافیک دوربین را از شبکه‌ی اداری جدا می‌کند.",
+            why = "خطای شبکه می‌تواند ضبط را قطع کند، و دوربین رهاشده در شبکه‌ی اداری راهی برای نفوذ می‌شود. ساعت غلط هم اعتبار تصویر را زیر سؤال می‌برد.",
+            tools = listOf("لپ‌تاپ با ابزار ping و ipconfig", "تستر کابل شبکه", "جدول IP و پورت سوئیچ", "مجوز مشاهده‌ی تنظیمات NVR و سوئیچ"),
+            steps = listOf(
+                "نقشه بکشید: دوربین‌ها، سوئیچ‌ها، NVR، ایستگاه اپراتور و روتر.",
+                "برای هر دوربین IP، MAC، پورت سوئیچ و VLAN را ثبت کنید.",
+                "از لپ‌تاپ مجاز در همان شبکه ping بگیرید. نبود پاسخ ممکن است به‌دلیل فیلتر باشد؛ وضعیت NVR را هم ببینید.",
+                "جریان‌ها را بنویسید: مبدأ، مقصد، سرویس، هدف و مالک.",
+                "پهنای باند را برآورد کنید. مثال: ۸ دوربین × ۴ مگابیت = ۳۲ مگابیت بر ثانیه، به‌علاوه‌ی حاشیه.",
+                "ساعت NVR و دوربین‌ها و تنظیم NTP را مقایسه کنید.",
+                "هر تغییر را با مجوز، نسخه‌ی پشتیبان و برنامه‌ی بازگشت اجرا و سپس ضبط را دوباره آزمایش کنید.",
+            ),
+            pass = "جدول و نقشه با واقعیت یکی است، ساعت‌ها هم‌زمان‌اند و همه‌ی دوربین‌ها ضبط و بازپخش دارند.",
+            scenario = "پس از انتقال دوربین‌ها به VLAN جدا، تصویر زنده قطع می‌شود. NVR هنوز در VLAN قبلی است و مسیر مجاز بین دو شبکه تعریف نشده. طبق برنامه‌ی بازگشت وضعیت را برمی‌گردانید، جریان لازم را مستند می‌کنید و دوباره اجرا می‌کنید.",
+            trouble = listOf(
+                "دوربین Offline ← برق PoE، کابل یا IP ← چراغ پورت، تست کابل و آدرس را بررسی کنید.",
+                "قطع و وصل متناوب ← IP تکراری، کابل معیوب یا کمبود توان PoE ← گزارش سوئیچ و بودجه‌ی PoE را ببینید.",
+                "تصویر کند یا بریده ← ازدحام شبکه ← Bitrate و ظرفیت لینک بالادست را مقایسه کنید.",
+                "زمان تصویر غلط ← NTP یا منطقه‌ی زمانی ← منبع زمان مشترک تنظیم کنید.",
+            ),
+            trap = "VLAN به‌تنهایی امنیت نمی‌سازد؛ اگر مسیر بین VLANها آزاد باشد، جداسازی مؤثر نیست.",
+            exam = "پیش از محدود کردن ارتباط‌ها، وابستگی‌های ضبط، مدیریت و زمان را شناسایی کنید و راه بازگشت داشته باشید.",
+            quizzes = listOf(
+                Q28("یک دوربین PoE خاموش است و بقیه کار می‌کنند. اولین بررسی؟", listOf("کابل و وضعیت PoE همان پورت", "تعویض NVR", "فرمت دیسک", "تغییر IP همه‌ی دوربین‌ها"), 0, "ایراد محدود به یک دوربین است؛ اقدامات کلی دلیلی ندارند."),
+                Q28("ده دوربین هر کدام ۶ مگابیت دارند. ترافیک پایه چقدر است؟", listOf("۶ مگابیت", "۱۶ مگابیت", "۶۰ مگابیت", "۶۰۰ مگابیت"), 2, "۱۰ × ۶ = ۶۰ مگابیت بر ثانیه، پیش از حاشیه."),
+                Q28("برای نوشتن قاعده‌ی ارتباطی بین دو شبکه چه لازم است؟", listOf("فقط نام سازنده‌ی دوربین", "فقط تعداد مانیتورها", "فقط آدرس MAC", "مبدأ، مقصد، سرویس، هدف و مالک"), 3, "بدون دانستن سرویس و هدف، قاعده یا زیادی باز است یا ضبط را قطع می‌کند."),
+            ),
+            checks = listOf("نقشه و جدول IP به‌روز است", "مسیر مدیریت مشخص است", "ساعت‌ها هم‌زمان‌اند", "برنامه‌ی بازگشت آماده است"),
         )
     }
 }
