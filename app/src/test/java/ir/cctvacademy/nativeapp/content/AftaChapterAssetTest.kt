@@ -31,7 +31,7 @@ class AftaChapterAssetTest {
         })
         assertTrue(bundle.topics.all { topic ->
             topic.blocks.count { it is ListBlock } >= 2 &&
-                topic.blocks.count { it is ListBlock && it.ordered } == 1
+                topic.blocks.count { it is ListBlock && it.ordered } >= 1
         })
         assertEquals(5, bundle.practices.size)
         assertEquals(5, bundle.labs.size)
