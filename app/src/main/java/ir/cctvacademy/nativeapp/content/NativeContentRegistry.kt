@@ -434,6 +434,9 @@ object NativeContentRegistry {
         Chapter28T420Pack,
         Chapter28T421Pack,
         Chapter28T422Pack,
+        Chapter28T423Pack,
+        Chapter28T424Pack,
+        Chapter28T425Pack,
     )
 
     internal val packIds: List<String> get() = packs.map { it.id }

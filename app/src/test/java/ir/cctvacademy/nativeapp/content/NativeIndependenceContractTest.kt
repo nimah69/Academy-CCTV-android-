@@ -17,7 +17,7 @@ class NativeIndependenceContractTest {
             "t1", "t2", "t3", "t10", "t5", "t6", "t7", "t381", "t8", "t382",
             "t9", "t11", "t12", "t137", "t138", "t13", "t14", "t15", "t4"
         )
-        assertEquals(422, topics.size)
+        assertEquals(425, topics.size)
         expected.forEach { id -> assertTrue("missing $id", id in topics) }
     }
 
@@ -35,7 +35,7 @@ class NativeIndependenceContractTest {
     @Test
     fun bulkPackIdsAreUnique() {
         val ids = NativeContentRegistry.packIds
-        assertEquals(423, ids.size)
+        assertEquals(426, ids.size)
         assertEquals(ids.size, ids.distinct().size)
     }
 

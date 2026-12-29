@@ -37,7 +37,7 @@ val sourceLessonOrder: List<String> = """
     t384 t385 t386 t387 t388 t389 t390 t391 t392 t393 t394 t395
     t396 t397 t398 t399 t400 t401 t402 t403 t404 t405 t406 t407
     t408 t409 t410 t411 t412 t413 t414 t415 t416 t417 t418 t419 t420 t421
-    t422 apA
+    t422 t423 t424 t425 apA
     apB apC apD apE apF apG apH apI
 """.trim().split(Regex("\\s+"))
 

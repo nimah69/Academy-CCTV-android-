@@ -7,7 +7,7 @@
   },
   "counts": {
     "chapter_groups": 28,
-    "topics": 422,
+    "topics": 425,
     "appendices": 9
   },
   "chapters": [
@@ -626,7 +626,10 @@
         "t419",
         "t420",
         "t421",
-        "t422"
+        "t422",
+        "t423",
+        "t424",
+        "t425"
       ]
     }
   ],
@@ -2740,6 +2743,21 @@
       "pack": "Chapter28T422Pack",
       "chapter": 28,
       "id": "t422"
+    },
+    {
+      "pack": "Chapter28T423Pack",
+      "chapter": 28,
+      "id": "t423"
+    },
+    {
+      "pack": "Chapter28T424Pack",
+      "chapter": 28,
+      "id": "t424"
+    },
+    {
+      "pack": "Chapter28T425Pack",
+      "chapter": 28,
+      "id": "t425"
     }
   ],
   "appendices": [
