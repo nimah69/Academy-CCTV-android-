@@ -2,11 +2,18 @@ package ir.cctvacademy.nativeapp.content
 
 internal class Q28(val question: String, val options: List<String>, val answer: Int, val why: String)
 
-/** Shared layout of the rewritten chapter 28 lessons. */
+internal class P28(
+    val title: String, val prompt: String, val answer: PracticeAnswer, val why: String, val error: String,
+    val options: List<String> = emptyList(), val safety: String? = null,
+)
+
+internal class Lesson28(val bundle: ContentBundle)
+
+/** Fault-driven chapter 28 lesson: read the system, work the practices, confirm the fix. */
 internal fun chapter28Lesson(
-    n: Int, title: String, beginner: String, why: String, tools: List<String>, steps: List<String>,
-    pass: String, scenario: String, trouble: List<String>, trap: String, exam: String,
-    quizzes: List<Q28>, checks: List<String>,
+    n: Int, title: String, fault: String, concept: String, readoutTitle: String, readout: String,
+    tools: List<String>, steps: List<String>, practices: List<P28>, pass: String, trap: String,
+    quiz: Q28, checks: List<String>,
 ): ContentBundle {
     val id = "t${383 + n}"
     val project = "project:CCTV_Chapter_37_Lessons.html"
@@ -20,20 +27,20 @@ internal fun chapter28Lesson(
     fun callout(style: CalloutStyle, label: String, text: String) = add { i, o, p, s -> CalloutBlock(i, o, p, s, style, label, text) }
     fun list(ordered: Boolean, items: List<String>) = add { i, o, p, s -> ListBlock(i, o, p, s, ordered, items) }
 
-    callout(CalloutStyle.TIP, "آموزش برای مبتدی", beginner)
-    callout(CalloutStyle.NOTE, "چرا مهم است", why)
-    heading("ابزار و پیش‌نیاز")
+    callout(CalloutStyle.EXAMPLE, "خرابی یا درخواست واقعی", fault)
+    callout(CalloutStyle.TIP, "آموزش برای مبتدی", concept)
+    heading(readoutTitle)
+    add { i, o, p, s -> CodeBlock(i, o, p, s, readout) }
+    heading("ابزار")
     list(false, tools)
-    heading("اجرا در سایت، گام‌به‌گام")
+    heading("کار روی سامانه")
     list(true, steps)
-    callout(CalloutStyle.NOTE, "معیار قبولی", pass)
-    callout(CalloutStyle.EXAMPLE, "سناریوی واقعی", scenario)
-    heading("عیب‌یابی: علامت ← علت ← اقدام")
-    list(false, trouble)
+    heading("تمرین عملی")
+    practices.indices.forEach { index -> add { i, o, p, s -> PracticeBlock(i, o, p, s, "practice:p28-$n-${index + 1}") } }
+    callout(CalloutStyle.NOTE, "تأیید رفع", pass)
     callout(CalloutStyle.TRAP, "دام رایج", trap)
-    callout(CalloutStyle.NOTE, "نکته‌ی آزمون", exam)
-    heading("آزمون سناریومحور")
-    quizzes.indices.forEach { index -> add { i, o, p, s -> QuizBlock(i, o, p, s, "quiz:$id:${index + 1}") } }
+    heading("آزمون")
+    add { i, o, p, s -> QuizBlock(i, o, p, s, "quiz:$id:1") }
     heading("چک‌لیست میدانی")
     checks.forEach { check -> add { i, o, p, s -> ChecklistBlock(i, o, p, s, check) } }
 
@@ -48,10 +55,20 @@ internal fun chapter28Lesson(
             title = title, displayOrder = n, blocks = blocks,
         )),
         appendices = emptyList(),
-        quizzes = quizzes.mapIndexed { index, q ->
-            AcademyQuiz("quiz:$id:${index + 1}", SourceTrace("#lesson-$n/quiz/${index + 1}", null, null), id, index + 1,
-                q.question, q.options, listOf(q.answer), "پاسخ صحیح: گزینه ${letters[q.answer]}. ${q.why}")
+        quizzes = listOf(AcademyQuiz("quiz:$id:1", SourceTrace("#lesson-$n/quiz/1", null, null), id, 1,
+            quiz.question, quiz.options, listOf(quiz.answer), "پاسخ صحیح: گزینه ${letters[quiz.answer]}. ${quiz.why}")),
+        practices = practices.mapIndexed { index, p ->
+            val key = "p28-$n-${index + 1}"
+            val type = when (p.answer) {
+                is PracticeAnswer.Single -> PracticeType.SINGLE
+                is PracticeAnswer.Multiple -> PracticeType.MULTI
+                is PracticeAnswer.Numeric -> PracticeType.NUMERIC
+                is PracticeAnswer.Ordered -> PracticeType.ORDER
+                is PracticeAnswer.Spot -> PracticeType.SPOT
+            }
+            AcademyPractice("practice:$key", SourceTrace("practice-bank:5/items/$key", null, null), key, n, id, 5, 2,
+                type, p.title, p.prompt, p.options, p.answer, p.why, p.error, p.safety)
         },
-        practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
+        labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
     )
 }
