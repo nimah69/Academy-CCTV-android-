@@ -34,9 +34,14 @@ object Chapter28T384Pack : NativeContentPack {
                 ChecklistBlock("block:t384:34", 34, "34", SourceTrace("#lesson-1/body/34", null, null), "مأموریت و دامنه مکتوب است"),
                 ChecklistBlock("block:t384:35", 35, "35", SourceTrace("#lesson-1/body/35", null, null), "مجوز مشاهده، آزمون و تغییر جداست"),
                 ChecklistBlock("block:t384:36", 36, "36", SourceTrace("#lesson-1/body/36", null, null), "تعارض منافع ثبت شده")
+
+                HeadingBlock("block:t384:100", 100, "100", SourceTrace("#lesson-1/native-practice"), 3, "تمرین مهارتی", "section_heading"),
+                PracticeBlock("block:t384:101", 101, "101", SourceTrace("#lesson-1/native-practice"), Chapter28PracticalTraining.practiceId("t384")),
+                HeadingBlock("block:t384:102", 102, "102", SourceTrace("#lesson-1/native-lab"), 3, "کارگاه اجرایی", "section_heading"),
+                LabBlock("block:t384:103", 103, "103", SourceTrace("#lesson-1/native-lab"), Chapter28PracticalTraining.labId("t384"))
                 ),
             )),
-            appendices = emptyList(), quizzes = listOf(AcademyQuiz(id = "quiz:t384:1", source = SourceTrace("#lesson-1/body/22", null, null), topicId = "t384", ordinalInTopic = 1, question = "مجوز بازدید و مشاهده تنظیمات صادر شده است. آیا توقف عمدی ضبط برای آزمون مجاز است؟", options = listOf("بله؛ چون توقف کوتاه و هدف آن ارزیابی است و مجوز بازدید آن را هم پوشش می‌دهد.", "خیر؛ آزمون تغییردهنده به مجوز مستقل، ارزیابی اثر و برنامه کنترل‌شده نیاز دارد.", "بله؛ اگر خارج از ساعت اداری انجام شود و پس از آزمون ضبط دوباره روشن شود.", "خیر؛ این ممنوعیت فقط برای سامانه‌های IP است و در DVR آنالوگ آزمون آزاد است."), correctOptionIndexes = listOf(1), explanation = "پاسخ صحیح: گزینه ب. مشاهده و بررسی مستندات با ایجاد اختلال یکسان نیست. نوع آزمون و اثر آن باید صریحاً مجاز شده باشد.")), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
+            appendices = emptyList(), quizzes = listOf(AcademyQuiz(id = "quiz:t384:1", source = SourceTrace("#lesson-1/body/22", null, null), topicId = "t384", ordinalInTopic = 1, question = "مجوز بازدید و مشاهده تنظیمات صادر شده است. آیا توقف عمدی ضبط برای آزمون مجاز است؟", options = listOf("بله؛ چون توقف کوتاه و هدف آن ارزیابی است و مجوز بازدید آن را هم پوشش می‌دهد.", "خیر؛ آزمون تغییردهنده به مجوز مستقل، ارزیابی اثر و برنامه کنترل‌شده نیاز دارد.", "بله؛ اگر خارج از ساعت اداری انجام شود و پس از آزمون ضبط دوباره روشن شود.", "خیر؛ این ممنوعیت فقط برای سامانه‌های IP است و در DVR آنالوگ آزمون آزاد است."), correctOptionIndexes = listOf(1), explanation = "پاسخ صحیح: گزینه ب. مشاهده و بررسی مستندات با ایجاد اختلال یکسان نیست. نوع آزمون و اثر آن باید صریحاً مجاز شده باشد.")), practices = listOf(Chapter28PracticalTraining.practice("t384")), labs = listOf(Chapter28PracticalTraining.lab("t384")), scenarios = emptyList(), internalReferences = emptyList(),
         )
     }
 }
