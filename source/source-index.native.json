@@ -7,7 +7,7 @@
   },
   "counts": {
     "chapter_groups": 28,
-    "topics": 420,
+    "topics": 422,
     "appendices": 9
   },
   "chapters": [
@@ -624,7 +624,9 @@
         "t417",
         "t418",
         "t419",
-        "t420"
+        "t420",
+        "t421",
+        "t422"
       ]
     }
   ],
@@ -2728,6 +2730,16 @@
       "pack": "Chapter28T420Pack",
       "chapter": 28,
       "id": "t420"
+    },
+    {
+      "pack": "Chapter28T421Pack",
+      "chapter": 28,
+      "id": "t421"
+    },
+    {
+      "pack": "Chapter28T422Pack",
+      "chapter": 28,
+      "id": "t422"
     }
   ],
   "appendices": [
