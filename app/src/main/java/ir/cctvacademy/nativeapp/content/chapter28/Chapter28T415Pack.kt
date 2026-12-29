@@ -22,21 +22,9 @@ object Chapter28T415Pack : NativeContentPack {
                 HeadingBlock("block:t415:45", 45, "45", SourceTrace("#lesson-32/body/45", null, null), 3, "آزمون چهارگزینه‌ای", "section_heading"),
                 QuizBlock("block:t415:46", 46, "46", SourceTrace("#lesson-32/body/46", null, null), "quiz:t415:1"),
                 HeadingBlock("block:t415:53", 53, "53", SourceTrace("#lesson-32/body/53", null, null), 3, "آزمون چهارگزینه‌ای", "section_heading"),
-                ParagraphBlock("block:t415:54", 54, "54", SourceTrace("#lesson-32/body/54", null, null), "تصویر دوربین ۱۹۲۰ پیکسل عرض دارد و عرض صحنه در صفحه‌ی هدف ۱۵٫۳۶ متر است. تراکم متوسط چقدر است؟"),
-                ParagraphBlock("block:t415:55", 55, "55", SourceTrace("#lesson-32/body/55", null, null), "۱۲۵ px/m"),
-                ParagraphBlock("block:t415:56", 56, "56", SourceTrace("#lesson-32/body/56", null, null), "۲۵۰ px/m"),
-                ParagraphBlock("block:t415:57", 57, "57", SourceTrace("#lesson-32/body/57", null, null), "۶۲ px/m"),
-                ParagraphBlock("block:t415:58", 58, "58", SourceTrace("#lesson-32/body/58", null, null), "۵۰۰ px/m"),
-                HeadingBlock("block:t415:59", 59, "59", SourceTrace("#lesson-32/body/59", null, null), 3, "نمایش پاسخ و تحلیل", "section_heading"),
-                ParagraphBlock("block:t415:60", 60, "60", SourceTrace("#lesson-32/body/60", null, null), "پاسخ صحیح: گزینه الف. ۱۹۲۰÷۱۵٫۳۶ = ۱۲۵."),
+                QuizBlock("block:t415:54", 54, "54", SourceTrace("#lesson-32/body/54", null, null), "quiz:t415:2"),
                 HeadingBlock("block:t415:61", 61, "61", SourceTrace("#lesson-32/body/61", null, null), 3, "آزمون چهارگزینه‌ای", "section_heading"),
-                ParagraphBlock("block:t415:62", 62, "62", SourceTrace("#lesson-32/body/62", null, null), "کدام گزاره درباره‌ی WDR درست است؟"),
-                ParagraphBlock("block:t415:63", 63, "63", SourceTrace("#lesson-32/body/63", null, null), "باید همیشه و روی همه‌ی دوربین‌ها روشن باشد تا کیفیت یکسان بماند و زمان بازرسی لازم ندارد"),
-                ParagraphBlock("block:t415:64", 64, "64", SourceTrace("#lesson-32/body/64", null, null), "برای صحنه با اختلاف شدید روشنایی مفید است و باید با حرکت واقعی آزموده شود"),
-                ParagraphBlock("block:t415:65", 65, "65", SourceTrace("#lesson-32/body/65", null, null), "با روشن‌کردن آن دیگر به نورپردازی شبانه و IR نیازی نیست"),
-                ParagraphBlock("block:t415:66", 66, "66", SourceTrace("#lesson-32/body/66", null, null), "تراکم پیکسلی روی هدف را در صحنه‌ی ضدنور تقریباً دو برابر می‌کند"),
-                HeadingBlock("block:t415:67", 67, "67", SourceTrace("#lesson-32/body/67", null, null), 3, "نمایش پاسخ و تحلیل", "section_heading"),
-                ParagraphBlock("block:t415:68", 68, "68", SourceTrace("#lesson-32/body/68", null, null), "پاسخ صحیح: گزینه ب. WDR ممکن است در حرکت اثر جانبی ایجاد کند؛ اثرش باید در صحنه سنجیده شود."),
+                QuizBlock("block:t415:62", 62, "62", SourceTrace("#lesson-32/body/62", null, null), "quiz:t415:3"),
                 HeadingBlock("block:t415:69", 69, "69", SourceTrace("#lesson-32/body/69", null, null), 3, "پرسش مصاحبه تخصصی", "section_heading"),
                 ParagraphBlock("block:t415:70", 70, "70", SourceTrace("#lesson-32/body/70", null, null), "پیمانکار می‌گوید دوربین ۸ مگاپیکسل است پس چهره قابل شناسایی است. پاسخ شما؟"),
                 ParagraphBlock("block:t415:71", 71, "71", SourceTrace("#lesson-32/body/71", null, null), "پاسخ نمونه"),
@@ -49,7 +37,7 @@ object Chapter28T415Pack : NativeContentPack {
                 ParagraphBlock("block:t415:78", 78, "78", SourceTrace("#lesson-32/body/78", null, null), "مراجع مرتبط (شماره‌ی بند ذکر نشده است): IEC 62676-4:2025؛ IEC 62676-5 (کیفیت تصویر دوربین).")
                 ),
             )),
-            appendices = emptyList(), quizzes = listOf(AcademyQuiz(id = "quiz:t415:1", source = SourceTrace("#lesson-32/body/46", null, null), topicId = "t415", ordinalInTopic = 1, question = "تصویر شب روشن است ولی پلاک خودروی متحرک محو ثبت می‌شود. محتمل‌ترین موضوع برای بررسی نخست کدام است؟", options = listOf("سرعت شاتر کند", "مدت نگهداری کوتاه آرشیو روی ضبط‌کننده", "تعداد زیاد حساب‌های کاربری هم‌زمان", "ظرفیت ناکافی دیسک برای ضبط شبانه"), correctOptionIndexes = listOf(0), explanation = "پاسخ صحیح: گزینه الف. شاتر کند نور بیشتری جمع می‌کند اما حرکت را محو می‌کند. سایر گزینه‌ها بر وضوح یک فریم اثر مستقیم ندارند.")), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
+            appendices = emptyList(), quizzes = listOf(AcademyQuiz(id = "quiz:t415:1", source = SourceTrace("#lesson-32/body/46", null, null), topicId = "t415", ordinalInTopic = 1, question = "تصویر شب روشن است ولی پلاک خودروی متحرک محو ثبت می‌شود. محتمل‌ترین موضوع برای بررسی نخست کدام است؟", options = listOf("سرعت شاتر کند", "مدت نگهداری کوتاه آرشیو روی ضبط‌کننده", "تعداد زیاد حساب‌های کاربری هم‌زمان", "ظرفیت ناکافی دیسک برای ضبط شبانه"), correctOptionIndexes = listOf(0), explanation = "پاسخ صحیح: گزینه الف. شاتر کند نور بیشتری جمع می‌کند اما حرکت را محو می‌کند. سایر گزینه‌ها بر وضوح یک فریم اثر مستقیم ندارند."), AcademyQuiz(id = "quiz:t415:2", source = SourceTrace("#lesson-32/body/54", null, null), topicId = "t415", ordinalInTopic = 2, question = "تصویر دوربین ۱۹۲۰ پیکسل عرض دارد و عرض صحنه در صفحه‌ی هدف ۱۵٫۳۶ متر است. تراکم متوسط چقدر است؟", options = listOf("۱۲۵ px/m", "۲۵۰ px/m", "۶۲ px/m", "۵۰۰ px/m"), correctOptionIndexes = listOf(0), explanation = "پاسخ صحیح: گزینه الف. ۱۹۲۰÷۱۵٫۳۶ = ۱۲۵."), AcademyQuiz(id = "quiz:t415:3", source = SourceTrace("#lesson-32/body/62", null, null), topicId = "t415", ordinalInTopic = 3, question = "کدام گزاره درباره‌ی WDR درست است؟", options = listOf("باید همیشه و روی همه‌ی دوربین‌ها روشن باشد تا کیفیت یکسان بماند و زمان بازرسی لازم ندارد", "برای صحنه با اختلاف شدید روشنایی مفید است و باید با حرکت واقعی آزموده شود", "با روشن‌کردن آن دیگر به نورپردازی شبانه و IR نیازی نیست", "تراکم پیکسلی روی هدف را در صحنه‌ی ضدنور تقریباً دو برابر می‌کند"), correctOptionIndexes = listOf(1), explanation = "پاسخ صحیح: گزینه ب. WDR ممکن است در حرکت اثر جانبی ایجاد کند؛ اثرش باید در صحنه سنجیده شود.")), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
         )
     }
 }
