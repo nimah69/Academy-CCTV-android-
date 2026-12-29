@@ -22,21 +22,9 @@ object Chapter28T420Pack : NativeContentPack {
                 HeadingBlock("block:t420:33", 33, "33", SourceTrace("#lesson-37/body/33", null, null), 3, "آزمون چهارگزینه‌ای", "section_heading"),
                 QuizBlock("block:t420:34", 34, "34", SourceTrace("#lesson-37/body/34", null, null), "quiz:t420:1"),
                 HeadingBlock("block:t420:41", 41, "41", SourceTrace("#lesson-37/body/41", null, null), 3, "آزمون چهارگزینه‌ای", "section_heading"),
-                ParagraphBlock("block:t420:42", 42, "42", SourceTrace("#lesson-37/body/42", null, null), "سرور ضبط از کار افتاد و سرور پشتیبان ضبط را گرفت. چه چیزی برای پذیرش لازم است؟"),
-                ParagraphBlock("block:t420:43", 43, "43", SourceTrace("#lesson-37/body/43", null, null), "مشاهده‌ی تصویر زنده‌ی دوربین‌ها روی سرور پشتیبان"),
-                ParagraphBlock("block:t420:44", 44, "44", SourceTrace("#lesson-37/body/44", null, null), "اندازه‌گیری شکاف ضبط و آزمون بازگشت به حالت عادی و دسترسی به هر دو بازه"),
-                ParagraphBlock("block:t420:45", 45, "45", SourceTrace("#lesson-37/body/45", null, null), "تعویض دوربین‌های متأثر و ثبت دوباره‌ی آن‌ها در VMS و حذف مجوز سرور اصلی"),
-                ParagraphBlock("block:t420:46", 46, "46", SourceTrace("#lesson-37/body/46", null, null), "پاک‌کردن لاگ رخداد پس از برگشت سرور اصلی به مدار"),
-                HeadingBlock("block:t420:47", 47, "47", SourceTrace("#lesson-37/body/47", null, null), 3, "نمایش پاسخ و تحلیل", "section_heading"),
-                ParagraphBlock("block:t420:48", 48, "48", SourceTrace("#lesson-37/body/48", null, null), "پاسخ صحیح: گزینه ب. Failover باید با شکاف ضبط و Failback اثبات شود."),
+                QuizBlock("block:t420:42", 42, "42", SourceTrace("#lesson-37/body/42", null, null), "quiz:t420:2"),
                 HeadingBlock("block:t420:49", 49, "49", SourceTrace("#lesson-37/body/49", null, null), 3, "آزمون چهارگزینه‌ای", "section_heading"),
-                ParagraphBlock("block:t420:50", 50, "50", SourceTrace("#lesson-37/body/50", null, null), "سامانه‌ی تشخیص عبور روزانه صدها هشدار نادرست دارد. پیامد اصلی؟"),
-                ParagraphBlock("block:t420:51", 51, "51", SourceTrace("#lesson-37/body/51", null, null), "امنیت بیشتر می‌شود، چون اپراتور همیشه در حالت آماده است و لازم است اعلان‌ها بیشتر شود"),
-                ParagraphBlock("block:t420:52", 52, "52", SourceTrace("#lesson-37/body/52", null, null), "ظرفیت RAID به‌سبب بازسازی مداوم آرایه کاهش می‌یابد"),
-                ParagraphBlock("block:t420:53", 53, "53", SourceTrace("#lesson-37/body/53", null, null), "همگام‌سازی NTP سرور تحلیل به‌تدریج دچار خطا می‌شود"),
-                ParagraphBlock("block:t420:54", 54, "54", SourceTrace("#lesson-37/body/54", null, null), "اعتماد و توجه اپراتور کم می‌شود و رخداد واقعی ممکن است از دست برود"),
-                HeadingBlock("block:t420:55", 55, "55", SourceTrace("#lesson-37/body/55", null, null), 3, "نمایش پاسخ و تحلیل", "section_heading"),
-                ParagraphBlock("block:t420:56", 56, "56", SourceTrace("#lesson-37/body/56", null, null), "پاسخ صحیح: گزینه د. خستگی هشدار اثربخشی کنترل را از بین می‌برد."),
+                QuizBlock("block:t420:50", 50, "50", SourceTrace("#lesson-37/body/50", null, null), "quiz:t420:3"),
                 HeadingBlock("block:t420:57", 57, "57", SourceTrace("#lesson-37/body/57", null, null), 3, "پرسش مصاحبه تخصصی", "section_heading"),
                 ParagraphBlock("block:t420:58", 58, "58", SourceTrace("#lesson-37/body/58", null, null), "معیار پذیرش تحلیل ویدئویی را چگونه می‌نویسید؟"),
                 ParagraphBlock("block:t420:59", 59, "59", SourceTrace("#lesson-37/body/59", null, null), "پاسخ نمونه"),
@@ -49,7 +37,7 @@ object Chapter28T420Pack : NativeContentPack {
                 ParagraphBlock("block:t420:66", 66, "66", SourceTrace("#lesson-37/body/66", null, null), "مراجع مرتبط (شماره‌ی بند ذکر نشده است): IEC 62676-4:2025؛ IEC 62676-1-1 (الزامات سامانه).")
                 ),
             )),
-            appendices = emptyList(), quizzes = listOf(AcademyQuiz(id = "quiz:t420:1", source = SourceTrace("#lesson-37/body/34", null, null), topicId = "t420", ordinalInTopic = 1, question = "آرایه‌ی RAID 6 با ۸ دیسک ۸TB تقریباً چه ظرفیتی پیش از قالب‌بندی دارد؟", options = listOf("۵۶ TB", "۶۴ TB", "۳۲ TB", "۴۸ TB"), correctOptionIndexes = listOf(3), explanation = "پاسخ صحیح: گزینه د. (۸−۲)×۸ = ۴۸ TB.")), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
+            appendices = emptyList(), quizzes = listOf(AcademyQuiz(id = "quiz:t420:1", source = SourceTrace("#lesson-37/body/34", null, null), topicId = "t420", ordinalInTopic = 1, question = "آرایه‌ی RAID 6 با ۸ دیسک ۸TB تقریباً چه ظرفیتی پیش از قالب‌بندی دارد؟", options = listOf("۵۶ TB", "۶۴ TB", "۳۲ TB", "۴۸ TB"), correctOptionIndexes = listOf(3), explanation = "پاسخ صحیح: گزینه د. (۸−۲)×۸ = ۴۸ TB."), AcademyQuiz(id = "quiz:t420:2", source = SourceTrace("#lesson-37/body/42", null, null), topicId = "t420", ordinalInTopic = 2, question = "سرور ضبط از کار افتاد و سرور پشتیبان ضبط را گرفت. چه چیزی برای پذیرش لازم است؟", options = listOf("مشاهده‌ی تصویر زنده‌ی دوربین‌ها روی سرور پشتیبان", "اندازه‌گیری شکاف ضبط و آزمون بازگشت به حالت عادی و دسترسی به هر دو بازه", "تعویض دوربین‌های متأثر و ثبت دوباره‌ی آن‌ها در VMS و حذف مجوز سرور اصلی", "پاک‌کردن لاگ رخداد پس از برگشت سرور اصلی به مدار"), correctOptionIndexes = listOf(1), explanation = "پاسخ صحیح: گزینه ب. Failover باید با شکاف ضبط و Failback اثبات شود."), AcademyQuiz(id = "quiz:t420:3", source = SourceTrace("#lesson-37/body/50", null, null), topicId = "t420", ordinalInTopic = 3, question = "سامانه‌ی تشخیص عبور روزانه صدها هشدار نادرست دارد. پیامد اصلی؟", options = listOf("امنیت بیشتر می‌شود، چون اپراتور همیشه در حالت آماده است و لازم است اعلان‌ها بیشتر شود", "ظرفیت RAID به‌سبب بازسازی مداوم آرایه کاهش می‌یابد", "همگام‌سازی NTP سرور تحلیل به‌تدریج دچار خطا می‌شود", "اعتماد و توجه اپراتور کم می‌شود و رخداد واقعی ممکن است از دست برود"), correctOptionIndexes = listOf(3), explanation = "پاسخ صحیح: گزینه د. خستگی هشدار اثربخشی کنترل را از بین می‌برد.")), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
         )
     }
 }
