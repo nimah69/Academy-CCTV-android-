@@ -5,8 +5,8 @@ import org.junit.Test
 
 class LessonNavigationTest {
     @Test fun sourceOrderHasEveryLessonAndAppendixOnce() {
-        assertEquals(400, sourceLessonOrder.size)
-        assertEquals(400, sourceLessonOrder.toSet().size)
+        assertEquals(429, sourceLessonOrder.size)
+        assertEquals(429, sourceLessonOrder.toSet().size)
         assertEquals("t1", sourceLessonOrder.first())
         assertEquals("apI", sourceLessonOrder.last())
     }
@@ -17,6 +17,12 @@ class LessonNavigationTest {
         assertEquals(LessonNeighbors("t1", "apA"), lessonNeighbors("t10", available))
         assertEquals(LessonNeighbors("t10", null), lessonNeighbors("apA", available))
         assertEquals(LessonNeighbors(null, null), lessonNeighbors("unknown", available))
+    }
+
+    @Test fun chapter28TopicsFollowImportedLessonOrder() {
+        val available = setOf("t383", "t384", "t420", "apA")
+        assertEquals(LessonNeighbors("t383", "t420"), lessonNeighbors("t384", available))
+        assertEquals(LessonNeighbors("t384", "apA"), lessonNeighbors("t420", available))
     }
 
     @Test fun vlanTopic46HasPreviousAndNextAvailableLessons() {

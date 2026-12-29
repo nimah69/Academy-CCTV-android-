@@ -32,6 +32,8 @@ def build_index() -> dict:
     seen = set()
     for pack_name, chapter_text, topic_number in packs:
         chapter = int(chapter_text)
+        if pack_name == "Chapter28T0Pack":
+            continue
         topic_id = "t" + topic_number
         if topic_id in seen:
             raise ValueError(f"Duplicate native topic id: {topic_id}")

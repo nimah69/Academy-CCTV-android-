@@ -7,7 +7,7 @@
   },
   "counts": {
     "chapter_groups": 28,
-    "topics": 391,
+    "topics": 420,
     "appendices": 9
   },
   "chapters": [
@@ -587,7 +587,45 @@
       "id": "group:nav-28",
       "number": 28,
       "title": "فصل ۲۸ — آمادگی آزمون افتا (تکمیلی)",
-      "topic_ids": []
+      "topic_ids": [
+        "t384",
+        "t385",
+        "t386",
+        "t387",
+        "t388",
+        "t389",
+        "t390",
+        "t391",
+        "t392",
+        "t393",
+        "t394",
+        "t395",
+        "t396",
+        "t397",
+        "t398",
+        "t399",
+        "t400",
+        "t401",
+        "t402",
+        "t403",
+        "t404",
+        "t405",
+        "t406",
+        "t407",
+        "t408",
+        "t409",
+        "t410",
+        "t411",
+        "t412",
+        "t413",
+        "t414",
+        "t415",
+        "t416",
+        "t417",
+        "t418",
+        "t419",
+        "t420"
+      ]
     }
   ],
   "topics": [
@@ -2505,6 +2543,191 @@
       "pack": "Chapter27T371Pack",
       "chapter": 27,
       "id": "t371"
+    },
+    {
+      "pack": "Chapter28T384Pack",
+      "chapter": 28,
+      "id": "t384"
+    },
+    {
+      "pack": "Chapter28T385Pack",
+      "chapter": 28,
+      "id": "t385"
+    },
+    {
+      "pack": "Chapter28T386Pack",
+      "chapter": 28,
+      "id": "t386"
+    },
+    {
+      "pack": "Chapter28T387Pack",
+      "chapter": 28,
+      "id": "t387"
+    },
+    {
+      "pack": "Chapter28T388Pack",
+      "chapter": 28,
+      "id": "t388"
+    },
+    {
+      "pack": "Chapter28T389Pack",
+      "chapter": 28,
+      "id": "t389"
+    },
+    {
+      "pack": "Chapter28T390Pack",
+      "chapter": 28,
+      "id": "t390"
+    },
+    {
+      "pack": "Chapter28T391Pack",
+      "chapter": 28,
+      "id": "t391"
+    },
+    {
+      "pack": "Chapter28T392Pack",
+      "chapter": 28,
+      "id": "t392"
+    },
+    {
+      "pack": "Chapter28T393Pack",
+      "chapter": 28,
+      "id": "t393"
+    },
+    {
+      "pack": "Chapter28T394Pack",
+      "chapter": 28,
+      "id": "t394"
+    },
+    {
+      "pack": "Chapter28T395Pack",
+      "chapter": 28,
+      "id": "t395"
+    },
+    {
+      "pack": "Chapter28T396Pack",
+      "chapter": 28,
+      "id": "t396"
+    },
+    {
+      "pack": "Chapter28T397Pack",
+      "chapter": 28,
+      "id": "t397"
+    },
+    {
+      "pack": "Chapter28T398Pack",
+      "chapter": 28,
+      "id": "t398"
+    },
+    {
+      "pack": "Chapter28T399Pack",
+      "chapter": 28,
+      "id": "t399"
+    },
+    {
+      "pack": "Chapter28T400Pack",
+      "chapter": 28,
+      "id": "t400"
+    },
+    {
+      "pack": "Chapter28T401Pack",
+      "chapter": 28,
+      "id": "t401"
+    },
+    {
+      "pack": "Chapter28T402Pack",
+      "chapter": 28,
+      "id": "t402"
+    },
+    {
+      "pack": "Chapter28T403Pack",
+      "chapter": 28,
+      "id": "t403"
+    },
+    {
+      "pack": "Chapter28T404Pack",
+      "chapter": 28,
+      "id": "t404"
+    },
+    {
+      "pack": "Chapter28T405Pack",
+      "chapter": 28,
+      "id": "t405"
+    },
+    {
+      "pack": "Chapter28T406Pack",
+      "chapter": 28,
+      "id": "t406"
+    },
+    {
+      "pack": "Chapter28T407Pack",
+      "chapter": 28,
+      "id": "t407"
+    },
+    {
+      "pack": "Chapter28T408Pack",
+      "chapter": 28,
+      "id": "t408"
+    },
+    {
+      "pack": "Chapter28T409Pack",
+      "chapter": 28,
+      "id": "t409"
+    },
+    {
+      "pack": "Chapter28T410Pack",
+      "chapter": 28,
+      "id": "t410"
+    },
+    {
+      "pack": "Chapter28T411Pack",
+      "chapter": 28,
+      "id": "t411"
+    },
+    {
+      "pack": "Chapter28T412Pack",
+      "chapter": 28,
+      "id": "t412"
+    },
+    {
+      "pack": "Chapter28T413Pack",
+      "chapter": 28,
+      "id": "t413"
+    },
+    {
+      "pack": "Chapter28T414Pack",
+      "chapter": 28,
+      "id": "t414"
+    },
+    {
+      "pack": "Chapter28T415Pack",
+      "chapter": 28,
+      "id": "t415"
+    },
+    {
+      "pack": "Chapter28T416Pack",
+      "chapter": 28,
+      "id": "t416"
+    },
+    {
+      "pack": "Chapter28T417Pack",
+      "chapter": 28,
+      "id": "t417"
+    },
+    {
+      "pack": "Chapter28T418Pack",
+      "chapter": 28,
+      "id": "t418"
+    },
+    {
+      "pack": "Chapter28T419Pack",
+      "chapter": 28,
+      "id": "t419"
+    },
+    {
+      "pack": "Chapter28T420Pack",
+      "chapter": 28,
+      "id": "t420"
     }
   ],
   "appendices": [

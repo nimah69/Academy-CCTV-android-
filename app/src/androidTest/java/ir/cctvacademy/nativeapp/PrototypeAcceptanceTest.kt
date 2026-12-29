@@ -229,8 +229,9 @@ class PrototypeAcceptanceTest {
             "Access یا Trunk · تک‌گزینه‌ای",
             "پورت‌های بسته‌ماندنی · چندگزینه‌ای"
         ).forEach { label ->
-            compose.onNodeWithTag("practice-list").performScrollToNode(hasText(label))
-            compose.onNodeWithText(label).assertIsDisplayed()
+            // PracticeCard appends the practice type to the title, so match the source title as a substring.
+            compose.onNodeWithTag("practice-list").performScrollToNode(hasText(label, substring = true))
+            compose.onNodeWithText(label, substring = true).assertIsDisplayed()
         }
         compose.onNodeWithTag("practice-list").performScrollToNode(hasText("پاسخ‌داده‌شده:", substring = true))
         compose.onNodeWithText("پاسخ‌داده‌شده:", substring = true).assertIsDisplayed()
