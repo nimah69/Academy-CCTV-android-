@@ -22,21 +22,9 @@ object Chapter28T418Pack : NativeContentPack {
                 HeadingBlock("block:t418:36", 36, "36", SourceTrace("#lesson-35/body/36", null, null), 3, "آزمون چهارگزینه‌ای", "section_heading"),
                 QuizBlock("block:t418:37", 37, "37", SourceTrace("#lesson-35/body/37", null, null), "quiz:t418:1"),
                 HeadingBlock("block:t418:44", 44, "44", SourceTrace("#lesson-35/body/44", null, null), 3, "آزمون چهارگزینه‌ای", "section_heading"),
-                ParagraphBlock("block:t418:45", 45, "45", SourceTrace("#lesson-35/body/45", null, null), "هنگام قطع برق ضبط‌کننده روشن می‌ماند ولی تصویر ندارد. محتمل‌ترین شکاف؟"),
-                ParagraphBlock("block:t418:46", 46, "46", SourceTrace("#lesson-35/body/46", null, null), "مدت نگهداری آرشیو کوتاه‌تر از زمان قطعی است"),
-                ParagraphBlock("block:t418:47", 47, "47", SourceTrace("#lesson-35/body/47", null, null), "رمز مدیر پس از قطع برق به حالت پیش‌فرض برگشته"),
-                ParagraphBlock("block:t418:48", 48, "48", SourceTrace("#lesson-35/body/48", null, null), "درجه‌ی IK دوربین‌ها برای نوسان برق پایین است"),
-                ParagraphBlock("block:t418:49", 49, "49", SourceTrace("#lesson-35/body/49", null, null), "سوئیچ یا تغذیه‌ی دوربین‌ها روی UPS نیست"),
-                HeadingBlock("block:t418:50", 50, "50", SourceTrace("#lesson-35/body/50", null, null), 3, "نمایش پاسخ و تحلیل", "section_heading"),
-                ParagraphBlock("block:t418:51", 51, "51", SourceTrace("#lesson-35/body/51", null, null), "پاسخ صحیح: گزینه د. همه‌ی زنجیره‌ی تصویر باید تغذیه‌ی پشتیبان داشته باشد."),
+                QuizBlock("block:t418:45", 45, "45", SourceTrace("#lesson-35/body/45", null, null), "quiz:t418:2"),
                 HeadingBlock("block:t418:52", 52, "52", SourceTrace("#lesson-35/body/52", null, null), 3, "آزمون چهارگزینه‌ای", "section_heading"),
-                ParagraphBlock("block:t418:53", 53, "53", SourceTrace("#lesson-35/body/53", null, null), "برای دوربین در محل در معرض ضربه‌ی عمدی، کدام معیار مقاومت ضربه را بیان می‌کند؟"),
-                ParagraphBlock("block:t418:54", 54, "54", SourceTrace("#lesson-35/body/54", null, null), "IK"),
-                ParagraphBlock("block:t418:55", 55, "55", SourceTrace("#lesson-35/body/55", null, null), "IP"),
-                ParagraphBlock("block:t418:56", 56, "56", SourceTrace("#lesson-35/body/56", null, null), "DORI"),
-                ParagraphBlock("block:t418:57", 57, "57", SourceTrace("#lesson-35/body/57", null, null), "NTP"),
-                HeadingBlock("block:t418:58", 58, "58", SourceTrace("#lesson-35/body/58", null, null), 3, "نمایش پاسخ و تحلیل", "section_heading"),
-                ParagraphBlock("block:t418:59", 59, "59", SourceTrace("#lesson-35/body/59", null, null), "پاسخ صحیح: گزینه الف. IK مقاومت ضربه و IP حفاظت در برابر نفوذ ذرات و آب است."),
+                QuizBlock("block:t418:53", 53, "53", SourceTrace("#lesson-35/body/53", null, null), "quiz:t418:3"),
                 HeadingBlock("block:t418:60", 60, "60", SourceTrace("#lesson-35/body/60", null, null), 3, "پرسش مصاحبه تخصصی", "section_heading"),
                 ParagraphBlock("block:t418:61", 61, "61", SourceTrace("#lesson-35/body/61", null, null), "چند دوربین محوطه پس از رعدوبرق خراب شده‌اند. چه بررسی می‌کنید؟"),
                 ParagraphBlock("block:t418:62", 62, "62", SourceTrace("#lesson-35/body/62", null, null), "پاسخ نمونه"),
@@ -49,7 +37,7 @@ object Chapter28T418Pack : NativeContentPack {
                 ParagraphBlock("block:t418:69", 69, "69", SourceTrace("#lesson-35/body/69", null, null), "مراجع مرتبط (شماره‌ی بند ذکر نشده است): IEEE 802.3؛ IEC 60529؛ IEC 62262؛ IEC 62305 (حفاظت در برابر صاعقه).")
                 ),
             )),
-            appendices = emptyList(), quizzes = listOf(AcademyQuiz(id = "quiz:t418:1", source = SourceTrace("#lesson-35/body/37", null, null), topicId = "t418", ordinalInTopic = 1, question = "سوئیچی ۲۴ درگاه PoE و بودجه‌ی ۱۹۰ W دارد. ۱۶ دوربین با تخصیص ۱۵٫۴ W متصل می‌شوند. نتیجه؟", options = listOf("کافی است، چون هنوز ۸ درگاه سوئیچ خالی مانده است", "بودجه کافی نیست؛ نیاز تخصیص حدود ۲۴۶ W است", "کافی است، چون ولتاژ PoE حدود ۴۸ ولت و جریان کم است", "با کابل کوتاه‌تر، همین بودجه برای همه کافی می‌شود"), correctOptionIndexes = listOf(1), explanation = "پاسخ صحیح: گزینه ب. ۱۶×۱۵٫۴ = ۲۴۶٫۴ W بیش از ۱۹۰ W است. اگر سوئیچ تخصیص پویا دارد، باید بیشینه‌ی مصرف واقعی اثبات شود.")), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
+            appendices = emptyList(), quizzes = listOf(AcademyQuiz(id = "quiz:t418:1", source = SourceTrace("#lesson-35/body/37", null, null), topicId = "t418", ordinalInTopic = 1, question = "سوئیچی ۲۴ درگاه PoE و بودجه‌ی ۱۹۰ W دارد. ۱۶ دوربین با تخصیص ۱۵٫۴ W متصل می‌شوند. نتیجه؟", options = listOf("کافی است، چون هنوز ۸ درگاه سوئیچ خالی مانده است", "بودجه کافی نیست؛ نیاز تخصیص حدود ۲۴۶ W است", "کافی است، چون ولتاژ PoE حدود ۴۸ ولت و جریان کم است", "با کابل کوتاه‌تر، همین بودجه برای همه کافی می‌شود"), correctOptionIndexes = listOf(1), explanation = "پاسخ صحیح: گزینه ب. ۱۶×۱۵٫۴ = ۲۴۶٫۴ W بیش از ۱۹۰ W است. اگر سوئیچ تخصیص پویا دارد، باید بیشینه‌ی مصرف واقعی اثبات شود."), AcademyQuiz(id = "quiz:t418:2", source = SourceTrace("#lesson-35/body/45", null, null), topicId = "t418", ordinalInTopic = 2, question = "هنگام قطع برق ضبط‌کننده روشن می‌ماند ولی تصویر ندارد. محتمل‌ترین شکاف؟", options = listOf("مدت نگهداری آرشیو کوتاه‌تر از زمان قطعی است", "رمز مدیر پس از قطع برق به حالت پیش‌فرض برگشته", "درجه‌ی IK دوربین‌ها برای نوسان برق پایین است", "سوئیچ یا تغذیه‌ی دوربین‌ها روی UPS نیست"), correctOptionIndexes = listOf(3), explanation = "پاسخ صحیح: گزینه د. همه‌ی زنجیره‌ی تصویر باید تغذیه‌ی پشتیبان داشته باشد."), AcademyQuiz(id = "quiz:t418:3", source = SourceTrace("#lesson-35/body/53", null, null), topicId = "t418", ordinalInTopic = 3, question = "برای دوربین در محل در معرض ضربه‌ی عمدی، کدام معیار مقاومت ضربه را بیان می‌کند؟", options = listOf("IK", "IP", "DORI", "NTP"), correctOptionIndexes = listOf(0), explanation = "پاسخ صحیح: گزینه الف. IK مقاومت ضربه و IP حفاظت در برابر نفوذ ذرات و آب است.")), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
         )
     }
 }
