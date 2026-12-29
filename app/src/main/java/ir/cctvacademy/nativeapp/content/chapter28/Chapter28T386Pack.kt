@@ -34,9 +34,14 @@ object Chapter28T386Pack : NativeContentPack {
                 ChecklistBlock("block:t386:35", 35, "35", SourceTrace("#lesson-3/body/35", null, null), "هر کانال در نقشه است"),
                 ChecklistBlock("block:t386:36", 36, "36", SourceTrace("#lesson-3/body/36", null, null), "اتصالات و تغذیه بازدید شده"),
                 ChecklistBlock("block:t386:37", 37, "37", SourceTrace("#lesson-3/body/37", null, null), "ضبط و بازپخش کنترل شده")
+
+                HeadingBlock("block:t386:100", 100, "100", SourceTrace("#lesson-3/native-practice"), 3, "تمرین مهارتی", "section_heading"),
+                PracticeBlock("block:t386:101", 101, "101", SourceTrace("#lesson-3/native-practice"), Chapter28PracticalTraining.practiceId("t386")),
+                HeadingBlock("block:t386:102", 102, "102", SourceTrace("#lesson-3/native-lab"), 3, "کارگاه اجرایی", "section_heading"),
+                LabBlock("block:t386:103", 103, "103", SourceTrace("#lesson-3/native-lab"), Chapter28PracticalTraining.labId("t386"))
                 ),
             )),
-            appendices = emptyList(), quizzes = listOf(AcademyQuiz(id = "quiz:t386:1", source = SourceTrace("#lesson-3/body/23", null, null), topicId = "t386", ordinalInTopic = 1, question = "مهم‌ترین بررسی متناسب با معماری آنالوگ چیست؟", options = listOf("ردیابی مسیر سیگنال، اتصالات، تغذیه و محل ضبط.", "بررسی نقش‌بندی VLAN و فهرست کنترل دسترسی دوربین‌ها.", "بررسی اعتبار گواهی TLS و تاریخ انقضای آن.", "بررسی اتصال حساب اپراتورها به سرویس دایرکتوری."), correctOptionIndexes = listOf(0), explanation = "پاسخ صحیح: گزینه الف. پاسخ درست با مسیر واقعی آنالوگ ارتباط مستقیم دارد؛ کنترل‌های شبکه‌ای فقط در صورت وجود زیرساخت مرتبط بررسی می‌شوند.")), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
+            appendices = emptyList(), quizzes = listOf(AcademyQuiz(id = "quiz:t386:1", source = SourceTrace("#lesson-3/body/23", null, null), topicId = "t386", ordinalInTopic = 1, question = "مهم‌ترین بررسی متناسب با معماری آنالوگ چیست؟", options = listOf("ردیابی مسیر سیگنال، اتصالات، تغذیه و محل ضبط.", "بررسی نقش‌بندی VLAN و فهرست کنترل دسترسی دوربین‌ها.", "بررسی اعتبار گواهی TLS و تاریخ انقضای آن.", "بررسی اتصال حساب اپراتورها به سرویس دایرکتوری."), correctOptionIndexes = listOf(0), explanation = "پاسخ صحیح: گزینه الف. پاسخ درست با مسیر واقعی آنالوگ ارتباط مستقیم دارد؛ کنترل‌های شبکه‌ای فقط در صورت وجود زیرساخت مرتبط بررسی می‌شوند.")), practices = listOf(Chapter28PracticalTraining.practice("t386")), labs = listOf(Chapter28PracticalTraining.lab("t386")), scenarios = emptyList(), internalReferences = emptyList(),
         )
     }
 }
