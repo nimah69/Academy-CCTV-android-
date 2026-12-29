@@ -33,7 +33,7 @@ object Chapter28T387Pack : NativeContentPack {
                 HeadingBlock("block:t387:34", 34, "34", SourceTrace("#lesson-4/body/34", null, null), 3, "چک‌لیست میدانی", "section_heading"),
                 ChecklistBlock("block:t387:35", 35, "35", SourceTrace("#lesson-4/body/35", null, null), "نوع سیگنال هر کانال ثبت است"),
                 ChecklistBlock("block:t387:36", 36, "36", SourceTrace("#lesson-4/body/36", null, null), "حالت ورودی ضبط‌کننده تطبیق دارد"),
-                ChecklistBlock("block:t387:37", 37, "37", SourceTrace("#lesson-4/body/37", null, null), "آزمون شب و حرکت انجام شده")
+                ChecklistBlock("block:t387:37", 37, "37", SourceTrace("#lesson-4/body/37", null, null), "آزمون شب و حرکت انجام شده"),
 
                 HeadingBlock("block:t387:100", 100, "100", SourceTrace("#lesson-4/native-practice"), 3, "تمرین مهارتی", "section_heading"),
                 PracticeBlock("block:t387:101", 101, "101", SourceTrace("#lesson-4/native-practice"), Chapter28PracticalTraining.practiceId("t387")),
