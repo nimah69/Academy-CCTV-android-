@@ -35,10 +35,10 @@ object Chapter28T387Pack : NativeContentPack {
                 ChecklistBlock("block:t387:36", 36, "36", SourceTrace("#lesson-4/body/36", null, null), "حالت ورودی ضبط‌کننده تطبیق دارد"),
                 ChecklistBlock("block:t387:37", 37, "37", SourceTrace("#lesson-4/body/37", null, null), "آزمون شب و حرکت انجام شده"),
 
-                HeadingBlock("block:t387:100", 100, "100", SourceTrace("#lesson-4/native-practice"), 3, "تمرین مهارتی", "section_heading"),
-                PracticeBlock("block:t387:101", 101, "101", SourceTrace("#lesson-4/native-practice"), Chapter28PracticalTraining.practiceId("t387")),
-                HeadingBlock("block:t387:102", 102, "102", SourceTrace("#lesson-4/native-lab"), 3, "کارگاه اجرایی", "section_heading"),
-                LabBlock("block:t387:103", 103, "103", SourceTrace("#lesson-4/native-lab"), Chapter28PracticalTraining.labId("t387"))
+                HeadingBlock("block:t387:100", 100, "100", SourceTrace("#t387/native-practice[1]"), 3, "تمرین مهارتی", "section_heading"),
+                PracticeBlock("block:t387:101", 101, "101", SourceTrace("#t387/native-practice[1]"), Chapter28PracticalTraining.practiceId("t387")),
+                HeadingBlock("block:t387:102", 102, "102", SourceTrace("#t387/native-lab[1]"), 3, "کارگاه اجرایی", "section_heading"),
+                LabBlock("block:t387:103", 103, "103", SourceTrace("#t387/native-lab[1]"), Chapter28PracticalTraining.labId("t387"))
                 ),
             )),
             appendices = emptyList(), quizzes = listOf(AcademyQuiz(id = "quiz:t387:1", source = SourceTrace("#lesson-4/body/23", null, null), topicId = "t387", ordinalInTopic = 1, question = "تصویر زنده برقرار است اما بازپخش افت کیفیت دارد. چه می‌کنید؟", options = listOf("چون تصویر زنده سالم است، سازگاری کامل را تأیید می‌کنم.", "تنظیمات VLAN و ACL مسیر دوربین را تغییر می‌دهم.", "تنظیمات ضبط، حالت کانال، مسیر و آزمون بازپخش را بررسی می‌کنم.", "آزمون را فقط در روز تکرار و مورد شب را حذف می‌کنم."), correctOptionIndexes = listOf(2), explanation = "پاسخ صحیح: گزینه ج. زنجیره دریافت، ضبط و بازپخش باید جداگانه آزموده شود.")), practices = listOf(Chapter28PracticalTraining.practice("t387")), labs = listOf(Chapter28PracticalTraining.lab("t387")), scenarios = emptyList(), internalReferences = emptyList(),
