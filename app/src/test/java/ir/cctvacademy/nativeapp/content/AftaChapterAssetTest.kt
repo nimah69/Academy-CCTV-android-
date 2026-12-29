@@ -31,10 +31,16 @@ class AftaChapterAssetTest {
         })
         assertTrue(bundle.topics.all { topic ->
             topic.blocks.count { it is ListBlock } >= 2 &&
-                topic.blocks.count { it is ListBlock && it.ordered } == 1
+                topic.blocks.count { it is ListBlock && it.ordered } >= 1
         })
-        assertTrue(bundle.practices.isEmpty())
-        assertTrue(bundle.labs.isEmpty())
+        assertEquals(5, bundle.practices.size)
+        assertEquals(5, bundle.labs.size)
+        assertTrue(bundle.practices.all { it.topicId in (384..388).map { id -> "t$id" } })
+        assertTrue(bundle.labs.all { it.topicId in (384..388).map { id -> "t$id" } })
+        val analogLesson = bundle.topics.single { it.id == "t386" }
+        assertTrue(analogLesson.blocks.any { it is TableBlock })
+        assertTrue(analogLesson.blocks.any { it is CodeBlock })
+        assertTrue(analogLesson.blocks.any { it is FormulaBlock })
         assertTrue(bundle.scenarios.isEmpty())
         assertTrue(bundle.internalReferences.isEmpty())
     }

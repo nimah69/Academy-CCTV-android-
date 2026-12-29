@@ -33,10 +33,15 @@ object Chapter28T388Pack : NativeContentPack {
                 HeadingBlock("block:t388:34", 34, "34", SourceTrace("#lesson-5/body/34", null, null), 3, "چک‌لیست میدانی", "section_heading"),
                 ChecklistBlock("block:t388:35", 35, "35", SourceTrace("#lesson-5/body/35", null, null), "توپولوژی به‌روز است"),
                 ChecklistBlock("block:t388:36", 36, "36", SourceTrace("#lesson-5/body/36", null, null), "مسیر مدیریت مشخص است"),
-                ChecklistBlock("block:t388:37", 37, "37", SourceTrace("#lesson-5/body/37", null, null), "وابستگی زمان و ذخیره‌سازی ثبت شده")
+                ChecklistBlock("block:t388:37", 37, "37", SourceTrace("#lesson-5/body/37", null, null), "وابستگی زمان و ذخیره‌سازی ثبت شده"),
+
+                HeadingBlock("block:t388:100", 100, "100", SourceTrace("#t388/native-practice[1]"), 3, "تمرین مهارتی", "section_heading"),
+                PracticeBlock("block:t388:101", 101, "101", SourceTrace("#t388/native-practice[1]"), Chapter28PracticalTraining.practiceId("t388")),
+                HeadingBlock("block:t388:102", 102, "102", SourceTrace("#t388/native-lab[1]"), 3, "کارگاه اجرایی", "section_heading"),
+                LabBlock("block:t388:103", 103, "103", SourceTrace("#t388/native-lab[1]"), Chapter28PracticalTraining.labId("t388"))
                 ),
             )),
-            appendices = emptyList(), quizzes = listOf(AcademyQuiz(id = "quiz:t388:1", source = SourceTrace("#lesson-5/body/23", null, null), topicId = "t388", ordinalInTopic = 1, question = "برای تدوین قواعد ارتباطی چه داده‌ای ضروری است؟", options = listOf("نشانی IP و MAC همه‌ی دوربین‌ها و ضبط‌کننده‌ها.", "نام واحد خرید و مشخصات قرارداد هر تجهیز.", "مبدأ، مقصد، سرویس، هدف و مالک هر جریان.", "تعداد ایستگاه‌ها و مانیتورهای نمایش هر جریان."), correctOptionIndexes = listOf(2), explanation = "پاسخ صحیح: گزینه ج. آدرس بدون شناخت سرویس و هدف، سیاست ارتباطی کامل نمی‌سازد.")), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
+            appendices = emptyList(), quizzes = listOf(AcademyQuiz(id = "quiz:t388:1", source = SourceTrace("#lesson-5/body/23", null, null), topicId = "t388", ordinalInTopic = 1, question = "برای تدوین قواعد ارتباطی چه داده‌ای ضروری است؟", options = listOf("نشانی IP و MAC همه‌ی دوربین‌ها و ضبط‌کننده‌ها.", "نام واحد خرید و مشخصات قرارداد هر تجهیز.", "مبدأ، مقصد، سرویس، هدف و مالک هر جریان.", "تعداد ایستگاه‌ها و مانیتورهای نمایش هر جریان."), correctOptionIndexes = listOf(2), explanation = "پاسخ صحیح: گزینه ج. آدرس بدون شناخت سرویس و هدف، سیاست ارتباطی کامل نمی‌سازد.")), practices = listOf(Chapter28PracticalTraining.practice("t388")), labs = listOf(Chapter28PracticalTraining.lab("t388")), scenarios = emptyList(), internalReferences = emptyList(),
         )
     }
 }

@@ -33,10 +33,15 @@ object Chapter28T385Pack : NativeContentPack {
                 HeadingBlock("block:t385:34", 34, "34", SourceTrace("#lesson-2/body/34", null, null), 3, "چک‌لیست میدانی", "section_heading"),
                 ChecklistBlock("block:t385:35", 35, "35", SourceTrace("#lesson-2/body/35", null, null), "دارایی و مالک مشخص است"),
                 ChecklistBlock("block:t385:36", 36, "36", SourceTrace("#lesson-2/body/36", null, null), "مقیاس احتمال و اثر تعریف شده"),
-                ChecklistBlock("block:t385:37", 37, "37", SourceTrace("#lesson-2/body/37", null, null), "پذیرنده‌ی ریسک باقیمانده معلوم است")
+                ChecklistBlock("block:t385:37", 37, "37", SourceTrace("#lesson-2/body/37", null, null), "پذیرنده‌ی ریسک باقیمانده معلوم است"),
+
+                HeadingBlock("block:t385:100", 100, "100", SourceTrace("#t385/native-practice[1]"), 3, "تمرین مهارتی", "section_heading"),
+                PracticeBlock("block:t385:101", 101, "101", SourceTrace("#t385/native-practice[1]"), Chapter28PracticalTraining.practiceId("t385")),
+                HeadingBlock("block:t385:102", 102, "102", SourceTrace("#t385/native-lab[1]"), 3, "کارگاه اجرایی", "section_heading"),
+                LabBlock("block:t385:103", 103, "103", SourceTrace("#t385/native-lab[1]"), Chapter28PracticalTraining.labId("t385"))
                 ),
             )),
-            appendices = emptyList(), quizzes = listOf(AcademyQuiz(id = "quiz:t385:1", source = SourceTrace("#lesson-2/body/23", null, null), topicId = "t385", ordinalInTopic = 1, question = "کدام مورد نمونه ضعف کنترلی است؟", options = listOf("تلاش فرد بیرونی برای دسترسی غیرمجاز به تصاویر.", "سرقت رسانه‌ی ذخیره‌سازی از اتاق تجهیزات.", "قطع برق منطقه‌ای و توقف خدمت ضبط.", "نبود ثبت و بازبینی دسترسی پیمانکار."), correctOptionIndexes = listOf(3), explanation = "پاسخ صحیح: گزینه د. نبود ثبت و بازبینی یک ضعف است؛ موارد دیگر سناریو یا عامل تهدید هستند.")), practices = emptyList(), labs = emptyList(), scenarios = emptyList(), internalReferences = emptyList(),
+            appendices = emptyList(), quizzes = listOf(AcademyQuiz(id = "quiz:t385:1", source = SourceTrace("#lesson-2/body/23", null, null), topicId = "t385", ordinalInTopic = 1, question = "کدام مورد نمونه ضعف کنترلی است؟", options = listOf("تلاش فرد بیرونی برای دسترسی غیرمجاز به تصاویر.", "سرقت رسانه‌ی ذخیره‌سازی از اتاق تجهیزات.", "قطع برق منطقه‌ای و توقف خدمت ضبط.", "نبود ثبت و بازبینی دسترسی پیمانکار."), correctOptionIndexes = listOf(3), explanation = "پاسخ صحیح: گزینه د. نبود ثبت و بازبینی یک ضعف است؛ موارد دیگر سناریو یا عامل تهدید هستند.")), practices = listOf(Chapter28PracticalTraining.practice("t385")), labs = listOf(Chapter28PracticalTraining.lab("t385")), scenarios = emptyList(), internalReferences = emptyList(),
         )
     }
 }
