@@ -19,7 +19,7 @@ class NativeContentRegistryTest {
     @Test
     fun registryExposesEveryLessonAndItsTypedRecords() {
         val native = NativeContentRegistry.load()!!
-        assertEquals(383, native.topics.size)
+        assertEquals(420, native.topics.size)
         assertEquals(477, native.quizzes.size)
         assertEquals(400, native.practices.size)
         assertEquals(54, native.labs.size)
