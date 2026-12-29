@@ -19,8 +19,8 @@ class NativeContentRegistryTest {
     @Test
     fun registryExposesEveryLessonAndItsTypedRecords() {
         val native = NativeContentRegistry.load()!!
-        assertEquals(422, native.topics.size)
-        assertEquals(538, native.quizzes.size)
+        assertEquals(425, native.topics.size)
+        assertEquals(556, native.quizzes.size)
         assertEquals(400, native.practices.size)
         assertEquals(54, native.labs.size)
         assertEquals("شبکه چیست + چرا کارشناس CCTV باید شبکه بداند", native.topics.single { it.id == "t1" }.title)
