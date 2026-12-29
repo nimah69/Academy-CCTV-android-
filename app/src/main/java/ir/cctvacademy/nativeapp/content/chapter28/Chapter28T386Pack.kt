@@ -33,7 +33,7 @@ object Chapter28T386Pack : NativeContentPack {
                 HeadingBlock("block:t386:34", 34, "34", SourceTrace("#lesson-3/body/34", null, null), 3, "چک‌لیست میدانی", "section_heading"),
                 ChecklistBlock("block:t386:35", 35, "35", SourceTrace("#lesson-3/body/35", null, null), "هر کانال در نقشه است"),
                 ChecklistBlock("block:t386:36", 36, "36", SourceTrace("#lesson-3/body/36", null, null), "اتصالات و تغذیه بازدید شده"),
-                ChecklistBlock("block:t386:37", 37, "37", SourceTrace("#lesson-3/body/37", null, null), "ضبط و بازپخش کنترل شده")
+                ChecklistBlock("block:t386:37", 37, "37", SourceTrace("#lesson-3/body/37", null, null), "ضبط و بازپخش کنترل شده"),
 
                 HeadingBlock("block:t386:100", 100, "100", SourceTrace("#lesson-3/native-practice"), 3, "تمرین مهارتی", "section_heading"),
                 PracticeBlock("block:t386:101", 101, "101", SourceTrace("#lesson-3/native-practice"), Chapter28PracticalTraining.practiceId("t386")),
