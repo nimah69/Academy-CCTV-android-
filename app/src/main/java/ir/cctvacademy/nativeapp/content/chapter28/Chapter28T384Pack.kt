@@ -33,7 +33,7 @@ object Chapter28T384Pack : NativeContentPack {
                 HeadingBlock("block:t384:33", 33, "33", SourceTrace("#lesson-1/body/33", null, null), 3, "چک‌لیست میدانی", "section_heading"),
                 ChecklistBlock("block:t384:34", 34, "34", SourceTrace("#lesson-1/body/34", null, null), "مأموریت و دامنه مکتوب است"),
                 ChecklistBlock("block:t384:35", 35, "35", SourceTrace("#lesson-1/body/35", null, null), "مجوز مشاهده، آزمون و تغییر جداست"),
-                ChecklistBlock("block:t384:36", 36, "36", SourceTrace("#lesson-1/body/36", null, null), "تعارض منافع ثبت شده")
+                ChecklistBlock("block:t384:36", 36, "36", SourceTrace("#lesson-1/body/36", null, null), "تعارض منافع ثبت شده"),
 
                 HeadingBlock("block:t384:100", 100, "100", SourceTrace("#lesson-1/native-practice"), 3, "تمرین مهارتی", "section_heading"),
                 PracticeBlock("block:t384:101", 101, "101", SourceTrace("#lesson-1/native-practice"), Chapter28PracticalTraining.practiceId("t384")),
